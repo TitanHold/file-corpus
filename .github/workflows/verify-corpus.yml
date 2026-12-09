@@ -1,0 +1,61 @@
+name: Verify corpus
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Verify and rebuild (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # build_corpus.py needs 3.12 or later.
+        python: [ "3.12", "3.13", "3.14" ]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: ${{ matrix.python }}
+
+      # Every corpus folder with a build_corpus.py is checked the same way, so a new
+      # corpus is covered as soon as it ships the pair of scripts.
+      - name: Verify the committed corpus
+        run: |
+          set -euo pipefail
+          for build in $(git ls-files '*/build_corpus.py'); do
+            dir=$(dirname "$build")
+            echo "::group::verify $dir"
+            python -I "$dir/verify_corpus.py"
+            echo "::endgroup::"
+          done
+
+      - name: Rebuild from source
+        run: |
+          set -euo pipefail
+          for build in $(git ls-files '*/build_corpus.py'); do
+            echo "::group::build $(dirname "$build")"
+            python -I "$build"
+            echo "::endgroup::"
+          done
+
+      - name: Check the rebuild matches what is committed
+        run: |
+          set -euo pipefail
+          dirs=$(git ls-files '*/build_corpus.py' | xargs -n1 dirname)
+          python -I .github/scripts/compare_rebuild.py $dirs
