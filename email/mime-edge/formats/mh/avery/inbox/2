@@ -1,0 +1,20 @@
+Message-ID: <02@mime-edge.example.com>
+Date: Tue, 03 Mar 2026 12:00:00 +0100
+From: =?ISO-8859-1?Q?Am=E9lie_Durand?= <amelie@example.fr>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: =?ISO-8859-1?Q?Caf=E9_cr=E8me_br=FBl=E9e?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+Bonjour,
+
+Le menu de vendredi : caf=E9, cr=E8me br=FBl=E9e, tarte =E0 la rhubarbe et =
+oeufs =E0 la neige.
+Une tr=E8s longue ligne pour forcer des retours =E0 la ligne doux en quoted=
+-printable, avec des accents : =E9 =E8 =EA =EB =E0 =E2 =E7 =F4 =FB =F9 =EF.
+Prix : 12 EUR (l'euro n'existe pas en ISO-8859-1).
+2+2=3D4
+
+=C0 bient=F4t,
+Am=E9lie

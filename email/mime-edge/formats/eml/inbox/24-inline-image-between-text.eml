@@ -1,0 +1,31 @@
+Message-ID: <24@mime-edge.example.com>
+Date: Wed, 01 Apr 2026 19:00:00 +0200
+From: Lea Novak <lea@example.si>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: Photo
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="Apple-Mail=_24"
+
+
+--Apple-Mail=_24
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+
+Before the picture:
+
+--Apple-Mail=_24
+Content-Type: image/png; name="IMG_0024.png"
+Content-Transfer-Encoding: base64
+Content-Disposition: inline; filename="IMG_0024.png"
+
+iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAAGUlEQVR42mP4DwTy+Vv+w2gGZA4I
+MBBUAQCV2jHpswWuLQAAAABJRU5ErkJggg==
+
+--Apple-Mail=_24
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+
+
+And after it.
+
+--Apple-Mail=_24--

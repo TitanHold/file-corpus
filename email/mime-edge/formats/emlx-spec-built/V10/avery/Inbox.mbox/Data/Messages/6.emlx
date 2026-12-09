@@ -1,0 +1,49 @@
+       884
+Message-ID: <06@mime-edge.example.com>
+Date: Mon, 09 Mar 2026 14:00:00 +0000
+From: Launch Team <launch@example.com>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: Launch agenda
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=_alt_06_example"
+
+
+--=_alt_06_example
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Hi Avery,
+
+The launch is on Thursday. Agenda:
+
+* Demo
+* Q&A
+
+Na=C3=AFve caf=C3=A9 test: =E2=9C=93
+
+--=_alt_06_example
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html>
+<html><body>
+<p>Hi Avery,</p>
+<p>The launch is on <b>Thursday</b>. Agenda:</p>
+<ul><li>Demo</li><li>Q&amp;A</li></ul>
+<p style=3D"color:#336699;font-family:Arial,sans-serif">Na=C3=AFve caf=C3=
+=A9 test: =E2=9C=93</p>
+</body></html>
+
+--=_alt_06_example--
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>date-received</key>
+	<integer>1773064800</integer>
+	<key>flags</key>
+	<integer>1</integer>
+	<key>remote-id</key>
+	<string>6</string>
+</dict>
+</plist>

@@ -1,0 +1,48 @@
+Message-ID: <09@mime-edge.example.com>
+Date: Thu, 12 Mar 2026 17:20:00 +0000
+From: Sam Rivera <sam@example.com>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: Files for the audit
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary=b09
+
+
+--b09
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+
+Four files: an image, a CSV, a zip and an empty file.
+
+--b09
+Content-Type: image/png; name="checker.png"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="checker.png"
+
+iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAAGUlEQVR42mP4DwTy+Vv+w2gGZA4I
+MBBUAQCV2jHpswWuLQAAAABJRU5ErkJggg==
+
+--b09
+Content-Type: text/csv; charset=utf-8; name="ledger.csv"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="ledger.csv"
+
+77u/bmFtZSxjaXR5LGFtb3VudApKw7ZyZyxLw7ZsbiwxMi41MApBbcOpbGllLFBhcmlzLDcuMDAK
+5bGx55SwLOadseS6rCwxMDAwCg==
+
+--b09
+Content-Type: application/zip; name="notes.zip"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="notes.zip"
+
+UEsDBBQAAAAIAAAAIVwDUkmoMAAAADAAAAAQAAAAbm90ZXMvcmVhZG1lLnR4dIvKLChITVFILClJ
+TM7ITc0rUSgtBvKTKhVKMlIVcjNzU3VTU9JTFZLziwpKi/W4AFBLAQIUAxQAAAAIAAAAIVwDUkmo
+MAAAADAAAAAQAAAAAAAAAAAAAACAAQAAAABub3Rlcy9yZWFkbWUudHh0UEsFBgAAAAABAAEAPgAA
+AF4AAAAAAA==
+
+--b09
+Content-Type: text/plain; charset=us-ascii; name="empty.txt"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="empty.txt"
+
+
+--b09--

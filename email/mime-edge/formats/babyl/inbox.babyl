@@ -1,0 +1,921 @@
+BABYL OPTIONS:
+Version: 5
+Labels:
+
+1,,
+Message-ID: <01@mime-edge.example.com>
+Date: Mon, 02 Mar 2026 09:15:00 +0100
+From: =?UTF-8?B?SsO2cmcgTcO8bGxlcg==?= <joerg@example.de>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: =?UTF-8?B?R3LDvMOfZSBhdXMgS8O2bG4g4oCTIMOcYmVyc2ljaHQg4pyT?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+*** EOOH ***
+Message-ID: <01@mime-edge.example.com>
+Date: Mon, 02 Mar 2026 09:15:00 +0100
+From: =?UTF-8?B?SsO2cmcgTcO8bGxlcg==?= <joerg@example.de>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: =?UTF-8?B?R3LDvMOfZSBhdXMgS8O2bG4g4oCTIMOcYmVyc2ljaHQg4pyT?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Hallo Avery,
+
+Grüße aus Köln. Some text in other scripts:
+
+  Greek:    Καλημέρα κόσμε
+  Russian:  Привет, мир
+  Chinese:  你好，世界
+  Japanese: こんにちは世界
+  Arabic:   مرحبا بالعالم
+  Hebrew:   שלום עולם
+  Emoji:    👋🌍 (four-byte UTF-8)
+
+Bis bald,
+Jörg
+
+
+1,,
+Message-ID: <02@mime-edge.example.com>
+Date: Tue, 03 Mar 2026 12:00:00 +0100
+From: =?ISO-8859-1?Q?Am=E9lie_Durand?= <amelie@example.fr>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: =?ISO-8859-1?Q?Caf=E9_cr=E8me_br=FBl=E9e?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+*** EOOH ***
+Message-ID: <02@mime-edge.example.com>
+Date: Tue, 03 Mar 2026 12:00:00 +0100
+From: =?ISO-8859-1?Q?Am=E9lie_Durand?= <amelie@example.fr>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: =?ISO-8859-1?Q?Caf=E9_cr=E8me_br=FBl=E9e?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+Bonjour,
+
+Le menu de vendredi : caf=E9, cr=E8me br=FBl=E9e, tarte =E0 la rhubarbe et =
+oeufs =E0 la neige.
+Une tr=E8s longue ligne pour forcer des retours =E0 la ligne doux en quoted=
+-printable, avec des accents : =E9 =E8 =EA =EB =E0 =E2 =E7 =F4 =FB =F9 =EF.
+Prix : 12 EUR (l'euro n'existe pas en ISO-8859-1).
+2+2=3D4
+
+=C0 bient=F4t,
+Am=E9lie
+
+
+1,,
+Message-ID: <03@mime-edge.example.com>
+Date: Wed, 04 Mar 2026 16:45:00 -0500
+From: Sam Rivera <sam@example.com>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: Ticket price
+MIME-Version: 1.0
+Content-Type: text/plain; charset=windows-1252
+Content-Transfer-Encoding: 8bit
+
+*** EOOH ***
+Message-ID: <03@mime-edge.example.com>
+Date: Wed, 04 Mar 2026 16:45:00 -0500
+From: Sam Rivera <sam@example.com>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: Ticket price
+MIME-Version: 1.0
+Content-Type: text/plain; charset=windows-1252
+Content-Transfer-Encoding: 8bit
+
+Hi Avery,
+
+�Smart quotes�, �single ones�, an en dash � an em dash � and �42.50 for the ticket�
+
+Cheers,
+Sam
+
+
+1,,
+Message-ID: <04@mime-edge.example.com>
+Date: Thu, 05 Mar 2026 10:30:00 +0900
+From: =?ISO-2022-JP?B?GyRCRURDZhsoQiAbJEIyVjtSGyhC?= <hanako@example.jp>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: =?ISO-2022-JP?B?GyRCMnE1RCRORnxEeCRLJEQkJCRGGyhC?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=ISO-2022-JP
+Content-Transfer-Encoding: 7bit
+
+*** EOOH ***
+Message-ID: <04@mime-edge.example.com>
+Date: Thu, 05 Mar 2026 10:30:00 +0900
+From: =?ISO-2022-JP?B?GyRCRURDZhsoQiAbJEIyVjtSGyhC?= <hanako@example.jp>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: =?ISO-2022-JP?B?GyRCMnE1RCRORnxEeCRLJEQkJCRGGyhC?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=ISO-2022-JP
+Content-Transfer-Encoding: 7bit
+
+$B%"%t%'%j!<$5$s(B
+
+$BMh=5$N2q5D$O2PMKF|$N8a8eFs;~$+$i$G$9!#(B
+$B;qNA$O8e$[$IAw$j$^$9!#(B
+
+$BEDCf(B
+
+
+1,,
+Message-ID: <05@mime-edge.example.com>
+Date: Fri, 06 Mar 2026 08:05:00 +0300
+From: Ivan Petrov <ivan@example.ru>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: =?KOI8-R?B?79Teo9Qg2sEgy9fB0tTBzA==?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset="KOI8-R"
+Content-Transfer-Encoding: Base64
+
+*** EOOH ***
+Message-ID: <05@mime-edge.example.com>
+Date: Fri, 06 Mar 2026 08:05:00 +0300
+From: Ivan Petrov <ivan@example.ru>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: =?KOI8-R?B?79Teo9Qg2sEgy9fB0tTBzA==?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset="KOI8-R"
+Content-Transfer-Encoding: Base64
+
++sTSwdfT1NfVytTFLCD8ytfF0skhCgrv1N6j1CDawSDL18HS1MHMIMfP1M/XLiDwz9PNz9TSydTF
+LCDQz9bBzNXK09TBLCDEzyDQ0dTOycPZLgoK8yDV18HWxc7Jxc0sCunXwc4K
+
+
+1,,
+Message-ID: <06@mime-edge.example.com>
+Date: Mon, 09 Mar 2026 14:00:00 +0000
+From: Launch Team <launch@example.com>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: Launch agenda
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=_alt_06_example"
+
+*** EOOH ***
+Message-ID: <06@mime-edge.example.com>
+Date: Mon, 09 Mar 2026 14:00:00 +0000
+From: Launch Team <launch@example.com>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: Launch agenda
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=_alt_06_example"
+
+
+--=_alt_06_example
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Hi Avery,
+
+The launch is on Thursday. Agenda:
+
+* Demo
+* Q&A
+
+Na=C3=AFve caf=C3=A9 test: =E2=9C=93
+
+--=_alt_06_example
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html>
+<html><body>
+<p>Hi Avery,</p>
+<p>The launch is on <b>Thursday</b>. Agenda:</p>
+<ul><li>Demo</li><li>Q&amp;A</li></ul>
+<p style=3D"color:#336699;font-family:Arial,sans-serif">Na=C3=AFve caf=C3=
+=A9 test: =E2=9C=93</p>
+</body></html>
+
+--=_alt_06_example--
+
+
+1,,
+Message-ID: <07@mime-edge.example.com>
+Date: Tue, 10 Mar 2026 07:00:00 +0000
+From: News <news@example.org>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: March newsletter
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: base64
+
+*** EOOH ***
+Message-ID: <07@mime-edge.example.com>
+Date: Tue, 10 Mar 2026 07:00:00 +0000
+From: News <news@example.org>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: March newsletter
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: base64
+
+PGh0bWw+PGhlYWQ+PG1ldGEgY2hhcnNldD0idXRmLTgiPjx0aXRsZT5OZXdzbGV0dGVyPC90aXRs
+ZT48L2hlYWQ+Cjxib2R5PjxoMT5NYXJjaCBuZXdzbGV0dGVyPC9oMT4KPHA+Tm8gcGxhaW4tdGV4
+dCBhbHRlcm5hdGl2ZSBpbiB0aGlzIG9uZS4gw5xuw69jw7Zkw6kgaMOpYWRsaW5lIOKGkiBvay48
+L3A+Cjx0YWJsZSBib3JkZXI9IjEiPjx0cj48dGQ+QTwvdGQ+PHRkPkI8L3RkPjwvdHI+PC90YWJs
+ZT4KPC9ib2R5PjwvaHRtbD4K
+
+
+1,,
+Message-ID: <08@mime-edge.example.com>
+Date: Wed, 11 Mar 2026 11:11:00 -0800
+From: Priya Shah <priya@example.com>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: Q3 report attached
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="----=_Part_08_1234567890"
+
+*** EOOH ***
+Message-ID: <08@mime-edge.example.com>
+Date: Wed, 11 Mar 2026 11:11:00 -0800
+From: Priya Shah <priya@example.com>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: Q3 report attached
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="----=_Part_08_1234567890"
+
+This is a multi-part message in MIME format.
+
+------=_Part_08_1234567890
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+
+Hi Avery,
+
+Q3 report attached.
+
+Priya
+
+------=_Part_08_1234567890
+Content-Type: application/pdf; name="Q3 report.pdf"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Q3 report.pdf"
+
+JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4K
+ZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4K
+ZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAg
+MCA2MTIgNzkyXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNSAw
+IFIgPj4gPj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCA1NSA+PgpzdHJlYW0KQlQgL0Yx
+IDE4IFRmIDcyIDcyMCBUZCAoUTMgcmVwb3J0IC0gZXhhbXBsZSBvbmx5KSBUaiBFVAplbmRzdHJl
+YW0KZW5kb2JqCjUgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9u
+dCAvSGVsdmV0aWNhID4+CmVuZG9iagp4cmVmCjAgNgowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAw
+MDAwMTUgMDAwMDAgbiAKMDAwMDAwMDA2NCAwMDAwMCBuIAowMDAwMDAwMTIxIDAwMDAwIG4gCjAw
+MDAwMDAyNDcgMDAwMDAgbiAKMDAwMDAwMDM1MiAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDYg
+L1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjQyMgolJUVPRgo=
+
+------=_Part_08_1234567890--
+
+
+1,,
+Message-ID: <09@mime-edge.example.com>
+Date: Thu, 12 Mar 2026 17:20:00 +0000
+From: Sam Rivera <sam@example.com>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: Files for the audit
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary=b09
+
+*** EOOH ***
+Message-ID: <09@mime-edge.example.com>
+Date: Thu, 12 Mar 2026 17:20:00 +0000
+From: Sam Rivera <sam@example.com>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: Files for the audit
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary=b09
+
+
+--b09
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+
+Four files: an image, a CSV, a zip and an empty file.
+
+--b09
+Content-Type: image/png; name="checker.png"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="checker.png"
+
+iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAAGUlEQVR42mP4DwTy+Vv+w2gGZA4I
+MBBUAQCV2jHpswWuLQAAAABJRU5ErkJggg==
+
+--b09
+Content-Type: text/csv; charset=utf-8; name="ledger.csv"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="ledger.csv"
+
+77u/bmFtZSxjaXR5LGFtb3VudApKw7ZyZyxLw7ZsbiwxMi41MApBbcOpbGllLFBhcmlzLDcuMDAK
+5bGx55SwLOadseS6rCwxMDAwCg==
+
+--b09
+Content-Type: application/zip; name="notes.zip"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="notes.zip"
+
+UEsDBBQAAAAIAAAAIVwDUkmoMAAAADAAAAAQAAAAbm90ZXMvcmVhZG1lLnR4dIvKLChITVFILClJ
+TM7ITc0rUSgtBvKTKhVKMlIVcjNzU3VTU9JTFZLziwpKi/W4AFBLAQIUAxQAAAAIAAAAIVwDUkmo
+MAAAADAAAAAQAAAAAAAAAAAAAACAAQAAAABub3Rlcy9yZWFkbWUudHh0UEsFBgAAAAABAAEAPgAA
+AF4AAAAAAA==
+
+--b09
+Content-Type: text/plain; charset=us-ascii; name="empty.txt"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="empty.txt"
+
+
+--b09--
+
+
+1,,
+Message-ID: <10@mime-edge.example.com>
+Date: Fri, 13 Mar 2026 09:00:00 +0000
+From: Priya Shah <priya@example.com>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: Report with logo
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_mixed_10"
+
+*** EOOH ***
+Message-ID: <10@mime-edge.example.com>
+Date: Fri, 13 Mar 2026 09:00:00 +0000
+From: Priya Shah <priya@example.com>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: Report with logo
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_mixed_10"
+
+This is a multi-part message in MIME format.
+
+--=_mixed_10
+Content-Type: multipart/alternative; boundary="=_alt_10"
+
+
+--=_alt_10
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+
+Logo below: [logo]
+
+Report attached.
+
+--=_alt_10
+Content-Type: multipart/related; boundary="=_rel_10"; type="text/html"
+
+
+--=_rel_10
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<html><body><p>Logo below:</p><p><img src=3D"cid:logo.0310@mime-edge.exampl=
+e.com" alt=3D"logo"></p><p>Report attached.</p></body></html>
+
+--=_rel_10
+Content-Type: image/png; name="logo.png"
+Content-Transfer-Encoding: base64
+Content-Disposition: inline; filename="logo.png"
+Content-ID: <logo.0310@mime-edge.example.com>
+
+iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAAGUlEQVR42mP4DwTy+Vv+w2gGZA4I
+MBBUAQCV2jHpswWuLQAAAABJRU5ErkJggg==
+
+--=_rel_10--
+
+--=_alt_10--
+
+--=_mixed_10
+Content-Type: application/pdf; name="report.pdf"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="report.pdf"
+
+JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4K
+ZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4K
+ZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAg
+MCA2MTIgNzkyXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNSAw
+IFIgPj4gPj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCA1NSA+PgpzdHJlYW0KQlQgL0Yx
+IDE4IFRmIDcyIDcyMCBUZCAoUTMgcmVwb3J0IC0gZXhhbXBsZSBvbmx5KSBUaiBFVAplbmRzdHJl
+YW0KZW5kb2JqCjUgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9u
+dCAvSGVsdmV0aWNhID4+CmVuZG9iagp4cmVmCjAgNgowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAw
+MDAwMTUgMDAwMDAgbiAKMDAwMDAwMDA2NCAwMDAwMCBuIAowMDAwMDAwMTIxIDAwMDAwIG4gCjAw
+MDAwMDAyNDcgMDAwMDAgbiAKMDAwMDAwMDM1MiAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDYg
+L1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjQyMgolJUVPRgo=
+
+--=_mixed_10--
+
+
+1,,
+Message-ID: <11@mime-edge.example.com>
+Date: Mon, 16 Mar 2026 13:37:00 +0100
+From: =?UTF-8?B?SsO2cmcgTcO8bGxlcg==?= <joerg@example.de>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: =?UTF-8?B?UHLDpHNlbnRhdGlvbg==?=
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_rfc2231_11"
+
+*** EOOH ***
+Message-ID: <11@mime-edge.example.com>
+Date: Mon, 16 Mar 2026 13:37:00 +0100
+From: =?UTF-8?B?SsO2cmcgTcO8bGxlcg==?= <joerg@example.de>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: =?UTF-8?B?UHLDpHNlbnRhdGlvbg==?=
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_rfc2231_11"
+
+
+--=_rfc2231_11
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Anbei die Präsentation.
+
+--=_rfc2231_11
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment;
+ filename*0*=UTF-8''Pr%C3%A4sentation%202026%20%E2;
+ filename*1*=%80%93%20Entwurf%20%28final%29;
+ filename*2*=.pdf
+
+JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4K
+ZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4K
+ZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAg
+MCA2MTIgNzkyXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNSAw
+IFIgPj4gPj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCA2NCA+PgpzdHJlYW0KQlQgL0Yx
+IDE4IFRmIDcyIDcyMCBUZCAoUHJlc2VudGF0aW9uIGRyYWZ0IC0gZXhhbXBsZSBvbmx5KSBUaiBF
+VAplbmRzdHJlYW0KZW5kb2JqCjUgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUx
+IC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iagp4cmVmCjAgNgowMDAwMDAwMDAwIDY1NTM1
+IGYgCjAwMDAwMDAwMTUgMDAwMDAgbiAKMDAwMDAwMDA2NCAwMDAwMCBuIAowMDAwMDAwMTIxIDAw
+MDAwIG4gCjAwMDAwMDAyNDcgMDAwMDAgbiAKMDAwMDAwMDM2MSAwMDAwMCBuIAp0cmFpbGVyCjw8
+IC9TaXplIDYgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjQzMQolJUVPRgo=
+
+--=_rfc2231_11--
+
+
+1,,
+Message-ID: <12@mime-edge.example.com>
+Date: Tue, 17 Mar 2026 15:00:00 +0000
+From: =?UTF-8?Q?Zo=C3=AB_Martin?= <zoe@example.com>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: CV
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_rfc2047_12"
+
+*** EOOH ***
+Message-ID: <12@mime-edge.example.com>
+Date: Tue, 17 Mar 2026 15:00:00 +0000
+From: =?UTF-8?Q?Zo=C3=AB_Martin?= <zoe@example.com>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: CV
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_rfc2047_12"
+
+
+--=_rfc2047_12
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+
+My CV and a note are attached.
+
+--=_rfc2047_12
+Content-Type: text/plain; charset=utf-8; name="=?UTF-8?B?UsOpc3Vtw6kgWm/Dqy50eHQ=?="
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="=?UTF-8?B?UsOpc3Vtw6kgWm/Dqy50eHQ=?="
+
+Wm/DqyBNYXJ0aW4KRXhwZXJpZW5jZTogZXhhbXBsZSBvbmx5Lgo=
+
+--=_rfc2047_12
+Content-Type: application/octet-stream; name="data.bin"
+Content-Transfer-Encoding: base64
+
+AAECA2JpbmFyef/+
+
+--=_rfc2047_12--
+
+
+1,,
+Message-ID: <13@mime-edge.example.com>
+Date: Mon, 02 Mar 2026 08:00:00 +0000
+From: Priya Shah <priya@example.com>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: Fwd: budget
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_fwd_13"
+
+*** EOOH ***
+Message-ID: <13@mime-edge.example.com>
+Date: Mon, 02 Mar 2026 08:00:00 +0000
+From: Priya Shah <priya@example.com>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: Fwd: budget
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_fwd_13"
+
+
+--=_fwd_13
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+
+See the original below, attached as a message.
+
+--=_fwd_13
+Content-Type: message/rfc822
+Content-Disposition: attachment; filename="Budget.eml"
+
+Message-ID: <13-inner@mime-edge.example.com>
+Date: Fri, 27 Feb 2026 18:00:00 +0100
+From: =?UTF-8?B?SsO2cmcgTcO8bGxlcg==?= <joerg@example.de>
+To: Priya Shah <priya@example.com>
+Subject: =?UTF-8?B?VXJzcHLDvG5nbGljaGUgTmFjaHJpY2h0IOKAkyBCdWRnZXQ=?=
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=_inner_13"
+
+
+--=_inner_13
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Budget f=C3=BCr April: 4.200 =E2=82=AC
+
+--=_inner_13
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<p>Budget f=C3=BCr April: <b>4.200 =E2=82=AC</b></p>
+
+--=_inner_13--
+
+--=_fwd_13--
+
+
+1,,
+Message-ID: <14@mime-edge.example.com>
+Date: Wed, 18 Mar 2026 09:00:00 +0000
+From: Priya Shah <priya@example.com>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: Invitation: Design review
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=_cal_14"
+
+*** EOOH ***
+Message-ID: <14@mime-edge.example.com>
+Date: Wed, 18 Mar 2026 09:00:00 +0000
+From: Priya Shah <priya@example.com>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: Invitation: Design review
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=_cal_14"
+
+
+--=_cal_14
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+
+Design review, 25 March 2026 15:00-15:30 UTC.
+
+--=_cal_14
+Content-Type: text/calendar; charset=utf-8; method=REQUEST
+Content-Transfer-Encoding: 7bit
+
+BEGIN:VCALENDAR
+PRODID:-//mime-edge corpus//EN
+VERSION:2.0
+METHOD:REQUEST
+BEGIN:VEVENT
+UID:invite-14@mime-edge.example.com
+DTSTAMP:20260318T090000Z
+DTSTART:20260325T150000Z
+DTEND:20260325T153000Z
+SUMMARY:Design review
+ORGANIZER;CN=Priya Shah:mailto:priya@example.com
+ATTENDEE;CN=Avery Example;RSVP=TRUE:mailto:avery@mime-edge.example.com
+END:VEVENT
+END:VCALENDAR
+
+--=_cal_14--
+
+
+1,,
+Message-ID: <15@mime-edge.example.com>
+Date: Thu, 19 Mar 2026 10:00:00 +0000
+From: Lint Bot <bot@example.net>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: Boundary torture test
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="'()+_,-./:=? odd boundary"
+
+*** EOOH ***
+Message-ID: <15@mime-edge.example.com>
+Date: Thu, 19 Mar 2026 10:00:00 +0000
+From: Lint Bot <bot@example.net>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: Boundary torture test
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="'()+_,-./:=? odd boundary"
+
+Preamble text that MIME readers must ignore.
+
+--'()+_,-./:=? odd boundary
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+
+This line is not a boundary:
+--'()+_,-./:=? odd boundar
+--something-else
+
+--'()+_,-./:=? odd boundary
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+
+Second part.
+
+--'()+_,-./:=? odd boundary--
+Epilogue text that MIME readers must ignore.
+
+
+1,,
+Message-ID: <16@mime-edge.example.com>
+Date: Fri, 20 Mar 2026 11:00:00 +0000
+From: =?UTF-8?Q?Jos=C3=A9_Mar=C3=ADa?= <jose@example.es>
+To: "Doe, Jane" <jane@example.com>, =?UTF-8?B?Wm/Dqw==?= <zoe@example.com>, avery@mime-edge.example.com
+Cc: Review Team: priya@example.com, Sam Rivera <sam@example.com>;
+Subject: =?UTF-8?B?UsOpc3Vtw6kgcmV2aWV3IOKAlCA=?=
+ =?ISO-8859-1?Q?na=EFve?= =?UTF-8?Q?_fa=C3=A7ade_test?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+
+*** EOOH ***
+Message-ID: <16@mime-edge.example.com>
+Date: Fri, 20 Mar 2026 11:00:00 +0000
+From: =?UTF-8?Q?Jos=C3=A9_Mar=C3=ADa?= <jose@example.es>
+To: "Doe, Jane" <jane@example.com>, =?UTF-8?B?Wm/Dqw==?= <zoe@example.com>, avery@mime-edge.example.com
+Cc: Review Team: priya@example.com, Sam Rivera <sam@example.com>;
+Subject: =?UTF-8?B?UsOpc3Vtw6kgcmV2aWV3IOKAlCA=?=
+ =?ISO-8859-1?Q?na=EFve?= =?UTF-8?Q?_fa=C3=A7ade_test?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+
+Header edge cases only; the body is plain ASCII.
+
+
+1,,
+Message-ID: <17@mime-edge.example.com>
+Date: Mon, 23 Mar 2026 09:30:00 +0000
+From: Søren Kierkegård <soren@example.dk>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: Smørrebrød på fredag 🥪
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+*** EOOH ***
+Message-ID: <17@mime-edge.example.com>
+Date: Mon, 23 Mar 2026 09:30:00 +0000
+From: Søren Kierkegård <soren@example.dk>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: Smørrebrød på fredag 🥪
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Raw UTF-8 in the headers, no encoded words (SMTPUTF8 style).
+
+
+1,,
+Message-ID: <18@mime-edge.example.com>
+Date: Tue, 24 Mar 2026 10:10:00 +0000
+From: Flow Tester <flow@example.org>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: Flowed text
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii; format=flowed; delsp=yes
+Content-Transfer-Encoding: 7bit
+
+*** EOOH ***
+Message-ID: <18@mime-edge.example.com>
+Date: Tue, 24 Mar 2026 10:10:00 +0000
+From: Flow Tester <flow@example.org>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: Flowed text
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii; format=flowed; delsp=yes
+Content-Transfer-Encoding: 7bit
+
+This paragraph is sent as format=flowed with delsp=yes, so each line that ends in a 
+space continues on the next line, and the space before the line break is 
+deleted when the text is reflowed.
+
+> A quoted flowed line that also 
+> continues.
+
+-- 
+Sig after the usenet signature separator
+
+
+1,,
+Message-ID: <19@mime-edge.example.com>
+Date: Wed, 25 Mar 2026 16:00:00 -0700
+From: Office Fun <fun@example.com>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: =?UTF-8?B?8J+OiSBQYXJ0eSBvbiBGcmlkYXkg8J+NlfCfjoI=?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: base64
+
+*** EOOH ***
+Message-ID: <19@mime-edge.example.com>
+Date: Wed, 25 Mar 2026 16:00:00 -0700
+From: Office Fun <fun@example.com>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: =?UTF-8?B?8J+OiSBQYXJ0eSBvbiBGcmlkYXkg8J+NlfCfjoI=?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: base64
+
+UGl6emEg8J+NlSwgY2FrZSDwn46CIGFuZCBhIGZldyBmbGFncyDwn4ep8J+HqvCfh6/wn4e1IChy
+ZWdpb25hbCBpbmRpY2F0b3IgcGFpcnMpLgo=
+
+
+1,,
+Message-ID: <20@mime-edge.example.com>
+Date: Thu, 26 Mar 2026 06:00:00 +0000
+From: Scanner <scanner@example.com>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: Scan 4471
+MIME-Version: 1.0
+Content-Type: application/pdf; name="scan-4471.pdf"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="scan-4471.pdf"
+
+*** EOOH ***
+Message-ID: <20@mime-edge.example.com>
+Date: Thu, 26 Mar 2026 06:00:00 +0000
+From: Scanner <scanner@example.com>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: Scan 4471
+MIME-Version: 1.0
+Content-Type: application/pdf; name="scan-4471.pdf"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="scan-4471.pdf"
+
+JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4K
+ZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4K
+ZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAg
+MCA2MTIgNzkyXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNSAw
+IFIgPj4gPj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCA2NiA+PgpzdHJlYW0KQlQgL0Yx
+IDE4IFRmIDcyIDcyMCBUZCAoU2Nhbm5lZCBpbnZvaWNlIDQ0NzEgLSBleGFtcGxlIG9ubHkpIFRq
+IEVUCmVuZHN0cmVhbQplbmRvYmoKNSAwIG9iago8PCAvVHlwZSAvRm9udCAvU3VidHlwZSAvVHlw
+ZTEgL0Jhc2VGb250IC9IZWx2ZXRpY2EgPj4KZW5kb2JqCnhyZWYKMCA2CjAwMDAwMDAwMDAgNjU1
+MzUgZiAKMDAwMDAwMDAxNSAwMDAwMCBuIAowMDAwMDAwMDY0IDAwMDAwIG4gCjAwMDAwMDAxMjEg
+MDAwMDAgbiAKMDAwMDAwMDI0NyAwMDAwMCBuIAowMDAwMDAwMzYzIDAwMDAwIG4gCnRyYWlsZXIK
+PDwgL1NpemUgNiAvUm9vdCAxIDAgUiA+PgpzdGFydHhyZWYKNDMzCiUlRU9GCg==
+
+
+1,,
+Message-ID: <21@mime-edge.example.com>
+Date: Fri, 27 Mar 2026 12:00:00 +0000
+From: Sam Rivera <sam@example.com>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: (subject only, no body)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+
+*** EOOH ***
+Message-ID: <21@mime-edge.example.com>
+Date: Fri, 27 Mar 2026 12:00:00 +0000
+From: Sam Rivera <sam@example.com>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: (subject only, no body)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+
+
+
+1,,
+Message-ID: <22@mime-edge.example.com>
+Date: Mon, 30 Mar 2026 09:00:00 +0000
+From: Mail Delivery System <MAILER-DAEMON@mime-edge.example.com>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: Undelivered Mail Returned to Sender
+Auto-Submitted: auto-replied
+MIME-Version: 1.0
+Content-Type: multipart/report; boundary="=_dsn_22"; report-type=delivery-status
+
+*** EOOH ***
+Message-ID: <22@mime-edge.example.com>
+Date: Mon, 30 Mar 2026 09:00:00 +0000
+From: Mail Delivery System <MAILER-DAEMON@mime-edge.example.com>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: Undelivered Mail Returned to Sender
+Auto-Submitted: auto-replied
+MIME-Version: 1.0
+Content-Type: multipart/report; boundary="=_dsn_22"; report-type=delivery-status
+
+
+--=_dsn_22
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+
+Your message could not be delivered to nobody@example.net.
+
+--=_dsn_22
+Content-Type: message/delivery-status
+
+Reporting-MTA: dns; mx.mime-edge.example.com
+Arrival-Date: Mon, 30 Mar 2026 08:59:58 +0000
+
+Final-Recipient: rfc822; nobody@example.net
+Action: failed
+Status: 5.1.1
+Diagnostic-Code: smtp; 550 5.1.1 <nobody@example.net>: Recipient address rejected
+
+--=_dsn_22
+Content-Type: text/rfc822-headers
+
+Message-ID: <22-orig@mime-edge.example.com>
+Date: Mon, 30 Mar 2026 08:59:50 +0000
+From: Avery Example <avery@mime-edge.example.com>
+To: nobody@example.net
+Subject: Hello?
+
+--=_dsn_22--
+
+
+1,,
+Message-ID: <23@mime-edge.example.com>
+Date: Tue, 31 Mar 2026 10:00:00 +0000
+From: Old Client <old@example.net>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: No charset label
+MIME-Version: 1.0
+Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
+
+*** EOOH ***
+Message-ID: <23@mime-edge.example.com>
+Date: Tue, 31 Mar 2026 10:00:00 +0000
+From: Old Client <old@example.net>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: No charset label
+MIME-Version: 1.0
+Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
+
+This body is UTF-8 (naïve, Grüße) but the Content-Type has no charset.
+
+
+1,,
+Message-ID: <24@mime-edge.example.com>
+Date: Wed, 01 Apr 2026 19:00:00 +0200
+From: Lea Novak <lea@example.si>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: Photo
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="Apple-Mail=_24"
+
+*** EOOH ***
+Message-ID: <24@mime-edge.example.com>
+Date: Wed, 01 Apr 2026 19:00:00 +0200
+From: Lea Novak <lea@example.si>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: Photo
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="Apple-Mail=_24"
+
+
+--Apple-Mail=_24
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+
+Before the picture:
+
+--Apple-Mail=_24
+Content-Type: image/png; name="IMG_0024.png"
+Content-Transfer-Encoding: base64
+Content-Disposition: inline; filename="IMG_0024.png"
+
+iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAAGUlEQVR42mP4DwTy+Vv+w2gGZA4I
+MBBUAQCV2jHpswWuLQAAAABJRU5ErkJggg==
+
+--Apple-Mail=_24
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+
+
+And after it.
+
+--Apple-Mail=_24--
+
+

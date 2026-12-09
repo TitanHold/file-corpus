@@ -1,0 +1,1345 @@
+{
+ "corpus": "mime-edge (hand-specified MIME, attachment, HTML and charset cases)",
+ "message_count": 26,
+ "folders": {
+  "inbox": 24,
+  "sent": 2
+ },
+ "attachments": 12,
+ "messages": [
+  {
+   "id": "inbox/01-utf8-8bit-plain",
+   "folder": "inbox",
+   "file": "inbox/01-utf8-8bit-plain.eml",
+   "covers": [
+    "utf-8 8bit body",
+    "multiple scripts incl. RTL",
+    "4-byte UTF-8",
+    "RFC 2047 B subject and display name"
+   ],
+   "message_id": "<01@mime-edge.example.com>",
+   "date": "Mon, 02 Mar 2026 09:15:00 +0100",
+   "subject": "Grüße aus Köln – Übersicht ✓",
+   "from": [
+    [
+     "Jörg Müller",
+     "joerg@example.de"
+    ]
+   ],
+   "to": [
+    [
+     "Avery Example",
+     "avery@mime-edge.example.com"
+    ]
+   ],
+   "cc": [],
+   "line_endings": "LF",
+   "structure": "text/plain",
+   "attachments": 0,
+   "parts": [
+    {
+     "content_type": "text/plain",
+     "charset": "utf-8",
+     "disposition": null,
+     "filename": null,
+     "content_id": null,
+     "size": 320,
+     "sha256": "fe51948ef0f1d5a324d7caa352c1dd47e81e7cf7247f9eb9a05e3778d9fa8557"
+    }
+   ],
+   "bytes": 665,
+   "body_sha256": "fe51948ef0f1d5a324d7caa352c1dd47e81e7cf7247f9eb9a05e3778d9fa8557",
+   "body_has_from_line": false
+  },
+  {
+   "id": "inbox/02-latin1-quoted-printable",
+   "folder": "inbox",
+   "file": "inbox/02-latin1-quoted-printable.eml",
+   "covers": [
+    "ISO-8859-1",
+    "quoted-printable soft line breaks and =3D",
+    "RFC 2047 Q subject",
+    "CRLF"
+   ],
+   "message_id": "<02@mime-edge.example.com>",
+   "date": "Tue, 03 Mar 2026 12:00:00 +0100",
+   "subject": "Café crème brûlée",
+   "from": [
+    [
+     "Amélie Durand",
+     "amelie@example.fr"
+    ]
+   ],
+   "to": [
+    [
+     "Avery Example",
+     "avery@mime-edge.example.com"
+    ]
+   ],
+   "cc": [],
+   "line_endings": "CRLF",
+   "structure": "text/plain",
+   "attachments": 0,
+   "parts": [
+    {
+     "content_type": "text/plain",
+     "charset": "iso-8859-1",
+     "disposition": null,
+     "filename": null,
+     "content_id": null,
+     "size": 293,
+     "sha256": "bcf28afb71777b1196417ff4b13f18a29a3253869da4da6e9d1e1e696f3e1da1"
+    }
+   ],
+   "bytes": 708,
+   "body_sha256": "b283fa6db8192aaf2ce3e6fa48d76f01bddb5d1f6d401878fd077a26fdec1e1d",
+   "body_has_from_line": false
+  },
+  {
+   "id": "inbox/03-windows-1252-8bit",
+   "folder": "inbox",
+   "file": "inbox/03-windows-1252-8bit.eml",
+   "covers": [
+    "windows-1252 (bytes 0x80-0x9F)",
+    "8bit",
+    "CRLF"
+   ],
+   "message_id": "<03@mime-edge.example.com>",
+   "date": "Wed, 04 Mar 2026 16:45:00 -0500",
+   "subject": "Ticket price",
+   "from": [
+    [
+     "Sam Rivera",
+     "sam@example.com"
+    ]
+   ],
+   "to": [
+    [
+     "Avery Example",
+     "avery@mime-edge.example.com"
+    ]
+   ],
+   "cc": [],
+   "line_endings": "CRLF",
+   "structure": "text/plain",
+   "attachments": 0,
+   "parts": [
+    {
+     "content_type": "text/plain",
+     "charset": "windows-1252",
+     "disposition": null,
+     "filename": null,
+     "content_id": null,
+     "size": 107,
+     "sha256": "bbb85b6b27480f116e579676c1671a9a92dffe1e5edf0d23557799f0d506665d"
+    }
+   ],
+   "bytes": 403,
+   "body_sha256": "bbb85b6b27480f116e579676c1671a9a92dffe1e5edf0d23557799f0d506665d",
+   "body_has_from_line": false
+  },
+  {
+   "id": "inbox/04-iso-2022-jp",
+   "folder": "inbox",
+   "file": "inbox/04-iso-2022-jp.eml",
+   "covers": [
+    "ISO-2022-JP (stateful 7bit)",
+    "RFC 2047 B in ISO-2022-JP"
+   ],
+   "message_id": "<04@mime-edge.example.com>",
+   "date": "Thu, 05 Mar 2026 10:30:00 +0900",
+   "subject": "会議の日程について",
+   "from": [
+    [
+     "田中 花子",
+     "hanako@example.jp"
+    ]
+   ],
+   "to": [
+    [
+     "Avery Example",
+     "avery@mime-edge.example.com"
+    ]
+   ],
+   "cc": [],
+   "line_endings": "CRLF",
+   "structure": "text/plain",
+   "attachments": 0,
+   "parts": [
+    {
+     "content_type": "text/plain",
+     "charset": "iso-2022-jp",
+     "disposition": null,
+     "filename": null,
+     "content_id": null,
+     "size": 107,
+     "sha256": "47e4046f551f68314f1faaf37de52fcd296cf72d056cb5db4debc2d9b0ce5cc6"
+    }
+   ],
+   "bytes": 478,
+   "body_sha256": "47e4046f551f68314f1faaf37de52fcd296cf72d056cb5db4debc2d9b0ce5cc6",
+   "body_has_from_line": false
+  },
+  {
+   "id": "inbox/05-koi8r-base64",
+   "folder": "inbox",
+   "file": "inbox/05-koi8r-base64.eml",
+   "covers": [
+    "KOI8-R",
+    "base64 text",
+    "CTE label in mixed case",
+    "quoted upper-case charset"
+   ],
+   "message_id": "<05@mime-edge.example.com>",
+   "date": "Fri, 06 Mar 2026 08:05:00 +0300",
+   "subject": "Отчёт за квартал",
+   "from": [
+    [
+     "Ivan Petrov",
+     "ivan@example.ru"
+    ]
+   ],
+   "to": [
+    [
+     "Avery Example",
+     "avery@mime-edge.example.com"
+    ]
+   ],
+   "cc": [],
+   "line_endings": "LF",
+   "structure": "text/plain",
+   "attachments": 0,
+   "parts": [
+    {
+     "content_type": "text/plain",
+     "charset": "koi8-r",
+     "disposition": null,
+     "filename": null,
+     "content_id": null,
+     "size": 101,
+     "sha256": "ead1985d6cac15c42b179972f118aaf69e893db184f1e95285f00d413e7ade8e"
+    }
+   ],
+   "bytes": 442,
+   "body_sha256": "142fcac4b60478f3c50fb5b946a2895040816e40244adbc460577df22fd9a9e4",
+   "body_has_from_line": false
+  },
+  {
+   "id": "inbox/06-alternative-text-html",
+   "folder": "inbox",
+   "file": "inbox/06-alternative-text-html.eml",
+   "covers": [
+    "multipart/alternative",
+    "HTML",
+    "quoted-printable UTF-8 with =3D in attributes",
+    "boundary starting with ="
+   ],
+   "message_id": "<06@mime-edge.example.com>",
+   "date": "Mon, 09 Mar 2026 14:00:00 +0000",
+   "subject": "Launch agenda",
+   "from": [
+    [
+     "Launch Team",
+     "launch@example.com"
+    ]
+   ],
+   "to": [
+    [
+     "Avery Example",
+     "avery@mime-edge.example.com"
+    ]
+   ],
+   "cc": [],
+   "line_endings": "CRLF",
+   "structure": "multipart/alternative[text/plain,text/html]",
+   "attachments": 0,
+   "parts": [
+    {
+     "content_type": "text/plain",
+     "charset": "utf-8",
+     "disposition": null,
+     "filename": null,
+     "content_id": null,
+     "size": 83,
+     "sha256": "8920b240203c15aa6a1d3b35a1d4ea63d4565ec020537cc3b698c8e005d2c43b"
+    },
+    {
+     "content_type": "text/html",
+     "charset": "utf-8",
+     "disposition": null,
+     "filename": null,
+     "content_id": null,
+     "size": 229,
+     "sha256": "20c41fc55d44128eb930622471ad10464f9b3c7f5850dc78e3f9d59260b3da0f"
+    }
+   ],
+   "bytes": 884,
+   "body_sha256": "d6a7cc1adc8f20f4c29669556d87071eab687278bf8b7b8c39939587bfeab9c4",
+   "body_has_from_line": false
+  },
+  {
+   "id": "inbox/07-html-only-base64",
+   "folder": "inbox",
+   "file": "inbox/07-html-only-base64.eml",
+   "covers": [
+    "HTML only, no text/plain",
+    "base64 HTML"
+   ],
+   "message_id": "<07@mime-edge.example.com>",
+   "date": "Tue, 10 Mar 2026 07:00:00 +0000",
+   "subject": "March newsletter",
+   "from": [
+    [
+     "News",
+     "news@example.org"
+    ]
+   ],
+   "to": [
+    [
+     "Avery Example",
+     "avery@mime-edge.example.com"
+    ]
+   ],
+   "cc": [],
+   "line_endings": "LF",
+   "structure": "text/html",
+   "attachments": 0,
+   "parts": [
+    {
+     "content_type": "text/html",
+     "charset": "utf-8",
+     "disposition": null,
+     "filename": null,
+     "content_id": null,
+     "size": 245,
+     "sha256": "49150c0a7a760380bf8982469ba6efc9cc2a39e90111d0ed6adc3716baa61a05"
+    }
+   ],
+   "bytes": 606,
+   "body_sha256": "98ec1ce43f990f5ffd5cf2f8ffa420ca64a1c8adf47b383522698e2db365808c",
+   "body_has_from_line": false
+  },
+  {
+   "id": "inbox/08-mixed-pdf-attachment",
+   "folder": "inbox",
+   "file": "inbox/08-mixed-pdf-attachment.eml",
+   "covers": [
+    "multipart/mixed",
+    "PDF attachment",
+    "filename with space",
+    "preamble"
+   ],
+   "message_id": "<08@mime-edge.example.com>",
+   "date": "Wed, 11 Mar 2026 11:11:00 -0800",
+   "subject": "Q3 report attached",
+   "from": [
+    [
+     "Priya Shah",
+     "priya@example.com"
+    ]
+   ],
+   "to": [
+    [
+     "Avery Example",
+     "avery@mime-edge.example.com"
+    ]
+   ],
+   "cc": [],
+   "line_endings": "CRLF",
+   "structure": "multipart/mixed[text/plain,application/pdf]",
+   "attachments": 1,
+   "parts": [
+    {
+     "content_type": "text/plain",
+     "charset": "us-ascii",
+     "disposition": null,
+     "filename": null,
+     "content_id": null,
+     "size": 37,
+     "sha256": "3aabca04fd92dc2bba3477a5b9c0b6b3079bea3221cc699504b13081fc533289"
+    },
+    {
+     "content_type": "application/pdf",
+     "charset": null,
+     "disposition": "attachment",
+     "filename": "Q3 report.pdf",
+     "content_id": null,
+     "size": 605,
+     "sha256": "0eee8861e3530b56617e374e3fb52621e619cf58e91243a8cdb83c561d820cda"
+    }
+   ],
+   "bytes": 1523,
+   "body_sha256": "832e9307161c6e93fe1ec827ebcec3da88011c949c464c993922ce2ee90bb734",
+   "body_has_from_line": false
+  },
+  {
+   "id": "inbox/09-mixed-many-attachments",
+   "folder": "inbox",
+   "file": "inbox/09-mixed-many-attachments.eml",
+   "covers": [
+    "4 attachments",
+    "image/png",
+    "text/csv attachment with UTF-8 BOM",
+    "application/zip",
+    "zero-byte attachment",
+    "unquoted short boundary"
+   ],
+   "message_id": "<09@mime-edge.example.com>",
+   "date": "Thu, 12 Mar 2026 17:20:00 +0000",
+   "subject": "Files for the audit",
+   "from": [
+    [
+     "Sam Rivera",
+     "sam@example.com"
+    ]
+   ],
+   "to": [
+    [
+     "Avery Example",
+     "avery@mime-edge.example.com"
+    ]
+   ],
+   "cc": [],
+   "line_endings": "CRLF",
+   "structure": "multipart/mixed[text/plain,image/png,text/csv,application/zip,text/plain]",
+   "attachments": 4,
+   "parts": [
+    {
+     "content_type": "text/plain",
+     "charset": "us-ascii",
+     "disposition": null,
+     "filename": null,
+     "content_id": null,
+     "size": 53,
+     "sha256": "14d3e8b59de210bf761c074328642053161300ff7bb5aa210ada82c88aab376b"
+    },
+    {
+     "content_type": "image/png",
+     "charset": null,
+     "disposition": "attachment",
+     "filename": "checker.png",
+     "content_id": null,
+     "size": 82,
+     "sha256": "9e1a1371a1e2ffd83065b9d758ec98c99f51854456d09572498e7c03622dcf67"
+    },
+    {
+     "content_type": "text/csv",
+     "charset": "utf-8",
+     "disposition": "attachment",
+     "filename": "ledger.csv",
+     "content_id": null,
+     "size": 75,
+     "sha256": "aeb1f8ff76ab8f1899489739e7c1ccd416a9d554177d969cf06ca85e2189e2f1"
+    },
+    {
+     "content_type": "application/zip",
+     "charset": null,
+     "disposition": "attachment",
+     "filename": "notes.zip",
+     "content_id": null,
+     "size": 178,
+     "sha256": "5459c87ad3dcb895dfcb81bdc944c63b22ff5c2c1a17d1f3547b7b0d70d84098"
+    },
+    {
+     "content_type": "text/plain",
+     "charset": "us-ascii",
+     "disposition": "attachment",
+     "filename": "empty.txt",
+     "content_id": null,
+     "size": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ],
+   "bytes": 1505,
+   "body_sha256": "207a667dbb968e362d55c0cd2451bf4bec3699a71cc13a766b84e7a762b58425",
+   "body_has_from_line": false
+  },
+  {
+   "id": "inbox/10-nested-related-inline-image",
+   "folder": "inbox",
+   "file": "inbox/10-nested-related-inline-image.eml",
+   "covers": [
+    "three-level nesting",
+    "multipart/related",
+    "inline image referenced by cid:",
+    "Content-ID"
+   ],
+   "message_id": "<10@mime-edge.example.com>",
+   "date": "Fri, 13 Mar 2026 09:00:00 +0000",
+   "subject": "Report with logo",
+   "from": [
+    [
+     "Priya Shah",
+     "priya@example.com"
+    ]
+   ],
+   "to": [
+    [
+     "Avery Example",
+     "avery@mime-edge.example.com"
+    ]
+   ],
+   "cc": [],
+   "line_endings": "CRLF",
+   "structure": "multipart/mixed[multipart/alternative[text/plain,multipart/related[text/html,image/png]],application/pdf]",
+   "attachments": 1,
+   "parts": [
+    {
+     "content_type": "text/plain",
+     "charset": "us-ascii",
+     "disposition": null,
+     "filename": null,
+     "content_id": null,
+     "size": 36,
+     "sha256": "492618dbfe1cc11e57fc046ce9a0895c2795e060b5ea0e1361c0169798bcf68e"
+    },
+    {
+     "content_type": "text/html",
+     "charset": "utf-8",
+     "disposition": null,
+     "filename": null,
+     "content_id": null,
+     "size": 132,
+     "sha256": "e003a9fac9617e94f75263f33aa3b15242f3bf9fc4f56f7cb8b816766663fb68"
+    },
+    {
+     "content_type": "image/png",
+     "charset": null,
+     "disposition": "inline",
+     "filename": "logo.png",
+     "content_id": "<logo.0310@mime-edge.example.com>",
+     "size": 82,
+     "sha256": "9e1a1371a1e2ffd83065b9d758ec98c99f51854456d09572498e7c03622dcf67"
+    },
+    {
+     "content_type": "application/pdf",
+     "charset": null,
+     "disposition": "attachment",
+     "filename": "report.pdf",
+     "content_id": null,
+     "size": 605,
+     "sha256": "0eee8861e3530b56617e374e3fb52621e619cf58e91243a8cdb83c561d820cda"
+    }
+   ],
+   "bytes": 2198,
+   "body_sha256": "fd05945d6c15f18304a6329ed07dd5178d9b05c3aa373ca221efcf1b5af39687",
+   "body_has_from_line": false
+  },
+  {
+   "id": "inbox/11-rfc2231-filename",
+   "folder": "inbox",
+   "file": "inbox/11-rfc2231-filename.eml",
+   "covers": [
+    "RFC 2231 charset-encoded filename",
+    "RFC 2231 continuations (filename*0*, filename*1*, ...)",
+    "a UTF-8 character split across two continuations (legal: decode after joining)",
+    "folded Content-Disposition"
+   ],
+   "message_id": "<11@mime-edge.example.com>",
+   "date": "Mon, 16 Mar 2026 13:37:00 +0100",
+   "subject": "Präsentation",
+   "from": [
+    [
+     "Jörg Müller",
+     "joerg@example.de"
+    ]
+   ],
+   "to": [
+    [
+     "Avery Example",
+     "avery@mime-edge.example.com"
+    ]
+   ],
+   "cc": [],
+   "line_endings": "LF",
+   "structure": "multipart/mixed[text/plain,application/pdf]",
+   "attachments": 1,
+   "parts": [
+    {
+     "content_type": "text/plain",
+     "charset": "utf-8",
+     "disposition": null,
+     "filename": null,
+     "content_id": null,
+     "size": 24,
+     "sha256": "d064c853586dc4a84851ec1b45205fd50335c51ed77847e948a4c0c0c1642fff"
+    },
+    {
+     "content_type": "application/pdf",
+     "charset": null,
+     "disposition": "attachment",
+     "filename": "Präsentation 2026 – Entwurf (final).pdf",
+     "content_id": null,
+     "size": 614,
+     "sha256": "4665e0558d7ec031205be7ede1771e40a85419d3468c2d869aee1d4bc93fef55"
+    }
+   ],
+   "bytes": 1491,
+   "body_sha256": "6a1aaeab8bafded8b9cf737cafb92f85a7fc964fc35baa371a135b55cc6cb0c2",
+   "body_has_from_line": false
+  },
+  {
+   "id": "inbox/12-rfc2047-filename-and-name-only",
+   "folder": "inbox",
+   "file": "inbox/12-rfc2047-filename-and-name-only.eml",
+   "covers": [
+    "RFC 2047 encoded-word in quoted filename (non-standard, common)",
+    "attachment named only by Content-Type name=",
+    "no Content-Disposition"
+   ],
+   "message_id": "<12@mime-edge.example.com>",
+   "date": "Tue, 17 Mar 2026 15:00:00 +0000",
+   "subject": "CV",
+   "from": [
+    [
+     "Zoë Martin",
+     "zoe@example.com"
+    ]
+   ],
+   "to": [
+    [
+     "Avery Example",
+     "avery@mime-edge.example.com"
+    ]
+   ],
+   "cc": [],
+   "line_endings": "CRLF",
+   "structure": "multipart/mixed[text/plain,text/plain,application/octet-stream]",
+   "attachments": 2,
+   "parts": [
+    {
+     "content_type": "text/plain",
+     "charset": "us-ascii",
+     "disposition": null,
+     "filename": null,
+     "content_id": null,
+     "size": 30,
+     "sha256": "29dce05887167e380abc90adfd7b963ca1db44c48c39d4add6d33685b288a90c"
+    },
+    {
+     "content_type": "text/plain",
+     "charset": "utf-8",
+     "disposition": "attachment",
+     "filename": "Résumé Zoë.txt",
+     "content_id": null,
+     "size": 37,
+     "sha256": "f5d9ef4b644f63f701a667ba649c2a4d45391bbefd78dd70ca5bc6ca8fa3da6b"
+    },
+    {
+     "content_type": "application/octet-stream",
+     "charset": null,
+     "disposition": null,
+     "filename": "data.bin",
+     "content_id": null,
+     "size": 12,
+     "sha256": "2a44e2e60d8b25fa7fadc08f3893b529c3e50f24f6a9def751681cf77a9a5009"
+    }
+   ],
+   "bytes": 827,
+   "body_sha256": "74eb91b9a4c2bf4ccc6eae496ad5ce9065ce46fd6c457795cbc2bff8b203febc",
+   "body_has_from_line": false
+  },
+  {
+   "id": "inbox/13-forward-as-attachment",
+   "folder": "inbox",
+   "file": "inbox/13-forward-as-attachment.eml",
+   "covers": [
+    "message/rfc822 attachment",
+    "multipart inside the attached message",
+    "non-ASCII headers in the attached message"
+   ],
+   "message_id": "<13@mime-edge.example.com>",
+   "date": "Mon, 02 Mar 2026 08:00:00 +0000",
+   "subject": "Fwd: budget",
+   "from": [
+    [
+     "Priya Shah",
+     "priya@example.com"
+    ]
+   ],
+   "to": [
+    [
+     "Avery Example",
+     "avery@mime-edge.example.com"
+    ]
+   ],
+   "cc": [],
+   "line_endings": "CRLF",
+   "structure": "multipart/mixed[text/plain,message/rfc822[multipart/alternative[text/plain,text/html]]]",
+   "attachments": 1,
+   "parts": [
+    {
+     "content_type": "text/plain",
+     "charset": "us-ascii",
+     "disposition": null,
+     "filename": null,
+     "content_id": null,
+     "size": 46,
+     "sha256": "af5a1bc656c8b1c21c8351f96346f4e06227ea60ae3545e6a7c70fe5d187fc87"
+    },
+    {
+     "content_type": "text/plain",
+     "charset": "utf-8",
+     "disposition": null,
+     "filename": null,
+     "content_id": null,
+     "size": 28,
+     "sha256": "36eacc7e67f1c1f2ef95c984599337288c7110b3d10da1d241399fe6593a32c8"
+    },
+    {
+     "content_type": "text/html",
+     "charset": "utf-8",
+     "disposition": null,
+     "filename": null,
+     "content_id": null,
+     "size": 42,
+     "sha256": "465f7f233acbc1158ce155e0046d8899e9486972a87d3348bd196e7e1f0d8d65"
+    }
+   ],
+   "bytes": 1171,
+   "body_sha256": "6b48a11ce45cbc65aa3239c08a42b5df20abbdb25147eef1003954ac71226272",
+   "body_has_from_line": false
+  },
+  {
+   "id": "inbox/14-calendar-invite",
+   "folder": "inbox",
+   "file": "inbox/14-calendar-invite.eml",
+   "covers": [
+    "text/calendar method=REQUEST",
+    "iCalendar CRLF lines"
+   ],
+   "message_id": "<14@mime-edge.example.com>",
+   "date": "Wed, 18 Mar 2026 09:00:00 +0000",
+   "subject": "Invitation: Design review",
+   "from": [
+    [
+     "Priya Shah",
+     "priya@example.com"
+    ]
+   ],
+   "to": [
+    [
+     "Avery Example",
+     "avery@mime-edge.example.com"
+    ]
+   ],
+   "cc": [],
+   "line_endings": "CRLF",
+   "structure": "multipart/alternative[text/plain,text/calendar]",
+   "attachments": 0,
+   "parts": [
+    {
+     "content_type": "text/plain",
+     "charset": "us-ascii",
+     "disposition": null,
+     "filename": null,
+     "content_id": null,
+     "size": 45,
+     "sha256": "ac26f23f47834a7fe28da4992e47aecaad88461e933d53c3f1ad01158b963c9a"
+    },
+    {
+     "content_type": "text/calendar",
+     "charset": "utf-8",
+     "disposition": null,
+     "filename": null,
+     "content_id": null,
+     "size": 362,
+     "sha256": "45537109069f621717ad3561f3629b7e4aa18ec139acd18f70ce55ad4bfbc6ef"
+    }
+   ],
+   "bytes": 923,
+   "body_sha256": "eb22a64ad03aabe079cf1ebd8a9963599e196340501ca251958ea5c3bab6da4e",
+   "body_has_from_line": false
+  },
+  {
+   "id": "inbox/15-odd-boundary-preamble-epilogue",
+   "folder": "inbox",
+   "file": "inbox/15-odd-boundary-preamble-epilogue.eml",
+   "covers": [
+    "boundary with every special character RFC 2046 allows, incl. space",
+    "preamble and epilogue",
+    "near-boundary lines in a body"
+   ],
+   "message_id": "<15@mime-edge.example.com>",
+   "date": "Thu, 19 Mar 2026 10:00:00 +0000",
+   "subject": "Boundary torture test",
+   "from": [
+    [
+     "Lint Bot",
+     "bot@example.net"
+    ]
+   ],
+   "to": [
+    [
+     "Avery Example",
+     "avery@mime-edge.example.com"
+    ]
+   ],
+   "cc": [],
+   "line_endings": "LF",
+   "structure": "multipart/mixed[text/plain,text/plain]",
+   "attachments": 0,
+   "parts": [
+    {
+     "content_type": "text/plain",
+     "charset": "us-ascii",
+     "disposition": null,
+     "filename": null,
+     "content_id": null,
+     "size": 72,
+     "sha256": "f29008ca800e8a7c274c61c79c06bdf4335ea64b105e840157d2a3727a3c25de"
+    },
+    {
+     "content_type": "text/plain",
+     "charset": "us-ascii",
+     "disposition": null,
+     "filename": null,
+     "content_id": null,
+     "size": 12,
+     "sha256": "0eb595e865777475d510df2b601022bd962aa8e25c39b7eb215850ad59c706ff"
+    }
+   ],
+   "bytes": 693,
+   "body_sha256": "f9a5f42a8ecb09245f0109cea0aa4e3fcc93c847161f6096892fe4c67abadb0d",
+   "body_has_from_line": false
+  },
+  {
+   "id": "inbox/16-address-and-encoded-word-edges",
+   "folder": "inbox",
+   "file": "inbox/16-address-and-encoded-word-edges.eml",
+   "covers": [
+    "quoted display name with comma",
+    "bare address",
+    "group syntax in Cc",
+    "folded subject",
+    "adjacent encoded words in two charsets (whitespace between them is dropped)",
+    "space inside an encoded word"
+   ],
+   "message_id": "<16@mime-edge.example.com>",
+   "date": "Fri, 20 Mar 2026 11:00:00 +0000",
+   "subject": "Résumé review — naïve façade test",
+   "from": [
+    [
+     "José María",
+     "jose@example.es"
+    ]
+   ],
+   "to": [
+    [
+     "Doe, Jane",
+     "jane@example.com"
+    ],
+    [
+     "Zoë",
+     "zoe@example.com"
+    ],
+    [
+     "",
+     "avery@mime-edge.example.com"
+    ]
+   ],
+   "cc": [
+    [
+     "",
+     "priya@example.com"
+    ],
+    [
+     "Sam Rivera",
+     "sam@example.com"
+    ]
+   ],
+   "line_endings": "LF",
+   "structure": "text/plain",
+   "attachments": 0,
+   "parts": [
+    {
+     "content_type": "text/plain",
+     "charset": "us-ascii",
+     "disposition": null,
+     "filename": null,
+     "content_id": null,
+     "size": 48,
+     "sha256": "48aec15b38932cb6920f7dd3772aa4151474854ad627c63362245455513589bd"
+    }
+   ],
+   "bytes": 553,
+   "body_sha256": "48aec15b38932cb6920f7dd3772aa4151474854ad627c63362245455513589bd",
+   "body_has_from_line": false
+  },
+  {
+   "id": "inbox/17-raw-utf8-headers-rfc6532",
+   "folder": "inbox",
+   "file": "inbox/17-raw-utf8-headers-rfc6532.eml",
+   "covers": [
+    "RFC 6532 raw UTF-8 Subject and From",
+    "no RFC 2047 encoding"
+   ],
+   "message_id": "<17@mime-edge.example.com>",
+   "date": "Mon, 23 Mar 2026 09:30:00 +0000",
+   "subject": "Smørrebrød på fredag 🥪",
+   "from": [
+    [
+     "Søren Kierkegård",
+     "soren@example.dk"
+    ]
+   ],
+   "to": [
+    [
+     "Avery Example",
+     "avery@mime-edge.example.com"
+    ]
+   ],
+   "cc": [],
+   "line_endings": "LF",
+   "structure": "text/plain",
+   "attachments": 0,
+   "parts": [
+    {
+     "content_type": "text/plain",
+     "charset": "utf-8",
+     "disposition": null,
+     "filename": null,
+     "content_id": null,
+     "size": 60,
+     "sha256": "2f2663892e0ff877bdb09f08ed76c932adebdf85d6940fab4c0c54f48bf5d279"
+    }
+   ],
+   "bytes": 359,
+   "body_sha256": "2f2663892e0ff877bdb09f08ed76c932adebdf85d6940fab4c0c54f48bf5d279",
+   "body_has_from_line": false
+  },
+  {
+   "id": "inbox/18-format-flowed-delsp",
+   "folder": "inbox",
+   "file": "inbox/18-format-flowed-delsp.eml",
+   "covers": [
+    "format=flowed delsp=yes (RFC 3676)",
+    "trailing spaces that must survive",
+    "signature separator '-- '"
+   ],
+   "message_id": "<18@mime-edge.example.com>",
+   "date": "Tue, 24 Mar 2026 10:10:00 +0000",
+   "subject": "Flowed text",
+   "from": [
+    [
+     "Flow Tester",
+     "flow@example.org"
+    ]
+   ],
+   "to": [
+    [
+     "Avery Example",
+     "avery@mime-edge.example.com"
+    ]
+   ],
+   "cc": [],
+   "line_endings": "CRLF",
+   "structure": "text/plain",
+   "attachments": 0,
+   "parts": [
+    {
+     "content_type": "text/plain",
+     "charset": "us-ascii",
+     "disposition": null,
+     "filename": null,
+     "content_id": null,
+     "size": 287,
+     "sha256": "a1f8e53acbbf6f7ab8dca90350f75613ac3f7a8562891709f22d2a9592dc06fc"
+    }
+   ],
+   "bytes": 609,
+   "body_sha256": "a1f8e53acbbf6f7ab8dca90350f75613ac3f7a8562891709f22d2a9592dc06fc",
+   "body_has_from_line": false
+  },
+  {
+   "id": "inbox/19-emoji-subject-base64-body",
+   "folder": "inbox",
+   "file": "inbox/19-emoji-subject-base64-body.eml",
+   "covers": [
+    "emoji in subject",
+    "regional-indicator flag pairs",
+    "base64 UTF-8 text"
+   ],
+   "message_id": "<19@mime-edge.example.com>",
+   "date": "Wed, 25 Mar 2026 16:00:00 -0700",
+   "subject": "🎉 Party on Friday 🍕🎂",
+   "from": [
+    [
+     "Office Fun",
+     "fun@example.com"
+    ]
+   ],
+   "to": [
+    [
+     "Avery Example",
+     "avery@mime-edge.example.com"
+    ]
+   ],
+   "cc": [],
+   "line_endings": "LF",
+   "structure": "text/plain",
+   "attachments": 0,
+   "parts": [
+    {
+     "content_type": "text/plain",
+     "charset": "utf-8",
+     "disposition": null,
+     "filename": null,
+     "content_id": null,
+     "size": 82,
+     "sha256": "3d51dace0a609e3700eab34ebf03bd457f23755c0d3843b505c78d5494ace99b"
+    }
+   ],
+   "bytes": 429,
+   "body_sha256": "f437171707ad0151594776cf67b4e389d26437d38d875bccc4ea64e469653da7",
+   "body_has_from_line": false
+  },
+  {
+   "id": "inbox/20-single-part-attachment",
+   "folder": "inbox",
+   "file": "inbox/20-single-part-attachment.eml",
+   "covers": [
+    "non-multipart message whose only part is an attachment"
+   ],
+   "message_id": "<20@mime-edge.example.com>",
+   "date": "Thu, 26 Mar 2026 06:00:00 +0000",
+   "subject": "Scan 4471",
+   "from": [
+    [
+     "Scanner",
+     "scanner@example.com"
+    ]
+   ],
+   "to": [
+    [
+     "Avery Example",
+     "avery@mime-edge.example.com"
+    ]
+   ],
+   "cc": [],
+   "line_endings": "CRLF",
+   "structure": "application/pdf",
+   "attachments": 1,
+   "parts": [
+    {
+     "content_type": "application/pdf",
+     "charset": null,
+     "disposition": "attachment",
+     "filename": "scan-4471.pdf",
+     "content_id": null,
+     "size": 616,
+     "sha256": "72b5c367879f7b8fbb3a2868a44ae235ef9e2ebbb47c8c866444c6f0d3f43a9a"
+    }
+   ],
+   "bytes": 1199,
+   "body_sha256": "0390dd04a0a93fc0a7230451b92a538914842816ea445ac1192b10e8a4e61722",
+   "body_has_from_line": false
+  },
+  {
+   "id": "inbox/21-empty-body",
+   "folder": "inbox",
+   "file": "inbox/21-empty-body.eml",
+   "covers": [
+    "zero-length body"
+   ],
+   "message_id": "<21@mime-edge.example.com>",
+   "date": "Fri, 27 Mar 2026 12:00:00 +0000",
+   "subject": "(subject only, no body)",
+   "from": [
+    [
+     "Sam Rivera",
+     "sam@example.com"
+    ]
+   ],
+   "to": [
+    [
+     "Avery Example",
+     "avery@mime-edge.example.com"
+    ]
+   ],
+   "cc": [],
+   "line_endings": "LF",
+   "structure": "text/plain",
+   "attachments": 0,
+   "parts": [
+    {
+     "content_type": "text/plain",
+     "charset": "us-ascii",
+     "disposition": null,
+     "filename": null,
+     "content_id": null,
+     "size": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ],
+   "bytes": 287,
+   "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "body_has_from_line": false
+  },
+  {
+   "id": "inbox/22-delivery-status-bounce",
+   "folder": "inbox",
+   "file": "inbox/22-delivery-status-bounce.eml",
+   "covers": [
+    "multipart/report (RFC 3464 bounce)",
+    "message/delivery-status",
+    "text/rfc822-headers"
+   ],
+   "message_id": "<22@mime-edge.example.com>",
+   "date": "Mon, 30 Mar 2026 09:00:00 +0000",
+   "subject": "Undelivered Mail Returned to Sender",
+   "from": [
+    [
+     "Mail Delivery System",
+     "MAILER-DAEMON@mime-edge.example.com"
+    ]
+   ],
+   "to": [
+    [
+     "Avery Example",
+     "avery@mime-edge.example.com"
+    ]
+   ],
+   "cc": [],
+   "line_endings": "CRLF",
+   "structure": "multipart/report[text/plain,message/delivery-status,text/rfc822-headers]",
+   "attachments": 0,
+   "parts": [
+    {
+     "content_type": "text/plain",
+     "charset": "us-ascii",
+     "disposition": null,
+     "filename": null,
+     "content_id": null,
+     "size": 58,
+     "sha256": "4e3235d4b4b6aa181d6ad289573f8a2ead6b34e09e260a3ec49006cb321333e5"
+    },
+    {
+     "content_type": "message/delivery-status",
+     "charset": null,
+     "disposition": null,
+     "filename": null,
+     "content_id": null,
+     "size": 247,
+     "sha256": "7722a01f4ce3b6b056eb51cebb9aed60f306ab80038c0397329858d2592d7eb4"
+    },
+    {
+     "content_type": "text/rfc822-headers",
+     "charset": null,
+     "disposition": null,
+     "filename": null,
+     "content_id": null,
+     "size": 170,
+     "sha256": "39f0d29edd620c0552b90a57c541f9cc39568d5842a2fc96bc7f4b86ab5e61da"
+    }
+   ],
+   "bytes": 1078,
+   "body_sha256": "46efbdbd68fed4177b818cbf4133b8af2cebee6731143b3ba35efad42590c25e",
+   "body_has_from_line": false
+  },
+  {
+   "id": "inbox/23-unlabelled-8bit",
+   "folder": "inbox",
+   "file": "inbox/23-unlabelled-8bit.eml",
+   "covers": [
+    "8bit text without a charset parameter (default us-ascii is wrong; readers must guess)"
+   ],
+   "message_id": "<23@mime-edge.example.com>",
+   "date": "Tue, 31 Mar 2026 10:00:00 +0000",
+   "subject": "No charset label",
+   "from": [
+    [
+     "Old Client",
+     "old@example.net"
+    ]
+   ],
+   "to": [
+    [
+     "Avery Example",
+     "avery@mime-edge.example.com"
+    ]
+   ],
+   "cc": [],
+   "line_endings": "LF",
+   "structure": "text/plain",
+   "attachments": 0,
+   "parts": [
+    {
+     "content_type": "text/plain",
+     "charset": null,
+     "disposition": null,
+     "filename": null,
+     "content_id": null,
+     "size": 73,
+     "sha256": "14142fd04391193629b8de9b94596c5e70283cf6785da0bbc8c104e941ce5add"
+    }
+   ],
+   "bytes": 336,
+   "body_sha256": "14142fd04391193629b8de9b94596c5e70283cf6785da0bbc8c104e941ce5add",
+   "body_has_from_line": false
+  },
+  {
+   "id": "inbox/24-inline-image-between-text",
+   "folder": "inbox",
+   "file": "inbox/24-inline-image-between-text.eml",
+   "covers": [
+    "inline image between two text parts",
+    "Content-Disposition: inline with filename"
+   ],
+   "message_id": "<24@mime-edge.example.com>",
+   "date": "Wed, 01 Apr 2026 19:00:00 +0200",
+   "subject": "Photo",
+   "from": [
+    [
+     "Lea Novak",
+     "lea@example.si"
+    ]
+   ],
+   "to": [
+    [
+     "Avery Example",
+     "avery@mime-edge.example.com"
+    ]
+   ],
+   "cc": [],
+   "line_endings": "CRLF",
+   "structure": "multipart/mixed[text/plain,image/png,text/plain]",
+   "attachments": 0,
+   "parts": [
+    {
+     "content_type": "text/plain",
+     "charset": "us-ascii",
+     "disposition": null,
+     "filename": null,
+     "content_id": null,
+     "size": 19,
+     "sha256": "46ec664f4d8c1e8ad36c025f5cc35f8b4dd6e5086b696f9690beaaaefd926507"
+    },
+    {
+     "content_type": "image/png",
+     "charset": null,
+     "disposition": "inline",
+     "filename": "IMG_0024.png",
+     "content_id": null,
+     "size": 82,
+     "sha256": "9e1a1371a1e2ffd83065b9d758ec98c99f51854456d09572498e7c03622dcf67"
+    },
+    {
+     "content_type": "text/plain",
+     "charset": "us-ascii",
+     "disposition": null,
+     "filename": null,
+     "content_id": null,
+     "size": 14,
+     "sha256": "3083f292f9ad776b7b79f3aabc7907d31fd0f1624097fc0a46da89013e2282e8"
+    }
+   ],
+   "bytes": 788,
+   "body_sha256": "cd8f8e6b07dc31821566cd9b238a09dabaf6753d99750509618a52b6d3a84f54",
+   "body_has_from_line": false
+  },
+  {
+   "id": "sent/25-sent-with-attachment-bcc",
+   "folder": "sent",
+   "file": "sent/25-sent-with-attachment-bcc.eml",
+   "covers": [
+    "sent copy with Bcc header",
+    "In-Reply-To/References threading",
+    "base64 UTF-8 text"
+   ],
+   "message_id": "<25@mime-edge.example.com>",
+   "date": "Thu, 02 Apr 2026 10:00:00 +0000",
+   "subject": "Re: Q3 report attached",
+   "from": [
+    [
+     "Avery Example",
+     "avery@mime-edge.example.com"
+    ]
+   ],
+   "to": [
+    [
+     "Priya Shah",
+     "priya@example.com"
+    ]
+   ],
+   "cc": [],
+   "line_endings": "LF",
+   "structure": "multipart/mixed[text/plain,text/csv]",
+   "attachments": 1,
+   "parts": [
+    {
+     "content_type": "text/plain",
+     "charset": "utf-8",
+     "disposition": null,
+     "filename": null,
+     "content_id": null,
+     "size": 47,
+     "sha256": "a9bc979db0377f1cb8411ddb53f8fc51121e22de0ce0acd37d5183691c0fd463"
+    },
+    {
+     "content_type": "text/csv",
+     "charset": "us-ascii",
+     "disposition": "attachment",
+     "filename": "comments.csv",
+     "content_id": null,
+     "size": 33,
+     "sha256": "4720bade7ca228df51f29fd9bcf83c59b7b0790691f2c5303af8a40ec2b1b08e"
+    }
+   ],
+   "bytes": 745,
+   "body_sha256": "dd041a8ae649b4e39fbc75becf27c3b9f4a4becb343b738ae28cc455f328ea73",
+   "body_has_from_line": false
+  },
+  {
+   "id": "sent/26-sent-html-reply-quoted",
+   "folder": "sent",
+   "file": "sent/26-sent-html-reply-quoted.eml",
+   "covers": [
+    "HTML reply with blockquote",
+    "quoted plain-text reply"
+   ],
+   "message_id": "<26@mime-edge.example.com>",
+   "date": "Mon, 09 Mar 2026 15:00:00 +0000",
+   "subject": "Re: Launch agenda",
+   "from": [
+    [
+     "Avery Example",
+     "avery@mime-edge.example.com"
+    ]
+   ],
+   "to": [
+    [
+     "Launch Team",
+     "launch@example.com"
+    ]
+   ],
+   "cc": [],
+   "line_endings": "CRLF",
+   "structure": "multipart/alternative[text/plain,text/html]",
+   "attachments": 0,
+   "parts": [
+    {
+     "content_type": "text/plain",
+     "charset": "us-ascii",
+     "disposition": null,
+     "filename": null,
+     "content_id": null,
+     "size": 72,
+     "sha256": "7755e8663f38092c12ebbc59aabf92079534f56c45dd893fd946769dffcd8a38"
+    },
+    {
+     "content_type": "text/html",
+     "charset": "utf-8",
+     "disposition": null,
+     "filename": null,
+     "content_id": null,
+     "size": 211,
+     "sha256": "7e8eadd0f1e9f07edcd11d124abe307229209563f640df391da848c904211812"
+    }
+   ],
+   "bytes": 826,
+   "body_sha256": "cf886a130058ebebf583722cd5934a7712d4ce942fdf3386681384207cc92c7e",
+   "body_has_from_line": false
+  }
+ ]
+}

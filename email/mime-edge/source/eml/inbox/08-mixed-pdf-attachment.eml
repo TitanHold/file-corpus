@@ -1,0 +1,38 @@
+Message-ID: <08@mime-edge.example.com>
+Date: Wed, 11 Mar 2026 11:11:00 -0800
+From: Priya Shah <priya@example.com>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: Q3 report attached
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="----=_Part_08_1234567890"
+
+This is a multi-part message in MIME format.
+
+------=_Part_08_1234567890
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+
+Hi Avery,
+
+Q3 report attached.
+
+Priya
+
+------=_Part_08_1234567890
+Content-Type: application/pdf; name="Q3 report.pdf"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Q3 report.pdf"
+
+JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4K
+ZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4K
+ZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAg
+MCA2MTIgNzkyXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNSAw
+IFIgPj4gPj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCA1NSA+PgpzdHJlYW0KQlQgL0Yx
+IDE4IFRmIDcyIDcyMCBUZCAoUTMgcmVwb3J0IC0gZXhhbXBsZSBvbmx5KSBUaiBFVAplbmRzdHJl
+YW0KZW5kb2JqCjUgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9u
+dCAvSGVsdmV0aWNhID4+CmVuZG9iagp4cmVmCjAgNgowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAw
+MDAwMTUgMDAwMDAgbiAKMDAwMDAwMDA2NCAwMDAwMCBuIAowMDAwMDAwMTIxIDAwMDAwIG4gCjAw
+MDAwMDAyNDcgMDAwMDAgbiAKMDAwMDAwMDM1MiAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDYg
+L1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjQyMgolJUVPRgo=
+
+------=_Part_08_1234567890--

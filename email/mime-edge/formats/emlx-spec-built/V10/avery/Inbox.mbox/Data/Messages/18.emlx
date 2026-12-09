@@ -1,0 +1,31 @@
+       609
+Message-ID: <18@mime-edge.example.com>
+Date: Tue, 24 Mar 2026 10:10:00 +0000
+From: Flow Tester <flow@example.org>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: Flowed text
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii; format=flowed; delsp=yes
+Content-Transfer-Encoding: 7bit
+
+This paragraph is sent as format=flowed with delsp=yes, so each line that ends in a 
+space continues on the next line, and the space before the line break is 
+deleted when the text is reflowed.
+
+> A quoted flowed line that also 
+> continues.
+
+-- 
+Sig after the usenet signature separator
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>date-received</key>
+	<integer>1774347000</integer>
+	<key>flags</key>
+	<integer>1</integer>
+	<key>remote-id</key>
+	<string>18</string>
+</dict>
+</plist>

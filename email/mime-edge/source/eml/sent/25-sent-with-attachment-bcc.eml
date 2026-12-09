@@ -1,0 +1,28 @@
+Message-ID: <25@mime-edge.example.com>
+Date: Thu, 02 Apr 2026 10:00:00 +0000
+From: Avery Example <avery@mime-edge.example.com>
+To: Priya Shah <priya@example.com>
+Subject: Re: Q3 report attached
+Bcc: Sam Rivera <sam@example.com>
+In-Reply-To: <08@mime-edge.example.com>
+References: <08@mime-edge.example.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_sent_25"
+
+
+--=_sent_25
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: base64
+
+VGhhbmtzIFByaXlhIOKAlCBjb21tZW50cyBhdHRhY2hlZC4gw4dhIG1hcmNoZS4K
+
+--=_sent_25
+Content-Type: text/csv; charset=us-ascii; name="comments.csv"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="comments.csv"
+
+page,comment
+2,typo
+5,check total
+
+--=_sent_25--

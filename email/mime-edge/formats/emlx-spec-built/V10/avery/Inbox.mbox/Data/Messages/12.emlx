@@ -1,0 +1,42 @@
+       827
+Message-ID: <12@mime-edge.example.com>
+Date: Tue, 17 Mar 2026 15:00:00 +0000
+From: =?UTF-8?Q?Zo=C3=AB_Martin?= <zoe@example.com>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: CV
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_rfc2047_12"
+
+
+--=_rfc2047_12
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+
+My CV and a note are attached.
+
+--=_rfc2047_12
+Content-Type: text/plain; charset=utf-8; name="=?UTF-8?B?UsOpc3Vtw6kgWm/Dqy50eHQ=?="
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="=?UTF-8?B?UsOpc3Vtw6kgWm/Dqy50eHQ=?="
+
+Wm/DqyBNYXJ0aW4KRXhwZXJpZW5jZTogZXhhbXBsZSBvbmx5Lgo=
+
+--=_rfc2047_12
+Content-Type: application/octet-stream; name="data.bin"
+Content-Transfer-Encoding: base64
+
+AAECA2JpbmFyef/+
+
+--=_rfc2047_12--
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>date-received</key>
+	<integer>1773759600</integer>
+	<key>flags</key>
+	<integer>1</integer>
+	<key>remote-id</key>
+	<string>12</string>
+</dict>
+</plist>

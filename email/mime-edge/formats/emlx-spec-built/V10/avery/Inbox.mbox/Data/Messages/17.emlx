@@ -1,0 +1,23 @@
+       359
+Message-ID: <17@mime-edge.example.com>
+Date: Mon, 23 Mar 2026 09:30:00 +0000
+From: Søren Kierkegård <soren@example.dk>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: Smørrebrød på fredag 🥪
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Raw UTF-8 in the headers, no encoded words (SMTPUTF8 style).
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>date-received</key>
+	<integer>1774258200</integer>
+	<key>flags</key>
+	<integer>1</integer>
+	<key>remote-id</key>
+	<string>17</string>
+</dict>
+</plist>
