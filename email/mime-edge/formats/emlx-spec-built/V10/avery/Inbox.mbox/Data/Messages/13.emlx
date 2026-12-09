@@ -1,0 +1,56 @@
+      1171
+Message-ID: <13@mime-edge.example.com>
+Date: Mon, 02 Mar 2026 08:00:00 +0000
+From: Priya Shah <priya@example.com>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: Fwd: budget
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_fwd_13"
+
+
+--=_fwd_13
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+
+See the original below, attached as a message.
+
+--=_fwd_13
+Content-Type: message/rfc822
+Content-Disposition: attachment; filename="Budget.eml"
+
+Message-ID: <13-inner@mime-edge.example.com>
+Date: Fri, 27 Feb 2026 18:00:00 +0100
+From: =?UTF-8?B?SsO2cmcgTcO8bGxlcg==?= <joerg@example.de>
+To: Priya Shah <priya@example.com>
+Subject: =?UTF-8?B?VXJzcHLDvG5nbGljaGUgTmFjaHJpY2h0IOKAkyBCdWRnZXQ=?=
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=_inner_13"
+
+
+--=_inner_13
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Budget f=C3=BCr April: 4.200 =E2=82=AC
+
+--=_inner_13
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<p>Budget f=C3=BCr April: <b>4.200 =E2=82=AC</b></p>
+
+--=_inner_13--
+
+--=_fwd_13--
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>date-received</key>
+	<integer>1772438400</integer>
+	<key>flags</key>
+	<integer>1</integer>
+	<key>remote-id</key>
+	<string>13</string>
+</dict>
+</plist>

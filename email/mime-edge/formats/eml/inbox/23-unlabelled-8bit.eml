@@ -1,0 +1,10 @@
+Message-ID: <23@mime-edge.example.com>
+Date: Tue, 31 Mar 2026 10:00:00 +0000
+From: Old Client <old@example.net>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: No charset label
+MIME-Version: 1.0
+Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
+
+This body is UTF-8 (naïve, Grüße) but the Content-Type has no charset.

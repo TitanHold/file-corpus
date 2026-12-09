@@ -1,0 +1,9 @@
+Message-ID: <21@mime-edge.example.com>
+Date: Fri, 27 Mar 2026 12:00:00 +0000
+From: Sam Rivera <sam@example.com>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: (subject only, no body)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+

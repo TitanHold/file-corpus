@@ -1,0 +1,36 @@
+       665
+Message-ID: <01@mime-edge.example.com>
+Date: Mon, 02 Mar 2026 09:15:00 +0100
+From: =?UTF-8?B?SsO2cmcgTcO8bGxlcg==?= <joerg@example.de>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: =?UTF-8?B?R3LDvMOfZSBhdXMgS8O2bG4g4oCTIMOcYmVyc2ljaHQg4pyT?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Hallo Avery,
+
+Grüße aus Köln. Some text in other scripts:
+
+  Greek:    Καλημέρα κόσμε
+  Russian:  Привет, мир
+  Chinese:  你好，世界
+  Japanese: こんにちは世界
+  Arabic:   مرحبا بالعالم
+  Hebrew:   שלום עולם
+  Emoji:    👋🌍 (four-byte UTF-8)
+
+Bis bald,
+Jörg
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>date-received</key>
+	<integer>1772439300</integer>
+	<key>flags</key>
+	<integer>1</integer>
+	<key>remote-id</key>
+	<string>1</string>
+</dict>
+</plist>

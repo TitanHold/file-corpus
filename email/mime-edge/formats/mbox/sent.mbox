@@ -1,0 +1,62 @@
+From avery@mime-edge.example.com Thu Apr  2 10:00:00 2026
+Message-ID: <25@mime-edge.example.com>
+Date: Thu, 02 Apr 2026 10:00:00 +0000
+From: Avery Example <avery@mime-edge.example.com>
+To: Priya Shah <priya@example.com>
+Subject: Re: Q3 report attached
+Bcc: Sam Rivera <sam@example.com>
+In-Reply-To: <08@mime-edge.example.com>
+References: <08@mime-edge.example.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_sent_25"
+
+
+--=_sent_25
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: base64
+
+VGhhbmtzIFByaXlhIOKAlCBjb21tZW50cyBhdHRhY2hlZC4gw4dhIG1hcmNoZS4K
+
+--=_sent_25
+Content-Type: text/csv; charset=us-ascii; name="comments.csv"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="comments.csv"
+
+page,comment
+2,typo
+5,check total
+
+--=_sent_25--
+
+From avery@mime-edge.example.com Mon Mar  9 15:00:00 2026
+Message-ID: <26@mime-edge.example.com>
+Date: Mon, 09 Mar 2026 15:00:00 +0000
+From: Avery Example <avery@mime-edge.example.com>
+To: Launch Team <launch@example.com>
+Subject: Re: Launch agenda
+In-Reply-To: <06@mime-edge.example.com>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=_alt_26"
+
+
+--=_alt_26
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+
+Sounds good, see you Thursday.
+
+> Hi Avery,
+> The launch is on Thursday.
+
+--=_alt_26
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<html><body><p>Sounds good, see you Thursday.</p>
+<blockquote type=3D"cite" style=3D"border-left:2px solid #ccc;padding-left:=
+8px">
+<p>Hi Avery,</p><p>The launch is on <b>Thursday</b>.</p></blockquote>
+</body></html>
+
+--=_alt_26--
+

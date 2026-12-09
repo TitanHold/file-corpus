@@ -1,0 +1,25 @@
+       553
+Message-ID: <16@mime-edge.example.com>
+Date: Fri, 20 Mar 2026 11:00:00 +0000
+From: =?UTF-8?Q?Jos=C3=A9_Mar=C3=ADa?= <jose@example.es>
+To: "Doe, Jane" <jane@example.com>, =?UTF-8?B?Wm/Dqw==?= <zoe@example.com>, avery@mime-edge.example.com
+Cc: Review Team: priya@example.com, Sam Rivera <sam@example.com>;
+Subject: =?UTF-8?B?UsOpc3Vtw6kgcmV2aWV3IOKAlCA=?=
+ =?ISO-8859-1?Q?na=EFve?= =?UTF-8?Q?_fa=C3=A7ade_test?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+
+Header edge cases only; the body is plain ASCII.
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>date-received</key>
+	<integer>1774004400</integer>
+	<key>flags</key>
+	<integer>1</integer>
+	<key>remote-id</key>
+	<string>16</string>
+</dict>
+</plist>

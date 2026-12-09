@@ -1,0 +1,39 @@
+       693
+Message-ID: <15@mime-edge.example.com>
+Date: Thu, 19 Mar 2026 10:00:00 +0000
+From: Lint Bot <bot@example.net>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: Boundary torture test
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="'()+_,-./:=? odd boundary"
+
+Preamble text that MIME readers must ignore.
+
+--'()+_,-./:=? odd boundary
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+
+This line is not a boundary:
+--'()+_,-./:=? odd boundar
+--something-else
+
+--'()+_,-./:=? odd boundary
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+
+Second part.
+
+--'()+_,-./:=? odd boundary--
+Epilogue text that MIME readers must ignore.
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>date-received</key>
+	<integer>1773914400</integer>
+	<key>flags</key>
+	<integer>1</integer>
+	<key>remote-id</key>
+	<string>15</string>
+</dict>
+</plist>

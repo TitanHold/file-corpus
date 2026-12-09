@@ -1,0 +1,10 @@
+Message-ID: <17@mime-edge.example.com>
+Date: Mon, 23 Mar 2026 09:30:00 +0000
+From: Søren Kierkegård <soren@example.dk>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: Smørrebrød på fredag 🥪
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Raw UTF-8 in the headers, no encoded words (SMTPUTF8 style).

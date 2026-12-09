@@ -1,0 +1,37 @@
+Message-ID: <22@mime-edge.example.com>
+Date: Mon, 30 Mar 2026 09:00:00 +0000
+From: Mail Delivery System <MAILER-DAEMON@mime-edge.example.com>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: Undelivered Mail Returned to Sender
+Auto-Submitted: auto-replied
+MIME-Version: 1.0
+Content-Type: multipart/report; boundary="=_dsn_22"; report-type=delivery-status
+
+
+--=_dsn_22
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+
+Your message could not be delivered to nobody@example.net.
+
+--=_dsn_22
+Content-Type: message/delivery-status
+
+Reporting-MTA: dns; mx.mime-edge.example.com
+Arrival-Date: Mon, 30 Mar 2026 08:59:58 +0000
+
+Final-Recipient: rfc822; nobody@example.net
+Action: failed
+Status: 5.1.1
+Diagnostic-Code: smtp; 550 5.1.1 <nobody@example.net>: Recipient address rejected
+
+--=_dsn_22
+Content-Type: text/rfc822-headers
+
+Message-ID: <22-orig@mime-edge.example.com>
+Date: Mon, 30 Mar 2026 08:59:50 +0000
+From: Avery Example <avery@mime-edge.example.com>
+To: nobody@example.net
+Subject: Hello?
+
+--=_dsn_22--

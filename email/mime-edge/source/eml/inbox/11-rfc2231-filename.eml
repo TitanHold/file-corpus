@@ -1,0 +1,36 @@
+Message-ID: <11@mime-edge.example.com>
+Date: Mon, 16 Mar 2026 13:37:00 +0100
+From: =?UTF-8?B?SsO2cmcgTcO8bGxlcg==?= <joerg@example.de>
+To: Avery Example <avery@mime-edge.example.com>
+Subject: =?UTF-8?B?UHLDpHNlbnRhdGlvbg==?=
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_rfc2231_11"
+
+
+--=_rfc2231_11
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Anbei die Präsentation.
+
+--=_rfc2231_11
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment;
+ filename*0*=UTF-8''Pr%C3%A4sentation%202026%20%E2;
+ filename*1*=%80%93%20Entwurf%20%28final%29;
+ filename*2*=.pdf
+
+JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4K
+ZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4K
+ZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAg
+MCA2MTIgNzkyXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNSAw
+IFIgPj4gPj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCA2NCA+PgpzdHJlYW0KQlQgL0Yx
+IDE4IFRmIDcyIDcyMCBUZCAoUHJlc2VudGF0aW9uIGRyYWZ0IC0gZXhhbXBsZSBvbmx5KSBUaiBF
+VAplbmRzdHJlYW0KZW5kb2JqCjUgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUx
+IC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iagp4cmVmCjAgNgowMDAwMDAwMDAwIDY1NTM1
+IGYgCjAwMDAwMDAwMTUgMDAwMDAgbiAKMDAwMDAwMDA2NCAwMDAwMCBuIAowMDAwMDAwMTIxIDAw
+MDAwIG4gCjAwMDAwMDAyNDcgMDAwMDAgbiAKMDAwMDAwMDM2MSAwMDAwMCBuIAp0cmFpbGVyCjw8
+IC9TaXplIDYgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjQzMQolJUVPRgo=
+
+--=_rfc2231_11--
