@@ -1,0 +1,33 @@
+       674
+Message-ID: <4203497.1075861675739.JavaMail.evans@thyme>
+Date: Thu, 15 Nov 2001 14:20:21 -0800 (PST)
+From: dutch.quigley@enron.com
+To: djones@aigi.com
+Subject: Positions with Enron
+Cc: john.arnold@enron.com
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+Bcc: john.arnold@enron.com
+X-From: Quigley, Dutch </O=ENRON/OU=NA/CN=RECIPIENTS/CN=DQUIGLE>
+X-To: 'djones@aigi.com'
+X-cc: Arnold, John </O=ENRON/OU=NA/CN=RECIPIENTS/CN=Jarnold>
+X-bcc: 
+X-Folder: \JARNOLD (Non-Privileged)\Arnold, John\Inbox
+X-Origin: Arnold-J
+X-FileName: JARNOLD (Non-Privileged).pst
+
+Here are the positions that you requested from John.
+
+ <?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>date-received</key>
+	<integer>1005862821</integer>
+	<key>flags</key>
+	<integer>1</integer>
+	<key>remote-id</key>
+	<string>499</string>
+</dict>
+</plist>
