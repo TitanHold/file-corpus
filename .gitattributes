@@ -1,0 +1,4 @@
+# Corpus files must stay byte for byte: no line-ending conversion on checkout.
+email/**/formats/** -text -diff
+email/**/source/** -text -diff
+email/**/manifest.json -text
