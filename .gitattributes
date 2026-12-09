@@ -5,3 +5,9 @@ email/**/manifest.json -text
 # mime-edge's generator and its expected values are reviewable code/data, not corpus bytes.
 email/mime-edge/source/make_sources.py text diff
 email/mime-edge/source/expected.json -text diff
+documents/**/formats/** -text -diff
+documents/**/manifest.json -text
+documents/**/source/** -text -diff
+# office-edge's generator and its spec are reviewable code/data, not corpus bytes.
+documents/office-edge/source/make_sources.py text diff
+documents/office-edge/source/spec.json -text diff

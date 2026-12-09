@@ -1,0 +1,11 @@
+﻿Label,Value,,
+integer,42,,123456789012345
+negative,-7,,
+float,3.14159,,
+0.1+0.2,0.30000000000000004,,
+large,1.5e+20,,
+tiny,6.02e-23,,
+true,TRUE,,
+false,FALSE,,
+,,,
+after an empty row,0,,

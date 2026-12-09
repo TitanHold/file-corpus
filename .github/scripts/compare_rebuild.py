@@ -7,7 +7,7 @@ Usage: python3 .github/scripts/compare_rebuild.py PATH [PATH ...]
 Every file under PATH must be byte-identical to HEAD, with one allowance: a gzip or zip
 file whose deflate stream differs is accepted when everything it holds is identical
 (gzip header and uncompressed bytes; zip entry order, names, timestamps, attributes,
-CRCs and contents). Different zlib builds (zlib, zlib-ng, Apple's) compress the same
+CRCs and contents). Zip-based document formats (.docx, .xlsx, .odt, .ods) count as zip. Different zlib builds (zlib, zlib-ng, Apple's) compress the same
 input to different bytes, so the compressed stream alone is not a property of the
 build script. New, deleted or otherwise changed files fail.
 """
@@ -44,6 +44,7 @@ def same_gzip(old: bytes, new: bytes) -> bool:
     return gzip_header(old) == gzip_header(new) and gzip.decompress(old) == gzip.decompress(new)
 
 
+ZIP_EXTENSIONS = (".zip", ".docx", ".xlsx", ".odt", ".ods")
 ZIP_FIELDS = ("filename", "date_time", "compress_type", "comment", "extra", "create_system",
               "create_version", "extract_version", "flag_bits", "internal_attr",
               "external_attr", "CRC", "file_size")
@@ -77,7 +78,7 @@ def main(paths: list[str]) -> int:
             if path.endswith((".gz", ".tgz")) and same_gzip(old, new):
                 equivalent.append(path)
                 continue
-            if path.endswith(".zip") and same_zip(old, new):
+            if path.endswith(ZIP_EXTENSIONS) and same_zip(old, new):
                 equivalent.append(path)
                 continue
         except (ValueError, OSError, EOFError, zipfile.BadZipFile) as e:
