@@ -1,0 +1,10 @@
+﻿What,Value
+date,2026-03-09
+time,13:45:30
+datetime,2026-03-09T08:30:00
+first serial day,1900-01-01
+day before fake leap day,1900-02-28
+day after fake leap day,1900-03-01
+percent,0.125
+currency,1234.5
+two decimals,2

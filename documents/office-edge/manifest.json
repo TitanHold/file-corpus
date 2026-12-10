@@ -1,0 +1,2550 @@
+{
+ "corpus": "office-edge (hand-specified documents and workbooks, spec-built DOCX/ODT/PDF/XLSX/ODS/CSV)",
+ "document_count": 10,
+ "workbook_count": 6,
+ "pdf_variant_count": 5,
+ "file_count": 57,
+ "documents": [
+  {
+   "id": "d01-basic",
+   "covers": [
+    "baseline: metadata, one heading, plain paragraphs"
+   ],
+   "meta": {
+    "title": "Quarterly Depot Report",
+    "subject": "Operations",
+    "author": "Avery Example",
+    "keywords": [
+     "depots",
+     "quarterly",
+     "report"
+    ],
+    "description": "Baseline document with plain paragraphs.",
+    "language": "en-US",
+    "created": "2026-03-02T09:15:00Z",
+    "modified": "2026-03-04T16:40:00Z"
+   },
+   "page": "letter",
+   "header": null,
+   "footer": null,
+   "blocks": [
+    {
+     "kind": "heading",
+     "level": 1,
+     "text": "Quarterly Depot Report",
+     "runs": [
+      [
+       "Quarterly Depot Report",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "kind": "paragraph",
+     "text": "This report covers the depots in Riverton, Oakfield and Bramble Cross.",
+     "runs": [
+      [
+       "This report covers the depots in Riverton, Oakfield and Bramble Cross.",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "kind": "paragraph",
+     "text": "Totals are in the attached workbook; figures here are rounded to the nearest unit.",
+     "runs": [
+      [
+       "Totals are in the attached workbook; figures here are rounded to the nearest unit.",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "kind": "paragraph",
+     "text": "Prepared for the operations review on 9 March 2026.",
+     "runs": [
+      [
+       "Prepared for the operations review on 9 March 2026.",
+       false,
+       false
+      ]
+     ]
+    }
+   ],
+   "footnotes": [],
+   "comments": [],
+   "links": [],
+   "deleted": [],
+   "inserted": [],
+   "files": {
+    "docx": "docx/d01-basic.docx",
+    "odt": "odt/d01-basic.odt",
+    "pdf": "pdf/d01-basic.pdf"
+   },
+   "pdf": {
+    "pages": [
+     [
+      "Quarterly Depot Report",
+      "This report covers the depots in Riverton, Oakfield and Bramble Cross.",
+      "Totals are in the attached workbook; figures here are rounded to the nearest",
+      "unit.",
+      "Prepared for the operations review on 9 March 2026."
+     ]
+    ],
+    "page_count": 1,
+    "mediaboxes": [
+     [
+      0,
+      0,
+      612,
+      792
+     ]
+    ],
+    "rotate": [
+     0
+    ],
+    "title": "Quarterly Depot Report",
+    "author": "Avery Example",
+    "subject": "Operations",
+    "keywords": "depots; quarterly; report",
+    "lang": "en-US",
+    "links": [],
+    "comments": [],
+    "type3_text": false
+   }
+  },
+  {
+   "id": "d02-unicode-scripts",
+   "covers": [
+    "Latin with diacritics",
+    "Greek",
+    "Cyrillic",
+    "CJK",
+    "Arabic and Hebrew (RTL, logical order)",
+    "4-byte UTF-8 emoji and a regional-indicator flag",
+    "combining character (NFD) kept as is",
+    "PDF: Type 3 font, text recoverable only via ToUnicode"
+   ],
+   "meta": {
+    "title": "Grüße – Привет – こんにちは",
+    "subject": "",
+    "author": "Jörg Müller",
+    "keywords": [
+     "unicode",
+     "Ünïcödé"
+    ],
+    "description": "Multi-script text; RTL is stored in logical order.",
+    "language": "de-DE",
+    "created": "2026-03-02T09:15:00Z",
+    "modified": "2026-03-04T16:40:00Z"
+   },
+   "page": "letter",
+   "header": null,
+   "footer": null,
+   "blocks": [
+    {
+     "kind": "heading",
+     "level": 1,
+     "text": "Grüße aus Köln ✓",
+     "runs": [
+      [
+       "Grüße aus Köln ✓",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "kind": "paragraph",
+     "text": "Ελληνικά: Καλημέρα κόσμε.",
+     "runs": [
+      [
+       "Ελληνικά: Καλημέρα κόσμε.",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "kind": "paragraph",
+     "text": "Русский: Съешь же ещё этих мягких французских булок.",
+     "runs": [
+      [
+       "Русский: Съешь же ещё этих мягких французских булок.",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "kind": "paragraph",
+     "text": "日本語：東京の天気は晴れです。中文：你好，世界。",
+     "runs": [
+      [
+       "日本語：東京の天気は晴れです。中文：你好，世界。",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "kind": "paragraph",
+     "text": "العربية: مرحبا بالعالم",
+     "runs": [
+      [
+       "العربية: مرحبا بالعالم",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "kind": "paragraph",
+     "text": "עברית: שלום עולם",
+     "runs": [
+      [
+       "עברית: שלום עולם",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "kind": "paragraph",
+     "text": "Emoji: 😀 🚀 🇩🇪 and é (e + combining acute).",
+     "runs": [
+      [
+       "Emoji: 😀 🚀 🇩🇪 and é (e + combining acute).",
+       false,
+       false
+      ]
+     ]
+    }
+   ],
+   "footnotes": [],
+   "comments": [],
+   "links": [],
+   "deleted": [],
+   "inserted": [],
+   "files": {
+    "docx": "docx/d02-unicode-scripts.docx",
+    "odt": "odt/d02-unicode-scripts.odt",
+    "pdf": "pdf/d02-unicode-scripts.pdf"
+   },
+   "pdf": {
+    "pages": [
+     [
+      "Grüße aus Köln ✓",
+      "Ελληνικά: Καλημέρα κόσμε.",
+      "Русский: Съешь же ещё этих мягких французских булок.",
+      "日本語：東京の天気は晴れです。中文：你好，世界。",
+      "العربية: مرحبا بالعالم",
+      "עברית: שלום עולם",
+      "Emoji: 😀 🚀 🇩🇪 and é (e + combining acute)."
+     ]
+    ],
+    "page_count": 1,
+    "mediaboxes": [
+     [
+      0,
+      0,
+      612,
+      792
+     ]
+    ],
+    "rotate": [
+     0
+    ],
+    "title": "Grüße – Привет – こんにちは",
+    "author": "Jörg Müller",
+    "subject": "",
+    "keywords": "unicode; Ünïcödé",
+    "lang": "de-DE",
+    "links": [],
+    "comments": [],
+    "type3_text": true
+   }
+  },
+  {
+   "id": "d03-runs-and-whitespace",
+   "covers": [
+    "bold/italic runs that split a word",
+    "leading, trailing and double spaces",
+    "tab and line break inside a paragraph",
+    "XML special characters & < > \" '",
+    "PDF literal-string escapes ( ) \\",
+    "cp1252 punctuation (smart quotes, dashes, €)"
+   ],
+   "meta": {
+    "title": "Runs & whitespace",
+    "subject": "",
+    "author": "Avery Example",
+    "keywords": [],
+    "description": "Runs, whitespace and characters that writers must escape.",
+    "language": "en-US",
+    "created": "2026-03-02T09:15:00Z",
+    "modified": "2026-03-04T16:40:00Z"
+   },
+   "page": "letter",
+   "header": null,
+   "footer": null,
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "Unbelievable results: bold and both.",
+     "runs": [
+      [
+       "Un",
+       false,
+       false
+      ],
+      [
+       "believ",
+       true,
+       false
+      ],
+      [
+       "able",
+       false,
+       true
+      ],
+      [
+       " results: ",
+       false,
+       false
+      ],
+      [
+       "bold",
+       true,
+       false
+      ],
+      [
+       " and ",
+       false,
+       false
+      ],
+      [
+       "both",
+       true,
+       true
+      ],
+      [
+       ".",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "kind": "paragraph",
+     "text": "  two leading spaces, double  space, and trailing  ",
+     "runs": [
+      [
+       "  two leading spaces, double  space, and trailing  ",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "kind": "paragraph",
+     "text": "Name:\tAvery\tRole:\tEditor",
+     "runs": [
+      [
+       "Name:\tAvery\tRole:\tEditor",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "kind": "paragraph",
+     "text": "First line\nsecond line after a line break",
+     "runs": [
+      [
+       "First line\nsecond line after a line break",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "kind": "paragraph",
+     "text": "Escapes: 5 < 6 & 7 > 3, \"quoted\" and 'single', a\\b, (parens) and )odd(.",
+     "runs": [
+      [
+       "Escapes: 5 < 6 & 7 > 3, \"quoted\" and 'single', a\\b, (parens) and )odd(.",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "kind": "paragraph",
+     "text": "Punctuation: “curly” ‘quotes’ – en dash — em dash … ellipsis € 12,50 • bullet",
+     "runs": [
+      [
+       "Punctuation: “curly” ‘quotes’ – en dash — em dash … ellipsis € 12,50 • bullet",
+       false,
+       false
+      ]
+     ]
+    }
+   ],
+   "footnotes": [],
+   "comments": [],
+   "links": [],
+   "deleted": [],
+   "inserted": [],
+   "files": {
+    "docx": "docx/d03-runs-and-whitespace.docx",
+    "odt": "odt/d03-runs-and-whitespace.odt",
+    "pdf": "pdf/d03-runs-and-whitespace.pdf"
+   },
+   "pdf": {
+    "pages": [
+     [
+      "Unbelievable results: bold and both.",
+      "  two leading spaces, double  space, and trailing  ",
+      "Name:    Avery    Role:    Editor",
+      "First line",
+      "second line after a line break",
+      "Escapes: 5 < 6 & 7 > 3, \"quoted\" and 'single', a\\b, (parens) and )odd(.",
+      "Punctuation: “curly” ‘quotes’ – en dash — em dash … ellipsis € 12,50 • bullet"
+     ]
+    ],
+    "page_count": 1,
+    "mediaboxes": [
+     [
+      0,
+      0,
+      612,
+      792
+     ]
+    ],
+    "rotate": [
+     0
+    ],
+    "title": "Runs & whitespace",
+    "author": "Avery Example",
+    "subject": "",
+    "keywords": "",
+    "lang": "en-US",
+    "links": [],
+    "comments": [],
+    "type3_text": false
+   }
+  },
+  {
+   "id": "d04-headings-and-lists",
+   "covers": [
+    "heading levels 1-3",
+    "bulleted list nested to level 2",
+    "numbered list",
+    "list items with formatted runs"
+   ],
+   "meta": {
+    "title": "Depot Checklist",
+    "subject": "",
+    "author": "Bea Ortiz",
+    "keywords": [
+     "checklist"
+    ],
+    "description": "",
+    "language": "en-US",
+    "created": "2026-03-02T09:15:00Z",
+    "modified": "2026-03-04T16:40:00Z"
+   },
+   "page": "letter",
+   "header": null,
+   "footer": null,
+   "blocks": [
+    {
+     "kind": "heading",
+     "level": 1,
+     "text": "Depot Checklist",
+     "runs": [
+      [
+       "Depot Checklist",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "Before opening",
+     "runs": [
+      [
+       "Before opening",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "kind": "list_item",
+     "list": "bullet",
+     "level": 0,
+     "text": "Check the loading bay doors",
+     "runs": [
+      [
+       "Check the loading bay doors",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "kind": "list_item",
+     "list": "bullet",
+     "level": 1,
+     "text": "North bay",
+     "runs": [
+      [
+       "North bay",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "kind": "list_item",
+     "list": "bullet",
+     "level": 1,
+     "text": "South bay",
+     "runs": [
+      [
+       "South bay",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "kind": "list_item",
+     "list": "bullet",
+     "level": 2,
+     "text": "Roller shutter sensor",
+     "runs": [
+      [
+       "Roller shutter ",
+       false,
+       false
+      ],
+      [
+       "sensor",
+       true,
+       false
+      ]
+     ]
+    },
+    {
+     "kind": "list_item",
+     "list": "bullet",
+     "level": 0,
+     "text": "Switch on the scanners",
+     "runs": [
+      [
+       "Switch on the scanners",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "Closing steps",
+     "runs": [
+      [
+       "Closing steps",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "kind": "list_item",
+     "list": "number",
+     "level": 0,
+     "text": "Count the cash float",
+     "runs": [
+      [
+       "Count the cash float",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "kind": "list_item",
+     "list": "number",
+     "level": 0,
+     "text": "Lock the cage",
+     "runs": [
+      [
+       "Lock the ",
+       false,
+       false
+      ],
+      [
+       "cage",
+       false,
+       true
+      ]
+     ]
+    },
+    {
+     "kind": "list_item",
+     "list": "number",
+     "level": 0,
+     "text": "Set the alarm",
+     "runs": [
+      [
+       "Set the alarm",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 3,
+     "text": "If the alarm fails",
+     "runs": [
+      [
+       "If the alarm fails",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "kind": "paragraph",
+     "text": "Call the duty manager before leaving the site.",
+     "runs": [
+      [
+       "Call the duty manager before leaving the site.",
+       false,
+       false
+      ]
+     ]
+    }
+   ],
+   "footnotes": [],
+   "comments": [],
+   "links": [],
+   "deleted": [],
+   "inserted": [],
+   "files": {
+    "docx": "docx/d04-headings-and-lists.docx",
+    "odt": "odt/d04-headings-and-lists.odt",
+    "pdf": "pdf/d04-headings-and-lists.pdf"
+   },
+   "pdf": {
+    "pages": [
+     [
+      "Depot Checklist",
+      "Before opening",
+      "• Check the loading bay doors",
+      "• North bay",
+      "• South bay",
+      "• Roller shutter sensor",
+      "• Switch on the scanners",
+      "Closing steps",
+      "1. Count the cash float",
+      "2. Lock the cage",
+      "3. Set the alarm",
+      "If the alarm fails",
+      "Call the duty manager before leaving the site."
+     ]
+    ],
+    "page_count": 1,
+    "mediaboxes": [
+     [
+      0,
+      0,
+      612,
+      792
+     ]
+    ],
+    "rotate": [
+     0
+    ],
+    "title": "Depot Checklist",
+    "author": "Bea Ortiz",
+    "subject": "",
+    "keywords": "checklist",
+    "lang": "en-US",
+    "links": [],
+    "comments": [],
+    "type3_text": false
+   }
+  },
+  {
+   "id": "d05-tables",
+   "covers": [
+    "table with header row",
+    "horizontal merge (colspan)",
+    "vertical merge (rowspan)",
+    "2x2 merge",
+    "empty cell",
+    "two paragraphs in one cell",
+    "paragraphs around a table"
+   ],
+   "meta": {
+    "title": "Stock by depot",
+    "subject": "",
+    "author": "Avery Example",
+    "keywords": [],
+    "description": "",
+    "language": "en-US",
+    "created": "2026-03-02T09:15:00Z",
+    "modified": "2026-03-04T16:40:00Z"
+   },
+   "page": "letter",
+   "header": null,
+   "footer": null,
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "Stock counts at the end of February:",
+     "runs": [
+      [
+       "Stock counts at the end of February:",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "kind": "table",
+     "rows": [
+      [
+       "Depot",
+       "Item",
+       "Count",
+       "Note"
+      ],
+      [
+       "Riverton",
+       "Pallets",
+       "120",
+       ""
+      ],
+      [
+       null,
+       "Crates",
+       "45",
+       "Recounted\n\nafter audit"
+      ],
+      [
+       "Oakfield",
+       "Pallets",
+       "88",
+       "Shared with Bramble"
+      ],
+      [
+       "Totals (both depots, all items)",
+       null,
+       "253",
+       null
+      ],
+      [
+       "Closed",
+       null,
+       "",
+       ""
+      ],
+      [
+       null,
+       null,
+       "",
+       ""
+      ]
+     ],
+     "merges": [
+      [
+       1,
+       0,
+       2,
+       1
+      ],
+      [
+       3,
+       3,
+       2,
+       1
+      ],
+      [
+       4,
+       0,
+       1,
+       2
+      ],
+      [
+       5,
+       0,
+       2,
+       2
+      ]
+     ]
+    },
+    {
+     "kind": "paragraph",
+     "text": "Counts are provisional.",
+     "runs": [
+      [
+       "Counts are provisional.",
+       false,
+       false
+      ]
+     ]
+    }
+   ],
+   "footnotes": [],
+   "comments": [],
+   "links": [],
+   "deleted": [],
+   "inserted": [],
+   "files": {
+    "docx": "docx/d05-tables.docx",
+    "odt": "odt/d05-tables.odt",
+    "pdf": "pdf/d05-tables.pdf"
+   },
+   "pdf": {
+    "pages": [
+     [
+      "Stock counts at the end of February:",
+      "Depot | Item | Count | Note",
+      "Riverton | Pallets | 120 |",
+      "Crates | 45 | Recounted after audit",
+      "Oakfield | Pallets | 88 | Shared with Bramble",
+      "Totals (both depots, all items) | 253",
+      "Closed |  |",
+      " |",
+      "Counts are provisional."
+     ]
+    ],
+    "page_count": 1,
+    "mediaboxes": [
+     [
+      0,
+      0,
+      612,
+      792
+     ]
+    ],
+    "rotate": [
+     0
+    ],
+    "title": "Stock by depot",
+    "author": "Avery Example",
+    "subject": "",
+    "keywords": "",
+    "lang": "en-US",
+    "links": [],
+    "comments": [],
+    "type3_text": false
+   }
+  },
+  {
+   "id": "d06-multi-page",
+   "covers": [
+    "three pages from explicit page breaks",
+    "long paragraphs that wrap",
+    "header and footer text",
+    "A4 page size"
+   ],
+   "meta": {
+    "title": "Depot handbook (excerpt)",
+    "subject": "",
+    "author": "Cam Rivers",
+    "keywords": [],
+    "description": "",
+    "language": "en-GB",
+    "created": "2026-03-02T09:15:00Z",
+    "modified": "2026-03-04T16:40:00Z"
+   },
+   "page": "a4",
+   "header": "Depot handbook",
+   "footer": "Internal use only",
+   "blocks": [
+    {
+     "kind": "heading",
+     "level": 1,
+     "text": "Part one",
+     "runs": [
+      [
+       "Part one",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "kind": "paragraph",
+     "text": "Ledger reconciliation for the northern depots ran late again this quarter, mostly because three warehouses still post their receipts on paper and the scans arrive in batches. Ledger reconciliation for the northern depots ran late again this quarter, mostly because three warehouses still post their receipts on paper and the scans arrive in batches. Ledger reconciliation for the northern depots ran late again this quarter, mostly because three warehouses still post their receipts on paper and the scans arrive in batches. Ledger reconciliation for the northern depots ran late again this quarter, mostly because three warehouses still post their receipts on paper and the scans arrive in batches. ",
+     "runs": [
+      [
+       "Ledger reconciliation for the northern depots ran late again this quarter, mostly because three warehouses still post their receipts on paper and the scans arrive in batches. Ledger reconciliation for the northern depots ran late again this quarter, mostly because three warehouses still post their receipts on paper and the scans arrive in batches. Ledger reconciliation for the northern depots ran late again this quarter, mostly because three warehouses still post their receipts on paper and the scans arrive in batches. Ledger reconciliation for the northern depots ran late again this quarter, mostly because three warehouses still post their receipts on paper and the scans arrive in batches. ",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "kind": "paragraph",
+     "text": "Ledger reconciliation for the northern depots ran late again this quarter, mostly because three warehouses still post their receipts on paper and the scans arrive in batches. Ledger reconciliation for the northern depots ran late again this quarter, mostly because three warehouses still post their receipts on paper and the scans arrive in batches. ",
+     "runs": [
+      [
+       "Ledger reconciliation for the northern depots ran late again this quarter, mostly because three warehouses still post their receipts on paper and the scans arrive in batches. Ledger reconciliation for the northern depots ran late again this quarter, mostly because three warehouses still post their receipts on paper and the scans arrive in batches. ",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "kind": "page_break"
+    },
+    {
+     "kind": "heading",
+     "level": 1,
+     "text": "Part two",
+     "runs": [
+      [
+       "Part two",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "kind": "paragraph",
+     "text": "Ledger reconciliation for the northern depots ran late again this quarter, mostly because three warehouses still post their receipts on paper and the scans arrive in batches. Ledger reconciliation for the northern depots ran late again this quarter, mostly because three warehouses still post their receipts on paper and the scans arrive in batches. Ledger reconciliation for the northern depots ran late again this quarter, mostly because three warehouses still post their receipts on paper and the scans arrive in batches. ",
+     "runs": [
+      [
+       "Ledger reconciliation for the northern depots ran late again this quarter, mostly because three warehouses still post their receipts on paper and the scans arrive in batches. Ledger reconciliation for the northern depots ran late again this quarter, mostly because three warehouses still post their receipts on paper and the scans arrive in batches. Ledger reconciliation for the northern depots ran late again this quarter, mostly because three warehouses still post their receipts on paper and the scans arrive in batches. ",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "kind": "page_break"
+    },
+    {
+     "kind": "heading",
+     "level": 1,
+     "text": "Part three",
+     "runs": [
+      [
+       "Part three",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "kind": "paragraph",
+     "text": "End of the excerpt.",
+     "runs": [
+      [
+       "End of the excerpt.",
+       false,
+       false
+      ]
+     ]
+    }
+   ],
+   "footnotes": [],
+   "comments": [],
+   "links": [],
+   "deleted": [],
+   "inserted": [],
+   "files": {
+    "docx": "docx/d06-multi-page.docx",
+    "odt": "odt/d06-multi-page.odt",
+    "pdf": "pdf/d06-multi-page.pdf"
+   },
+   "pdf": {
+    "pages": [
+     [
+      "Depot handbook",
+      "Part one",
+      "Ledger reconciliation for the northern depots ran late again this quarter,",
+      "mostly because three warehouses still post their receipts on paper and the",
+      "scans arrive in batches. Ledger reconciliation for the northern depots ran",
+      "late again this quarter, mostly because three warehouses still post their",
+      "receipts on paper and the scans arrive in batches. Ledger reconciliation",
+      "for the northern depots ran late again this quarter, mostly because three",
+      "warehouses still post their receipts on paper and the scans arrive in",
+      "batches. Ledger reconciliation for the northern depots ran late again this",
+      "quarter, mostly because three warehouses still post their receipts on",
+      "paper and the scans arrive in batches. ",
+      "Ledger reconciliation for the northern depots ran late again this quarter,",
+      "mostly because three warehouses still post their receipts on paper and the",
+      "scans arrive in batches. Ledger reconciliation for the northern depots ran",
+      "late again this quarter, mostly because three warehouses still post their",
+      "receipts on paper and the scans arrive in batches. ",
+      "Internal use only"
+     ],
+     [
+      "Depot handbook",
+      "Part two",
+      "Ledger reconciliation for the northern depots ran late again this quarter,",
+      "mostly because three warehouses still post their receipts on paper and the",
+      "scans arrive in batches. Ledger reconciliation for the northern depots ran",
+      "late again this quarter, mostly because three warehouses still post their",
+      "receipts on paper and the scans arrive in batches. Ledger reconciliation",
+      "for the northern depots ran late again this quarter, mostly because three",
+      "warehouses still post their receipts on paper and the scans arrive in",
+      "batches. ",
+      "Internal use only"
+     ],
+     [
+      "Depot handbook",
+      "Part three",
+      "End of the excerpt.",
+      "Internal use only"
+     ]
+    ],
+    "page_count": 3,
+    "mediaboxes": [
+     [
+      0,
+      0,
+      595,
+      842
+     ],
+     [
+      0,
+      0,
+      595,
+      842
+     ],
+     [
+      0,
+      0,
+      595,
+      842
+     ]
+    ],
+    "rotate": [
+     0,
+     0,
+     0
+    ],
+    "title": "Depot handbook (excerpt)",
+    "author": "Cam Rivers",
+    "subject": "",
+    "keywords": "",
+    "lang": "en-GB",
+    "links": [],
+    "comments": [],
+    "type3_text": false
+   }
+  },
+  {
+   "id": "d07-notes-comments-links",
+   "covers": [
+    "two footnotes (body text excludes the note text)",
+    "comment anchored on a word",
+    "external hyperlink",
+    "PDF: link annotation with /URI"
+   ],
+   "meta": {
+    "title": "Supplier notes",
+    "subject": "",
+    "author": "Avery Example",
+    "keywords": [],
+    "description": "",
+    "language": "en-US",
+    "created": "2026-03-02T09:15:00Z",
+    "modified": "2026-03-04T16:40:00Z"
+   },
+   "page": "letter",
+   "header": null,
+   "footer": null,
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "Deliveries from Northwind are now weekly.",
+     "runs": [
+      [
+       "Deliveries from Northwind are now weekly.",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "kind": "paragraph",
+     "text": "The revised schedule starts in April.",
+     "runs": [
+      [
+       "The revised schedule starts in April.",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "kind": "paragraph",
+     "text": "Details are on the supplier portal page.",
+     "runs": [
+      [
+       "Details are on the supplier portal page.",
+       false,
+       false
+      ]
+     ]
+    }
+   ],
+   "footnotes": [
+    "Northwind Freight, contract NF-2291.",
+    "Subject to the April review."
+   ],
+   "comments": [
+    {
+     "author": "Bea Ortiz",
+     "date": "2026-03-03T10:00:00Z",
+     "text": "Revised by whom?",
+     "anchor": "revised"
+    }
+   ],
+   "links": [
+    {
+     "text": "supplier portal",
+     "url": "https://portal.example.com/suppliers?id=42&view=full"
+    }
+   ],
+   "deleted": [],
+   "inserted": [],
+   "files": {
+    "docx": "docx/d07-notes-comments-links.docx",
+    "odt": "odt/d07-notes-comments-links.odt",
+    "pdf": "pdf/d07-notes-comments-links.pdf"
+   },
+   "pdf": {
+    "pages": [
+     [
+      "Deliveries from Northwind[1] are now weekly.",
+      "The revised schedule starts in April[2].",
+      "Details are on the supplier portal page.",
+      "[1] Northwind Freight, contract NF-2291.",
+      "[2] Subject to the April review."
+     ]
+    ],
+    "page_count": 1,
+    "mediaboxes": [
+     [
+      0,
+      0,
+      612,
+      792
+     ]
+    ],
+    "rotate": [
+     0
+    ],
+    "title": "Supplier notes",
+    "author": "Avery Example",
+    "subject": "",
+    "keywords": "",
+    "lang": "en-US",
+    "links": [
+     {
+      "page": 1,
+      "url": "https://portal.example.com/suppliers?id=42&view=full"
+     }
+    ],
+    "comments": [
+     {
+      "page": 1,
+      "author": "Bea Ortiz",
+      "text": "Revised by whom?"
+     }
+    ],
+    "type3_text": false
+   }
+  },
+  {
+   "id": "d08-tracked-changes",
+   "covers": [
+    "tracked insertion",
+    "tracked deletion (deleted text is not part of the accepted text)",
+    "change inside a word"
+   ],
+   "meta": {
+    "title": "Contract draft",
+    "subject": "",
+    "author": "Dee Walsh",
+    "keywords": [],
+    "description": "",
+    "language": "en-US",
+    "created": "2026-03-02T09:15:00Z",
+    "modified": "2026-03-04T16:40:00Z"
+   },
+   "page": "letter",
+   "header": null,
+   "footer": null,
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "The term is eighteen months.",
+     "runs": [
+      [
+       "The term is eighteen months.",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "kind": "paragraph",
+     "text": "Payment is due within 30 days of invoice.",
+     "runs": [
+      [
+       "Payment is due within 30 days of invoice.",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "kind": "paragraph",
+     "text": "Color and finish to match the sample.",
+     "runs": [
+      [
+       "Color and finish to match the sample.",
+       false,
+       false
+      ]
+     ]
+    }
+   ],
+   "footnotes": [],
+   "comments": [],
+   "links": [],
+   "deleted": [
+    {
+     "author": "Dee Walsh",
+     "text": "twelve"
+    },
+    {
+     "author": "Bea Ortiz",
+     "text": "u"
+    }
+   ],
+   "inserted": [
+    {
+     "author": "Dee Walsh",
+     "text": "eighteen"
+    },
+    {
+     "author": "Bea Ortiz",
+     "text": " of invoice"
+    }
+   ],
+   "files": {
+    "docx": "docx/d08-tracked-changes.docx",
+    "odt": "odt/d08-tracked-changes.odt",
+    "pdf": "pdf/d08-tracked-changes.pdf"
+   },
+   "pdf": {
+    "pages": [
+     [
+      "The term is eighteen months.",
+      "Payment is due within 30 days of invoice.",
+      "Color and finish to match the sample."
+     ]
+    ],
+    "page_count": 1,
+    "mediaboxes": [
+     [
+      0,
+      0,
+      612,
+      792
+     ]
+    ],
+    "rotate": [
+     0
+    ],
+    "title": "Contract draft",
+    "author": "Dee Walsh",
+    "subject": "",
+    "keywords": "",
+    "lang": "en-US",
+    "links": [],
+    "comments": [],
+    "type3_text": false
+   }
+  },
+  {
+   "id": "d09-empty-body",
+   "covers": [
+    "metadata only, no body text"
+   ],
+   "meta": {
+    "title": "Empty",
+    "subject": "",
+    "author": "Avery Example",
+    "keywords": [],
+    "description": "",
+    "language": "en-US",
+    "created": "2026-03-02T09:15:00Z",
+    "modified": "2026-03-04T16:40:00Z"
+   },
+   "page": "letter",
+   "header": null,
+   "footer": null,
+   "blocks": [],
+   "footnotes": [],
+   "comments": [],
+   "links": [],
+   "deleted": [],
+   "inserted": [],
+   "files": {
+    "docx": "docx/d09-empty-body.docx",
+    "odt": "odt/d09-empty-body.odt",
+    "pdf": "pdf/d09-empty-body.pdf"
+   },
+   "pdf": {
+    "pages": [
+     []
+    ],
+    "page_count": 1,
+    "mediaboxes": [
+     [
+      0,
+      0,
+      612,
+      792
+     ]
+    ],
+    "rotate": [
+     0
+    ],
+    "title": "Empty",
+    "author": "Avery Example",
+    "subject": "",
+    "keywords": "",
+    "lang": "en-US",
+    "links": [],
+    "comments": [],
+    "type3_text": false
+   }
+  },
+  {
+   "id": "d10-metadata-edges",
+   "covers": [
+    "non-ASCII title, author and keywords",
+    "keywords with a comma inside one keyword",
+    "description with a line break",
+    "PDF Info strings in UTF-16BE with BOM",
+    "timestamps in UTC"
+   ],
+   "meta": {
+    "title": "Résumé — Zoë Ångström",
+    "subject": "Ünïcode metadata",
+    "author": "Zoë Ångström",
+    "keywords": [
+     "résumé",
+     "Smith, J.",
+     "日本"
+    ],
+    "description": "Line one\nline two",
+    "language": "sv-SE",
+    "created": "1999-12-31T23:59:59Z",
+    "modified": "2026-02-28T12:00:00Z"
+   },
+   "page": "letter",
+   "header": null,
+   "footer": null,
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "Metadata is the point of this file.",
+     "runs": [
+      [
+       "Metadata is the point of this file.",
+       false,
+       false
+      ]
+     ]
+    }
+   ],
+   "footnotes": [],
+   "comments": [],
+   "links": [],
+   "deleted": [],
+   "inserted": [],
+   "files": {
+    "docx": "docx/d10-metadata-edges.docx",
+    "odt": "odt/d10-metadata-edges.odt",
+    "pdf": "pdf/d10-metadata-edges.pdf"
+   },
+   "pdf": {
+    "pages": [
+     [
+      "Metadata is the point of this file."
+     ]
+    ],
+    "page_count": 1,
+    "mediaboxes": [
+     [
+      0,
+      0,
+      612,
+      792
+     ]
+    ],
+    "rotate": [
+     0
+    ],
+    "title": "Résumé — Zoë Ångström",
+    "author": "Zoë Ångström",
+    "subject": "Ünïcode metadata",
+    "keywords": "résumé; Smith, J.; 日本",
+    "lang": "sv-SE",
+    "links": [],
+    "comments": [],
+    "type3_text": false
+   }
+  }
+ ],
+ "pdf_variants": [
+  {
+   "id": "p01-incremental-update",
+   "base": "d01-basic",
+   "covers": [
+    "incremental update appended after %%EOF",
+    "second xref section with /Prev",
+    "updated /Info: the newer Title wins",
+    "a page's content replaced in the update"
+   ],
+   "file": "pdf-structure/p01-incremental-update.pdf",
+   "pdf": {
+    "pages": [
+     [
+      "Quarterly Depot Report (rev. 2)",
+      "This report covers the depots in Riverton, Oakfield and Bramble Cross.",
+      "Totals are in the attached workbook; figures here are rounded to the nearest",
+      "unit.",
+      "Prepared for the operations review on 9 March 2026."
+     ]
+    ],
+    "page_count": 1,
+    "mediaboxes": [
+     [
+      0,
+      0,
+      612,
+      792
+     ]
+    ],
+    "rotate": [
+     0
+    ],
+    "title": "Quarterly Depot Report (rev. 2)",
+    "author": "Avery Example",
+    "subject": "Operations",
+    "keywords": "depots; quarterly; report",
+    "lang": "en-US",
+    "links": [],
+    "comments": [],
+    "type3_text": false
+   }
+  },
+  {
+   "id": "p02-xref-stream-objstm",
+   "base": "d04-headings-and-lists",
+   "covers": [
+    "PDF 1.5 cross-reference stream instead of an xref table",
+    "objects packed in an object stream (/Type /ObjStm)"
+   ],
+   "file": "pdf-structure/p02-xref-stream-objstm.pdf",
+   "pdf": {
+    "pages": [
+     [
+      "Depot Checklist",
+      "Before opening",
+      "• Check the loading bay doors",
+      "• North bay",
+      "• South bay",
+      "• Roller shutter sensor",
+      "• Switch on the scanners",
+      "Closing steps",
+      "1. Count the cash float",
+      "2. Lock the cage",
+      "3. Set the alarm",
+      "If the alarm fails",
+      "Call the duty manager before leaving the site."
+     ]
+    ],
+    "page_count": 1,
+    "mediaboxes": [
+     [
+      0,
+      0,
+      612,
+      792
+     ]
+    ],
+    "rotate": [
+     0
+    ],
+    "title": "Depot Checklist",
+    "author": "Bea Ortiz",
+    "subject": "",
+    "keywords": "checklist",
+    "lang": "en-US",
+    "links": [],
+    "comments": [],
+    "type3_text": false
+   }
+  },
+  {
+   "id": "p03-flate-split-content",
+   "base": "d03-runs-and-whitespace",
+   "covers": [
+    "FlateDecode content streams",
+    "page /Contents as an array of streams",
+    "text object split across two streams",
+    "hex strings and TJ arrays with kerning numbers"
+   ],
+   "file": "pdf-structure/p03-flate-split-content.pdf",
+   "pdf": {
+    "pages": [
+     [
+      "Unbelievable results: bold and both.",
+      "  two leading spaces, double  space, and trailing  ",
+      "Name:    Avery    Role:    Editor",
+      "First line",
+      "second line after a line break",
+      "Escapes: 5 < 6 & 7 > 3, \"quoted\" and 'single', a\\b, (parens) and )odd(.",
+      "Punctuation: “curly” ‘quotes’ – en dash — em dash … ellipsis € 12,50 • bullet"
+     ]
+    ],
+    "page_count": 1,
+    "mediaboxes": [
+     [
+      0,
+      0,
+      612,
+      792
+     ]
+    ],
+    "rotate": [
+     0
+    ],
+    "title": "Runs & whitespace",
+    "author": "Avery Example",
+    "subject": "",
+    "keywords": "",
+    "lang": "en-US",
+    "links": [],
+    "comments": [],
+    "type3_text": false
+   }
+  },
+  {
+   "id": "p04-rotated-mixed-pages",
+   "base": "d06-multi-page",
+   "covers": [
+    "/Rotate 90 and 180 on single pages",
+    "pages of different sizes",
+    "Resources and MediaBox inherited from the Pages node",
+    "nested Pages tree"
+   ],
+   "file": "pdf-structure/p04-rotated-mixed-pages.pdf",
+   "pdf": {
+    "pages": [
+     [
+      "Depot handbook",
+      "Part one",
+      "Ledger reconciliation for the northern depots ran late again this quarter,",
+      "mostly because three warehouses still post their receipts on paper and the",
+      "scans arrive in batches. Ledger reconciliation for the northern depots ran",
+      "late again this quarter, mostly because three warehouses still post their",
+      "receipts on paper and the scans arrive in batches. Ledger reconciliation",
+      "for the northern depots ran late again this quarter, mostly because three",
+      "warehouses still post their receipts on paper and the scans arrive in",
+      "batches. Ledger reconciliation for the northern depots ran late again this",
+      "quarter, mostly because three warehouses still post their receipts on",
+      "paper and the scans arrive in batches. ",
+      "Ledger reconciliation for the northern depots ran late again this quarter,",
+      "mostly because three warehouses still post their receipts on paper and the",
+      "scans arrive in batches. Ledger reconciliation for the northern depots ran",
+      "late again this quarter, mostly because three warehouses still post their",
+      "receipts on paper and the scans arrive in batches. ",
+      "Internal use only"
+     ],
+     [
+      "Depot handbook",
+      "Part two",
+      "Ledger reconciliation for the northern depots ran late again this quarter,",
+      "mostly because three warehouses still post their receipts on paper and the",
+      "scans arrive in batches. Ledger reconciliation for the northern depots ran",
+      "late again this quarter, mostly because three warehouses still post their",
+      "receipts on paper and the scans arrive in batches. Ledger reconciliation",
+      "for the northern depots ran late again this quarter, mostly because three",
+      "warehouses still post their receipts on paper and the scans arrive in",
+      "batches. ",
+      "Internal use only"
+     ],
+     [
+      "Depot handbook",
+      "Part three",
+      "End of the excerpt.",
+      "Internal use only"
+     ]
+    ],
+    "page_count": 3,
+    "mediaboxes": [
+     [
+      0,
+      0,
+      595,
+      842
+     ],
+     [
+      0,
+      0,
+      595,
+      842
+     ],
+     [
+      0,
+      0,
+      842,
+      1191
+     ]
+    ],
+    "rotate": [
+     0,
+     90,
+     180
+    ],
+    "title": "Depot handbook (excerpt)",
+    "author": "Cam Rivers",
+    "subject": "",
+    "keywords": "",
+    "lang": "en-GB",
+    "links": [],
+    "comments": [],
+    "type3_text": false
+   }
+  },
+  {
+   "id": "p05-image-and-blank-pages",
+   "base": "d01-basic",
+   "covers": [
+    "a page with only an image (no text layer, like a scan)",
+    "a page with no content stream at all",
+    "the text page between them"
+   ],
+   "file": "pdf-structure/p05-image-and-blank-pages.pdf",
+   "pdf": {
+    "pages": [
+     [],
+     [
+      "Quarterly Depot Report",
+      "This report covers the depots in Riverton, Oakfield and Bramble Cross.",
+      "Totals are in the attached workbook; figures here are rounded to the nearest",
+      "unit.",
+      "Prepared for the operations review on 9 March 2026."
+     ],
+     []
+    ],
+    "page_count": 3,
+    "mediaboxes": [
+     [
+      0,
+      0,
+      612,
+      792
+     ],
+     [
+      0,
+      0,
+      612,
+      792
+     ],
+     [
+      0,
+      0,
+      612,
+      792
+     ]
+    ],
+    "rotate": [
+     0,
+     0,
+     0
+    ],
+    "title": "Quarterly Depot Report",
+    "author": "Avery Example",
+    "subject": "Operations",
+    "keywords": "depots; quarterly; report",
+    "lang": "en-US",
+    "links": [],
+    "comments": [],
+    "type3_text": false
+   }
+  }
+ ],
+ "workbooks": [
+  {
+   "id": "w01-basic-types",
+   "covers": [
+    "integers, negatives, floats, 0.1+0.2 precision, scientific magnitudes",
+    "booleans",
+    "empty cells between values",
+    "header row of strings"
+   ],
+   "meta": {
+    "title": "Basic types",
+    "author": "Avery Example",
+    "created": "2026-03-02T09:15:00Z",
+    "modified": "2026-03-04T16:40:00Z"
+   },
+   "date1904": false,
+   "sheets": [
+    {
+     "index": 1,
+     "name": "Data",
+     "hidden": false,
+     "rows": 11,
+     "cols": 4,
+     "merges": [],
+     "cells": [
+      {
+       "ref": "A1",
+       "type": "string",
+       "value": "Label",
+       "text": "Label",
+       "format": null
+      },
+      {
+       "ref": "B1",
+       "type": "string",
+       "value": "Value",
+       "text": "Value",
+       "format": null
+      },
+      {
+       "ref": "A2",
+       "type": "string",
+       "value": "integer",
+       "text": "integer",
+       "format": null
+      },
+      {
+       "ref": "B2",
+       "type": "number",
+       "value": 42,
+       "text": "42",
+       "format": null
+      },
+      {
+       "ref": "D2",
+       "type": "number",
+       "value": 123456789012345,
+       "text": "123456789012345",
+       "format": null
+      },
+      {
+       "ref": "A3",
+       "type": "string",
+       "value": "negative",
+       "text": "negative",
+       "format": null
+      },
+      {
+       "ref": "B3",
+       "type": "number",
+       "value": -7,
+       "text": "-7",
+       "format": null
+      },
+      {
+       "ref": "A4",
+       "type": "string",
+       "value": "float",
+       "text": "float",
+       "format": null
+      },
+      {
+       "ref": "B4",
+       "type": "number",
+       "value": 3.14159,
+       "text": "3.14159",
+       "format": null
+      },
+      {
+       "ref": "A5",
+       "type": "string",
+       "value": "0.1+0.2",
+       "text": "0.1+0.2",
+       "format": null
+      },
+      {
+       "ref": "B5",
+       "type": "number",
+       "value": 0.30000000000000004,
+       "text": "0.30000000000000004",
+       "format": null
+      },
+      {
+       "ref": "A6",
+       "type": "string",
+       "value": "large",
+       "text": "large",
+       "format": null
+      },
+      {
+       "ref": "B6",
+       "type": "number",
+       "value": 1.5e+20,
+       "text": "1.5e+20",
+       "format": null
+      },
+      {
+       "ref": "A7",
+       "type": "string",
+       "value": "tiny",
+       "text": "tiny",
+       "format": null
+      },
+      {
+       "ref": "B7",
+       "type": "number",
+       "value": 6.02e-23,
+       "text": "6.02e-23",
+       "format": null
+      },
+      {
+       "ref": "A8",
+       "type": "string",
+       "value": "true",
+       "text": "true",
+       "format": null
+      },
+      {
+       "ref": "B8",
+       "type": "bool",
+       "value": true,
+       "text": "TRUE",
+       "format": null
+      },
+      {
+       "ref": "A9",
+       "type": "string",
+       "value": "false",
+       "text": "false",
+       "format": null
+      },
+      {
+       "ref": "B9",
+       "type": "bool",
+       "value": false,
+       "text": "FALSE",
+       "format": null
+      },
+      {
+       "ref": "A11",
+       "type": "string",
+       "value": "after an empty row",
+       "text": "after an empty row",
+       "format": null
+      },
+      {
+       "ref": "B11",
+       "type": "number",
+       "value": 0,
+       "text": "0",
+       "format": null
+      }
+     ]
+    }
+   ],
+   "files": {
+    "xlsx": "xlsx/w01-basic-types.xlsx",
+    "ods": "ods/w01-basic-types.ods",
+    "csv": [
+     "csv/w01-basic-types/sheet1.csv"
+    ]
+   }
+  },
+  {
+   "id": "w02-dates-and-formats",
+   "covers": [
+    "dates, times and date-times stored as serial numbers (XLSX) or ISO values (ODS)",
+    "Excel 1900 leap-year bug boundary: 1900-01-01, 1900-02-28, 1900-03-01",
+    "percent, currency and 2-decimal number formats"
+   ],
+   "meta": {
+    "title": "Dates and number formats",
+    "author": "Avery Example",
+    "created": "2026-03-02T09:15:00Z",
+    "modified": "2026-03-04T16:40:00Z"
+   },
+   "date1904": false,
+   "sheets": [
+    {
+     "index": 1,
+     "name": "Dates",
+     "hidden": false,
+     "rows": 10,
+     "cols": 2,
+     "merges": [],
+     "cells": [
+      {
+       "ref": "A1",
+       "type": "string",
+       "value": "What",
+       "text": "What",
+       "format": null
+      },
+      {
+       "ref": "B1",
+       "type": "string",
+       "value": "Value",
+       "text": "Value",
+       "format": null
+      },
+      {
+       "ref": "A2",
+       "type": "string",
+       "value": "date",
+       "text": "date",
+       "format": null
+      },
+      {
+       "ref": "B2",
+       "type": "date",
+       "value": "2026-03-09",
+       "text": "2026-03-09",
+       "format": "date",
+       "serial": 46090
+      },
+      {
+       "ref": "A3",
+       "type": "string",
+       "value": "time",
+       "text": "time",
+       "format": null
+      },
+      {
+       "ref": "B3",
+       "type": "time",
+       "value": "13:45:30",
+       "text": "13:45:30",
+       "format": "time",
+       "serial": 0.5732638888888889
+      },
+      {
+       "ref": "A4",
+       "type": "string",
+       "value": "datetime",
+       "text": "datetime",
+       "format": null
+      },
+      {
+       "ref": "B4",
+       "type": "datetime",
+       "value": "2026-03-09T08:30:00",
+       "text": "2026-03-09T08:30:00",
+       "format": "datetime",
+       "serial": 46090.354166666664
+      },
+      {
+       "ref": "A5",
+       "type": "string",
+       "value": "first serial day",
+       "text": "first serial day",
+       "format": null
+      },
+      {
+       "ref": "B5",
+       "type": "date",
+       "value": "1900-01-01",
+       "text": "1900-01-01",
+       "format": "date",
+       "serial": 1
+      },
+      {
+       "ref": "A6",
+       "type": "string",
+       "value": "day before fake leap day",
+       "text": "day before fake leap day",
+       "format": null
+      },
+      {
+       "ref": "B6",
+       "type": "date",
+       "value": "1900-02-28",
+       "text": "1900-02-28",
+       "format": "date",
+       "serial": 59
+      },
+      {
+       "ref": "A7",
+       "type": "string",
+       "value": "day after fake leap day",
+       "text": "day after fake leap day",
+       "format": null
+      },
+      {
+       "ref": "B7",
+       "type": "date",
+       "value": "1900-03-01",
+       "text": "1900-03-01",
+       "format": "date",
+       "serial": 61
+      },
+      {
+       "ref": "A8",
+       "type": "string",
+       "value": "percent",
+       "text": "percent",
+       "format": null
+      },
+      {
+       "ref": "B8",
+       "type": "number",
+       "value": 0.125,
+       "text": "0.125",
+       "format": "percent"
+      },
+      {
+       "ref": "A9",
+       "type": "string",
+       "value": "currency",
+       "text": "currency",
+       "format": null
+      },
+      {
+       "ref": "B9",
+       "type": "number",
+       "value": 1234.5,
+       "text": "1234.5",
+       "format": "currency"
+      },
+      {
+       "ref": "A10",
+       "type": "string",
+       "value": "two decimals",
+       "text": "two decimals",
+       "format": null
+      },
+      {
+       "ref": "B10",
+       "type": "number",
+       "value": 2.0,
+       "text": "2",
+       "format": "decimal2"
+      }
+     ]
+    }
+   ],
+   "files": {
+    "xlsx": "xlsx/w02-dates-and-formats.xlsx",
+    "ods": "ods/w02-dates-and-formats.ods",
+    "csv": [
+     "csv/w02-dates-and-formats/sheet1.csv"
+    ]
+   }
+  },
+  {
+   "id": "w03-formulas-and-errors",
+   "covers": [
+    "formulas with cached numeric, string and boolean results",
+    "cross-sheet reference to a sheet name with a space",
+    "error results #DIV/0! and #N/A",
+    "SUM over a range"
+   ],
+   "meta": {
+    "title": "Formulas",
+    "author": "Avery Example",
+    "created": "2026-03-02T09:15:00Z",
+    "modified": "2026-03-04T16:40:00Z"
+   },
+   "date1904": false,
+   "sheets": [
+    {
+     "index": 1,
+     "name": "Input data",
+     "hidden": false,
+     "rows": 3,
+     "cols": 2,
+     "merges": [],
+     "cells": [
+      {
+       "ref": "A1",
+       "type": "number",
+       "value": 10,
+       "text": "10",
+       "format": null
+      },
+      {
+       "ref": "B1",
+       "type": "string",
+       "value": "north",
+       "text": "north",
+       "format": null
+      },
+      {
+       "ref": "A2",
+       "type": "number",
+       "value": 32,
+       "text": "32",
+       "format": null
+      },
+      {
+       "ref": "A3",
+       "type": "number",
+       "value": 0,
+       "text": "0",
+       "format": null
+      }
+     ]
+    },
+    {
+     "index": 2,
+     "name": "Calc sheet",
+     "hidden": false,
+     "rows": 6,
+     "cols": 1,
+     "merges": [],
+     "cells": [
+      {
+       "ref": "A1",
+       "type": "number",
+       "value": 42,
+       "text": "42",
+       "format": null,
+       "formula": "SUM('Input data'!A1:A2)",
+       "formula_ods": "of:=SUM([$'Input data'.A1:.A2])"
+      },
+      {
+       "ref": "A2",
+       "type": "number",
+       "value": 84,
+       "text": "84",
+       "format": null,
+       "formula": "A1*2",
+       "formula_ods": "of:=[.A1]*2"
+      },
+      {
+       "ref": "A3",
+       "type": "string",
+       "value": "NORTH",
+       "text": "NORTH",
+       "format": null,
+       "formula": "UPPER('Input data'!B1)",
+       "formula_ods": "of:=UPPER([$'Input data'.B1])"
+      },
+      {
+       "ref": "A4",
+       "type": "bool",
+       "value": true,
+       "text": "TRUE",
+       "format": null,
+       "formula": "A2>A1",
+       "formula_ods": "of:=[.A2]>[.A1]"
+      },
+      {
+       "ref": "A5",
+       "type": "error",
+       "value": "#DIV/0!",
+       "text": "#DIV/0!",
+       "format": null,
+       "formula": "'Input data'!A1/'Input data'!A3",
+       "formula_ods": "of:=[$'Input data'.A1]/[$'Input data'.A3]"
+      },
+      {
+       "ref": "A6",
+       "type": "error",
+       "value": "#N/A",
+       "text": "#N/A",
+       "format": null,
+       "formula": "NA()",
+       "formula_ods": "of:=NA()"
+      }
+     ]
+    }
+   ],
+   "files": {
+    "xlsx": "xlsx/w03-formulas-and-errors.xlsx",
+    "ods": "ods/w03-formulas-and-errors.ods",
+    "csv": [
+     "csv/w03-formulas-and-errors/sheet1.csv",
+     "csv/w03-formulas-and-errors/sheet2.csv"
+    ]
+   }
+  },
+  {
+   "id": "w04-strings",
+   "covers": [
+    "shared strings and an inline string (XLSX)",
+    "rich-text runs in one cell",
+    "leading zeros kept as text",
+    "line break inside a cell",
+    "leading/trailing/double spaces",
+    "XML special characters",
+    "non-ASCII and emoji",
+    "a 2,000-character string",
+    "a string that looks like a number and one that looks like a formula"
+   ],
+   "meta": {
+    "title": "Strings",
+    "author": "Avery Example",
+    "created": "2026-03-02T09:15:00Z",
+    "modified": "2026-03-04T16:40:00Z"
+   },
+   "date1904": false,
+   "sheets": [
+    {
+     "index": 1,
+     "name": "Text",
+     "hidden": false,
+     "rows": 10,
+     "cols": 2,
+     "merges": [],
+     "cells": [
+      {
+       "ref": "A1",
+       "type": "string",
+       "value": "00123",
+       "text": "00123",
+       "format": null
+      },
+      {
+       "ref": "B1",
+       "type": "string",
+       "value": "00123",
+       "text": "00123",
+       "format": null
+      },
+      {
+       "ref": "A2",
+       "type": "string",
+       "value": "line one\nline two",
+       "text": "line one\nline two",
+       "format": null
+      },
+      {
+       "ref": "A3",
+       "type": "string",
+       "value": "  padded  and  double  ",
+       "text": "  padded  and  double  ",
+       "format": null
+      },
+      {
+       "ref": "A4",
+       "type": "string",
+       "value": "<tag> & \"quotes\" 'apos'",
+       "text": "<tag> & \"quotes\" 'apos'",
+       "format": null
+      },
+      {
+       "ref": "A5",
+       "type": "string",
+       "value": "Grüße, Привет, 你好, مرحبا, 😀",
+       "text": "Grüße, Привет, 你好, مرحبا, 😀",
+       "format": null
+      },
+      {
+       "ref": "A6",
+       "type": "string",
+       "value": "Bold then italic",
+       "text": "Bold then italic",
+       "format": null,
+       "rich": [
+        [
+         "Bold",
+         true,
+         false
+        ],
+        [
+         " then ",
+         false,
+         false
+        ],
+        [
+         "italic",
+         false,
+         true
+        ]
+       ]
+      },
+      {
+       "ref": "A7",
+       "type": "string",
+       "value": "inline string",
+       "text": "inline string",
+       "format": null,
+       "inline": true
+      },
+      {
+       "ref": "A8",
+       "type": "string",
+       "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx0123456789",
+       "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx0123456789",
+       "format": null
+      },
+      {
+       "ref": "A9",
+       "type": "string",
+       "value": "1e5",
+       "text": "1e5",
+       "format": null
+      },
+      {
+       "ref": "A10",
+       "type": "string",
+       "value": "=not a formula",
+       "text": "=not a formula",
+       "format": null
+      }
+     ]
+    }
+   ],
+   "files": {
+    "xlsx": "xlsx/w04-strings.xlsx",
+    "ods": "ods/w04-strings.ods",
+    "csv": [
+     "csv/w04-strings/sheet1.csv"
+    ]
+   }
+  },
+  {
+   "id": "w05-sheets-and-layout",
+   "covers": [
+    "four sheets; names with a space, an apostrophe and non-ASCII",
+    "hidden sheet",
+    "sparse cells far from A1 (column BZ, row 200)",
+    "merged ranges",
+    "empty sheet"
+   ],
+   "meta": {
+    "title": "Sheets and layout",
+    "author": "Avery Example",
+    "created": "2026-03-02T09:15:00Z",
+    "modified": "2026-03-04T16:40:00Z"
+   },
+   "date1904": false,
+   "sheets": [
+    {
+     "index": 1,
+     "name": "Summary",
+     "hidden": false,
+     "rows": 6,
+     "cols": 3,
+     "merges": [
+      "A1:C1",
+      "A4:A6"
+     ],
+     "cells": [
+      {
+       "ref": "A1",
+       "type": "string",
+       "value": "Merged title",
+       "text": "Merged title",
+       "format": null
+      },
+      {
+       "ref": "A3",
+       "type": "number",
+       "value": 1,
+       "text": "1",
+       "format": null
+      },
+      {
+       "ref": "B3",
+       "type": "number",
+       "value": 2,
+       "text": "2",
+       "format": null
+      },
+      {
+       "ref": "C3",
+       "type": "number",
+       "value": 3,
+       "text": "3",
+       "format": null
+      },
+      {
+       "ref": "A4",
+       "type": "string",
+       "value": "tall merge",
+       "text": "tall merge",
+       "format": null
+      }
+     ]
+    },
+    {
+     "index": 2,
+     "name": "Bob's data",
+     "hidden": false,
+     "rows": 200,
+     "cols": 78,
+     "merges": [],
+     "cells": [
+      {
+       "ref": "A1",
+       "type": "string",
+       "value": "first",
+       "text": "first",
+       "format": null
+      },
+      {
+       "ref": "C50",
+       "type": "number",
+       "value": 50,
+       "text": "50",
+       "format": null
+      },
+      {
+       "ref": "BZ200",
+       "type": "string",
+       "value": "far corner",
+       "text": "far corner",
+       "format": null
+      }
+     ]
+    },
+    {
+     "index": 3,
+     "name": "Données 2026",
+     "hidden": false,
+     "rows": 0,
+     "cols": 0,
+     "merges": [],
+     "cells": []
+    },
+    {
+     "index": 4,
+     "name": "Hidden calc",
+     "hidden": true,
+     "rows": 2,
+     "cols": 1,
+     "merges": [],
+     "cells": [
+      {
+       "ref": "A1",
+       "type": "string",
+       "value": "secret",
+       "text": "secret",
+       "format": null
+      },
+      {
+       "ref": "A2",
+       "type": "number",
+       "value": 7,
+       "text": "7",
+       "format": null
+      }
+     ]
+    }
+   ],
+   "files": {
+    "xlsx": "xlsx/w05-sheets-and-layout.xlsx",
+    "ods": "ods/w05-sheets-and-layout.ods",
+    "csv": [
+     "csv/w05-sheets-and-layout/sheet1.csv",
+     "csv/w05-sheets-and-layout/sheet2.csv",
+     "csv/w05-sheets-and-layout/sheet3.csv",
+     "csv/w05-sheets-and-layout/sheet4.csv"
+    ]
+   }
+  },
+  {
+   "id": "w06-date1904",
+   "covers": [
+    "1904 date system (classic Mac Excel): same dates, different serial numbers",
+    "a date before 1904 can't be stored as a 1904 serial, so none is used"
+   ],
+   "meta": {
+    "title": "1904 dates",
+    "author": "Avery Example",
+    "created": "2026-03-02T09:15:00Z",
+    "modified": "2026-03-04T16:40:00Z"
+   },
+   "date1904": true,
+   "sheets": [
+    {
+     "index": 1,
+     "name": "Dates",
+     "hidden": false,
+     "rows": 3,
+     "cols": 2,
+     "merges": [],
+     "cells": [
+      {
+       "ref": "A1",
+       "type": "string",
+       "value": "date",
+       "text": "date",
+       "format": null
+      },
+      {
+       "ref": "B1",
+       "type": "date",
+       "value": "2026-03-09",
+       "text": "2026-03-09",
+       "format": "date",
+       "serial": 44628
+      },
+      {
+       "ref": "A2",
+       "type": "string",
+       "value": "epoch",
+       "text": "epoch",
+       "format": null
+      },
+      {
+       "ref": "B2",
+       "type": "date",
+       "value": "1904-01-01",
+       "text": "1904-01-01",
+       "format": "date",
+       "serial": 0
+      },
+      {
+       "ref": "A3",
+       "type": "string",
+       "value": "datetime",
+       "text": "datetime",
+       "format": null
+      },
+      {
+       "ref": "B3",
+       "type": "datetime",
+       "value": "1999-12-31T23:59:59",
+       "text": "1999-12-31T23:59:59",
+       "format": "datetime",
+       "serial": 35063.99998842592
+      }
+     ]
+    }
+   ],
+   "files": {
+    "xlsx": "xlsx/w06-date1904.xlsx",
+    "ods": "ods/w06-date1904.ods",
+    "csv": [
+     "csv/w06-date1904/sheet1.csv"
+    ]
+   }
+  }
+ ]
+}

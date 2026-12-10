@@ -45,6 +45,17 @@ jobs:
             echo "::endgroup::"
           done
 
+      # Sets written from a hand-specified generator (source/make_sources.py) regenerate their
+      # source first, so the committed source must match the generator too.
+      - name: Regenerate hand-specified sources
+        run: |
+          set -euo pipefail
+          for gen in $(git ls-files '*/source/make_sources.py'); do
+            echo "::group::generate $(dirname "$(dirname "$gen")")"
+            python -I "$gen"
+            echo "::endgroup::"
+          done
+
       - name: Rebuild from source
         run: |
           set -euo pipefail
