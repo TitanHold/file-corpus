@@ -1612,6 +1612,438 @@
    ]
   }
  ],
+ "squashfs": [
+  {
+   "id": "q01-squashfs-gzip-rootfs",
+   "file": "fs/q01-squashfs-gzip-rootfs.sqfs",
+   "compression": "gzip",
+   "block_size": 4096,
+   "flags": [
+    "DUPLICATES",
+    "EXPORTABLE"
+   ],
+   "covers": [
+    "squashfs 4.0 with gzip (zlib streams): the same tree as e01, as a read-only rootfs is often shipped",
+    "compressed inode, directory, fragment, export, id and xattr tables; data blocks compressed or stored, whichever is smaller (bit 24 of the size word)",
+    "tails of files packed into fragment blocks; whole-zero blocks stored as sparse (size 0)",
+    "basic and extended inodes: extended for the hard-linked file (nlink 2) and the files with security.selinux labels; one xattr set shared by two inodes",
+    "devices (new_encode_dev numbers), a FIFO, fast and long symlinks, a 255-byte name, an export (NFS lookup) table; inodes numbered children-first, root last, as mksquashfs does"
+   ],
+   "tree": [
+    {
+     "path": "etc/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "etc/init/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "usr/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "usr/lib64/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "dev/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "opt/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "opt/google/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "opt/google/chrome/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "tmp/",
+     "type": "dir",
+     "mode": 1023,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "etc/lsb-release",
+     "type": "file",
+     "content": {
+      "text": "CHROMEOS_RELEASE_NAME=Chromium OS\nCHROMEOS_RELEASE_BOARD=amd64-titanium\nCHROMEOS_RELEASE_VERSION=16100.0.2026_12_10_0000\nCHROMEOS_RELEASE_TRACK=testimage-channel\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046,
+     "xattrs": {
+      "security.selinux": "u:object_r:cros_conf_file:s0\u0000"
+     }
+    },
+    {
+     "path": "etc/os-release",
+     "type": "file",
+     "content": {
+      "text": "NAME=TitaniumOS (corpus sample)\nID=chromiumos\nID_LIKE=chromiumos\nHOME_URL=https://example.invalid/\nBUILD_ID=2026.12.10.0\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046,
+     "xattrs": {
+      "security.selinux": "u:object_r:cros_conf_file:s0\u0000"
+     }
+    },
+    {
+     "path": "etc/init/shill.override",
+     "type": "file",
+     "content": {
+      "text": "# hardened_malloc guard slabs need address space\nlimit as unlimited unlimited\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "etc/init/cras.override",
+     "type": "file",
+     "content": {
+      "text": "limit as unlimited unlimited\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "etc/sysctl.d/99-titaniumos-kspp.conf",
+     "type": "file",
+     "content": {
+      "text": "vm.max_map_count = 1048576\nkernel.kptr_restrict = 2\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "usr/lib64/libhardened_malloc.so",
+     "type": "file",
+     "content": {
+      "pattern": 275000,
+      "seed": 1
+     },
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046,
+     "xattrs": {
+      "security.selinux": "u:object_r:cros_system_lib:s0\u0000"
+     }
+    },
+    {
+     "path": "opt/google/chrome/resources.pak",
+     "type": "file",
+     "content": {
+      "pattern": 3000,
+      "seed": 2
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "etc/empty-file",
+     "type": "file",
+     "content": {
+      "text": ""
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "etc/setuid-helper",
+     "type": "file",
+     "content": {
+      "text": "#!/bin/sh\necho setuid\n"
+     },
+     "mode": 2541,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/owned-by-chronos",
+     "type": "file",
+     "content": {
+      "text": "uid 1000, gid 1000\n"
+     },
+     "mode": 384,
+     "uid": 1000,
+     "gid": 1000,
+     "mtime": 1767323046
+    },
+    {
+     "path": "lib64",
+     "type": "symlink",
+     "target": "usr/lib64",
+     "mode": 511,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "etc/localtime",
+     "type": "symlink",
+     "target": "/usr/share/zoneinfo/America/Toronto/America/Toronto/America/Toronto/America/Toronto/really-long-target-over-60-bytes",
+     "mode": 511,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "etc/dangling",
+     "type": "symlink",
+     "target": "/does/not/exist",
+     "mode": 511,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "etc/os-release.hardlink",
+     "type": "hardlink",
+     "target": "etc/os-release"
+    },
+    {
+     "path": "dev/null",
+     "type": "chardev",
+     "major": 1,
+     "minor": 3,
+     "mode": 438,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "dev/loop0",
+     "type": "blockdev",
+     "major": 7,
+     "minor": 0,
+     "mode": 432,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "dev/initctl",
+     "type": "fifo",
+     "mode": 384,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "etc/sparse.bin",
+     "type": "file",
+     "content": {
+      "sparse": 40960,
+      "chunks": [
+       [
+        0,
+        {
+         "text": "head"
+        }
+       ],
+       [
+        30720,
+        {
+         "text": "tail at 30 KiB"
+        }
+       ]
+      ]
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "etc/café-日本.txt",
+     "type": "file",
+     "content": {
+      "text": "UTF-8 file name\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "etc/nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+     "type": "file",
+     "content": {
+      "text": "255-byte name\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    }
+   ]
+  },
+  {
+   "id": "q02-squashfs-zstd-nofrag",
+   "file": "fs/q02-squashfs-zstd-nofrag.sqfs",
+   "compression": "zstd",
+   "block_size": 65536,
+   "flags": [
+    "UNCOMPRESSED_INODES",
+    "UNCOMPRESSED_FRAGMENTS",
+    "NO_FRAGMENTS",
+    "NO_XATTRS",
+    "UNCOMPRESSED_IDS"
+   ],
+   "covers": [
+    "squashfs with zstd, 64 KiB blocks, no fragments (a file's tail is a short last block), no xattr table, uncompressed metadata (bit 15 of every metadata header)",
+    "zstd frames that are a single RLE block for a block of one repeated byte; other blocks stored",
+    "an empty directory (listing size 3), a file of exactly two blocks, an empty file"
+   ],
+   "tree": [
+    {
+     "path": "data/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "empty-dir/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "data/fill-aa.bin",
+     "type": "file",
+     "content": {
+      "fill": 131072,
+      "byte": 170
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "data/pattern.bin",
+     "type": "file",
+     "content": {
+      "pattern": 100000,
+      "seed": 7
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "data/exact-two-blocks.bin",
+     "type": "file",
+     "content": {
+      "pattern": 131072,
+      "seed": 8
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "data/empty",
+     "type": "file",
+     "content": {
+      "text": ""
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "README",
+     "type": "file",
+     "content": {
+      "text": "squashfs without fragments\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "data/link",
+     "type": "symlink",
+     "target": "pattern.bin",
+     "mode": 511,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    }
+   ]
+  }
+ ],
  "disks": [
   {
    "id": "i01-chromeos-gpt",

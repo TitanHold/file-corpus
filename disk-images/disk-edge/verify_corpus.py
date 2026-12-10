@@ -596,6 +596,245 @@ def verify_fat(it: Dict) -> None:
     check(sha(f["clus"](d["cluster"])[:d["size"]]) == d["sha256"], "deleted file's data")
 
 
+# ================================================================ squashfs
+
+SQ_KIND = {1: "dir", 2: "file", 3: "symlink", 4: "blockdev", 5: "chardev", 6: "fifo", 7: "socket"}
+SQ_PREFIX = {0: "user.", 1: "trusted.", 2: "security."}
+SQ_FLAG_BITS = {"UNCOMPRESSED_INODES": 0x0001, "UNCOMPRESSED_DATA": 0x0002, "UNCOMPRESSED_FRAGMENTS": 0x0008,
+                "NO_FRAGMENTS": 0x0010, "ALWAYS_FRAGMENTS": 0x0020, "DUPLICATES": 0x0040, "EXPORTABLE": 0x0080,
+                "UNCOMPRESSED_XATTRS": 0x0100, "NO_XATTRS": 0x0200, "COMPRESSOR_OPTIONS": 0x0400,
+                "UNCOMPRESSED_IDS": 0x0800}
+
+
+class Squash:
+    def __init__(self, img: bytes) -> None:
+        self.d = img
+        (magic, self.ninodes, self.mtime, self.bs, self.nfrags, comp, blog, self.flags, self.nids, major, minor,
+         self.root, self.used, self.id_start, self.xattr_start, self.itab, self.dtab, self.frag_start,
+         self.lookup_start) = struct.unpack("<IIIIIHHHHHHQQQQQQQQ", img[:96])
+        check(magic == 0x73717368 and (major, minor) == (4, 0), "squashfs 4.0 magic")
+        check(1 << blog == self.bs, "block_log")
+        self.comp = {1: "gzip", 6: "zstd"}[comp]
+        check(len(img) >= self.used and len(img) % 4096 == 0 and img[self.used:] == bytes(len(img) - self.used),
+              "padding after bytes_used")
+        self.cache: Dict[int, Tuple[bytes, int]] = {}
+
+    def decompress(self, raw: bytes, expect_max: int) -> bytes:
+        if self.comp == "gzip":
+            check(raw[:2] == b"\x78\x01" or (raw[0] & 0x0F) == 8, "zlib header")
+            out = zlib.decompress(raw)
+        else:
+            out, _ = unzstd(raw)
+        check(len(out) <= expect_max, "block inflates past its size")
+        return out
+
+    def block(self, pos: int) -> Tuple[bytes, int]:
+        """The metadata block at pos: (its bytes, position of the next block)."""
+        if pos not in self.cache:
+            h = struct.unpack("<H", self.d[pos:pos + 2])[0]
+            ln = h & 0x7FFF
+            raw = self.d[pos + 2:pos + 2 + ln]
+            data = raw if h & 0x8000 else self.decompress(raw, 8192)
+            self.cache[pos] = (data, pos + 2 + ln)
+        return self.cache[pos]
+
+    def meta(self, table: int, blk: int, off: int, n: int) -> Tuple[bytes, int, int]:
+        """n bytes from (block, offset) of the table at `table`: (bytes, next block, next offset)."""
+        out = bytearray()
+        pos = table + blk
+        while len(out) < n:
+            data, nxt = self.block(pos)
+            take = data[off:off + n - len(out)]
+            out += take
+            off += len(take)
+            if off >= len(data):
+                pos, off = nxt, 0
+        return bytes(out), pos - table, off
+
+    def index_table(self, start: int, count: int, rec: int) -> bytes:
+        nblocks = (count * rec + 8191) // 8192
+        out = bytearray()
+        for k in range(nblocks):
+            loc = struct.unpack("<Q", self.d[start + 8 * k:start + 8 * k + 8])[0]
+            out += self.block(loc)[0]
+        return bytes(out[:count * rec])
+
+    def inode(self, ref: int) -> Dict:
+        blk, off = ref >> 16, ref & 0xFFFF
+        head, blk, off = self.meta(self.itab, blk, off, 16)
+        t, mode, uidx, gidx, mtime, num = struct.unpack("<HHHHII", head)
+        kind = SQ_KIND[(t - 1) % 7 + 1]
+        ino = {"itype": t, "kind": kind, "mode": mode, "uid": self.ids[uidx], "gid": self.ids[gidx], "mtime": mtime,
+               "number": num, "xattr": 0xFFFFFFFF}
+        rd = lambda n: self.meta(self.itab, blk, off, n)  # noqa: E731
+        if t == 1:
+            b, _, _ = rd(16)
+            ino["dir_block"], ino["links"], ino["dsize"], ino["dir_off"], ino["parent"] = struct.unpack("<IIHHI", b)
+        elif t == 8:
+            b, _, _ = rd(24)
+            ino["links"], ino["dsize"], ino["dir_block"], ino["parent"], icount, ino["dir_off"], ino["xattr"] = \
+                struct.unpack("<IIIIHHI", b)
+            check(icount == 0, "directory index not expected")
+        elif t in (2, 9):
+            if t == 2:
+                b, blk2, off2 = rd(16)
+                start, frag, foff, size = struct.unpack("<IIII", b)
+                sparse, links = None, 1
+            else:
+                b, blk2, off2 = rd(40)
+                start, size, sparse, links, frag, foff, ino["xattr"] = struct.unpack("<QQQIIII", b)
+            nb = size // self.bs if frag != 0xFFFFFFFF else (size + self.bs - 1) // self.bs
+            sizes = struct.unpack(f"<{nb}I", self.meta(self.itab, blk2, off2, 4 * nb)[0]) if nb else ()
+            ino.update(start=start, frag=frag, foff=foff, size=size, sparse=sparse, links=links, sizes=sizes)
+        elif t in (3, 10):
+            b, blk2, off2 = rd(8)
+            ino["links"], n = struct.unpack("<II", b)
+            tb, blk3, off3 = self.meta(self.itab, blk2, off2, n + (4 if t == 10 else 0))
+            ino["target"] = tb[:n].decode()
+            if t == 10:
+                ino["xattr"] = struct.unpack("<I", tb[n:])[0]
+        elif t in (4, 5, 11, 12):
+            b, _, _ = rd(12 if t > 7 else 8)
+            ino["links"], rdev = struct.unpack("<II", b[:8])
+            ino["major"], ino["minor"] = (rdev & 0xFFF00) >> 8, (rdev & 0xFF) | ((rdev >> 12) & 0xFFF00)
+            if t > 7:
+                ino["xattr"] = struct.unpack("<I", b[8:])[0]
+        else:
+            b, _, _ = rd(8 if t > 7 else 4)
+            ino["links"] = struct.unpack("<I", b[:4])[0]
+            if t > 7:
+                ino["xattr"] = struct.unpack("<I", b[4:])[0]
+        return ino
+
+    def listdir(self, ino: Dict) -> List[Tuple[str, int, int, str]]:
+        n = ino["dsize"] - 3
+        data, _, _ = self.meta(self.dtab, ino["dir_block"], ino["dir_off"], n)
+        out, p = [], 0
+        while p < n:
+            count, start, base = struct.unpack("<III", data[p:p + 12])
+            p += 12
+            check(count < 256, "directory header count")
+            for _ in range(count + 1):
+                off, delta, t, nsz = struct.unpack("<HhHH", data[p:p + 8])
+                name = data[p + 8:p + 9 + nsz].decode()
+                p += 9 + nsz
+                out.append((name, (start << 16) | off, base + delta, SQ_KIND[t]))
+        names = [x[0].encode() for x in out]
+        check(names == sorted(names), "directory entries not sorted")
+        return out
+
+    def content(self, ino: Dict) -> bytes:
+        out = bytearray()
+        pos = ino["start"]
+        for s in ino["sizes"]:
+            ln = s & 0xFFFFFF
+            if ln == 0:
+                out += bytes(self.bs)
+                continue
+            raw = self.d[pos:pos + ln]
+            out += raw if s & (1 << 24) else self.decompress(raw, self.bs)
+            pos += ln
+        if ino["frag"] != 0xFFFFFFFF:
+            fstart, fsize, _ = struct.unpack("<QII", self.frags[ino["frag"] * 16:ino["frag"] * 16 + 16])
+            raw = self.d[fstart:fstart + (fsize & 0xFFFFFF)]
+            fb = raw if fsize & (1 << 24) else self.decompress(raw, self.bs)
+            out += fb[ino["foff"]:ino["foff"] + ino["size"] - len(out)]
+        return bytes(out[:ino["size"]])
+
+
+def verify_squashfs(it: Dict) -> None:
+    sq = Squash(read(it["file"]))
+    check(sq.comp == it["compression"] and sq.bs == it["block_size"], "compression or block size")
+    check(sq.flags == sum(SQ_FLAG_BITS[f] for f in it["flags"]), "flags")
+    check((sq.ninodes, sq.nfrags, sq.used) == (it["inodes"], it["fragments"], it["bytes_used"]), "superblock counts")
+    sq.ids = list(struct.unpack(f"<{sq.nids}I", sq.index_table(sq.id_start, sq.nids, 4)))
+    check(sq.ids == it["ids"], "id table")
+    sq.frags = sq.index_table(sq.frag_start, sq.nfrags, 16) if sq.nfrags else b""
+    check((sq.frag_start == 0xFFFFFFFFFFFFFFFF) == (sq.nfrags == 0), "fragment table pointer")
+    xsets: List[Dict[str, str]] = []
+    if sq.xattr_start != 0xFFFFFFFFFFFFFFFF:
+        kv_start, nx, _ = struct.unpack("<QII", sq.d[sq.xattr_start:sq.xattr_start + 16])
+        raw = bytearray()
+        for k in range((nx * 16 + 8191) // 8192):
+            loc = struct.unpack("<Q", sq.d[sq.xattr_start + 16 + 8 * k:sq.xattr_start + 24 + 8 * k])[0]
+            raw += sq.block(loc)[0]
+        for k in range(nx):
+            ref, count, size = struct.unpack("<QII", raw[16 * k:16 * k + 16])
+            blk, off, xs = ref >> 16, ref & 0xFFFF, {}
+            for _ in range(count):
+                h, blk, off = sq.meta(kv_start, blk, off, 4)
+                typ, nl = struct.unpack("<HH", h)
+                nm, blk, off = sq.meta(kv_start, blk, off, nl)
+                vl, blk, off = sq.meta(kv_start, blk, off, 4)
+                val, blk, off = sq.meta(kv_start, blk, off, struct.unpack("<I", vl)[0])
+                check(not typ & 0x100, "out-of-line xattr values not expected")
+                xs[SQ_PREFIX[typ & 0xFF] + nm.decode()] = val.decode()
+            check(size == sum(len(n) + 1 for n in xs), "xattr id size")
+            xsets.append(xs)
+    check(len(xsets) == it["xattr_sets"], "xattr sets")
+    found: Dict[str, Tuple[int, Dict]] = {}
+    refs: Dict[int, int] = {}
+
+    def walk(path: str, ref: int, parent_num: int) -> None:
+        ino = sq.inode(ref)
+        found[path] = (ref, ino)
+        refs[ino["number"]] = ref
+        check(ino["parent"] == parent_num, f"{path}: parent inode number")
+        subdirs = 0
+        for name, cref, num, kind in sq.listdir(ino):
+            p = f"{'' if path == '/' else path}{name}"
+            c = sq.inode(cref)
+            check(c["number"] == num and c["kind"] == kind, f"{p}: directory entry disagrees with the inode")
+            if kind == "dir":
+                subdirs += 1
+                walk(p + "/", cref, ino["number"])
+            else:
+                found[p] = (cref, c)
+                refs[num] = cref
+        check(ino["links"] == 2 + subdirs, f"{path}: directory link count")
+
+    walk("/", sq.root, sq.ninodes + 1)
+    check(len(refs) == sq.ninodes and sorted(refs) == list(range(1, sq.ninodes + 1)), "inode numbers")
+    if sq.lookup_start != 0xFFFFFFFFFFFFFFFF:
+        lk = struct.unpack(f"<{sq.ninodes}Q", sq.index_table(sq.lookup_start, sq.ninodes, 8))
+        check(all(lk[n - 1] == r for n, r in refs.items()), "export table")
+    expect = {e["path"]: e for e in it["entries"]}
+    want_paths = {("/" if p == "/" else p) for p in expect}
+    check(set(found) == want_paths, f"paths differ: {sorted(set(found) ^ want_paths)[:5]}")
+    stats = {"compressed_blocks": 0, "stored_blocks": 0, "sparse_blocks": 0}
+    for p, e in expect.items():
+        ref, ino = found[p]
+        if e["type"] == "hardlink":
+            check(ino["number"] == found[e["target"]][1]["number"], f"{p}: hard link")
+            continue
+        check(ino["kind"] == e["type"] and ino["itype"] == e["inode_type"] and ino["number"] == e["inode"], f"{p}: inode")
+        check((ino["mode"], ino["uid"], ino["gid"], ino["mtime"]) == (e["mode"], e["uid"], e["gid"], e["mtime"]),
+              f"{p}: mode, owner or time")
+        if e["type"] != "dir":
+            check(ino["links"] == e["links"], f"{p}: link count")
+        if e["type"] == "file":
+            data = sq.content(ino)
+            check(len(data) == e["size"] and sha(data) == e["sha256"], f"{p}: content")
+            check((len(ino["sizes"]), ino["sizes"].count(0), ino["frag"] != 0xFFFFFFFF)
+                  == (e["blocks"], e["sparse_blocks"], e["fragment"]), f"{p}: block layout")
+            if ino["sparse"] is not None:
+                check(ino["sparse"] == ino["sizes"].count(0) * sq.bs, f"{p}: sparse byte count")
+            stats["sparse_blocks"] += ino["sizes"].count(0)
+            for s in ino["sizes"]:
+                if s & 0xFFFFFF:
+                    stats["stored_blocks" if s & (1 << 24) else "compressed_blocks"] += 1
+        if e["type"] == "symlink":
+            check(ino["target"] == e["target"], f"{p}: link target")
+        if e["type"] in ("chardev", "blockdev"):
+            check((ino["major"], ino["minor"]) == (e["major"], e["minor"]), f"{p}: device numbers")
+        xs = xsets[ino["xattr"]] if ino["xattr"] != 0xFFFFFFFF else {}
+        check(xs == e.get("xattrs", {}), f"{p}: xattrs")
+    for k in range(sq.nfrags):
+        _, fsize, _ = struct.unpack("<QII", sq.frags[16 * k:16 * k + 16])
+        stats["stored_blocks" if fsize & (1 << 24) else "compressed_blocks"] += 1
+    check(stats == {k: it[k] for k in stats}, f"block statistics {stats}")
+
+
 # ================================================================ partition tables
 
 def parse_gpt(img: bytes, ss: int) -> Dict:
@@ -984,6 +1223,7 @@ def main() -> int:
         "vhd-fixed": lambda it: verify_virtual(it, by_id), "vhd-dynamic": lambda it: verify_virtual(it, by_id),
         "vhdx": lambda it: verify_virtual(it, by_id), "qcow2": lambda it: verify_virtual(it, by_id),
         "zstd": lambda it: verify_zstd(it, by_id), "dm-verity": lambda it: verify_verity(it, by_id),
+        "squashfs": verify_squashfs,
     }
     for it in manifest["items"]:
         try:

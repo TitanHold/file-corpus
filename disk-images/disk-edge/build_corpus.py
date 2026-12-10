@@ -51,6 +51,8 @@ def expand(c: Dict) -> bytes:
         return bytes((i * 131 + s * 17 + i // 251) % 256 for i in range(c["pattern"]))
     if "zeros" in c:
         return bytes(c["zeros"])
+    if "fill" in c:
+        return bytes([c["byte"]]) * c["fill"]
     if "sparse" in c:
         out = bytearray(c["sparse"])
         for off, part in c["chunks"]:
@@ -924,6 +926,357 @@ def deflate(data: bytes, window: int = 4096) -> bytes:
     return bytes(out)
 
 
+# ================================================================ squashfs 4.0
+
+SQ_COMP = {"gzip": 1, "zstd": 6}
+SQ_FLAGS = {"UNCOMPRESSED_INODES": 0x0001, "UNCOMPRESSED_DATA": 0x0002, "UNCOMPRESSED_FRAGMENTS": 0x0008,
+            "NO_FRAGMENTS": 0x0010, "ALWAYS_FRAGMENTS": 0x0020, "DUPLICATES": 0x0040, "EXPORTABLE": 0x0080,
+            "UNCOMPRESSED_XATTRS": 0x0100, "NO_XATTRS": 0x0200, "COMPRESSOR_OPTIONS": 0x0400,
+            "UNCOMPRESSED_IDS": 0x0800}
+SQ_TYPE = {"dir": 1, "file": 2, "symlink": 3, "blockdev": 4, "chardev": 5, "fifo": 6, "socket": 7}
+SQ_XPREFIX = {"user.": 0, "trusted.": 1, "security.": 2}
+SQ_INVALID = 0xFFFFFFFFFFFFFFFF
+META = 8192
+
+
+def adler32(data: bytes) -> int:
+    a, b = 1, 0
+    for k in range(0, len(data), 5552):
+        for c in data[k:k + 5552]:
+            a += c
+            b += a
+        a %= 65521
+        b %= 65521
+    return (b << 16) | a
+
+
+def zlib_stream(data: bytes) -> bytes:
+    return b"\x78\x01" + deflate(data, window=32768) + struct.pack(">I", adler32(data))
+
+
+def sq_dev(major: int, minor: int) -> int:
+    """new_encode_dev(): what the kernel's squashfs reader decodes with new_decode_dev()."""
+    return (minor & 0xFF) | (major << 8) | ((minor & ~0xFF) << 12)
+
+
+class MetaWriter:
+    """Metadata blocks written as they fill, so a position (start of the block holding it, offset in the
+    uncompressed block) is final as soon as it is taken, as in mksquashfs."""
+
+    def __init__(self, sq: "SquashFS", flag: str) -> None:
+        self.sq, self.flag = sq, flag
+        self.out, self.buf = bytearray(), bytearray()
+
+    def pos(self) -> Tuple[int, int]:
+        return len(self.out), len(self.buf)
+
+    def add(self, data: bytes) -> None:
+        self.buf += data
+        while len(self.buf) >= META:
+            self.out += self.sq.meta(bytes(self.buf[:META]), self.flag)
+            del self.buf[:META]
+
+    def finish(self) -> bytes:
+        if self.buf:
+            self.out += self.sq.meta(bytes(self.buf), self.flag)
+            self.buf = bytearray()
+        return bytes(self.out)
+
+
+class SquashFS:
+    def __init__(self, cfg: Dict) -> None:
+        self.cfg = cfg
+        self.bs = cfg["block_size"]
+        self.comp = cfg["compression"]
+        self.flags = cfg["flags"]
+        self.f = sum(SQ_FLAGS[x] for x in self.flags)
+        self.out = bytearray(96)
+        self.frag_buf = bytearray()
+        self.frags: List[Tuple[int, int]] = []  # (start, size word)
+        self.stats = {"compressed_blocks": 0, "stored_blocks": 0, "sparse_blocks": 0}
+
+    def compress(self, data: bytes) -> Optional[bytes]:
+        if self.comp == "gzip":
+            return zlib_stream(data)
+        if data.count(data[:1]) == len(data) and len(data) > 4:  # one byte repeated: a zstd RLE block
+            return (struct.pack("<I", 0xFD2FB528) + bytes([0x20 | (2 << 6) if len(data) >= 65536 + 256 else 0x20 | (1 << 6)])
+                    + (struct.pack("<I", len(data)) if len(data) >= 65536 + 256 else struct.pack("<H", len(data) - 256))
+                    + (1 | (1 << 1) | (len(data) << 3)).to_bytes(3, "little") + data[:1])
+        return None
+
+    def data_block(self, blk: bytes, flag_uncompressed: str) -> Tuple[bytes, int]:
+        c = None if flag_uncompressed in self.flags else self.compress(blk)
+        if c is not None and len(c) < len(blk):
+            self.stats["compressed_blocks"] += 1
+            return c, len(c)
+        self.stats["stored_blocks"] += 1
+        return blk, len(blk) | (1 << 24)
+
+    def flush_fragment(self) -> None:
+        if self.frag_buf:
+            data, word = self.data_block(bytes(self.frag_buf), "UNCOMPRESSED_FRAGMENTS")
+            self.frags.append((len(self.out), word))
+            self.out += data
+            self.frag_buf = bytearray()
+
+    def meta(self, data: bytes, flag: str) -> bytes:
+        """data as a sequence of metadata blocks."""
+        out = bytearray()
+        for k in range(0, len(data), META):
+            blk = data[k:k + META]
+            c = None if flag in self.flags else self.compress(blk)
+            if c is not None and len(c) < len(blk):
+                out += struct.pack("<H", len(c)) + c
+            else:
+                out += struct.pack("<H", len(blk) | 0x8000) + blk
+        return bytes(out)
+
+    def table(self, data: bytes, flag: str) -> Tuple[bytes, List[int]]:
+        """A table of fixed-size records: metadata blocks, plus the offsets of each block (for the index)."""
+        out, starts = bytearray(), []
+        for k in range(0, len(data), META):
+            starts.append(len(out))
+            out += self.meta(data[k:k + META], flag)
+        return bytes(out), starts
+
+    def build(self, tree: List[Dict]) -> Dict:
+        tree = full_tree(tree)
+        nodes = {"": {"path": "/", "type": "dir", "mode": 0o755, "uid": 0, "gid": 0, "mtime": T0}}
+        kids: Dict[str, List[Tuple[str, str]]] = {"": []}
+        for e in tree:
+            p = e["path"].rstrip("/")
+            parent, name = p.rsplit("/", 1) if "/" in p else ("", p)
+            kids[parent].append((name, p))
+            if e["type"] == "dir":
+                kids[p] = []
+            nodes[p] = e
+        real = {p: (nodes[p]["target"] if nodes[p]["type"] == "hardlink" else p) for p in nodes}
+        links: Dict[str, int] = {}
+        for p in nodes:
+            links[real[p]] = links.get(real[p], 0) + 1
+        # ids and xattr sets
+        ids: List[int] = []
+        for p, e in nodes.items():
+            if e["type"] != "hardlink":
+                for v in (e["uid"], e["gid"]):
+                    if v not in ids:
+                        ids.append(v)
+        xsets: List[str] = []
+        for p, e in nodes.items():
+            if e.get("xattrs") and "NO_XATTRS" not in self.flags:
+                k = json.dumps(e["xattrs"], sort_keys=True)
+                if k not in xsets:
+                    xsets.append(k)
+        # inode numbers: children before their directory, root last (as mksquashfs numbers them)
+        number: Dict[str, int] = {}
+
+        def visit(d: str) -> None:
+            for name, p in sorted(kids[d], key=lambda x: x[0].encode()):
+                if nodes[p]["type"] == "dir":
+                    visit(p)
+                elif nodes[p]["type"] != "hardlink" and p not in number:
+                    number[p] = len(number) + 1
+            number[d] = len(number) + 1
+
+        visit("")
+        for p in nodes:
+            if nodes[p]["type"] == "hardlink":
+                number[p] = number[real[p]]
+        n_inodes = len(set(number.values()))
+        # data: file contents in path order, tails packed into fragments
+        fdata: Dict[str, Dict] = {}
+        for p in sorted(nodes, key=lambda x: x.encode()):
+            e = nodes[p]
+            if e["type"] != "file":
+                continue
+            content = expand(e["content"])
+            nblocks = len(content) // self.bs
+            tail = content[nblocks * self.bs:]
+            if "NO_FRAGMENTS" in self.flags and tail:
+                nblocks += 1
+                tail = b""
+            start, sizes, sparse = len(self.out), [], 0
+            for k in range(nblocks):
+                blk = content[k * self.bs:(k + 1) * self.bs]
+                if blk == bytes(len(blk)) and len(blk) == self.bs:
+                    sizes.append(0)
+                    sparse += self.bs
+                    self.stats["sparse_blocks"] += 1
+                    continue
+                data, word = self.data_block(blk, "UNCOMPRESSED_DATA")
+                self.out += data
+                sizes.append(word)
+            frag = (0xFFFFFFFF, 0)
+            if tail:
+                if len(self.frag_buf) + len(tail) > self.bs:
+                    self.flush_fragment()
+                frag = (len(self.frags), len(self.frag_buf))
+                self.frag_buf += tail
+            fdata[p] = {"start": start, "sizes": sizes, "frag": frag, "size": len(content), "sparse": sparse,
+                        "content": content}
+        self.flush_fragment()
+        # inodes and directories, children first
+        itab, dtab = MetaWriter(self, "UNCOMPRESSED_INODES"), MetaWriter(self, "UNCOMPRESSED_INODES")
+        ref: Dict[str, Tuple[int, int]] = {}
+        records: List[Dict] = []
+
+        def write_inode(p: str) -> None:
+            e = nodes[p]
+            kind = e["type"]
+            xs = e.get("xattrs") if "NO_XATTRS" not in self.flags else None
+            xi = xsets.index(json.dumps(xs, sort_keys=True)) if xs else 0xFFFFFFFF
+            nl = links[p]
+            ext = False
+            if kind == "dir":
+                sub = sum(1 for _, c in kids[p] if nodes[c]["type"] == "dir")
+                nl = 2 + sub
+                listing = self.dir_listing(p, kids, nodes, real, number, ref)
+                blk, off = dtab.pos()
+                dtab.add(listing)
+                parent = number[p.rsplit("/", 1)[0] if "/" in p else ""] if p else n_inodes + 1
+                if xs or len(listing) + 3 > 0xFFFF:
+                    ext = True
+                    body = struct.pack("<IIIIHHI", nl, len(listing) + 3, blk, parent, 0, off, xi)
+                else:
+                    body = struct.pack("<IIHHI", blk, nl, len(listing) + 3, off, parent)
+            elif kind == "file":
+                d = fdata[p]
+                if nl > 1 or xs or d["start"] > 0xFFFFFFFF:
+                    ext = True
+                    body = struct.pack("<QQQIIII", d["start"], d["size"], d["sparse"], nl, d["frag"][0], d["frag"][1], xi)
+                else:
+                    body = struct.pack("<IIII", d["start"], d["frag"][0], d["frag"][1], d["size"])
+                body += b"".join(struct.pack("<I", s) for s in d["sizes"])
+            elif kind == "symlink":
+                t = e["target"].encode()
+                ext = bool(xs)
+                body = struct.pack("<II", nl, len(t)) + t + (struct.pack("<I", xi) if ext else b"")
+            elif kind in ("chardev", "blockdev"):
+                ext = bool(xs)
+                body = struct.pack("<II", nl, sq_dev(e["major"], e["minor"])) + (struct.pack("<I", xi) if ext else b"")
+            else:
+                ext = bool(xs)
+                body = struct.pack("<I", nl) + (struct.pack("<I", xi) if ext else b"")
+            itype = SQ_TYPE[kind] + (7 if ext else 0)
+            blk, off = itab.pos()
+            ref[p] = (blk, off)
+            head = struct.pack("<HHHHII", itype, e["mode"], ids.index(e["uid"]), ids.index(e["gid"]), e["mtime"],
+                               number[p])
+            itab.add(head + body)
+            rec: Dict[str, Any] = {"path": "/" if p == "" else p + ("/" if kind == "dir" else ""), "type": kind,
+                                   "inode": number[p], "inode_type": itype, "mode": e["mode"], "uid": e["uid"],
+                                   "gid": e["gid"], "mtime": e["mtime"], "links": nl}
+            if kind == "file":
+                d = fdata[p]
+                rec.update(size=d["size"], sha256=sha256(d["content"]), blocks=len(d["sizes"]),
+                           sparse_blocks=d["sizes"].count(0), fragment=d["frag"][0] != 0xFFFFFFFF)
+            if kind == "symlink":
+                rec["target"] = e["target"]
+            if kind in ("chardev", "blockdev"):
+                rec.update(major=e["major"], minor=e["minor"])
+            if xs:
+                rec["xattrs"] = xs
+            records.append(rec)
+
+        def walk(d: str) -> None:
+            for name, p in sorted(kids[d], key=lambda x: x[0].encode()):
+                if nodes[p]["type"] == "dir":
+                    walk(p)
+                elif nodes[p]["type"] != "hardlink" and p not in ref:
+                    write_inode(p)
+            write_inode(d)
+
+        walk("")
+        for p in nodes:
+            if nodes[p]["type"] == "hardlink":
+                records.append({"path": nodes[p]["path"], "type": "hardlink", "target": real[p], "inode": number[p]})
+        inode_table_start = len(self.out)
+        self.out += itab.finish()
+        dir_table_start = len(self.out)
+        self.out += dtab.finish()
+        root_ref = (ref[""][0] << 16) | ref[""][1]
+        sb_tables: Dict[str, int] = {}
+        if self.frags:
+            fr = b"".join(struct.pack("<QII", s, w, 0) for s, w in self.frags)
+            fb, fs = self.table(fr, "UNCOMPRESSED_FRAGMENTS")
+            base = len(self.out)
+            self.out += fb
+            sb_tables["fragment"] = len(self.out)
+            self.out += b"".join(struct.pack("<Q", base + s) for s in fs)
+        else:
+            sb_tables["fragment"] = SQ_INVALID
+        if "EXPORTABLE" in self.flags:
+            inv = {}
+            for p, (b, o) in ref.items():
+                inv[number[p]] = (b << 16) | o
+            lk = b"".join(struct.pack("<Q", inv[i]) for i in range(1, n_inodes + 1))
+            lb, ls = self.table(lk, "UNCOMPRESSED_INODES")
+            base = len(self.out)
+            self.out += lb
+            sb_tables["lookup"] = len(self.out)
+            self.out += b"".join(struct.pack("<Q", base + s) for s in ls)
+        else:
+            sb_tables["lookup"] = SQ_INVALID
+        idb, idst = self.table(b"".join(struct.pack("<I", i) for i in ids), "UNCOMPRESSED_IDS")
+        base = len(self.out)
+        self.out += idb
+        sb_tables["id"] = len(self.out)
+        self.out += b"".join(struct.pack("<Q", base + s) for s in idst)
+        if xsets:
+            kv, xrefs = bytearray(), []
+            for k in xsets:
+                xs = json.loads(k)
+                xrefs.append(((len(kv) // META) , len(kv) % META, len(xs),
+                              sum(len(n) + 1 for n in xs)))
+                for name in sorted(xs):
+                    pre = next(x for x in SQ_XPREFIX if name.startswith(x))
+                    nm = name[len(pre):].encode()
+                    val = xs[name].encode()
+                    kv += struct.pack("<HH", SQ_XPREFIX[pre], len(nm)) + nm + struct.pack("<I", len(val)) + val
+            kvb, kvs = self.table(bytes(kv), "UNCOMPRESSED_XATTRS")
+            xattr_table_start = len(self.out)
+            self.out += kvb
+            ids_raw = b"".join(struct.pack("<QII", (kvs[b] << 16) | o, c, s) for b, o, c, s in xrefs)
+            xb, xst = self.table(ids_raw, "UNCOMPRESSED_XATTRS")
+            base = len(self.out)
+            self.out += xb
+            sb_tables["xattr"] = len(self.out)
+            self.out += struct.pack("<QII", xattr_table_start, len(xsets), 0)
+            self.out += b"".join(struct.pack("<Q", base + s) for s in xst)
+        else:
+            sb_tables["xattr"] = SQ_INVALID
+        bytes_used = len(self.out)
+        self.out += bytes((-len(self.out)) % 4096)
+        struct.pack_into("<IIIIIHHHHHHQQQQQQQQ", self.out, 0, 0x73717368, n_inodes, T0, self.bs, len(self.frags),
+                         SQ_COMP[self.comp], self.bs.bit_length() - 1, self.f, len(ids), 4, 0, root_ref, bytes_used,
+                         sb_tables["id"], sb_tables["xattr"], inode_table_start, dir_table_start,
+                         sb_tables["fragment"], sb_tables["lookup"])
+        return {"compression": self.comp, "block_size": self.bs, "flags": self.flags, "inodes": n_inodes,
+                "fragments": len(self.frags), "ids": ids, "bytes_used": bytes_used, "xattr_sets": len(xsets),
+                **self.stats, "entries": sorted(records, key=lambda r: r["path"])}
+
+    def dir_listing(self, d: str, kids, nodes, real, number, ref) -> bytes:
+        """Entries sorted by name, in runs that share an inode-table block and stay within 32767 of
+        the run's base inode number, at most 256 per run."""
+        ents = sorted(kids[d], key=lambda x: x[0].encode())
+        out = bytearray()
+        k = 0
+        while k < len(ents):
+            blk = ref[real[ents[k][1]]][0]
+            base = number[ents[k][1]]
+            group = []
+            while k < len(ents) and len(group) < 256 and ref[real[ents[k][1]]][0] == blk \
+                    and abs(number[ents[k][1]] - base) <= 32767:
+                group.append(ents[k])
+                k += 1
+            out += struct.pack("<III", len(group) - 1, blk, base)
+            for name, p in group:
+                t = nodes[real[p]]["type"]
+                nm = name.encode()
+                out += struct.pack("<HhHH", ref[real[p]][1], number[p] - base, SQ_TYPE[t], len(nm) - 1) + nm
+        return bytes(out)
+
+
 # ================================================================ partition tables
 
 def guid_le(s: str) -> bytes:
@@ -1283,6 +1636,11 @@ def main() -> None:
                 add(fs, fs["fs"], z, {"zstd": {**zinfo, "decompressed_sha256": sha256(raw)}, **det})
             else:
                 add(fs, fs["fs"], raw, det)
+    for q in SPEC.get("squashfs", []):
+        sq = SquashFS(q)
+        det = sq.build(q["tree"])
+        images[q["id"]] = bytes(sq.out)
+        add(q, "squashfs", images[q["id"]], det)
     for d in SPEC["disks"]:
         if d["scheme"] == "gpt":
             raw, det = build_gpt(d, images)

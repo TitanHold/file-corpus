@@ -192,6 +192,33 @@ SPEC = {
                     " space), as TitaniumOS ships images; decompresses to a 34,304,000-byte image"],
          "tree": ESP},
     ],
+    "squashfs": [
+        {"id": "q01-squashfs-gzip-rootfs", "file": "fs/q01-squashfs-gzip-rootfs.sqfs", "compression": "gzip",
+         "block_size": 4096, "flags": ["DUPLICATES", "EXPORTABLE"],
+         "covers": ["squashfs 4.0 with gzip (zlib streams): the same tree as e01, as a read-only rootfs is often "
+                    "shipped", "compressed inode, directory, fragment, export, id and xattr tables; data blocks "
+                    "compressed or stored, whichever is smaller (bit 24 of the size word)",
+                    "tails of files packed into fragment blocks; whole-zero blocks stored as sparse (size 0)",
+                    "basic and extended inodes: extended for the hard-linked file (nlink 2) and the files with "
+                    "security.selinux labels; one xattr set shared by two inodes",
+                    "devices (new_encode_dev numbers), a FIFO, fast and long symlinks, a 255-byte name, an "
+                    "export (NFS lookup) table; inodes numbered children-first, root last, as mksquashfs does"],
+         "tree": ROOTFS},
+        {"id": "q02-squashfs-zstd-nofrag", "file": "fs/q02-squashfs-zstd-nofrag.sqfs", "compression": "zstd",
+         "block_size": 65536,
+         "flags": ["UNCOMPRESSED_INODES", "UNCOMPRESSED_FRAGMENTS", "NO_FRAGMENTS", "NO_XATTRS", "UNCOMPRESSED_IDS"],
+         "covers": ["squashfs with zstd, 64 KiB blocks, no fragments (a file's tail is a short last block), no "
+                    "xattr table, uncompressed metadata (bit 15 of every metadata header)",
+                    "zstd frames that are a single RLE block for a block of one repeated byte; other blocks stored",
+                    "an empty directory (listing size 3), a file of exactly two blocks, an empty file"],
+         "tree": [D("data/"), D("empty-dir/"),
+                  F("data/fill-aa.bin", {"fill": 131072, "byte": 0xAA}),
+                  F("data/pattern.bin", pattern(100000, 7)),
+                  F("data/exact-two-blocks.bin", pattern(131072, 8)),
+                  F("data/empty", text("")),
+                  F("README", text("squashfs without fragments\n")),
+                  SYM("data/link", "pattern.bin")]},
+    ],
     "disks": [
         {"id": "i01-chromeos-gpt", "file": "disk/i01-chromeos-gpt.bin", "sectors": 8192, "sector_size": 512,
          "scheme": "gpt", "disk_guid": "9D2B1A6C-0000-4C4B-8A3E-0000000000D1",

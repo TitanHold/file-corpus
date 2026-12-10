@@ -1,7 +1,7 @@
 # Filesystems, partitioned disks and virtual disks: edge cases with known content
 
-15 images covering the on-disk formats a ChromiumOS-derived OS build handles: **ext2** and
-**ext4** filesystems, **FAT12/16/32**, **GPT** (512-byte and 4096-byte sectors, the 12-partition
+17 images covering the on-disk formats a ChromiumOS-derived OS build handles: **ext2** and
+**ext4** filesystems, **squashfs** (gzip and zstd), **FAT12/16/32**, **GPT** (512-byte and 4096-byte sectors, the 12-partition
 ChromiumOS layout, a corrupt primary header) and **MBR** with logical partitions, the virtual disk
 formats **VHD** (fixed and dynamic), **VHDX**, **qcow2**, a **dm-verity** hash tree and
 **Zstandard**-compressed images. They were chosen from what
@@ -18,7 +18,8 @@ holds, its SHA-256 and which blocks or clusters are allocated, zero or compresse
 the salt, level sizes and root hash.
 
 The images nest: ROOT-A of `i01` holds `e01`, STATE holds `e02`, EFI-SYSTEM holds `f01`; `v03`
-holds `i01`; `v01`, `v02` and `v05` hold `i02`; `v04` holds `v03`; `r01` is the hash tree of `e02`.
+holds `i01`; `v01`, `v02` and `v05` hold `i02`; `v04` holds `v03`; `r01` is the hash tree of `e02`. `q01` holds the same tree as `e01`, as a
+squashfs root filesystem.
 
 ## Source and licence
 
@@ -39,6 +40,8 @@ holds `i01`; `v01`, `v02` and `v05` hold `i02`; `v04` holds `v03`; `r01` is the 
 | `f01-fat12-esp.img` | FAT12 (1.5-byte FAT entries), an EFI system partition tree; VFAT long names with checksums, including non-ASCII; an 8.3 name; an all-lower-case name stored with the NT case flags instead of a long name; a fragmented file; an empty file (cluster 0); a deleted entry (0xE5) whose data is still on disk; a volume label entry |
 | `f02-fat16.img` | FAT16 at the smallest size that is FAT16 by the cluster-count rule (4,085 clusters or more); the same tree |
 | `f03-fat32.img.zst` | FAT32 (65,525 clusters or more): FSInfo sector, backup boot sector and FSInfo at sectors 6-7, the root directory as a cluster chain from cluster 2; stored Zstandard-compressed (a 34,304,000-byte image in 394 KB) |
+| `q01-squashfs-gzip-rootfs.sqfs` | squashfs 4.0 with gzip (zlib streams), 4 KiB blocks, the tree of `e01`: compressed inode, directory, fragment, export (NFS lookup), id and xattr tables; file tails packed into a fragment block; whole-zero blocks stored as sparse (size 0); basic and extended inodes (extended for the hard-linked file and the files with `security.selinux` labels, one xattr set shared by two inodes); devices with `new_encode_dev` numbers, a FIFO, short and long symlinks, a 255-byte name; inodes numbered children first and root last, as mksquashfs does |
+| `q02-squashfs-zstd-nofrag.sqfs` | squashfs with zstd and 64 KiB blocks: no fragments (a file's tail is a short last block), no xattr table, uncompressed inode, fragment and id metadata (bit 15 of each metadata header); a block of one repeated byte as a one-block RLE zstd frame, other blocks stored (bit 24 of the size word); an empty directory (listing size 3), a file of exactly two blocks, an empty file |
 | `r01-ext4-stateful.verity` | a dm-verity hash device for `e02` as `veritysetup format` writes it: version 1 superblock, a two-level SHA-256 tree (top level first), the salt prepended to every hashed block. The manifest gives the root hash a kernel command line would carry |
 
 ### Partitioned disks (`formats/disk/`)
@@ -60,7 +63,7 @@ holds `i01`; `v01`, `v02` and `v05` hold `i02`; `v04` holds `v03`; `r01` is the 
 | `v04-dynamic.vhdx.zst` | `v03` compressed with Zstandard (RLE and raw blocks, content size, checksum) |
 | `v05-qcow2.qcow2` | qcow2 version 3, 64 KiB clusters: a feature-name table extension, L1 and L2 tables, refcount table and block; normal, unallocated and zero-flag clusters, and a deflate-compressed cluster (raw deflate, 4 KiB window, as qemu requires) |
 
-**Not covered yet:** btrfs, XFS, squashfs, erofs, F2FS, NTFS, exFAT, ISO 9660/UDF; LVM, LUKS and
+**Not covered yet:** btrfs, XFS, erofs, F2FS, NTFS, exFAT, UDF; squashfs with xz, lzo or lz4, compressor options, directory indexes (directories over 8 KiB) or out-of-line xattr values; LVM, LUKS and
 dm-crypt; VMDK, VDI and qcow2 backing files or snapshots; a VHDX with a log to replay or a
 differencing parent; ext4 extent trees deeper than the inode, htree-indexed directories, inline
 data and journals with transactions; a signed vboot kernel partition; Android sparse images.
@@ -72,6 +75,7 @@ Additions are welcome: append a case to `source/make_sources.py`.
 | --- | --- | --- | --- |
 | `fs/e0*` | ext2, ext4 | `build_corpus.py`, from the ext4 disk layout documentation (kernel.org) | **spec-built** (not mke2fs) |
 | `fs/f0*` | FAT12/16/32 | `build_corpus.py`, from Microsoft's FAT specification | **spec-built** (not mkfs.fat) |
+| `fs/q0*` | squashfs 4.0 | `build_corpus.py`, from the kernel's `Documentation/filesystems/squashfs.rst` and the squashfs-tools on-disk layout; zlib streams use this script's deflate, zstd frames hold only RLE blocks | **spec-built** (not mksquashfs) |
 | `fs/r01*` | dm-verity | `build_corpus.py`, from the kernel's dm-verity documentation and the veritysetup on-disk format | **spec-built** |
 | `disk/` | GPT, MBR | `build_corpus.py`, from UEFI 2.10 chapter 5 and the ChromiumOS disk format | **spec-built** |
 | `vdisk/*.vhd` | VHD | `build_corpus.py`, from the Virtual Hard Disk Image Format Specification | **spec-built** |
@@ -97,7 +101,8 @@ adding next to these, with their provenance.
   and sharing no code with the builder: ext2/ext4 (block maps, extents, directories, xattrs, every
   `metadata_csum` checksum, bitmaps against free counts, `i_blocks`), FAT (chains, long names and
   their checksums, FSInfo, backup boot sector, the deleted entry), GPT (CRC32s, backup fallback,
-  overlap) and MBR/EBR chains with CHS fields, VHD, VHDX, qcow2 (refcounts against the clusters in
+  overlap), squashfs (metadata blocks, every table, directory listings against inodes, fragments,
+  sparse blocks, export table, link counts; `zlib` inflates gzip blocks) and MBR/EBR chains with CHS fields, VHD, VHDX, qcow2 (refcounts against the clusters in
   use; `zlib` inflates the compressed cluster), dm-verity and Zstandard. Each virtual disk is
   expanded and compared with the raw disk it holds, and each filesystem is found again inside its
   partition. Prints `ALL OK` in about two seconds.
@@ -111,14 +116,18 @@ adding next to these, with their provenance.
    the FAT32 boot sector named cluster 2 as the root directory while the builder had put file data
    there, and the EBRs' CHS fields were relative to the EBR instead of absolute. Both are fixed.
    What is still not caught is what no reader can see: the backup-only fields of `i04`'s ignored
-   primary header, and three bit flips in `v05`'s deflate stream that inflate to the same 64 KiB.
+   primary header, three bit flips in `v05`'s deflate stream that inflate to the same 64 KiB, and
+   flips in the unused padding bits at the end of `q01`'s deflate streams (2 of 300 squashfs flips).
 4. Cross-checked (December 2026): `e2fsck -fn` reports both ext images clean; `debugfs` shows the
    xattrs, the unwritten extent and the multi-extent files; the Linux kernel mounts both read-only
    and every file's hash matches the manifest; `blkid` reads the labels, UUIDs and FAT versions of
    all three FAT images, the GPTs of `i01` and `i04`, and the verity superblock; `file` identifies
-   the VHD, VHDX, qcow2 and Zstandard files. qemu-img, Hyper-V, mtools, fsck.fat, sgdisk and
+   the VHD, VHDX, qcow2 and Zstandard files. The kernel mounts both squashfs images (`mount -t
+   squashfs -o ro,loop`), and every path's type, mode, owner, mtime, link count, inode number,
+   content hash, link target, device number and xattrs matches the manifest; `blkid` and `file`
+   read both superblocks. qemu-img, Hyper-V, unsquashfs, mtools, fsck.fat, sgdisk and
    veritysetup were not available where this was built: `qemu-img check` / `qemu-img compare`
-   on the virtual disks and `Mount-VHD` on `v03` are the most useful next checks.
+   on the virtual disks, `unsquashfs -lls` on `q01` and `q02` and `Mount-VHD` on `v03` are the most useful next checks.
 5. Built with Python 3.12 and 3.13 and compared hashes: identical.
 
 ## Reader behaviour it shows
