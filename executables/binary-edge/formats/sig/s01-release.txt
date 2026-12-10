@@ -1,0 +1,2 @@
+TitaniumOS release 2026.1 (corpus sample)
+This file is what the signatures in this directory sign.

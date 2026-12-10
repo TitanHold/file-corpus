@@ -10,7 +10,9 @@ ext2/ext4 (the kernel's Documentation/filesystems/ext4 and e2fsprogs' headers), 
 (Microsoft's FAT specification, VFAT long names), GPT (UEFI 2.10 chapter 5) and MBR, VHD
 (Microsoft's VHD specification), VHDX (MS-VHDX v1.0), qcow2 (qemu docs/interop/qcow2.txt),
 dm-verity (kernel Documentation/admin-guide/device-mapper/verity.rst and veritysetup's
-superblock), Zstandard (RFC 8878, raw and RLE blocks). Times, GUIDs, serial numbers and
+superblock), squashfs 4.0 (kernel Documentation/filesystems/squashfs.rst), ISO 9660 (ECMA-119)
+with Joliet, Rock Ridge (SUSP 1.10, RRIP 1.10) and El Torito, Zstandard (RFC 8878, raw and RLE
+blocks). Times, GUIDs, serial numbers and
 allocation are fixed, so the output is byte-identical everywhere.
 """
 
@@ -51,6 +53,8 @@ def expand(c: Dict) -> bytes:
         return bytes((i * 131 + s * 17 + i // 251) % 256 for i in range(c["pattern"]))
     if "zeros" in c:
         return bytes(c["zeros"])
+    if "fill" in c:
+        return bytes([c["byte"]]) * c["fill"]
     if "sparse" in c:
         out = bytearray(c["sparse"])
         for off, part in c["chunks"]:
@@ -924,6 +928,783 @@ def deflate(data: bytes, window: int = 4096) -> bytes:
     return bytes(out)
 
 
+# ================================================================ squashfs 4.0
+
+SQ_COMP = {"gzip": 1, "zstd": 6}
+SQ_FLAGS = {"UNCOMPRESSED_INODES": 0x0001, "UNCOMPRESSED_DATA": 0x0002, "UNCOMPRESSED_FRAGMENTS": 0x0008,
+            "NO_FRAGMENTS": 0x0010, "ALWAYS_FRAGMENTS": 0x0020, "DUPLICATES": 0x0040, "EXPORTABLE": 0x0080,
+            "UNCOMPRESSED_XATTRS": 0x0100, "NO_XATTRS": 0x0200, "COMPRESSOR_OPTIONS": 0x0400,
+            "UNCOMPRESSED_IDS": 0x0800}
+SQ_TYPE = {"dir": 1, "file": 2, "symlink": 3, "blockdev": 4, "chardev": 5, "fifo": 6, "socket": 7}
+SQ_XPREFIX = {"user.": 0, "trusted.": 1, "security.": 2}
+SQ_INVALID = 0xFFFFFFFFFFFFFFFF
+META = 8192
+
+
+def adler32(data: bytes) -> int:
+    a, b = 1, 0
+    for k in range(0, len(data), 5552):
+        for c in data[k:k + 5552]:
+            a += c
+            b += a
+        a %= 65521
+        b %= 65521
+    return (b << 16) | a
+
+
+def zlib_stream(data: bytes) -> bytes:
+    return b"\x78\x01" + deflate(data, window=32768) + struct.pack(">I", adler32(data))
+
+
+def sq_dev(major: int, minor: int) -> int:
+    """new_encode_dev(): what the kernel's squashfs reader decodes with new_decode_dev()."""
+    return (minor & 0xFF) | (major << 8) | ((minor & ~0xFF) << 12)
+
+
+class MetaWriter:
+    """Metadata blocks written as they fill, so a position (start of the block holding it, offset in the
+    uncompressed block) is final as soon as it is taken, as in mksquashfs."""
+
+    def __init__(self, sq: "SquashFS", flag: str) -> None:
+        self.sq, self.flag = sq, flag
+        self.out, self.buf = bytearray(), bytearray()
+
+    def pos(self) -> Tuple[int, int]:
+        return len(self.out), len(self.buf)
+
+    def add(self, data: bytes) -> None:
+        self.buf += data
+        while len(self.buf) >= META:
+            self.out += self.sq.meta(bytes(self.buf[:META]), self.flag)
+            del self.buf[:META]
+
+    def finish(self) -> bytes:
+        if self.buf:
+            self.out += self.sq.meta(bytes(self.buf), self.flag)
+            self.buf = bytearray()
+        return bytes(self.out)
+
+
+class SquashFS:
+    def __init__(self, cfg: Dict) -> None:
+        self.cfg = cfg
+        self.bs = cfg["block_size"]
+        self.comp = cfg["compression"]
+        self.flags = cfg["flags"]
+        self.f = sum(SQ_FLAGS[x] for x in self.flags)
+        self.out = bytearray(96)
+        self.frag_buf = bytearray()
+        self.frags: List[Tuple[int, int]] = []  # (start, size word)
+        self.stats = {"compressed_blocks": 0, "stored_blocks": 0, "sparse_blocks": 0}
+
+    def compress(self, data: bytes) -> Optional[bytes]:
+        if self.comp == "gzip":
+            return zlib_stream(data)
+        if data.count(data[:1]) == len(data) and len(data) > 4:  # one byte repeated: a zstd RLE block
+            return (struct.pack("<I", 0xFD2FB528) + bytes([0x20 | (2 << 6) if len(data) >= 65536 + 256 else 0x20 | (1 << 6)])
+                    + (struct.pack("<I", len(data)) if len(data) >= 65536 + 256 else struct.pack("<H", len(data) - 256))
+                    + (1 | (1 << 1) | (len(data) << 3)).to_bytes(3, "little") + data[:1])
+        return None
+
+    def data_block(self, blk: bytes, flag_uncompressed: str) -> Tuple[bytes, int]:
+        c = None if flag_uncompressed in self.flags else self.compress(blk)
+        if c is not None and len(c) < len(blk):
+            self.stats["compressed_blocks"] += 1
+            return c, len(c)
+        self.stats["stored_blocks"] += 1
+        return blk, len(blk) | (1 << 24)
+
+    def flush_fragment(self) -> None:
+        if self.frag_buf:
+            data, word = self.data_block(bytes(self.frag_buf), "UNCOMPRESSED_FRAGMENTS")
+            self.frags.append((len(self.out), word))
+            self.out += data
+            self.frag_buf = bytearray()
+
+    def meta(self, data: bytes, flag: str) -> bytes:
+        """data as a sequence of metadata blocks."""
+        out = bytearray()
+        for k in range(0, len(data), META):
+            blk = data[k:k + META]
+            c = None if flag in self.flags else self.compress(blk)
+            if c is not None and len(c) < len(blk):
+                out += struct.pack("<H", len(c)) + c
+            else:
+                out += struct.pack("<H", len(blk) | 0x8000) + blk
+        return bytes(out)
+
+    def table(self, data: bytes, flag: str) -> Tuple[bytes, List[int]]:
+        """A table of fixed-size records: metadata blocks, plus the offsets of each block (for the index)."""
+        out, starts = bytearray(), []
+        for k in range(0, len(data), META):
+            starts.append(len(out))
+            out += self.meta(data[k:k + META], flag)
+        return bytes(out), starts
+
+    def build(self, tree: List[Dict]) -> Dict:
+        tree = full_tree(tree)
+        nodes = {"": {"path": "/", "type": "dir", "mode": 0o755, "uid": 0, "gid": 0, "mtime": T0}}
+        kids: Dict[str, List[Tuple[str, str]]] = {"": []}
+        for e in tree:
+            p = e["path"].rstrip("/")
+            parent, name = p.rsplit("/", 1) if "/" in p else ("", p)
+            kids[parent].append((name, p))
+            if e["type"] == "dir":
+                kids[p] = []
+            nodes[p] = e
+        real = {p: (nodes[p]["target"] if nodes[p]["type"] == "hardlink" else p) for p in nodes}
+        links: Dict[str, int] = {}
+        for p in nodes:
+            links[real[p]] = links.get(real[p], 0) + 1
+        # ids and xattr sets
+        ids: List[int] = []
+        for p, e in nodes.items():
+            if e["type"] != "hardlink":
+                for v in (e["uid"], e["gid"]):
+                    if v not in ids:
+                        ids.append(v)
+        xsets: List[str] = []
+        for p, e in nodes.items():
+            if e.get("xattrs") and "NO_XATTRS" not in self.flags:
+                k = json.dumps(e["xattrs"], sort_keys=True)
+                if k not in xsets:
+                    xsets.append(k)
+        # inode numbers: children before their directory, root last (as mksquashfs numbers them)
+        number: Dict[str, int] = {}
+
+        def visit(d: str) -> None:
+            for name, p in sorted(kids[d], key=lambda x: x[0].encode()):
+                if nodes[p]["type"] == "dir":
+                    visit(p)
+                elif nodes[p]["type"] != "hardlink" and p not in number:
+                    number[p] = len(number) + 1
+            number[d] = len(number) + 1
+
+        visit("")
+        for p in nodes:
+            if nodes[p]["type"] == "hardlink":
+                number[p] = number[real[p]]
+        n_inodes = len(set(number.values()))
+        # data: file contents in path order, tails packed into fragments
+        fdata: Dict[str, Dict] = {}
+        for p in sorted(nodes, key=lambda x: x.encode()):
+            e = nodes[p]
+            if e["type"] != "file":
+                continue
+            content = expand(e["content"])
+            nblocks = len(content) // self.bs
+            tail = content[nblocks * self.bs:]
+            if "NO_FRAGMENTS" in self.flags and tail:
+                nblocks += 1
+                tail = b""
+            start, sizes, sparse = len(self.out), [], 0
+            for k in range(nblocks):
+                blk = content[k * self.bs:(k + 1) * self.bs]
+                if blk == bytes(len(blk)) and len(blk) == self.bs:
+                    sizes.append(0)
+                    sparse += self.bs
+                    self.stats["sparse_blocks"] += 1
+                    continue
+                data, word = self.data_block(blk, "UNCOMPRESSED_DATA")
+                self.out += data
+                sizes.append(word)
+            frag = (0xFFFFFFFF, 0)
+            if tail:
+                if len(self.frag_buf) + len(tail) > self.bs:
+                    self.flush_fragment()
+                frag = (len(self.frags), len(self.frag_buf))
+                self.frag_buf += tail
+            fdata[p] = {"start": start, "sizes": sizes, "frag": frag, "size": len(content), "sparse": sparse,
+                        "content": content}
+        self.flush_fragment()
+        # inodes and directories, children first
+        itab, dtab = MetaWriter(self, "UNCOMPRESSED_INODES"), MetaWriter(self, "UNCOMPRESSED_INODES")
+        ref: Dict[str, Tuple[int, int]] = {}
+        records: List[Dict] = []
+
+        def write_inode(p: str) -> None:
+            e = nodes[p]
+            kind = e["type"]
+            xs = e.get("xattrs") if "NO_XATTRS" not in self.flags else None
+            xi = xsets.index(json.dumps(xs, sort_keys=True)) if xs else 0xFFFFFFFF
+            nl = links[p]
+            ext = False
+            if kind == "dir":
+                sub = sum(1 for _, c in kids[p] if nodes[c]["type"] == "dir")
+                nl = 2 + sub
+                listing = self.dir_listing(p, kids, nodes, real, number, ref)
+                blk, off = dtab.pos()
+                dtab.add(listing)
+                parent = number[p.rsplit("/", 1)[0] if "/" in p else ""] if p else n_inodes + 1
+                if xs or len(listing) + 3 > 0xFFFF:
+                    ext = True
+                    body = struct.pack("<IIIIHHI", nl, len(listing) + 3, blk, parent, 0, off, xi)
+                else:
+                    body = struct.pack("<IIHHI", blk, nl, len(listing) + 3, off, parent)
+            elif kind == "file":
+                d = fdata[p]
+                if nl > 1 or xs or d["start"] > 0xFFFFFFFF:
+                    ext = True
+                    body = struct.pack("<QQQIIII", d["start"], d["size"], d["sparse"], nl, d["frag"][0], d["frag"][1], xi)
+                else:
+                    body = struct.pack("<IIII", d["start"], d["frag"][0], d["frag"][1], d["size"])
+                body += b"".join(struct.pack("<I", s) for s in d["sizes"])
+            elif kind == "symlink":
+                t = e["target"].encode()
+                ext = bool(xs)
+                body = struct.pack("<II", nl, len(t)) + t + (struct.pack("<I", xi) if ext else b"")
+            elif kind in ("chardev", "blockdev"):
+                ext = bool(xs)
+                body = struct.pack("<II", nl, sq_dev(e["major"], e["minor"])) + (struct.pack("<I", xi) if ext else b"")
+            else:
+                ext = bool(xs)
+                body = struct.pack("<I", nl) + (struct.pack("<I", xi) if ext else b"")
+            itype = SQ_TYPE[kind] + (7 if ext else 0)
+            blk, off = itab.pos()
+            ref[p] = (blk, off)
+            head = struct.pack("<HHHHII", itype, e["mode"], ids.index(e["uid"]), ids.index(e["gid"]), e["mtime"],
+                               number[p])
+            itab.add(head + body)
+            rec: Dict[str, Any] = {"path": "/" if p == "" else p + ("/" if kind == "dir" else ""), "type": kind,
+                                   "inode": number[p], "inode_type": itype, "mode": e["mode"], "uid": e["uid"],
+                                   "gid": e["gid"], "mtime": e["mtime"], "links": nl}
+            if kind == "file":
+                d = fdata[p]
+                rec.update(size=d["size"], sha256=sha256(d["content"]), blocks=len(d["sizes"]),
+                           sparse_blocks=d["sizes"].count(0), fragment=d["frag"][0] != 0xFFFFFFFF)
+            if kind == "symlink":
+                rec["target"] = e["target"]
+            if kind in ("chardev", "blockdev"):
+                rec.update(major=e["major"], minor=e["minor"])
+            if xs:
+                rec["xattrs"] = xs
+            records.append(rec)
+
+        def walk(d: str) -> None:
+            for name, p in sorted(kids[d], key=lambda x: x[0].encode()):
+                if nodes[p]["type"] == "dir":
+                    walk(p)
+                elif nodes[p]["type"] != "hardlink" and p not in ref:
+                    write_inode(p)
+            write_inode(d)
+
+        walk("")
+        for p in nodes:
+            if nodes[p]["type"] == "hardlink":
+                records.append({"path": nodes[p]["path"], "type": "hardlink", "target": real[p], "inode": number[p]})
+        inode_table_start = len(self.out)
+        self.out += itab.finish()
+        dir_table_start = len(self.out)
+        self.out += dtab.finish()
+        root_ref = (ref[""][0] << 16) | ref[""][1]
+        sb_tables: Dict[str, int] = {}
+        if self.frags:
+            fr = b"".join(struct.pack("<QII", s, w, 0) for s, w in self.frags)
+            fb, fs = self.table(fr, "UNCOMPRESSED_FRAGMENTS")
+            base = len(self.out)
+            self.out += fb
+            sb_tables["fragment"] = len(self.out)
+            self.out += b"".join(struct.pack("<Q", base + s) for s in fs)
+        else:
+            sb_tables["fragment"] = SQ_INVALID
+        if "EXPORTABLE" in self.flags:
+            inv = {}
+            for p, (b, o) in ref.items():
+                inv[number[p]] = (b << 16) | o
+            lk = b"".join(struct.pack("<Q", inv[i]) for i in range(1, n_inodes + 1))
+            lb, ls = self.table(lk, "UNCOMPRESSED_INODES")
+            base = len(self.out)
+            self.out += lb
+            sb_tables["lookup"] = len(self.out)
+            self.out += b"".join(struct.pack("<Q", base + s) for s in ls)
+        else:
+            sb_tables["lookup"] = SQ_INVALID
+        idb, idst = self.table(b"".join(struct.pack("<I", i) for i in ids), "UNCOMPRESSED_IDS")
+        base = len(self.out)
+        self.out += idb
+        sb_tables["id"] = len(self.out)
+        self.out += b"".join(struct.pack("<Q", base + s) for s in idst)
+        if xsets:
+            kv, xrefs = bytearray(), []
+            for k in xsets:
+                xs = json.loads(k)
+                xrefs.append(((len(kv) // META) , len(kv) % META, len(xs),
+                              sum(len(n) + 1 for n in xs)))
+                for name in sorted(xs):
+                    pre = next(x for x in SQ_XPREFIX if name.startswith(x))
+                    nm = name[len(pre):].encode()
+                    val = xs[name].encode()
+                    kv += struct.pack("<HH", SQ_XPREFIX[pre], len(nm)) + nm + struct.pack("<I", len(val)) + val
+            kvb, kvs = self.table(bytes(kv), "UNCOMPRESSED_XATTRS")
+            xattr_table_start = len(self.out)
+            self.out += kvb
+            ids_raw = b"".join(struct.pack("<QII", (kvs[b] << 16) | o, c, s) for b, o, c, s in xrefs)
+            xb, xst = self.table(ids_raw, "UNCOMPRESSED_XATTRS")
+            base = len(self.out)
+            self.out += xb
+            sb_tables["xattr"] = len(self.out)
+            self.out += struct.pack("<QII", xattr_table_start, len(xsets), 0)
+            self.out += b"".join(struct.pack("<Q", base + s) for s in xst)
+        else:
+            sb_tables["xattr"] = SQ_INVALID
+        bytes_used = len(self.out)
+        self.out += bytes((-len(self.out)) % 4096)
+        struct.pack_into("<IIIIIHHHHHHQQQQQQQQ", self.out, 0, 0x73717368, n_inodes, T0, self.bs, len(self.frags),
+                         SQ_COMP[self.comp], self.bs.bit_length() - 1, self.f, len(ids), 4, 0, root_ref, bytes_used,
+                         sb_tables["id"], sb_tables["xattr"], inode_table_start, dir_table_start,
+                         sb_tables["fragment"], sb_tables["lookup"])
+        return {"compression": self.comp, "block_size": self.bs, "flags": self.flags, "inodes": n_inodes,
+                "fragments": len(self.frags), "ids": ids, "bytes_used": bytes_used, "xattr_sets": len(xsets),
+                **self.stats, "entries": sorted(records, key=lambda r: r["path"])}
+
+    def dir_listing(self, d: str, kids, nodes, real, number, ref) -> bytes:
+        """Entries sorted by name, in runs that share an inode-table block and stay within 32767 of
+        the run's base inode number, at most 256 per run."""
+        ents = sorted(kids[d], key=lambda x: x[0].encode())
+        out = bytearray()
+        k = 0
+        while k < len(ents):
+            blk = ref[real[ents[k][1]]][0]
+            base = number[ents[k][1]]
+            group = []
+            while k < len(ents) and len(group) < 256 and ref[real[ents[k][1]]][0] == blk \
+                    and abs(number[ents[k][1]] - base) <= 32767:
+                group.append(ents[k])
+                k += 1
+            out += struct.pack("<III", len(group) - 1, blk, base)
+            for name, p in group:
+                t = nodes[real[p]]["type"]
+                nm = name.encode()
+                out += struct.pack("<HhHH", ref[real[p]][1], number[p] - base, SQ_TYPE[t], len(nm) - 1) + nm
+        return bytes(out)
+
+
+# ================================================================ ISO 9660 (ECMA-119), Joliet, Rock Ridge, El Torito
+
+ISO_D_CHARS = set("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_")
+RRIP_ID = b"RRIP_1991A"
+RRIP_DES = b"THE ROCK RIDGE INTERCHANGE PROTOCOL PROVIDES SUPPORT FOR POSIX FILE SYSTEM SEMANTICS"
+RRIP_SRC = (b"PLEASE CONTACT DISC PUBLISHER FOR SPECIFICATION SOURCE.  SEE PUBLISHER IDENTIFIER IN PRIMARY "
+            b"VOLUME DESCRIPTOR FOR CONTACT INFORMATION.")
+
+
+def both16(v: int) -> bytes:
+    return struct.pack("<H", v) + struct.pack(">H", v)
+
+
+def both32(v: int) -> bytes:
+    return struct.pack("<I", v) + struct.pack(">I", v)
+
+
+def iso_date7(t: int) -> bytes:
+    d = datetime.datetime.fromtimestamp(t, datetime.timezone.utc)
+    return bytes([d.year - 1900, d.month, d.day, d.hour, d.minute, d.second, 0])
+
+
+def iso_date17(t: Optional[int]) -> bytes:
+    if t is None:
+        return b"0" * 16 + b"\0"
+    return datetime.datetime.fromtimestamp(t, datetime.timezone.utc).strftime("%Y%m%d%H%M%S00").encode() + b"\0"
+
+
+def susp(sig: bytes, data: bytes) -> bytes:
+    return sig + bytes([4 + len(data), 1]) + data
+
+
+def rr_sl(target: str) -> bytes:
+    comps = bytearray()
+    parts = target.split("/")
+    if target.startswith("/"):
+        comps += b"\x08\x00"
+        parts = parts[1:]
+    for p in parts:
+        if p == ".":
+            comps += b"\x02\x00"
+        elif p == "..":
+            comps += b"\x04\x00"
+        else:
+            comps += bytes([0, len(p.encode())]) + p.encode()
+    return susp(b"SL", b"\0" + bytes(comps))
+
+
+class ISO9660:
+    """Primary tree with Rock Ridge (RRIP 1.10, as genisoimage -R writes), a Joliet tree, El Torito with a
+    BIOS no-emulation entry and an EFI section, and an isohybrid-style MBR in the system area."""
+
+    def __init__(self, cfg: Dict, images: Dict[str, bytes]) -> None:
+        self.cfg = cfg
+        self.images = images
+
+    def content(self, e: Dict) -> bytes:
+        c = e["content"]
+        if "image" in c:
+            return self.images[c["image"]]
+        if "boot_catalog" in c:
+            return bytes(2048)  # filled in once the extents are known
+        return expand(c)
+
+    @staticmethod
+    def iso_name(name: str, is_dir: bool, taken: set) -> str:
+        up = name.upper()
+        if is_dir:
+            base, ext = up, ""
+        else:
+            base, dot, ext = up.rpartition(".")
+            if not dot:
+                base, ext = up, ""
+        clean = lambda s: "".join(c if c in ISO_D_CHARS else "_" for c in s)  # noqa: E731
+        base, ext = clean(base)[:8] or "_", clean(ext)[:3]
+        n = 0
+        while True:
+            b = base if n == 0 else base[:8 - len(str(n)) - 1] + "_" + str(n)
+            ident = b if is_dir else f"{b}.{ext};1"
+            if ident not in taken:
+                taken.add(ident)
+                return ident
+            n += 1
+
+    @staticmethod
+    def iso_key(ident: str) -> Tuple[bytes, bytes]:
+        name = ident.split(";")[0]
+        base, _, ext = name.partition(".")
+        return base.ljust(31).encode(), ext.ljust(31).encode()
+
+    def build(self) -> Tuple[bytes, Dict]:
+        cfg = self.cfg
+        tree = full_tree(cfg["tree"])
+        nodes: Dict[str, Dict] = {"": {"path": "/", "type": "dir", "mode": 0o755, "uid": 0, "gid": 0, "mtime": T0,
+                                       "children": [], "name": ""}}
+        for e in tree:
+            p = e["path"].rstrip("/")
+            parent, _, name = p.rpartition("/")
+            n = dict(e, name=name, children=[])
+            nodes[p] = n
+            nodes[parent]["children"].append(n)
+        for n in nodes.values():
+            n["nlink"] = 2 + sum(c["type"] == "dir" for c in n["children"]) if n["type"] == "dir" else 1
+        for n in nodes.values():
+            if n["type"] == "hardlink":
+                t = nodes[n["target"]]
+                t["nlink"] += 1
+                n["link_of"] = t
+        # names
+        for n in nodes.values():
+            if n["type"] != "dir":
+                continue
+            taken: set = set()
+            for c in sorted(n["children"], key=lambda c: c["name"].encode()):
+                c["iso"] = self.iso_name(c["name"], c["type"] == "dir", taken)
+                j = c["name"][:64]
+                c["joliet"] = j if c["type"] == "dir" else j + ";1"
+            n["iso_children"] = sorted(n["children"], key=lambda c: self.iso_key(c["iso"]))
+            n["joliet_children"] = sorted([c for c in n["children"] if c["type"] != "symlink"],
+                                          key=lambda c: c["joliet"].encode("utf-16-be"))
+        dirs = [n for n in nodes.values() if n["type"] == "dir"]
+        # directory numbering for the path tables: by level, then parent number, then identifier
+        def number(key: str) -> List[Dict]:
+            order = [nodes[""]]
+            nodes[""]["num_" + key] = 1
+            k = 0
+            while k < len(order):
+                d = order[k]
+                for c in d[key + "_children"]:
+                    if c["type"] == "dir":
+                        c["parent_" + key] = d
+                        order.append(c)
+                        c["num_" + key] = len(order)
+                k += 1
+            nodes[""]["parent_" + key] = nodes[""]
+            return order
+        iso_order, joliet_order = number("iso"), number("joliet")
+
+        # Rock Ridge fields per record; what does not fit in 254 bytes goes to a continuation area
+        def rr_fields(n: Dict, kind: str) -> List[bytes]:
+            src = n["link_of"] if n["type"] == "hardlink" else n
+            typ = {"dir": 0o040000, "file": 0o100000, "symlink": 0o120000}[src["type"]]
+            f = []
+            if kind == "root.":
+                f.append(susp(b"SP", b"\xBE\xEF\x00"))
+            f.append(susp(b"PX", both32(typ | src["mode"]) + both32(src["nlink"]) + both32(src["uid"])
+                          + both32(src["gid"])))
+            f.append(susp(b"TF", b"\x0E" + iso_date7(src["mtime"]) * 3))
+            if kind == "entry":
+                f.append(susp(b"NM", b"\0" + n["name"].encode()))
+                if src["type"] == "symlink":
+                    f.append(rr_sl(src["target"]))
+            if kind == "root.":
+                f.append(susp(b"ER", bytes([len(RRIP_ID), len(RRIP_DES), len(RRIP_SRC), 1]) + RRIP_ID + RRIP_DES
+                              + RRIP_SRC))
+            return f
+
+        ce_chunks: List[bytes] = []
+
+        def split_susp(fields: List[bytes], fi_len: int) -> Tuple[List[bytes], Optional[int]]:
+            room = 254 - (33 + fi_len + (1 - fi_len % 2))
+            if sum(map(len, fields)) <= room:
+                return fields, None
+            inline: List[bytes] = []
+            k = 0
+            while k < len(fields) and sum(map(len, inline)) + len(fields[k]) + 28 <= room:
+                inline.append(fields[k])
+                k += 1
+            ce_chunks.append(b"".join(fields[k:]))
+            return inline, len(ce_chunks) - 1
+
+        recs: Dict[int, List] = {}  # id(dir) -> [(ident bytes, target node, flags, inline fields, ce index)]
+        for d in dirs:
+            lst = []
+            for ident, tgt, kind in ((b"\0", d, "root." if d is nodes[""] else "dot"),
+                                     (b"\1", d.get("parent_iso", d), "dot")):
+                inl, ce = split_susp(rr_fields(tgt if ident == b"\1" else d, kind), 1)
+                lst.append((ident, tgt, inl, ce))
+            for c in d["iso_children"]:
+                fi = c["iso"].encode()
+                inl, ce = split_susp(rr_fields(c, "entry"), len(fi))
+                lst.append((fi, c, inl, ce))
+            recs[id(d)] = lst
+        jrecs: Dict[int, List] = {}
+        for d in dirs:
+            jrecs[id(d)] = [(b"\0", d), (b"\1", d.get("parent_joliet", d))] + [
+                (c["joliet"].encode("utf-16-be"), c) for c in d["joliet_children"]]
+
+        # layout: 0-15 system area, 16 PVD, 17 El Torito boot record, 18 Joliet SVD, 19 terminator,
+        # 20 boot catalog, 21-24 path tables (L, M, Joliet L, Joliet M), directories (each primary one followed
+        # by its continuation areas), then file data
+        def pt_size(order: List[Dict], key: str) -> int:
+            return sum(8 + L + L % 2 for L in (1 if d is nodes[""] else len(d[key].encode("utf-16-be" if key == "joliet" else "ascii"))
+                                                  for d in order))
+        pts, jpts = pt_size(iso_order, "iso"), pt_size(joliet_order, "joliet")
+        check_size = max(pts, jpts)
+        assert check_size <= 2048
+        lba = 25
+        ce_loc: Dict[int, Tuple[int, int]] = {}
+        ce_sectors = 0
+
+        def rec_len(fi_len: int, inl: List[bytes]) -> int:
+            n = 33 + fi_len + (1 - fi_len % 2) + sum(map(len, inl))
+            return n + n % 2
+
+        def place_dirs(order: List[Dict], key: str, lst: Dict[int, List], start: int) -> int:
+            for d in order:
+                used, size = 0, 0
+                for r in lst[id(d)]:
+                    ln = rec_len(len(r[0]), r[2] if key == "iso" else []) + (28 if key == "iso" and r[3] is not None else 0)
+                    if used + ln > 2048:
+                        size += 2048
+                        used = 0
+                    used += ln
+                size += 2048
+                d["extent_" + key], d["size_" + key] = start, size
+                start += size // 2048
+                # continuation areas follow their directory's extent, outside its size, as mkisofs places them
+                ces = [r[3] for r in lst[id(d)] if key == "iso" and r[3] is not None]
+                off = 0
+                if ces:
+                    for ce in ces:
+                        if off + len(ce_chunks[ce]) > 2048:
+                            start, off = start + 1, 0
+                        ce_loc[ce] = (start, off)
+                        off += len(ce_chunks[ce])
+                    start += 1
+            return start
+
+        lba = place_dirs(iso_order, "iso", recs, lba)
+        lba = place_dirs(joliet_order, "joliet", jrecs, lba)
+        files: List[Dict] = []
+        for e in tree:
+            n = nodes[e["path"].rstrip("/")]
+            if n["type"] != "file":
+                continue
+            n["data"] = self.content(n)
+            if "boot_catalog" in n["content"]:
+                n["extent"] = 20
+            elif n["data"]:
+                n["extent"] = lba
+                lba += (len(n["data"]) + 2047) // 2048
+            else:
+                n["extent"] = 0
+            files.append(n)
+        total = lba
+        img = bytearray(total * 2048)
+
+        def put(sector: int, data: bytes, off: int = 0) -> None:
+            img[sector * 2048 + off:sector * 2048 + off + len(data)] = data
+
+        def extent_size(n: Dict, key: str) -> Tuple[int, int]:
+            src = n["link_of"] if n["type"] == "hardlink" else n
+            if src["type"] == "dir":
+                return src["extent_" + key], src["size_" + key]
+            if src["type"] == "symlink":
+                return 0, 0
+            return src["extent"], len(src["data"])
+
+        def record(fi: bytes, n: Dict, key: str, sus: bytes) -> bytes:
+            ext, size = extent_size(n, key)
+            src = n["link_of"] if n["type"] == "hardlink" else n
+            body = (bytes([0]) + both32(ext) + both32(size) + iso_date7(src["mtime"])
+                    + bytes([2 if src["type"] == "dir" else 0, 0, 0]) + both16(1) + bytes([len(fi)]) + fi
+                    + (b"\0" if len(fi) % 2 == 0 else b"") + sus)
+            if (len(body) + 1) % 2:
+                body += b"\0"
+            assert len(body) + 1 <= 255
+            return bytes([len(body) + 1]) + body
+
+        def write_dirs(order: List[Dict], key: str, lst: Dict[int, List]) -> None:
+            for d in order:
+                pos, sector = 0, d["extent_" + key]
+                for r in lst[id(d)]:
+                    if key == "iso":
+                        fi, tgt, inl, ce = r
+                        sus = b"".join(inl)
+                        if ce is not None:
+                            cl, co = ce_loc[ce]
+                            sus += susp(b"CE", both32(cl) + both32(co) + both32(len(ce_chunks[ce])))
+                    else:
+                        fi, tgt = r
+                        sus = b""
+                    rec = record(fi, tgt, key, sus)
+                    if pos + len(rec) > 2048:
+                        sector, pos = sector + 1, 0
+                    put(sector, rec, pos)
+                    pos += len(rec)
+
+        write_dirs(iso_order, "iso", recs)
+        write_dirs(joliet_order, "joliet", jrecs)
+        for k, ch in enumerate(ce_chunks):
+            put(ce_loc[k][0], ch, ce_loc[k][1])
+
+        def path_table(order: List[Dict], key: str, big: bool) -> bytes:
+            out = bytearray()
+            for d in order:
+                ident = b"\0" if d is nodes[""] else d[key].encode("utf-16-be" if key == "joliet" else "ascii")
+                out += bytes([len(ident), 0]) + struct.pack(">IH" if big else "<IH", d["extent_" + key],
+                                                             d["parent_" + key]["num_" + key]) + ident
+                if len(ident) % 2:
+                    out += b"\0"
+            return bytes(out)
+
+        put(21, path_table(iso_order, "iso", False))
+        put(22, path_table(iso_order, "iso", True))
+        put(23, path_table(joliet_order, "joliet", False))
+        put(24, path_table(joliet_order, "joliet", True))
+
+        root = nodes[""]
+
+        def vd(vtype: int, key: str) -> bytes:
+            j = key == "joliet"
+            def s(text: str, n: int) -> bytes:
+                if j:
+                    b = text.encode("utf-16-be")
+                    return (b + " ".encode("utf-16-be") * n)[:n]
+                return text.encode("ascii").ljust(n, b" ")
+            pt = jpts if j else pts
+            v = bytearray(2048)
+            v[0:7] = bytes([vtype]) + b"CD001\x01"
+            v[8:40] = s(cfg["system_id"], 32)
+            v[40:72] = s(cfg["joliet_volume_id"] if j else cfg["volume_id"], 32)
+            v[80:88] = both32(total)
+            if j:
+                v[88:91] = b"%/E"
+            v[120:124] = both16(1)
+            v[124:128] = both16(1)
+            v[128:132] = both16(2048)
+            v[132:140] = both32(pt)
+            v[140:144] = struct.pack("<I", 23 if j else 21)
+            v[148:152] = struct.pack(">I", 24 if j else 22)
+            v[156:190] = record(b"\0", root, key, b"")
+            v[190:318] = s(cfg["volume_id"] if not j else cfg["joliet_volume_id"], 128)
+            v[318:446] = s(cfg["publisher"], 128)
+            v[446:574] = s(cfg["preparer"], 128)
+            v[574:702] = s(cfg["application"], 128)
+            v[702:813] = (s("", 36) + b"\0") * 3 if j else b" " * 111
+            v[813:830] = iso_date17(T0)
+            v[830:847] = iso_date17(T0)
+            v[847:864] = iso_date17(None)
+            v[864:881] = iso_date17(None)
+            v[881] = 1
+            return bytes(v)
+
+        put(16, vd(1, "iso"))
+        br = bytearray(2048)
+        br[0:7] = b"\x00CD001\x01"
+        br[7:39] = b"EL TORITO SPECIFICATION".ljust(32, b"\0")
+        br[71:75] = struct.pack("<I", 20)
+        put(17, bytes(br))
+        put(18, vd(2, "joliet"))
+        put(19, b"\xFFCD001\x01")
+        # El Torito catalog
+        by_path = {n["path"].rstrip("/"): n for n in files}
+        boot = cfg["boot"]
+        val = bytearray(b"\x01\x00\x00\x00" + boot["catalog_id"].encode().ljust(24, b"\0") + b"\0\0\x55\xAA")
+        val[28:30] = struct.pack("<H", (-sum(struct.unpack("<16H", bytes(val)))) & 0xFFFF)
+        cat = bytearray(val)
+        entries = []
+        bios, efi = by_path[boot["bios"]], by_path[boot["efi"]]
+        bios_count = boot["bios_load_sectors"]
+        cat += struct.pack("<BBHBBHI", 0x88, 0, 0, 0, 0, bios_count, bios["extent"]) + bytes(20)
+        entries.append({"section": "default", "platform": 0, "bootable": True, "media": "no-emulation",
+                        "load_rba": bios["extent"], "sector_count": bios_count, "file": boot["bios"]})
+        cat += struct.pack("<BBH", 0x91, 0xEF, 1) + b"UEFI".ljust(28, b"\0")
+        efi_count = len(efi["data"]) // 512
+        cat += struct.pack("<BBHBBHI", 0x88, 0, 0, 0, 0, efi_count, efi["extent"]) + bytes(20)
+        entries.append({"section": 1, "platform": 0xEF, "bootable": True, "media": "no-emulation",
+                        "load_rba": efi["extent"], "sector_count": efi_count, "file": boot["efi"]})
+        catn = by_path[boot["catalog"]]
+        catn["data"] = bytes(cat).ljust(2048, b"\0")
+        for n in files:
+            put(n["extent"], n["data"])
+        # isohybrid-style MBR: partition 1 the whole image (type 0x17), partition 2 the EFI image (0xEF)
+        mbr = bytearray(512)
+        mbr[440:444] = struct.pack("<I", cfg["mbr_signature"])
+        parts = [(1, True, 0x17, 0, total * 4, "image"), (2, False, 0xEF, efi["extent"] * 4, len(efi["data"]) // 512,
+                                                         boot["efi"])]
+        for k, (num, act, typ, start, count, _) in enumerate(parts):
+            mbr[446 + 16 * k:462 + 16 * k] = mbr_entry(act, typ, start, count)
+        mbr[510:512] = b"\x55\xAA"
+        img[0:512] = mbr
+
+        entries_m = []
+        for e in tree:
+            n = nodes[e["path"].rstrip("/")]
+            src = n["link_of"] if n["type"] == "hardlink" else n
+            parent = nodes[n["path"].rstrip("/").rpartition("/")[0]]
+            def chain(x: Dict, key: str) -> str:
+                parts_ = []
+                while x is not nodes[""]:
+                    parts_.append(x[key])
+                    x = nodes[x["path"].rstrip("/").rpartition("/")[0]]
+                return "/".join(reversed(parts_))
+            m = {"path": n["path"], "type": n["type"], "iso_path": chain(n, "iso"),
+                 "joliet_path": chain(n, "joliet") if n["type"] != "symlink" else None}
+            if n["type"] == "hardlink":
+                m["target"] = n["target"]
+            else:
+                m.update(mode=n["mode"], uid=n["uid"], gid=n["gid"], mtime=n["mtime"], nlink=n["nlink"])
+            ext, size = extent_size(n, "iso")
+            m.update(extent=ext, size=size)
+            if src["type"] == "file":
+                m["sha256"] = sha256(src["data"])
+            if n["type"] == "symlink":
+                m["target"] = n["target"]
+            idx = [r for r in recs[id(parent)] if r[1] is n]
+            m["rr_continuation"] = idx[0][3] is not None
+            entries_m.append(m)
+        det = {"sectors": total, "volume_id": cfg["volume_id"], "joliet_volume_id": cfg["joliet_volume_id"],
+               "system_id": cfg["system_id"], "volume_set_id": cfg["volume_id"],
+               "joliet_volume_set_id": cfg["joliet_volume_id"], "publisher": cfg["publisher"],
+               "preparer": cfg["preparer"], "application": cfg["application"],
+               "volume_created": iso_date17(T0)[:16].decode(), "path_table_size": pts, "joliet_path_table_size": jpts,
+               "root_extent": root["extent_iso"], "joliet_root_extent": root["extent_joliet"],
+               "rock_ridge": RRIP_ID.decode(), "continuation_sectors": len({loc[0] for loc in ce_loc.values()}),
+               "continuation_areas": len(ce_chunks),
+               "boot_catalog": {"lba": 20, "path": boot["catalog"], "id": boot["catalog_id"], "entries": entries},
+               "mbr": {"signature": cfg["mbr_signature"],
+                       "partitions": [{"number": p[0], "active": p[1], "type": p[2], "start": p[3], "sectors": p[4],
+                                       "holds": p[5]} for p in parts]},
+               "entries": entries_m}
+        return bytes(img), det
+
+
 # ================================================================ partition tables
 
 def guid_le(s: str) -> bytes:
@@ -1283,6 +2064,15 @@ def main() -> None:
                 add(fs, fs["fs"], z, {"zstd": {**zinfo, "decompressed_sha256": sha256(raw)}, **det})
             else:
                 add(fs, fs["fs"], raw, det)
+    for q in SPEC.get("squashfs", []):
+        sq = SquashFS(q)
+        det = sq.build(q["tree"])
+        images[q["id"]] = bytes(sq.out)
+        add(q, "squashfs", images[q["id"]], det)
+    for o in SPEC.get("iso9660", []):
+        raw, det = ISO9660(o, images).build()
+        images[o["id"]] = raw
+        add(o, "iso9660", raw, det)
     for d in SPEC["disks"]:
         if d["scheme"] == "gpt":
             raw, det = build_gpt(d, images)

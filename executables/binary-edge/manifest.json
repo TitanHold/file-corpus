@@ -1,0 +1,1149 @@
+{
+ "corpus": "binary-edge (executables, certificates, signatures; spec-built, TEST keys only)",
+ "item_count": 16,
+ "by_kind": {
+  "cms": 1,
+  "elf": 3,
+  "kmod": 1,
+  "minisign": 2,
+  "pe": 3,
+  "pem-bundle": 1,
+  "pkcs12": 1,
+  "pkcs7": 1,
+  "signify": 1,
+  "x509": 2
+ },
+ "test_keys_warning": "every key here is derived from a public seed in source/make_sources.py",
+ "items": [
+  {
+   "id": "x01-static-exit42",
+   "kind": "elf",
+   "file": "elf/x01-static-exit42",
+   "covers": [
+    "ELF64 x86-64 ET_EXEC, statically linked, no interpreter: one PT_LOAD, PT_GNU_STACK",
+    "it runs: writes a line with the write syscall and exits 42",
+    "section headers (.text, .rodata, .symtab, .strtab, .shstrtab, .comment) not needed to run"
+   ],
+   "bytes": 1000,
+   "sha256": "01e721fa95c7dcd37d860eaa3e1871046cba00d9d45e3aa032a187b919da2144",
+   "other_files": {},
+   "machine": "x86-64",
+   "elf_type": "EXEC",
+   "entry": 4194560,
+   "stdout": "hello from the binary-edge corpus\n",
+   "exit_code": 42,
+   "comment": "file-corpus build_corpus.py (no compiler)",
+   "executable": true,
+   "sections": [
+    ".text",
+    ".rodata",
+    ".comment",
+    ".symtab",
+    ".strtab",
+    ".shstrtab"
+   ],
+   "segments": [
+    "LOAD",
+    "GNU_STACK"
+   ],
+   "program_headers": [
+    [
+     1,
+     5,
+     0,
+     4194304,
+     4194304,
+     338,
+     338,
+     4096
+    ],
+    [
+     1685382481,
+     6,
+     0,
+     0,
+     0,
+     0,
+     0,
+     16
+    ]
+   ],
+   "section_headers": [
+    {
+     "name": ".text",
+     "type": 1,
+     "flags": 6,
+     "addr": 4194560,
+     "off": 256,
+     "size": 36,
+     "link": 0,
+     "info": 0,
+     "align": 16,
+     "entsize": 0
+    },
+    {
+     "name": ".rodata",
+     "type": 1,
+     "flags": 2,
+     "addr": 4194608,
+     "off": 304,
+     "size": 34,
+     "link": 0,
+     "info": 0,
+     "align": 1,
+     "entsize": 0
+    },
+    {
+     "name": ".comment",
+     "type": 1,
+     "flags": 48,
+     "addr": 0,
+     "off": 338,
+     "size": 42,
+     "link": 0,
+     "info": 0,
+     "align": 1,
+     "entsize": 1
+    },
+    {
+     "name": ".symtab",
+     "type": 2,
+     "flags": 0,
+     "addr": 0,
+     "off": 384,
+     "size": 96,
+     "link": 5,
+     "info": 3,
+     "align": 8,
+     "entsize": 24
+    },
+    {
+     "name": ".strtab",
+     "type": 3,
+     "flags": 0,
+     "addr": 0,
+     "off": 480,
+     "size": 22,
+     "link": 0,
+     "info": 0,
+     "align": 1,
+     "entsize": 0
+    },
+    {
+     "name": ".shstrtab",
+     "type": 3,
+     "flags": 0,
+     "addr": 0,
+     "off": 502,
+     "size": 50,
+     "link": 0,
+     "info": 0,
+     "align": 1,
+     "entsize": 0
+    }
+   ],
+   "symtabs": {
+    ".symtab": [
+     {
+      "name": "",
+      "info": 0,
+      "shndx": 0,
+      "value": 0,
+      "size": 0
+     },
+     {
+      "name": "x01.s",
+      "info": 4,
+      "shndx": 65521,
+      "value": 0,
+      "size": 0
+     },
+     {
+      "name": "message",
+      "info": 1,
+      "shndx": 2,
+      "value": 4194608,
+      "size": 34
+     },
+     {
+      "name": "_start",
+      "info": 18,
+      "shndx": 1,
+      "value": 4194560,
+      "size": 36
+     }
+    ]
+   }
+  },
+  {
+   "id": "x02-libanswer-so",
+   "kind": "elf",
+   "file": "elf/x02-libanswer.so.1",
+   "covers": [
+    "ELF64 x86-64 ET_DYN shared object that dlopen() loads: PT_LOAD RX and RW, PT_DYNAMIC, PT_NOTE, PT_GNU_STACK",
+    ".dynsym and .dynstr with a SysV .hash table (no .gnu.hash), DT_SONAME, no relocations",
+    "a GNU build-id note (SHA-1 of the file with the note zeroed)"
+   ],
+   "bytes": 4792,
+   "sha256": "6d3b88bc80a44a2fd4f7c6cff4d32b74c9f46404abcce652f6ab9cf26526b8ce",
+   "other_files": {},
+   "machine": "x86-64",
+   "elf_type": "DYN",
+   "soname": "libanswer.so.1",
+   "build_id": "6b4fdb0cdf2d471a2f01b89ebd8c434dd62a62ef",
+   "exports": [
+    {
+     "name": "answer",
+     "value": 528,
+     "returns": "answer() == 42"
+    },
+    {
+     "name": "add",
+     "value": 544,
+     "returns": "add(2, 3) == 5"
+    }
+   ],
+   "hash_buckets": 3,
+   "sections": [
+    ".note.gnu.build-id",
+    ".hash",
+    ".dynsym",
+    ".dynstr",
+    ".text",
+    ".dynamic",
+    ".shstrtab"
+   ],
+   "segments": [
+    "LOAD",
+    "LOAD",
+    "DYNAMIC",
+    "NOTE",
+    "GNU_STACK"
+   ],
+   "program_headers": [
+    [
+     1,
+     5,
+     0,
+     0,
+     0,
+     560,
+     560,
+     4096
+    ],
+    [
+     1,
+     6,
+     4096,
+     4096,
+     4096,
+     112,
+     112,
+     4096
+    ],
+    [
+     2,
+     6,
+     4096,
+     4096,
+     4096,
+     112,
+     112,
+     8
+    ],
+    [
+     4,
+     4,
+     344,
+     344,
+     344,
+     36,
+     36,
+     4
+    ],
+    [
+     1685382481,
+     6,
+     0,
+     0,
+     0,
+     0,
+     0,
+     16
+    ]
+   ],
+   "section_headers": [
+    {
+     "name": ".note.gnu.build-id",
+     "type": 7,
+     "flags": 2,
+     "addr": 344,
+     "off": 344,
+     "size": 36,
+     "link": 0,
+     "info": 0,
+     "align": 4,
+     "entsize": 0
+    },
+    {
+     "name": ".hash",
+     "type": 5,
+     "flags": 2,
+     "addr": 384,
+     "off": 384,
+     "size": 32,
+     "link": 3,
+     "info": 0,
+     "align": 8,
+     "entsize": 4
+    },
+    {
+     "name": ".dynsym",
+     "type": 11,
+     "flags": 2,
+     "addr": 416,
+     "off": 416,
+     "size": 72,
+     "link": 4,
+     "info": 1,
+     "align": 8,
+     "entsize": 24
+    },
+    {
+     "name": ".dynstr",
+     "type": 3,
+     "flags": 2,
+     "addr": 488,
+     "off": 488,
+     "size": 27,
+     "link": 0,
+     "info": 0,
+     "align": 1,
+     "entsize": 0
+    },
+    {
+     "name": ".text",
+     "type": 1,
+     "flags": 6,
+     "addr": 528,
+     "off": 528,
+     "size": 32,
+     "link": 0,
+     "info": 0,
+     "align": 16,
+     "entsize": 0
+    },
+    {
+     "name": ".dynamic",
+     "type": 6,
+     "flags": 3,
+     "addr": 4096,
+     "off": 4096,
+     "size": 112,
+     "link": 4,
+     "info": 0,
+     "align": 8,
+     "entsize": 16
+    },
+    {
+     "name": ".shstrtab",
+     "type": 3,
+     "flags": 0,
+     "addr": 0,
+     "off": 4208,
+     "size": 67,
+     "link": 0,
+     "info": 0,
+     "align": 1,
+     "entsize": 0
+    }
+   ],
+   "symtabs": {
+    ".dynsym": [
+     {
+      "name": "",
+      "info": 0,
+      "shndx": 0,
+      "value": 0,
+      "size": 0
+     },
+     {
+      "name": "answer",
+      "info": 18,
+      "shndx": 5,
+      "value": 528,
+      "size": 6
+     },
+     {
+      "name": "add",
+      "info": 18,
+      "shndx": 5,
+      "value": 544,
+      "size": 4
+     }
+    ]
+   }
+  },
+  {
+   "id": "x03-aarch64-exit0",
+   "kind": "elf",
+   "file": "elf/x03-aarch64-exit0",
+   "covers": [
+    "ELF64 AArch64 (EM_AARCH64) ET_EXEC: mov x0, #0; mov x8, #93; svc #0",
+    "64 KiB-aligned PT_LOAD, as arm64 kernels with 64K pages need"
+   ],
+   "bytes": 352,
+   "sha256": "d8cfe937bffeecc60abd89603bb724b4f39206ff7103f374f39da890b051b24e",
+   "other_files": {},
+   "machine": "aarch64",
+   "elf_type": "EXEC",
+   "entry": 4194432,
+   "code": "000080d2a80b80d2010000d4",
+   "executable": true,
+   "sections": [
+    ".text",
+    ".shstrtab"
+   ],
+   "segments": [
+    "LOAD"
+   ],
+   "program_headers": [
+    [
+     1,
+     5,
+     0,
+     4194304,
+     4194304,
+     140,
+     140,
+     65536
+    ]
+   ],
+   "section_headers": [
+    {
+     "name": ".text",
+     "type": 1,
+     "flags": 6,
+     "addr": 4194432,
+     "off": 128,
+     "size": 12,
+     "link": 0,
+     "info": 0,
+     "align": 8,
+     "entsize": 0
+    },
+    {
+     "name": ".shstrtab",
+     "type": 3,
+     "flags": 0,
+     "addr": 0,
+     "off": 140,
+     "size": 17,
+     "link": 0,
+     "info": 0,
+     "align": 1,
+     "entsize": 0
+    }
+   ],
+   "symtabs": {}
+  },
+  {
+   "id": "x04-corpus-test-ko",
+   "kind": "kmod",
+   "file": "elf/x04-corpus_test.ko",
+   "covers": [
+    "ELF64 x86-64 ET_REL relocatable kernel module: .modinfo key=value strings, .gnu.linkonce.this_module, .symtab with init_module and cleanup_module, a relocation section (.rela.gnu.linkonce.this_module) pointing at them",
+    "an appended module signature as scripts/sign-file writes it: CMS SignedData (no certificates, no signed attributes, SHA-256 with RSA), struct module_signature with id_type PKEY_ID_PKCS7, then the magic string \"~Module signature appended~\\n\""
+   ],
+   "bytes": 2527,
+   "sha256": "0dc2091fe9c6a50df269c6650ff4e509477ddef3d547b9ed89ec408d935e81f2",
+   "other_files": {},
+   "machine": "x86-64",
+   "elf_type": "REL",
+   "modinfo": [
+    [
+     "license",
+     "GPL"
+    ],
+    [
+     "description",
+     "file-corpus TEST module (never load it)"
+    ],
+    [
+     "author",
+     "file-corpus"
+    ],
+    [
+     "name",
+     "corpus_test"
+    ],
+    [
+     "vermagic",
+     "6.6.0-titanium SMP preempt mod_unload "
+    ]
+   ],
+   "unsigned_bytes": 2024,
+   "unsigned_sha256": "186a1a27a4a77121d27e1c6a2c8c8dc1c25b4da422eda14476e9a3af73ae8d71",
+   "signature": {
+    "bytes": 463,
+    "id_type": "PKEY_ID_PKCS7",
+    "signer": "leaf",
+    "hash": "sha256",
+    "signed_attributes": false,
+    "certificates": 0
+   },
+   "symbols": [
+    "init_module",
+    "cleanup_module",
+    "__this_module"
+   ],
+   "relocations": [
+    {
+     "offset": 312,
+     "symbol": "init_module",
+     "type": "R_X86_64_64"
+    },
+    {
+     "offset": 840,
+     "symbol": "cleanup_module",
+     "type": "R_X86_64_64"
+    }
+   ],
+   "sections": [
+    ".text",
+    ".modinfo",
+    ".gnu.linkonce.this_module",
+    ".rela.gnu.linkonce.this_module",
+    ".symtab",
+    ".strtab",
+    ".shstrtab"
+   ],
+   "program_headers": [],
+   "section_headers": [
+    {
+     "name": ".text",
+     "type": 1,
+     "flags": 6,
+     "addr": 0,
+     "off": 64,
+     "size": 4,
+     "link": 0,
+     "info": 0,
+     "align": 16,
+     "entsize": 0
+    },
+    {
+     "name": ".modinfo",
+     "type": 1,
+     "flags": 2,
+     "addr": 0,
+     "off": 72,
+     "size": 148,
+     "link": 0,
+     "info": 0,
+     "align": 8,
+     "entsize": 0
+    },
+    {
+     "name": ".gnu.linkonce.this_module",
+     "type": 1,
+     "flags": 3,
+     "addr": 0,
+     "off": 256,
+     "size": 896,
+     "link": 0,
+     "info": 0,
+     "align": 64,
+     "entsize": 0
+    },
+    {
+     "name": ".rela.gnu.linkonce.this_module",
+     "type": 4,
+     "flags": 64,
+     "addr": 0,
+     "off": 1152,
+     "size": 48,
+     "link": 5,
+     "info": 3,
+     "align": 8,
+     "entsize": 24
+    },
+    {
+     "name": ".symtab",
+     "type": 2,
+     "flags": 0,
+     "addr": 0,
+     "off": 1200,
+     "size": 168,
+     "link": 6,
+     "info": 4,
+     "align": 8,
+     "entsize": 24
+    },
+    {
+     "name": ".strtab",
+     "type": 3,
+     "flags": 0,
+     "addr": 0,
+     "off": 1368,
+     "size": 42,
+     "link": 0,
+     "info": 0,
+     "align": 1,
+     "entsize": 0
+    },
+    {
+     "name": ".shstrtab",
+     "type": 3,
+     "flags": 0,
+     "addr": 0,
+     "off": 1410,
+     "size": 99,
+     "link": 0,
+     "info": 0,
+     "align": 1,
+     "entsize": 0
+    }
+   ],
+   "symtabs": {
+    ".symtab": [
+     {
+      "name": "",
+      "info": 0,
+      "shndx": 0,
+      "value": 0,
+      "size": 0
+     },
+     {
+      "name": "",
+      "info": 3,
+      "shndx": 1,
+      "value": 0,
+      "size": 0
+     },
+     {
+      "name": "",
+      "info": 3,
+      "shndx": 2,
+      "value": 0,
+      "size": 0
+     },
+     {
+      "name": "",
+      "info": 3,
+      "shndx": 3,
+      "value": 0,
+      "size": 0
+     },
+     {
+      "name": "init_module",
+      "info": 18,
+      "shndx": 1,
+      "value": 0,
+      "size": 3
+     },
+     {
+      "name": "cleanup_module",
+      "info": 18,
+      "shndx": 1,
+      "value": 3,
+      "size": 1
+     },
+     {
+      "name": "__this_module",
+      "info": 17,
+      "shndx": 3,
+      "value": 0,
+      "size": 896
+     }
+    ]
+   }
+  },
+  {
+   "id": "p01-console-x64-exe",
+   "kind": "pe",
+   "file": "pe/p01-console-x64.exe",
+   "covers": [
+    "PE32+ (x86-64) console executable: MS-DOS stub, COFF header, optional header with all 16 data directories, .text, .rdata, .data",
+    "an import directory for KERNEL32.dll: import lookup table, IAT, hint/name entries",
+    "ASLR, high-entropy VA and NX flags; the optional-header checksum filled in"
+   ],
+   "bytes": 1536,
+   "sha256": "1085902ba97a23e759d57605c20a0fd29fafa7fd46a399e396f6086d22b8feec",
+   "other_files": {},
+   "pe32_plus": true,
+   "machine": 34404,
+   "characteristics": 34,
+   "subsystem": 3,
+   "dll_characteristics": 33120,
+   "image_base": 5368709120,
+   "entry_rva": 4096,
+   "size_of_image": 12288,
+   "size_of_headers": 512,
+   "timestamp": 1767323046,
+   "sections": [
+    {
+     "name": ".text",
+     "rva": 4096,
+     "virtual_size": 60,
+     "characteristics": 1610612768,
+     "sha256": "fee39d15f9c13a6219d4fd0c7e1a4ab7eed9230b321d36ce39fe1c4dc043da8e"
+    },
+    {
+     "name": ".rdata",
+     "rva": 8192,
+     "virtual_size": 195,
+     "characteristics": 1073741888,
+     "sha256": "3417f7d37c562b34ff5e83d2a9697b966967694e6c14fcbbb579bd6808aa3f8c"
+    }
+   ],
+   "checksum": 10673,
+   "imports": {
+    "KERNEL32.dll": [
+     "ExitProcess",
+     "GetStdHandle",
+     "WriteFile"
+    ]
+   },
+   "iat_rva": 8192,
+   "message": "hello from the binary-edge corpus\r\n"
+  },
+  {
+   "id": "p02-plugin-x86-dll",
+   "kind": "pe",
+   "file": "pe/p02-corpus_plugin.dll",
+   "covers": [
+    "PE32 (i386) DLL: 32-bit optional header with BaseOfData",
+    "an export directory: two named exports, one exported only by ordinal (3), one forwarder (GetTicks to KERNEL32.GetTickCount); ordinal base 1; names sorted",
+    "a base relocation table (.reloc) with HIGHLOW entries for an absolute pointer"
+   ],
+   "bytes": 2560,
+   "sha256": "900aebe5d35b62011ad39210f6cca6b8affa36acb816e1b21715741198f4fe41",
+   "other_files": {},
+   "pe32_plus": false,
+   "machine": 332,
+   "characteristics": 8450,
+   "subsystem": 2,
+   "dll_characteristics": 320,
+   "image_base": 268435456,
+   "entry_rva": 4096,
+   "size_of_image": 16384,
+   "size_of_headers": 512,
+   "timestamp": 1767323046,
+   "sections": [
+    {
+     "name": ".text",
+     "rva": 4096,
+     "virtual_size": 64,
+     "characteristics": 1610612768,
+     "sha256": "a60ea3c3e60bc5ee737b7f1c15c60f36fcec70537b40fa13f563a88a074516c0"
+    },
+    {
+     "name": ".rdata",
+     "rva": 8192,
+     "virtual_size": 530,
+     "characteristics": 1073741888,
+     "sha256": "d6c5de70e0e4a41346a7ea936d078121e09ddf73d789b3c265e0e44ef0b67b10"
+    },
+    {
+     "name": ".reloc",
+     "rva": 12288,
+     "virtual_size": 12,
+     "characteristics": 1107296320,
+     "sha256": "7d134d59974a8af0eb35d97ceb6683ffdc66453628bc4c8cfc15fa45ad034328"
+    }
+   ],
+   "checksum": 3281,
+   "dll_name": "corpus_plugin.dll",
+   "ordinal_base": 1,
+   "exports": [
+    {
+     "ordinal": 1,
+     "name": "add",
+     "rva": 4112
+    },
+    {
+     "ordinal": 2,
+     "name": "version",
+     "rva": 4128
+    },
+    {
+     "ordinal": 3,
+     "name": null,
+     "rva": 4144
+    },
+    {
+     "ordinal": 4,
+     "name": "GetTicks",
+     "forwarder": "KERNEL32.GetTickCount"
+    }
+   ],
+   "relocations": [
+    {
+     "rva": 4129,
+     "type": "HIGHLOW",
+     "points_to": 268444160
+    }
+   ],
+   "version_string": "corpus_plugin 1.0"
+  },
+  {
+   "id": "p03-bootx64-efi-signed",
+   "kind": "pe",
+   "file": "pe/p03-BOOTX64.EFI",
+   "covers": [
+    "PE32+ EFI application (subsystem 10) as a UEFI loader at \\EFI\\BOOT\\BOOTX64.EFI: .text, .data with a DIR64 relocation, .reloc",
+    "an Authenticode signature: WIN_CERTIFICATE (revision 2.0, PKCS_SIGNED_DATA) holding SignedData with SpcIndirectDataContent (SPC_PE_IMAGE_DATA, SHA-256 of the image as Authenticode defines it), signed attributes, the signing and root certificates",
+    "the certificate table is not part of the hash; the checksum covers it"
+   ],
+   "bytes": 4640,
+   "sha256": "29bbfbf05f2ece55a06b367bbdf1dcae04e6a4d1396d702a160d90ed1ca24955",
+   "other_files": {},
+   "pe32_plus": true,
+   "machine": 34404,
+   "characteristics": 34,
+   "subsystem": 10,
+   "dll_characteristics": 352,
+   "image_base": 5368709120,
+   "entry_rva": 4096,
+   "size_of_image": 16384,
+   "size_of_headers": 512,
+   "timestamp": 1767323046,
+   "sections": [
+    {
+     "name": ".text",
+     "rva": 4096,
+     "virtual_size": 3,
+     "characteristics": 1610612768,
+     "sha256": "251447ee91a9067dcd6ab96703133f617565974cd6c4819021760c4688c91abf"
+    },
+    {
+     "name": ".data",
+     "rva": 8192,
+     "virtual_size": 63,
+     "characteristics": 3221225536,
+     "sha256": "db88b8bf93a81e12937bfff94a6c9632fc323591c70e6bfae87460270e01f5f6"
+    },
+    {
+     "name": ".reloc",
+     "rva": 12288,
+     "virtual_size": 12,
+     "characteristics": 1107296320,
+     "sha256": "11756138b71a980277cf97883eb2d8bbcf07a74049ea696baf3ac6d6d5d5420e"
+    }
+   ],
+   "checksum": 22032,
+   "relocations": [
+    {
+     "rva": 8192,
+     "type": "DIR64",
+     "points_to": 5368717328
+    }
+   ],
+   "label": "TitaniumOS corpus EFI app (TEST, does nothing)",
+   "authenticode": {
+    "digest_algorithm": "sha256",
+    "pe_digest": "da79c0c38cdcded3b79f286876b4131f6b9366842b9440cdfed9c96c9bd2a255",
+    "cert_table_offset": 2048,
+    "cert_table_size": 2592,
+    "win_certificate_revision": 512,
+    "win_certificate_type": "PKCS_SIGNED_DATA",
+    "signer": "leaf",
+    "certificates": [
+     "leaf",
+     "root"
+    ],
+    "signed_attributes": [
+     "contentType",
+     "spcSpOpusInfo",
+     "spcStatementType",
+     "messageDigest"
+    ]
+   }
+  },
+  {
+   "id": "c01-test-root-ca-der",
+   "kind": "x509",
+   "file": "certs/c01-test-root-ca.der",
+   "covers": [
+    "X.509 v3 self-signed RSA-2048 CA certificate, DER: basicConstraints CA (critical), keyUsage keyCertSign and cRLSign (critical), subjectKeyIdentifier; UTCTime validity"
+   ],
+   "bytes": 894,
+   "sha256": "ecbeb0a7d57101e12212170a01a8d5dc6f8f920dbfbf1225aa7d9ac8047a7f78",
+   "other_files": {},
+   "cert": "root",
+   "serial": 4097,
+   "subject": [
+    [
+     "C",
+     "CA"
+    ],
+    [
+     "O",
+     "file-corpus test keys"
+    ],
+    [
+     "CN",
+     "File Corpus TEST Root CA (NOT TRUSTED)"
+    ]
+   ],
+   "issuer": [
+    [
+     "C",
+     "CA"
+    ],
+    [
+     "O",
+     "file-corpus test keys"
+    ],
+    [
+     "CN",
+     "File Corpus TEST Root CA (NOT TRUSTED)"
+    ]
+   ],
+   "not_before": 1767225600,
+   "not_after": 2082758400,
+   "ca": true,
+   "key_usage": [
+    "keyCertSign",
+    "cRLSign"
+   ],
+   "eku": [],
+   "subject_key_id": "16af4624f8dd1857c57a4ad9767235e40ebbf649",
+   "rsa_bits": 2048,
+   "rsa_modulus_sha256": "b0178aad9b0d16b922b537d1511ae15353100302f55b05df3d2d5563bc5fb685",
+   "der_sha256": "ecbeb0a7d57101e12212170a01a8d5dc6f8f920dbfbf1225aa7d9ac8047a7f78"
+  },
+  {
+   "id": "c02-test-code-signing-pem",
+   "kind": "x509",
+   "file": "certs/c02-test-code-signing.pem",
+   "covers": [
+    "X.509 v3 end-entity certificate issued by c01, PEM: extendedKeyUsage codeSigning, authorityKeyIdentifier, a UTF8String OU with non-ASCII (Prüfung), a 6-byte serial"
+   ],
+   "bytes": 1391,
+   "sha256": "6c339e0d78e83bbb82f07568ca17ef05accdbff1dd4da3e1755831631c558d15",
+   "other_files": {},
+   "cert": "leaf",
+   "serial": 138915363049825,
+   "subject": [
+    [
+     "C",
+     "CA"
+    ],
+    [
+     "O",
+     "file-corpus test keys"
+    ],
+    [
+     "OU",
+     "Prüfung und Signatur"
+    ],
+    [
+     "CN",
+     "File Corpus TEST Code Signing (NOT TRUSTED)"
+    ]
+   ],
+   "issuer": [
+    [
+     "C",
+     "CA"
+    ],
+    [
+     "O",
+     "file-corpus test keys"
+    ],
+    [
+     "CN",
+     "File Corpus TEST Root CA (NOT TRUSTED)"
+    ]
+   ],
+   "not_before": 1767225600,
+   "not_after": 1893456000,
+   "ca": false,
+   "key_usage": [
+    "digitalSignature"
+   ],
+   "eku": [
+    "codeSigning"
+   ],
+   "subject_key_id": "4cd1449f04b2299f42eaa3da2e88755c633bea7c",
+   "rsa_bits": 2048,
+   "rsa_modulus_sha256": "f70474c08f175e99705999095cf535672cab1e63a14e2d54f1c6ba01522e1c0d",
+   "der_sha256": "dde4297da8240190092a876c9c369f384eff473ad546743f3db163cc2d59cdd5"
+  },
+  {
+   "id": "c03-ca-bundle-pem",
+   "kind": "pem-bundle",
+   "file": "certs/c03-ca-bundle.pem",
+   "covers": [
+    "a PEM bundle as distributions ship them: # comments between blocks, the leaf with CRLF line ends and the root with LF, base64 at 64 and 76 columns"
+   ],
+   "bytes": 2868,
+   "sha256": "548bdd81aae289b568fc941675efb1af8fc4aef0f4f29a6997d10e1a596bbb82",
+   "other_files": {},
+   "certificates": [
+    "leaf",
+    "root"
+   ],
+   "text_lines": [
+    "# file-corpus TEST certificates: NOT TRUSTED, never add them to a trust store",
+    "# File Corpus TEST Code Signing (NOT TRUSTED), CRLF line ends, 76 columns",
+    "",
+    "# File Corpus TEST Root CA (NOT TRUSTED)"
+   ]
+  },
+  {
+   "id": "c04-chain-p7b",
+   "kind": "pkcs7",
+   "file": "certs/c04-chain.p7b",
+   "covers": [
+    "a degenerate PKCS#7 SignedData (certificates only, no signers), DER: the .p7b chain format Windows exports"
+   ],
+   "bytes": 1928,
+   "sha256": "c4c85ae2bfc1dde9b9e8fc6f506072bdd6fadbbb490a3d286998528757448dbe",
+   "other_files": {},
+   "certificates": [
+    "leaf",
+    "root"
+   ],
+   "signers": 0
+  },
+  {
+   "id": "c05-release-txt-p7s",
+   "kind": "cms",
+   "file": "certs/c05-release.txt.p7s",
+   "covers": [
+    "a detached CMS signature (DER) over c05-release.txt: signed attributes contentType, signingTime and messageDigest; the signing certificate included"
+   ],
+   "bytes": 1561,
+   "sha256": "b77ec26fed46994a16b547c3a68c45125d7a5a28af747b641b0c01eb8e5595c1",
+   "other_files": {
+    "certs/c05-release.txt": {
+     "bytes": 112,
+     "sha256": "caad68ab127e3086002cc01033f02127c2a0e3ae3649940f51e40dad2e5885c4"
+    }
+   },
+   "signer": "leaf",
+   "content_file": "certs/c05-release.txt",
+   "content_sha256": "caad68ab127e3086002cc01033f02127c2a0e3ae3649940f51e40dad2e5885c4",
+   "signing_time": 1767323046,
+   "certificates": [
+    "leaf"
+   ],
+   "detached": true
+  },
+  {
+   "id": "c06-code-signing-p12",
+   "kind": "pkcs12",
+   "file": "certs/c06-test-code-signing.p12",
+   "covers": [
+    "PKCS#12 (PFX v3) with the leaf certificate, the root certificate and the leaf's private key in an unencrypted keyBag (openssl pkcs12 -keypbe NONE -certpbe NONE); friendlyName and localKeyID attributes; HMAC-SHA256 integrity MAC (PKCS#12 KDF), password corpus-test",
+    "the TEST key is public by construction (see source/make_sources.py)"
+   ],
+   "bytes": 3591,
+   "sha256": "49f90f356bbdd539bf94b35a9dd070510b1c5a6e8a09611d767b0d798f2e1d57",
+   "other_files": {},
+   "password": "corpus-test",
+   "mac": "hmac-sha256",
+   "mac_iterations": 2048,
+   "mac_salt": "b13b181424dd3e63",
+   "friendly_name": "File Corpus TEST Code Signing",
+   "local_key_id": "40a4f627758589e0cd4365ef013a90bda2d2ee50",
+   "bags": [
+    "certBag:leaf",
+    "certBag:root",
+    "keyBag:leaf"
+   ]
+  },
+  {
+   "id": "s01-minisign",
+   "kind": "minisign",
+   "file": "sig/s01-release.txt.minisig",
+   "covers": [
+    "a minisign signature (algorithm ED: Ed25519 over BLAKE2b-512 of the file) with its trusted comment and global signature; the public key file (Ed, key id)"
+   ],
+   "bytes": 310,
+   "sha256": "576797dd122196eea6cfb047826a80176757d86ad673433ae3dd81c1a191c521",
+   "other_files": {
+    "sig/s01-minisign.pub": {
+     "bytes": 113,
+     "sha256": "8a8bcd788b4fe5aaad9f1439b08e3f02982795e49606f6c98940e426c7d127a3"
+    },
+    "sig/s01-release.txt": {
+     "bytes": 99,
+     "sha256": "3c9310f5b88184031588c76374b80ea2b7fa9b599735ab554213495a1cca31b8"
+    }
+   },
+   "algorithm": "ED",
+   "key_id": "7e5e1c0dc0ffee01",
+   "public_key": "4196f782cfd0814052cfce5b49325b0e18a52272642b3c7f3096dbf1b125df7a",
+   "signed_file": "sig/s01-release.txt",
+   "trusted_comment": "timestamp:1767323046\tfile:s01-release.txt\thashed",
+   "pubkey_file": "sig/s01-minisign.pub",
+   "untrusted_comments": [
+    "untrusted comment: signature from minisign secret key",
+    "untrusted comment: minisign public key 7E5E1C0DC0FFEE01"
+   ]
+  },
+  {
+   "id": "s02-minisign-legacy",
+   "kind": "minisign",
+   "file": "sig/s02-release.txt.legacy.minisig",
+   "covers": [
+    "a legacy minisign signature (algorithm Ed: Ed25519 over the file itself), as minisign before 0.10 wrote by default"
+   ],
+   "bytes": 303,
+   "sha256": "879e2336c51f0e9e55850aeed2adc9824aafed7944b9eef412f57cc0bde00dec",
+   "other_files": {
+    "sig/s01-minisign.pub": {
+     "bytes": 113,
+     "sha256": "8a8bcd788b4fe5aaad9f1439b08e3f02982795e49606f6c98940e426c7d127a3"
+    },
+    "sig/s01-release.txt": {
+     "bytes": 99,
+     "sha256": "3c9310f5b88184031588c76374b80ea2b7fa9b599735ab554213495a1cca31b8"
+    }
+   },
+   "algorithm": "Ed",
+   "key_id": "7e5e1c0dc0ffee01",
+   "public_key": "4196f782cfd0814052cfce5b49325b0e18a52272642b3c7f3096dbf1b125df7a",
+   "signed_file": "sig/s01-release.txt",
+   "trusted_comment": "timestamp:1767323046\tfile:s01-release.txt",
+   "pubkey_file": "sig/s01-minisign.pub",
+   "untrusted_comments": [
+    "untrusted comment: signature from minisign secret key",
+    "untrusted comment: minisign public key 7E5E1C0DC0FFEE01"
+   ]
+  },
+  {
+   "id": "s03-signify",
+   "kind": "signify",
+   "file": "sig/s03-release.txt.sig",
+   "covers": [
+    "an OpenBSD signify signature and public key: untrusted comment line, then base64 of \"Ed\", the 8-byte key number and the Ed25519 signature or key"
+   ],
+   "bytes": 148,
+   "sha256": "94bc7a4a022df1a5fb19eae828e8f393311165b0c6e6d9d871fc5ba3cee3691e",
+   "other_files": {
+    "sig/s03-signify.pub": {
+     "bytes": 126,
+     "sha256": "bd3ff80794d075ca5397e55f870c4e35e7534d3e00d8d503c096a0e048ba69b8"
+    },
+    "sig/s01-release.txt": {
+     "bytes": 99,
+     "sha256": "3c9310f5b88184031588c76374b80ea2b7fa9b599735ab554213495a1cca31b8"
+    }
+   },
+   "algorithm": "Ed",
+   "key_num": "5a17ab1e0b5e55ed",
+   "public_key": "c40853ebe86040ceab752597a9ccbd14815ac9211f2f7dbb6c000c2a6f8926ae",
+   "signed_file": "sig/s01-release.txt",
+   "pubkey_file": "sig/s03-signify.pub",
+   "untrusted_comments": [
+    "untrusted comment: verify with s03-signify.pub",
+    "untrusted comment: file-corpus TEST signify public key (NOT TRUSTED)"
+   ]
+  }
+ ]
+}

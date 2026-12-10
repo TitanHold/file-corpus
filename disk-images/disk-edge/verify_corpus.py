@@ -596,6 +596,583 @@ def verify_fat(it: Dict) -> None:
     check(sha(f["clus"](d["cluster"])[:d["size"]]) == d["sha256"], "deleted file's data")
 
 
+# ================================================================ squashfs
+
+SQ_KIND = {1: "dir", 2: "file", 3: "symlink", 4: "blockdev", 5: "chardev", 6: "fifo", 7: "socket"}
+SQ_PREFIX = {0: "user.", 1: "trusted.", 2: "security."}
+SQ_FLAG_BITS = {"UNCOMPRESSED_INODES": 0x0001, "UNCOMPRESSED_DATA": 0x0002, "UNCOMPRESSED_FRAGMENTS": 0x0008,
+                "NO_FRAGMENTS": 0x0010, "ALWAYS_FRAGMENTS": 0x0020, "DUPLICATES": 0x0040, "EXPORTABLE": 0x0080,
+                "UNCOMPRESSED_XATTRS": 0x0100, "NO_XATTRS": 0x0200, "COMPRESSOR_OPTIONS": 0x0400,
+                "UNCOMPRESSED_IDS": 0x0800}
+
+
+class Squash:
+    def __init__(self, img: bytes) -> None:
+        self.d = img
+        (magic, self.ninodes, self.mtime, self.bs, self.nfrags, comp, blog, self.flags, self.nids, major, minor,
+         self.root, self.used, self.id_start, self.xattr_start, self.itab, self.dtab, self.frag_start,
+         self.lookup_start) = struct.unpack("<IIIIIHHHHHHQQQQQQQQ", img[:96])
+        check(magic == 0x73717368 and (major, minor) == (4, 0), "squashfs 4.0 magic")
+        check(1 << blog == self.bs, "block_log")
+        self.comp = {1: "gzip", 6: "zstd"}[comp]
+        check(len(img) >= self.used and len(img) % 4096 == 0 and img[self.used:] == bytes(len(img) - self.used),
+              "padding after bytes_used")
+        self.cache: Dict[int, Tuple[bytes, int]] = {}
+
+    def decompress(self, raw: bytes, expect_max: int) -> bytes:
+        if self.comp == "gzip":
+            check(raw[:2] == b"\x78\x01" or (raw[0] & 0x0F) == 8, "zlib header")
+            out = zlib.decompress(raw)
+        else:
+            out, _ = unzstd(raw)
+        check(len(out) <= expect_max, "block inflates past its size")
+        return out
+
+    def block(self, pos: int) -> Tuple[bytes, int]:
+        """The metadata block at pos: (its bytes, position of the next block)."""
+        if pos not in self.cache:
+            h = struct.unpack("<H", self.d[pos:pos + 2])[0]
+            ln = h & 0x7FFF
+            raw = self.d[pos + 2:pos + 2 + ln]
+            data = raw if h & 0x8000 else self.decompress(raw, 8192)
+            self.cache[pos] = (data, pos + 2 + ln)
+        return self.cache[pos]
+
+    def meta(self, table: int, blk: int, off: int, n: int) -> Tuple[bytes, int, int]:
+        """n bytes from (block, offset) of the table at `table`: (bytes, next block, next offset)."""
+        out = bytearray()
+        pos = table + blk
+        while len(out) < n:
+            data, nxt = self.block(pos)
+            take = data[off:off + n - len(out)]
+            out += take
+            off += len(take)
+            if off >= len(data):
+                pos, off = nxt, 0
+        return bytes(out), pos - table, off
+
+    def index_table(self, start: int, count: int, rec: int) -> bytes:
+        nblocks = (count * rec + 8191) // 8192
+        out = bytearray()
+        for k in range(nblocks):
+            loc = struct.unpack("<Q", self.d[start + 8 * k:start + 8 * k + 8])[0]
+            out += self.block(loc)[0]
+        return bytes(out[:count * rec])
+
+    def inode(self, ref: int) -> Dict:
+        blk, off = ref >> 16, ref & 0xFFFF
+        head, blk, off = self.meta(self.itab, blk, off, 16)
+        t, mode, uidx, gidx, mtime, num = struct.unpack("<HHHHII", head)
+        kind = SQ_KIND[(t - 1) % 7 + 1]
+        ino = {"itype": t, "kind": kind, "mode": mode, "uid": self.ids[uidx], "gid": self.ids[gidx], "mtime": mtime,
+               "number": num, "xattr": 0xFFFFFFFF}
+        rd = lambda n: self.meta(self.itab, blk, off, n)  # noqa: E731
+        if t == 1:
+            b, _, _ = rd(16)
+            ino["dir_block"], ino["links"], ino["dsize"], ino["dir_off"], ino["parent"] = struct.unpack("<IIHHI", b)
+        elif t == 8:
+            b, _, _ = rd(24)
+            ino["links"], ino["dsize"], ino["dir_block"], ino["parent"], icount, ino["dir_off"], ino["xattr"] = \
+                struct.unpack("<IIIIHHI", b)
+            check(icount == 0, "directory index not expected")
+        elif t in (2, 9):
+            if t == 2:
+                b, blk2, off2 = rd(16)
+                start, frag, foff, size = struct.unpack("<IIII", b)
+                sparse, links = None, 1
+            else:
+                b, blk2, off2 = rd(40)
+                start, size, sparse, links, frag, foff, ino["xattr"] = struct.unpack("<QQQIIII", b)
+            nb = size // self.bs if frag != 0xFFFFFFFF else (size + self.bs - 1) // self.bs
+            sizes = struct.unpack(f"<{nb}I", self.meta(self.itab, blk2, off2, 4 * nb)[0]) if nb else ()
+            ino.update(start=start, frag=frag, foff=foff, size=size, sparse=sparse, links=links, sizes=sizes)
+        elif t in (3, 10):
+            b, blk2, off2 = rd(8)
+            ino["links"], n = struct.unpack("<II", b)
+            tb, blk3, off3 = self.meta(self.itab, blk2, off2, n + (4 if t == 10 else 0))
+            ino["target"] = tb[:n].decode()
+            if t == 10:
+                ino["xattr"] = struct.unpack("<I", tb[n:])[0]
+        elif t in (4, 5, 11, 12):
+            b, _, _ = rd(12 if t > 7 else 8)
+            ino["links"], rdev = struct.unpack("<II", b[:8])
+            ino["major"], ino["minor"] = (rdev & 0xFFF00) >> 8, (rdev & 0xFF) | ((rdev >> 12) & 0xFFF00)
+            if t > 7:
+                ino["xattr"] = struct.unpack("<I", b[8:])[0]
+        else:
+            b, _, _ = rd(8 if t > 7 else 4)
+            ino["links"] = struct.unpack("<I", b[:4])[0]
+            if t > 7:
+                ino["xattr"] = struct.unpack("<I", b[4:])[0]
+        return ino
+
+    def listdir(self, ino: Dict) -> List[Tuple[str, int, int, str]]:
+        n = ino["dsize"] - 3
+        data, _, _ = self.meta(self.dtab, ino["dir_block"], ino["dir_off"], n)
+        out, p = [], 0
+        while p < n:
+            count, start, base = struct.unpack("<III", data[p:p + 12])
+            p += 12
+            check(count < 256, "directory header count")
+            for _ in range(count + 1):
+                off, delta, t, nsz = struct.unpack("<HhHH", data[p:p + 8])
+                name = data[p + 8:p + 9 + nsz].decode()
+                p += 9 + nsz
+                out.append((name, (start << 16) | off, base + delta, SQ_KIND[t]))
+        names = [x[0].encode() for x in out]
+        check(names == sorted(names), "directory entries not sorted")
+        return out
+
+    def content(self, ino: Dict) -> bytes:
+        out = bytearray()
+        pos = ino["start"]
+        for s in ino["sizes"]:
+            ln = s & 0xFFFFFF
+            if ln == 0:
+                out += bytes(self.bs)
+                continue
+            raw = self.d[pos:pos + ln]
+            out += raw if s & (1 << 24) else self.decompress(raw, self.bs)
+            pos += ln
+        if ino["frag"] != 0xFFFFFFFF:
+            fstart, fsize, _ = struct.unpack("<QII", self.frags[ino["frag"] * 16:ino["frag"] * 16 + 16])
+            raw = self.d[fstart:fstart + (fsize & 0xFFFFFF)]
+            fb = raw if fsize & (1 << 24) else self.decompress(raw, self.bs)
+            out += fb[ino["foff"]:ino["foff"] + ino["size"] - len(out)]
+        return bytes(out[:ino["size"]])
+
+
+def verify_squashfs(it: Dict) -> None:
+    sq = Squash(read(it["file"]))
+    check(sq.comp == it["compression"] and sq.bs == it["block_size"], "compression or block size")
+    check(sq.flags == sum(SQ_FLAG_BITS[f] for f in it["flags"]), "flags")
+    check((sq.ninodes, sq.nfrags, sq.used) == (it["inodes"], it["fragments"], it["bytes_used"]), "superblock counts")
+    sq.ids = list(struct.unpack(f"<{sq.nids}I", sq.index_table(sq.id_start, sq.nids, 4)))
+    check(sq.ids == it["ids"], "id table")
+    sq.frags = sq.index_table(sq.frag_start, sq.nfrags, 16) if sq.nfrags else b""
+    check((sq.frag_start == 0xFFFFFFFFFFFFFFFF) == (sq.nfrags == 0), "fragment table pointer")
+    xsets: List[Dict[str, str]] = []
+    if sq.xattr_start != 0xFFFFFFFFFFFFFFFF:
+        kv_start, nx, _ = struct.unpack("<QII", sq.d[sq.xattr_start:sq.xattr_start + 16])
+        raw = bytearray()
+        for k in range((nx * 16 + 8191) // 8192):
+            loc = struct.unpack("<Q", sq.d[sq.xattr_start + 16 + 8 * k:sq.xattr_start + 24 + 8 * k])[0]
+            raw += sq.block(loc)[0]
+        for k in range(nx):
+            ref, count, size = struct.unpack("<QII", raw[16 * k:16 * k + 16])
+            blk, off, xs = ref >> 16, ref & 0xFFFF, {}
+            for _ in range(count):
+                h, blk, off = sq.meta(kv_start, blk, off, 4)
+                typ, nl = struct.unpack("<HH", h)
+                nm, blk, off = sq.meta(kv_start, blk, off, nl)
+                vl, blk, off = sq.meta(kv_start, blk, off, 4)
+                val, blk, off = sq.meta(kv_start, blk, off, struct.unpack("<I", vl)[0])
+                check(not typ & 0x100, "out-of-line xattr values not expected")
+                xs[SQ_PREFIX[typ & 0xFF] + nm.decode()] = val.decode()
+            check(size == sum(len(n) + 1 for n in xs), "xattr id size")
+            xsets.append(xs)
+    check(len(xsets) == it["xattr_sets"], "xattr sets")
+    found: Dict[str, Tuple[int, Dict]] = {}
+    refs: Dict[int, int] = {}
+
+    def walk(path: str, ref: int, parent_num: int) -> None:
+        ino = sq.inode(ref)
+        found[path] = (ref, ino)
+        refs[ino["number"]] = ref
+        check(ino["parent"] == parent_num, f"{path}: parent inode number")
+        subdirs = 0
+        for name, cref, num, kind in sq.listdir(ino):
+            p = f"{'' if path == '/' else path}{name}"
+            c = sq.inode(cref)
+            check(c["number"] == num and c["kind"] == kind, f"{p}: directory entry disagrees with the inode")
+            if kind == "dir":
+                subdirs += 1
+                walk(p + "/", cref, ino["number"])
+            else:
+                found[p] = (cref, c)
+                refs[num] = cref
+        check(ino["links"] == 2 + subdirs, f"{path}: directory link count")
+
+    walk("/", sq.root, sq.ninodes + 1)
+    check(len(refs) == sq.ninodes and sorted(refs) == list(range(1, sq.ninodes + 1)), "inode numbers")
+    if sq.lookup_start != 0xFFFFFFFFFFFFFFFF:
+        lk = struct.unpack(f"<{sq.ninodes}Q", sq.index_table(sq.lookup_start, sq.ninodes, 8))
+        check(all(lk[n - 1] == r for n, r in refs.items()), "export table")
+    expect = {e["path"]: e for e in it["entries"]}
+    want_paths = {("/" if p == "/" else p) for p in expect}
+    check(set(found) == want_paths, f"paths differ: {sorted(set(found) ^ want_paths)[:5]}")
+    stats = {"compressed_blocks": 0, "stored_blocks": 0, "sparse_blocks": 0}
+    for p, e in expect.items():
+        ref, ino = found[p]
+        if e["type"] == "hardlink":
+            check(ino["number"] == found[e["target"]][1]["number"], f"{p}: hard link")
+            continue
+        check(ino["kind"] == e["type"] and ino["itype"] == e["inode_type"] and ino["number"] == e["inode"], f"{p}: inode")
+        check((ino["mode"], ino["uid"], ino["gid"], ino["mtime"]) == (e["mode"], e["uid"], e["gid"], e["mtime"]),
+              f"{p}: mode, owner or time")
+        if e["type"] != "dir":
+            check(ino["links"] == e["links"], f"{p}: link count")
+        if e["type"] == "file":
+            data = sq.content(ino)
+            check(len(data) == e["size"] and sha(data) == e["sha256"], f"{p}: content")
+            check((len(ino["sizes"]), ino["sizes"].count(0), ino["frag"] != 0xFFFFFFFF)
+                  == (e["blocks"], e["sparse_blocks"], e["fragment"]), f"{p}: block layout")
+            if ino["sparse"] is not None:
+                check(ino["sparse"] == ino["sizes"].count(0) * sq.bs, f"{p}: sparse byte count")
+            stats["sparse_blocks"] += ino["sizes"].count(0)
+            for s in ino["sizes"]:
+                if s & 0xFFFFFF:
+                    stats["stored_blocks" if s & (1 << 24) else "compressed_blocks"] += 1
+        if e["type"] == "symlink":
+            check(ino["target"] == e["target"], f"{p}: link target")
+        if e["type"] in ("chardev", "blockdev"):
+            check((ino["major"], ino["minor"]) == (e["major"], e["minor"]), f"{p}: device numbers")
+        xs = xsets[ino["xattr"]] if ino["xattr"] != 0xFFFFFFFF else {}
+        check(xs == e.get("xattrs", {}), f"{p}: xattrs")
+    for k in range(sq.nfrags):
+        _, fsize, _ = struct.unpack("<QII", sq.frags[16 * k:16 * k + 16])
+        stats["stored_blocks" if fsize & (1 << 24) else "compressed_blocks"] += 1
+    check(stats == {k: it[k] for k in stats}, f"block statistics {stats}")
+
+
+# ================================================================ ISO 9660, Rock Ridge, Joliet, El Torito
+
+
+def b16(d: bytes, o: int) -> int:
+    le, be = struct.unpack_from("<H", d, o)[0], struct.unpack_from(">H", d, o + 2)[0]
+    check(le == be, f"both-endian 16-bit field at {o} disagrees")
+    return le
+
+
+def b32(d: bytes, o: int) -> int:
+    le, be = struct.unpack_from("<I", d, o)[0], struct.unpack_from(">I", d, o + 4)[0]
+    check(le == be, f"both-endian 32-bit field at {o} disagrees")
+    return le
+
+
+def both32_bytes(ext: int, size: int, date: bytes) -> bytes:
+    return struct.pack("<I", ext) + struct.pack(">I", ext) + struct.pack("<I", size) + struct.pack(">I", size) + date
+
+
+def iso_time7(r: bytes) -> int:
+    y, mo, d, h, mi, s, tz = r[:7]
+    tz = tz - 256 if tz > 127 else tz
+    t = datetime.datetime(1900 + y, mo, d, h, mi, s, tzinfo=datetime.timezone.utc)
+    return int(t.timestamp()) - tz * 15 * 60
+
+
+class Iso:
+    def __init__(self, img: bytes) -> None:
+        self.d = img
+        check(len(img) % 2048 == 0, "image is whole 2048-byte sectors")
+
+    def sector(self, n: int, count: int = 1) -> bytes:
+        return self.d[n * 2048:(n + count) * 2048]
+
+    def records(self, extent: int, size: int) -> List[bytes]:
+        """Directory records; a record never crosses a sector, a zero length byte ends the sector."""
+        out = []
+        for s in range(size // 2048):
+            sec, p = self.sector(extent + s), 0
+            while p < 2048 and sec[p]:
+                ln = sec[p]
+                check(ln >= 34 and ln % 2 == 0 and p + ln <= 2048, "directory record length")
+                out.append(sec[p:p + ln])
+                p += ln
+            check(not any(sec[p:]), "bytes after the last record of a sector")
+        for r in out:
+            check(r[1] == 0 and r[25] in (0, 2) and r[26:28] == b"\0\0" and b16(r, 28) == 1, "record fields")
+            b32(r, 2), b32(r, 10)
+            check(r[33 + r[32]:34 + r[32]] == b"\0" or r[32] % 2 == 1, "identifier padding")
+        check(out[0][32] == 1 and out[1][32] == 1, ". and .. identifiers")
+        check(b32(out[0], 2) == extent and b32(out[0], 10) == size and out[0][25] == 2 == out[1][25], ". record")
+        return out
+
+    def susp(self, rec: bytes, skip: int) -> List[Tuple[bytes, bytes]]:
+        """SUSP entries of a record, following CE continuation areas: [(signature, data)]."""
+        fil = rec[32]
+        area = rec[33 + fil + (1 - fil % 2) + skip:]
+        out: List[Tuple[bytes, bytes]] = []
+        hops = 0
+        while area:
+            ce = None
+            p = 0
+            while p + 4 <= len(area):
+                sig, ln, ver = area[p:p + 2], area[p + 2], area[p + 3]
+                if ln == 0:
+                    break
+                check(ln >= 4 and p + ln <= len(area) and ver == 1, f"SUSP entry {sig!r}")
+                data = area[p + 4:p + ln]
+                if sig == b"CE":
+                    ce = (b32(data, 0), b32(data, 8), b32(data, 16))
+                elif sig == b"ST":
+                    break
+                else:
+                    out.append((sig, data))
+                p += ln
+            check(not any(area[p:]) or area[p:p + 1] == b"\0", "bytes after the SUSP entries")
+            area = b""
+            if ce:
+                hops += 1
+                check(hops < 8 and ce[1] + ce[2] <= 2048, "continuation area")
+                area = self.sector(ce[0])[ce[1]:ce[1] + ce[2]]
+                out.append((b"(CE)", struct.pack("<I", ce[0])))
+        return out
+
+    def path_table(self, lba: int, size: int, big: bool) -> List[Tuple[bytes, int, int]]:
+        raw = self.d[lba * 2048:lba * 2048 + size]
+        out, p = [], 0
+        while p < size:
+            ln, _ = raw[p], raw[p + 1]
+            ext, parent = struct.unpack_from(">IH" if big else "<IH", raw, p + 2)
+            out.append((raw[p + 8:p + 8 + ln], ext, parent))
+            p += 8 + ln + ln % 2
+        check(p == size, "path table size")
+        return out
+
+
+def iso_sort_key(ident: bytes, joliet: bool) -> Tuple:
+    if joliet:
+        return (ident,)
+    name = ident.split(b";")[0]
+    base, _, ext = name.partition(b".")
+    return base.ljust(31, b" "), ext.ljust(31, b" "), ident
+
+
+def verify_iso9660(it: Dict, all_items: Dict[str, Dict]) -> None:
+    iso = Iso(read(it["file"]))
+    d = iso.d
+    check(len(d) == it["sectors"] * 2048, "size")
+    # system area: isohybrid-style MBR
+    check(d[510:512] == b"\x55\xAA" and struct.unpack_from("<I", d, 440)[0] == it["mbr"]["signature"], "MBR")
+    for k, p in enumerate(it["mbr"]["partitions"]):
+        e = d[446 + 16 * k:462 + 16 * k]
+        check((e[0] == 0x80) == p["active"] and e[4] == p["type"]
+              and struct.unpack_from("<II", e, 8) == (p["start"], p["sectors"]), f"MBR partition {k + 1}")
+    check(not any(d[446 + 16 * len(it["mbr"]["partitions"]):510]), "unused MBR partition entries")
+    # volume descriptors
+    vds: Dict[int, bytes] = {}
+    n = 16
+    while True:
+        v = iso.sector(n)
+        check(v[1:7] == b"CD001\x01", f"volume descriptor at {n}")
+        if v[0] == 255:
+            break
+        vds.setdefault(v[0], v)
+        if v[0] == 2:
+            vds[2] = v
+        n += 1
+    check(sorted(vds) == [0, 1, 2] and n == 19, "PVD, boot record and Joliet SVD, then the terminator at 19")
+    pvd, svd, br = vds[1], vds[2], vds[0]
+    check(svd[88:91] in (b"%/@", b"%/C", b"%/E"), "Joliet escape sequence")
+    for v, j in ((pvd, False), (svd, True)):
+        dec = (lambda b: b.decode("utf-16-be").rstrip(" ")) if j else (lambda b: b.decode("ascii").rstrip(" "))
+        check(dec(v[40:72]) == (it["joliet_volume_id"] if j else it["volume_id"]), "volume id")
+        check(dec(v[8:40]) == it["system_id"], "system id")
+        check(b32(v, 80) == it["sectors"] and b16(v, 128) == 2048 and b16(v, 120) == 1 and b16(v, 124) == 1,
+              "volume size, block size, set")
+        check(b32(v, 132) == (it["joliet_path_table_size"] if j else it["path_table_size"]), "path table size")
+        check(v[881] == 1 and v[813:830] == v[830:847] == it["volume_created"].encode() + b"\0"
+              and v[847:864] == v[864:881] == b"0" * 16 + b"\0", "file structure version and volume dates")
+        check(v[702:813] == ((" " * 18).encode("utf-16-be") + b"\0") * 3 if j else v[702:813] == b" " * 111,
+              "copyright, abstract and bibliographic file ids")
+        check(not any(v[72:80]) and not any(v[882:2048]) and v[7] == 0, "unused and reserved bytes")
+        check(not any(v[91:120]) if j else not any(v[88:120]), "escape sequences field")
+    check(br[7:39] == b"EL TORITO SPECIFICATION".ljust(32, b"\0"), "El Torito boot record")
+    # El Torito catalog
+    bc = it["boot_catalog"]
+    cat_lba = struct.unpack_from("<I", br, 71)[0]
+    check(cat_lba == bc["lba"], "boot catalog location")
+    cat = iso.sector(cat_lba)
+    check(cat[0] == 1 and cat[30:32] == b"\x55\xAA" and sum(struct.unpack_from("<16H", cat)) % 65536 == 0,
+          "validation entry and its checksum")
+    check(cat[4:28].rstrip(b"\0").decode() == bc["id"], "catalog id string")
+    found_entries = []
+    plat = cat[1]
+    boot_ind, media, seg, _, _, count, rba = struct.unpack_from("<BBHBBHI", cat, 32)
+    found_entries.append({"section": "default", "platform": plat, "bootable": boot_ind == 0x88,
+                          "media": "no-emulation" if media == 0 else media, "load_rba": rba, "sector_count": count})
+    p, sec = 64, 0
+    while p < 2048 and cat[p] in (0x90, 0x91):
+        final = cat[p] == 0x91
+        plat, nent = cat[p + 1], struct.unpack_from("<H", cat, p + 2)[0]
+        p += 32
+        for _ in range(nent):
+            sec += 1
+            boot_ind, media, seg, _, _, count, rba = struct.unpack_from("<BBHBBHI", cat, p)
+            found_entries.append({"section": sec, "platform": plat, "bootable": boot_ind == 0x88,
+                                  "media": "no-emulation" if media == 0 else media, "load_rba": rba,
+                                  "sector_count": count})
+            p += 32
+        if final:
+            break
+    check(not any(cat[p:]), "bytes after the last catalog entry")
+    check(found_entries == [{k: v for k, v in e.items() if k != "file"} for e in bc["entries"]], "boot entries")
+    # walk the primary tree with Rock Ridge
+    root_rec = pvd[156:190]
+    check(root_rec[0] == 34 and root_rec[32:34] == b"\x01\x00", "root directory record")
+    rr: Dict[str, Dict] = {}
+    dir_extents: Dict[int, Tuple[str, int]] = {}  # extent -> (path, parent extent)
+    rr_seen = {"SP": False, "ER": None}
+    dotdot: Dict[int, Tuple[bytes, int]] = {}
+
+    def walk(extent: int, size: int, path: str, iso_path: str, parent: int) -> None:
+        recs = iso.records(extent, size)
+        check(len(recs) >= 2 and recs[0][33] == 0 and recs[1][33] == 1, f"{path}: . and .. records")
+        check(b32(recs[0], 2) == extent and b32(recs[1], 2) == parent, f"{path}: . and .. extents")
+        dotdot[extent] = (recs[1], parent)
+        dir_extents[extent] = (path, parent)
+        dot = iso.susp(recs[0], 0)
+        if path == "":
+            check(dot[0][0] == b"SP" and dot[0][1][:2] == b"\xBE\xEF" and dot[0][1][2] == 0, "SP in the root")
+            rr_seen["SP"] = True
+            er = [x for x in dot if x[0] == b"ER"]
+            check(len(er) == 1, "one ER in the root")
+            li, ld, ls_, ver = er[0][1][:4]
+            rr_seen["ER"] = er[0][1][4:4 + li].decode()
+            check(4 + li + ld + ls_ == len(er[0][1]) and ver == 1, "ER lengths")
+            des, src = er[0][1][4 + li:4 + li + ld], er[0][1][4 + li + ld:]
+            check(des.startswith(b"THE ROCK RIDGE INTERCHANGE PROTOCOL PROVIDES SUPPORT FOR POSIX FILE SYSTEM")
+                  and des.endswith(b" SEMANTICS") and src.startswith(b"PLEASE CONTACT DISC PUBLISHER FOR SPECIFICATION")
+                  and src.endswith(b"SEE PUBLISHER IDENTIFIER IN PRIMARY VOLUME DESCRIPTOR FOR CONTACT INFORMATION."),
+                  "ER descriptor and source (RRIP 1.10 text)")
+        info = {k.decode(): v for k, v in dot if k in (b"PX", b"TF")}
+        rr[path + "/" if path else "/"] = {"rec": recs[0], "px": info["PX"], "tf": info["TF"], "iso": iso_path,
+                                            "ce": any(k == b"(CE)" for k, _ in dot)}
+        idents = [r[33:33 + r[32]] for r in recs[2:]]
+        check(idents == sorted(idents, key=lambda x: iso_sort_key(x, False)), f"{path}: record order")
+        for r in recs[2:]:
+            fi = r[33:33 + r[32]]
+            ent = dict((k.decode(), v) for k, v in iso.susp(r, 0) if k not in (b"SL",))
+            sl = [v for k, v in iso.susp(r, 0) if k == b"SL"]
+            name = ent["NM"][1:].decode()
+            check(ent["NM"][0] == 0, "NM flags")
+            child = f"{path}/{name}" if path else name
+            cip = f"{iso_path}/{fi.decode()}" if iso_path else fi.decode()
+            mode = b32(ent["PX"], 0)
+            is_dir = bool(r[25] & 2)
+            check(is_dir == ((mode & 0o170000) == 0o040000), f"{child}: directory flag against PX")
+            info = {"rec": r, "px": ent["PX"], "tf": ent["TF"], "iso": cip, "ce": "(CE)" in ent}
+            if sl:
+                comps, q, body = [], 0, b"".join(x[1:] for x in sl)
+                while q < len(body):
+                    f, ln = body[q], body[q + 1]
+                    comps.append({8: "", 2: ".", 4: "..", 0: None}[f & 0x0E] if f & 0x0E else body[q + 2:q + 2 + ln].decode())
+                    q += 2 + ln
+                info["target"] = "/".join(comps) if comps[0] != "" else "/" + "/".join(comps[1:])
+            if is_dir:
+                walk(b32(r, 2), b32(r, 10), child, cip, extent)
+                own = rr[child + "/"]
+                check(r[2:25] == own["rec"][2:25] and ent["PX"] == own["px"] and ent["TF"] == own["tf"],
+                      f"{child}: directory record against its . record")
+                own["ce"] = info["ce"]
+            else:
+                rr[child] = info
+
+    walk(b32(root_rec, 2), b32(root_rec, 10), "", "", b32(root_rec, 2))
+    dot_of = {b32(v["rec"], 2): v for p, v in rr.items() if p.endswith("/")}
+    for ext, (rec, parent) in dotdot.items():
+        par = dot_of[parent]
+        check(b32(rec, 10) == b32(par["rec"], 10) and rec[18:25] == par["rec"][18:25], ".. record size and time")
+        px = {k: v for k, v in iso.susp(rec, 0)}
+        check(px[b"PX"] == par["px"] and px[b"TF"] == par["tf"], ".. Rock Ridge fields")
+    check(root_rec[1:34] == dot_of[b32(root_rec, 2)]["rec"][1:34], "root record in the PVD")
+    for k, (a, b) in enumerate(((190, 318), (318, 446), (446, 574), (574, 702))):
+        key = ("volume_set_id", "publisher", "preparer", "application")[k]
+        check(pvd[a:b].decode("ascii").rstrip(" ") == it[key], key)
+        check(svd[a:b].decode("utf-16-be").rstrip(" ") == it["joliet_" + key if key == "volume_set_id" else key],
+              "Joliet " + key)
+    check(rr_seen["ER"] == it["rock_ridge"], "Rock Ridge identifier")
+    # path tables against the walk
+    pts = it["path_table_size"]
+    lt = iso.path_table(struct.unpack_from("<I", pvd, 140)[0], pts, False)
+    mt = iso.path_table(struct.unpack_from(">I", pvd, 148)[0], pts, True)
+    check(lt == mt, "L and M path tables agree")
+    check(sorted(e for _, e, _ in lt) == sorted(dir_extents), "path table lists every directory")
+    for k, (ident, ext, parent) in enumerate(lt):
+        check(lt[parent - 1][1] == dir_extents[ext][1], "path table parent numbers")
+        if k:
+            check((parent, iso_sort_key(ident, False)) >= (lt[k - 1][2], iso_sort_key(lt[k - 1][0], False))
+                  or dir_extents[ext][0].count("/") > dir_extents[lt[k - 1][1]][0].count("/"), "path table order")
+    # Joliet
+    jroot = svd[156:190]
+    jl: Dict[str, Tuple[str, int, int]] = {}
+
+    jdot: Dict[int, bytes] = {}
+    jdotdot: List[Tuple[bytes, int]] = []
+
+    def jwalk(extent: int, size: int, jpath: str, parent_ext: int) -> None:
+        recs = iso.records(extent, size)
+        check(recs[0][33] == 0 and recs[1][33] == 1, "Joliet . and ..")
+        jdot[extent] = recs[0]
+        jdotdot.append((recs[1], parent_ext))
+        idents = [r[33:33 + r[32]] for r in recs[2:]]
+        check(idents == sorted(idents), f"Joliet {jpath}: record order")
+        for r in recs[2:]:
+            fi = r[33:33 + r[32]]
+            name = fi.decode("utf-16-be")
+            check(len(name.split(";")[0]) <= 64, "Joliet name length")
+            child = f"{jpath}/{name}" if jpath else name
+            jl[child] = (child, b32(r, 2), b32(r, 10), r[18:25])
+            if r[25] & 2:
+                jwalk(b32(r, 2), b32(r, 10), child, extent)
+
+    jwalk(b32(jroot, 2), b32(jroot, 10), "", b32(jroot, 2))
+    for jp, (_, ext, size, date) in jl.items():
+        if ext in jdot:
+            check(jdot[ext][2:25] == both32_bytes(ext, size, date), f"Joliet {jp}: . record")
+    for rec, parent in jdotdot:
+        check(rec[2:25] == jdot[parent][2:25], "Joliet .. record")
+    check(jroot[1:34] == jdot[b32(jroot, 2)][1:34], "Joliet root record")
+    jt = iso.path_table(struct.unpack_from("<I", svd, 140)[0], it["joliet_path_table_size"], False)
+    check(jt == iso.path_table(struct.unpack_from(">I", svd, 148)[0], it["joliet_path_table_size"], True),
+          "Joliet L and M path tables agree")
+    check(len(jt) == len(dir_extents), "Joliet path table count")
+    # compare with the manifest
+    want = {e["path"]: e for e in it["entries"]}
+    check(set(want) | {"/"} == set(rr) | {p for p in want if want[p]["type"] == "dir"} | {"/"}
+          and {p.rstrip("/") for p in rr} - {""} == {p.rstrip("/") for p in want}, "paths")
+    joliet_paths = {e["joliet_path"] for e in it["entries"] if e["joliet_path"]}
+    check(set(jl) == joliet_paths, "Joliet paths")
+    efi_extent = None
+    for p, e in want.items():
+        info = rr[p]
+        r = info["rec"]
+        ext, size = b32(r, 2), b32(r, 10)
+        check(info["iso"] == e["iso_path"] and info["ce"] == e["rr_continuation"], f"{p}: ISO name or CE")
+        check((ext, size) == (e["extent"], e["size"]), f"{p}: extent")
+        if e["joliet_path"]:
+            check(jl[e["joliet_path"]][2] == size and (jl[e["joliet_path"]][1] == ext or e["type"] == "dir")
+                  and jl[e["joliet_path"]][3] == r[18:25], f"{p}: Joliet record")
+        if e["type"] == "hardlink":
+            t = want[e["target"]]
+            check((ext, size) == (t["extent"], t["size"]) and info["px"] == rr[e["target"]]["px"], f"{p}: hard link")
+            continue
+        mode, nlink, uid, gid = b32(info["px"], 0), b32(info["px"], 8), b32(info["px"], 16), b32(info["px"], 24)
+        kind = {0o040000: "dir", 0o100000: "file", 0o120000: "symlink"}[mode & 0o170000]
+        check(kind == e["type"] and (mode & 0o7777, nlink, uid, gid) == (e["mode"], e["nlink"], e["uid"], e["gid"]),
+              f"{p}: PX")
+        tf = info["tf"]
+        check(tf[0] == 0x0E and len(tf) == 22 and {iso_time7(tf[k:k + 7]) for k in (1, 8, 15)} == {e["mtime"]}
+              and iso_time7(r[18:25]) == e["mtime"], f"{p}: times")
+        if e["type"] == "file":
+            data = d[ext * 2048:ext * 2048 + size]
+            check(sha(data) == e["sha256"], f"{p}: content")
+            check(size == 0 or ext >= 20, f"{p}: extent outside the data area")
+        if e["type"] == "symlink":
+            check(info.get("target") == e["target"] and size == 0, f"{p}: link target")
+        if p == bc["entries"][1]["file"]:
+            efi_extent = ext
+    # boot entries point at the files the manifest names, and the EFI image is f01
+    for ent in bc["entries"]:
+        check(ent["load_rba"] == want[ent["file"]]["extent"], "boot entry file")
+    efi = bc["entries"][1]
+    data = d[efi["load_rba"] * 2048:efi["load_rba"] * 2048 + efi["sector_count"] * 512]
+    check(data == read(all_items["f01-fat12-esp"]["file"]), "EFI image is f01")
+    check(efi_extent * 4 == it["mbr"]["partitions"][1]["start"], "MBR partition 2 is the EFI image")
+    check(rr["boot/boot.cat"]["rec"][2:6] == struct.pack("<I", cat_lba), "boot.cat is the catalog")
+
+
 # ================================================================ partition tables
 
 def parse_gpt(img: bytes, ss: int) -> Dict:
@@ -984,6 +1561,7 @@ def main() -> int:
         "vhd-fixed": lambda it: verify_virtual(it, by_id), "vhd-dynamic": lambda it: verify_virtual(it, by_id),
         "vhdx": lambda it: verify_virtual(it, by_id), "qcow2": lambda it: verify_virtual(it, by_id),
         "zstd": lambda it: verify_zstd(it, by_id), "dm-verity": lambda it: verify_verity(it, by_id),
+        "squashfs": verify_squashfs, "iso9660": lambda it: verify_iso9660(it, by_id),
     }
     for it in manifest["items"]:
         try:
