@@ -48,3 +48,9 @@ executables/**/source/** -text -diff
 # binary-edge's generator and its spec are reviewable code/data, not corpus bytes.
 executables/binary-edge/source/make_sources.py text diff
 executables/binary-edge/source/spec.json -text diff
+images/**/formats/** -text -diff
+images/**/manifest.json -text
+images/**/source/** -text -diff
+# ui-edge's generator and its spec are reviewable code/data, not corpus bytes.
+images/ui-edge/source/make_sources.py text diff
+images/ui-edge/source/spec.json -text diff

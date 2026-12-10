@@ -1,0 +1,1051 @@
+{
+ "corpus": "ui-edge (UI images, icons, resource packs, fonts; spec-built)",
+ "item_count": 15,
+ "by_kind": {
+  "ico": 1,
+  "pak": 2,
+  "png": 6,
+  "svg": 1,
+  "svgz": 1,
+  "ttf": 1,
+  "webp": 2,
+  "woff": 1
+ },
+ "items": [
+  {
+   "id": "g01-rgba-filters",
+   "kind": "png",
+   "file": "png/g01-rgba-filters.png",
+   "covers": [
+    "PNG RGBA, 8 bits per channel, all five row filters in turn (None, Sub, Up, Average, Paeth)",
+    "gAMA, sRGB, pHYs (2835 pixels per metre), tIME",
+    "tEXt, zTXt (compressed) and iTXt (UTF-8, compressed, language tag and translated keyword)"
+   ],
+   "bytes": 1513,
+   "sha256": "b7ce9673dfc35c85e2e29c2786e43bcb3aebcd9c400aa5f83b3a7077cb3082f5",
+   "image": "badge32",
+   "width": 32,
+   "height": 32,
+   "rgba8_sha256": "2a9f44dde360a4a0d1e6dcd46905df92587931a53627b924a43f14b1488bdc70",
+   "color_type": 6,
+   "bit_depth": 8,
+   "interlace": false,
+   "filters_used": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "chunks": [
+    "IHDR",
+    "gAMA",
+    "sRGB",
+    "pHYs",
+    "tIME",
+    "tEXt",
+    "zTXt",
+    "iTXt",
+    "IDAT",
+    "IEND"
+   ],
+   "text": [
+    {
+     "chunk": "tEXt",
+     "keyword": "Software",
+     "text": "file-corpus build_corpus.py"
+    },
+    {
+     "chunk": "zTXt",
+     "keyword": "Comment",
+     "text": "Every row uses the next filter type: None, Sub, Up, Average, Paeth."
+    },
+    {
+     "chunk": "iTXt",
+     "keyword": "Title",
+     "text": "TitaniumOS アイコン (corpus sample)",
+     "language": "ja",
+     "translated": "タイトル"
+    }
+   ]
+  },
+  {
+   "id": "g02-palette-4bit-trns",
+   "kind": "png",
+   "file": "png/g02-palette-4bit-trns.png",
+   "covers": [
+    "PNG palette image (colour type 3) at 4 bits per pixel, rows not a whole number of bytes",
+    "PLTE with 16 entries and a shorter tRNS (4 alphas; the rest opaque)"
+   ],
+   "bytes": 213,
+   "sha256": "95c26a8072484311dbcd4739d35c45badb76a068f0a8c9ddacb24026466a1161",
+   "image": "stripes",
+   "width": 24,
+   "height": 16,
+   "rgba8_sha256": "62fdb373100f04ecea960d4325bf77f7a116a8c88c1fe5d5ddf372e49f764c19",
+   "color_type": 3,
+   "bit_depth": 4,
+   "interlace": false,
+   "filters_used": [
+    0
+   ],
+   "chunks": [
+    "IHDR",
+    "PLTE",
+    "tRNS",
+    "IDAT",
+    "IEND"
+   ],
+   "text": []
+  },
+  {
+   "id": "g03-gray16",
+   "kind": "png",
+   "file": "png/g03-gray16.png",
+   "covers": [
+    "PNG greyscale at 16 bits per sample, big-endian samples, a sBIT chunk (12 significant bits)"
+   ],
+   "bytes": 632,
+   "sha256": "f183013b012a55a9c6e999f5d536de89366293df14605a7745f2cbbb75449d21",
+   "image": "ramp16",
+   "width": 16,
+   "height": 16,
+   "rgba8_sha256": "cd3dfb995028c48fed2d18477dfd22bb2ed2efca6e71b4ad104f3583d8b46c93",
+   "gray16_be_sha256": "585665d3fe0884fdf75b459211d235ee33d33949d0be5157b59d59b50dc6bd1a",
+   "color_type": 0,
+   "bit_depth": 16,
+   "interlace": false,
+   "filters_used": [
+    0
+   ],
+   "chunks": [
+    "IHDR",
+    "sBIT",
+    "IDAT",
+    "IEND"
+   ],
+   "text": []
+  },
+  {
+   "id": "g04-adam7-rgb",
+   "kind": "png",
+   "file": "png/g04-adam7-rgb.png",
+   "covers": [
+    "PNG Adam7 interlacing on a 13 x 11 image (every pass non-empty, each pass filtered on its own)",
+    "RGB 8 bits per channel"
+   ],
+   "bytes": 534,
+   "sha256": "f47237a8493aa6f0f28dc91f6f4589f0abefc51ae6c7c39764a84f2fcabbd735",
+   "image": "rgbmix",
+   "width": 13,
+   "height": 11,
+   "rgba8_sha256": "42136413037587c0fe0d60fdd0a4e819d486a511a1293c1fafe66f66b579f41f",
+   "color_type": 2,
+   "bit_depth": 8,
+   "interlace": true,
+   "filters_used": [
+    0
+   ],
+   "chunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "text": []
+  },
+  {
+   "id": "g05-apng",
+   "kind": "png",
+   "file": "png/g05-apng.png",
+   "covers": [
+    "APNG: acTL, an fcTL before IDAT so the default image is frame 1, a second frame in fdAT with its own sequence numbers, a sub-rectangle with blend OVER (opaque or clear pixels only, so the result is exact), infinite plays",
+    "readers without APNG show the first frame only"
+   ],
+   "bytes": 850,
+   "sha256": "fd2e05cd1354adf80aa9064c3bf6470bb35cf1acc846aa8008ad6285a6a19ced",
+   "image": "badge16",
+   "width": 16,
+   "height": 16,
+   "rgba8_sha256": "35031894742b75ff8fcfc9af4aa2537c125a4a49f924550fd531edcaf499f276",
+   "color_type": 6,
+   "bit_depth": 8,
+   "interlace": false,
+   "filters_used": [
+    0
+   ],
+   "chunks": [
+    "IHDR",
+    "acTL",
+    "fcTL",
+    "IDAT",
+    "fcTL",
+    "fdAT",
+    "IEND"
+   ],
+   "text": [],
+   "apng": {
+    "frames": 2,
+    "plays": 0,
+    "frame1": {
+     "x": 0,
+     "y": 0,
+     "width": 16,
+     "height": 16,
+     "delay": [
+      1,
+      2
+     ],
+     "dispose": 0,
+     "blend": 0
+    },
+    "frame2": {
+     "x": 4,
+     "y": 4,
+     "width": 8,
+     "height": 8,
+     "delay": [
+      1,
+      2
+     ],
+     "dispose": 0,
+     "blend": 1,
+     "rgba8_sha256": "75fd6db5f3a680e3865eb9770c2b92628e4a42c1a8da165d01e82f256af169bf"
+    },
+    "canvas_after_frame2_rgba8_sha256": "ceba227a85dbcb33e1eefa291284f8b4dcd476ddf568ccc0c421eb977db3b009"
+   }
+  },
+  {
+   "id": "g06-gray-alpha-split-idat",
+   "kind": "png",
+   "file": "png/g06-gray-alpha-split-idat.png",
+   "covers": [
+    "PNG grey with alpha (colour type 4)",
+    "the zlib stream split over many 7-byte IDAT chunks"
+   ],
+   "bytes": 670,
+   "sha256": "7982a2a007dcb3dcdefc9232906b1cc40d93043592317eabff421ac4f77a8d14",
+   "image": "gray_a",
+   "width": 10,
+   "height": 10,
+   "rgba8_sha256": "374665b99ee7e5a30fd4cfd7e4d70da0764de57d7c5dd1fb1d628100033e0f75",
+   "color_type": 4,
+   "bit_depth": 8,
+   "interlace": false,
+   "filters_used": [
+    0
+   ],
+   "chunks": [
+    "IHDR",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IDAT",
+    "IEND"
+   ],
+   "text": []
+  },
+  {
+   "id": "i01-multi-size-ico",
+   "kind": "ico",
+   "file": "ico/i01-app.ico",
+   "covers": [
+    "ICO with three images: 16 x 16 32-bit BMP (BGRA, bottom-up, with an AND mask), 32 x 32 8-bit palette BMP whose transparency is the AND mask, 256 x 256 stored as PNG (size bytes 0)",
+    "BMP entries with BITMAPINFOHEADER height doubled for the mask, rows padded to 4 bytes"
+   ],
+   "bytes": 141730,
+   "sha256": "b4180a053bb9d92a2bba28d1cfdc8d7b7984d8e3ee2d48b0bcb882a1c0b17640",
+   "entries": [
+    {
+     "image": "badge16",
+     "width": 16,
+     "height": 16,
+     "rgba8_sha256": "35031894742b75ff8fcfc9af4aa2537c125a4a49f924550fd531edcaf499f276",
+     "encoding": "bmp32",
+     "bit_count": 32,
+     "bytes": 1128,
+     "sha256": "84523cfe08f19d66976f0265d102ce740fb09432507c27ce749f19c5b83a4606",
+     "offset": 54
+    },
+    {
+     "image": "icon8",
+     "width": 32,
+     "height": 32,
+     "rgba8_sha256": "e28f292e772cc3d5f2b52c3bde6fdb50da93b651ec86871bcdd7661ca5bff224",
+     "encoding": "bmp8",
+     "bit_count": 8,
+     "bytes": 2216,
+     "sha256": "b259e19247a6e53abab46c5360e9a33d57fea29d459e943b2ed78a48cc528671",
+     "offset": 1182
+    },
+    {
+     "image": "badge256",
+     "width": 256,
+     "height": 256,
+     "rgba8_sha256": "1418208e468962422854ef5095758dc68df287b01fcdaa1220b41ff90483472c",
+     "encoding": "png",
+     "bit_count": 32,
+     "bytes": 138332,
+     "sha256": "0e8c2567aa4dbb5a6fd69b6a328bacd2d16ae295407a694a28eb0bb4f142a928",
+     "offset": 3398
+    }
+   ]
+  },
+  {
+   "id": "v01-svg-icon",
+   "kind": "svg",
+   "file": "svg/v01-settings.svg",
+   "covers": [
+    "SVG 1.1/2 icon: width/height and a different viewBox, title and desc with non-ASCII, a gradient, CSS in CDATA with a media query, symbol and use with both href and xlink:href, transforms with comma and space separators, path data with implicit and relative commands and arcs, xml:space text"
+   ],
+   "bytes": 1429,
+   "sha256": "850f6e8fe78fc63f4068ed53cc87141ffc7a61c148dd205aa0420da5798e4180",
+   "root": "svg",
+   "width": "48",
+   "height": "48",
+   "viewBox": "0 0 24 24",
+   "ids": [
+    "title",
+    "g",
+    "tooth"
+   ],
+   "uses": 4,
+   "line_ends": "LF"
+  },
+  {
+   "id": "v02-svgz",
+   "kind": "svgz",
+   "file": "svg/v02-settings.svgz",
+   "covers": [
+    "the same SVG gzip-compressed (.svgz), gzip header with a file name and mtime 0"
+   ],
+   "bytes": 910,
+   "sha256": "20f3a414e4f3ca548ad1b0ac91fa33fffec6f942a61062afd2dbff417898bdac",
+   "gzip_of": "v01-svg-icon",
+   "gzip_name": "v01-settings.svg",
+   "mtime": 0
+  },
+  {
+   "id": "w01-webp-lossless",
+   "kind": "webp",
+   "file": "webp/w01-badge-lossless.webp",
+   "covers": [
+    "WebP lossless (VP8L) in a simple RIFF container: no transforms, no colour cache, a normal Huffman code per channel written with the code-length code and its repeat codes, a simple one-symbol code for distances"
+   ],
+   "bytes": 4210,
+   "sha256": "aa5226944919b0e1c66dd1220664f3afdb096d82dd7f847710dfd96f7488ef2c",
+   "image": "badge32",
+   "width": 32,
+   "height": 32,
+   "rgba8_sha256": "2a9f44dde360a4a0d1e6dcd46905df92587931a53627b924a43f14b1488bdc70",
+   "chunks": [
+    "VP8L"
+   ],
+   "vp8l_bytes": 4189
+  },
+  {
+   "id": "w02-webp-extended",
+   "kind": "webp",
+   "file": "webp/w02-badge-extended.webp",
+   "covers": [
+    "WebP extended format: VP8X with the alpha, EXIF and XMP flags and the canvas size, then VP8L, EXIF and XMP chunks; an odd-length chunk with its pad byte"
+   ],
+   "bytes": 4562,
+   "sha256": "ab87a3e00970d1d89e512160c95c6057f5bad36a5efe394a8f2f1d6506cd8f92",
+   "image": "badge32",
+   "width": 32,
+   "height": 32,
+   "rgba8_sha256": "2a9f44dde360a4a0d1e6dcd46905df92587931a53627b924a43f14b1488bdc70",
+   "chunks": [
+    "VP8X",
+    "VP8L",
+    "EXIF",
+    "XMP "
+   ],
+   "vp8l_bytes": 4189,
+   "exif_sha256": "66b98d57d6e6b3f559642806266a41e1257d7ec61d20835be6e0486fc42ee2dc",
+   "xmp_sha256": "113f8b7d6f2d0ce53c4ef760aaffbcf8a6c2bc98e6af053939342579ce48d5c7",
+   "vp8x_flags": [
+    "ALPHA",
+    "EXIF",
+    "XMP"
+   ]
+  },
+  {
+   "id": "k01-pak-v5",
+   "kind": "pak",
+   "file": "pak/k01-resources-v5.pak",
+   "covers": [
+    "Chromium DataPack version 5 (.pak) as Chrome and ChromeOS ship UI resources: header with encoding UTF-8, resource table with a sentinel entry, an alias table",
+    "resources: HTML, JSON, a PNG (g01), a gzip-compressed text resource, an empty resource, and an alias to the JSON"
+   ],
+   "bytes": 1775,
+   "sha256": "9140b6af809de8c8712aac5867127e548561ad2149a96df3b1e41f3408878f41",
+   "version": 5,
+   "encoding": "UTF8",
+   "resources": [
+    {
+     "id": 100,
+     "kind": "html",
+     "bytes": 63,
+     "sha256": "eeba06ccd447a280bc16b1d2480faa516cd3fed05c131b2ef258b0c0e4e7d5b5"
+    },
+    {
+     "id": 101,
+     "kind": "json",
+     "bytes": 53,
+     "sha256": "0a864e4dd3177a1c4fae3b51222a8548049f49ec1f92127df75c42393441e771"
+    },
+    {
+     "id": 102,
+     "kind": "png",
+     "bytes": 1513,
+     "sha256": "b7ce9673dfc35c85e2e29c2786e43bcb3aebcd9c400aa5f83b3a7077cb3082f5"
+    },
+    {
+     "id": 103,
+     "kind": "gzip",
+     "bytes": 94,
+     "sha256": "24aa70b284f745c15db187410aa20e378922c72d08713d22bb38cb535d9d1244",
+     "inflated_sha256": "8fde9feaa5e78b81b4142ae5e09981e66d818ecd9ebdea304b33f02073ca243b"
+    },
+    {
+     "id": 104,
+     "kind": "empty",
+     "bytes": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ],
+   "aliases": [
+    {
+     "id": 200,
+     "target": 101
+    }
+   ]
+  },
+  {
+   "id": "k02-pak-v4",
+   "kind": "pak",
+   "file": "pak/k02-resources-v4.pak",
+   "covers": [
+    "Chromium DataPack version 4 (older Chrome): 32-bit resource count, one-byte encoding, no alias table (the alias is written as a second copy of the JSON)"
+   ],
+   "bytes": 1827,
+   "sha256": "38c0ef542077711503e4aeafc241dc98b723bcef10d60f058866262e72e372fc",
+   "version": 4,
+   "encoding": "UTF8",
+   "resources": [
+    {
+     "id": 100,
+     "kind": "html",
+     "bytes": 63,
+     "sha256": "eeba06ccd447a280bc16b1d2480faa516cd3fed05c131b2ef258b0c0e4e7d5b5"
+    },
+    {
+     "id": 101,
+     "kind": "json",
+     "bytes": 53,
+     "sha256": "0a864e4dd3177a1c4fae3b51222a8548049f49ec1f92127df75c42393441e771"
+    },
+    {
+     "id": 102,
+     "kind": "png",
+     "bytes": 1513,
+     "sha256": "b7ce9673dfc35c85e2e29c2786e43bcb3aebcd9c400aa5f83b3a7077cb3082f5"
+    },
+    {
+     "id": 103,
+     "kind": "gzip",
+     "bytes": 94,
+     "sha256": "24aa70b284f745c15db187410aa20e378922c72d08713d22bb38cb535d9d1244",
+     "inflated_sha256": "8fde9feaa5e78b81b4142ae5e09981e66d818ecd9ebdea304b33f02073ca243b"
+    },
+    {
+     "id": 104,
+     "kind": "empty",
+     "bytes": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ],
+   "duplicated_aliases": [
+    {
+     "id": 200,
+     "copy_of": 101
+    }
+   ]
+  },
+  {
+   "id": "f01-ttf",
+   "kind": "ttf",
+   "file": "font/f01-CorpusTest-Regular.ttf",
+   "covers": [
+    "TrueType font: head, hhea, maxp 1.0, OS/2 v4, hmtx, cmap (format 4 and format 12 for a character outside the BMP), loca (short), glyf, name (Windows Unicode names), post 3.0",
+    "glyphs with straight and quadratic (off-curve) contours, implied on-curve points, a glyph with no contours, a composite glyph (A plus dieresis, with an offset)",
+    "table checksums and head.checkSumAdjustment"
+   ],
+   "bytes": 1316,
+   "sha256": "2413d59df5e20609f11a6fe1cc2b6e868d6968d5798eb28a092213011f3ffe9a",
+   "family": "Corpus Test",
+   "style": "Regular",
+   "units_per_em": 1000,
+   "num_glyphs": 6,
+   "glyph_order": [
+    ".notdef",
+    "space",
+    "A",
+    "o",
+    "dieresis",
+    "Adieresis"
+   ],
+   "cmap": {
+    "U+0020": "space",
+    "U+0041": "A",
+    "U+006F": "o",
+    "U+00A8": "dieresis",
+    "U+00C4": "Adieresis",
+    "U+1F170": "A"
+   },
+   "advances": [
+    500,
+    250,
+    600,
+    560,
+    400,
+    600
+   ],
+   "bboxes": [
+    [
+     50,
+     0,
+     450,
+     700
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     20,
+     0,
+     580,
+     700
+    ],
+    [
+     40,
+     -10,
+     520,
+     510
+    ],
+    [
+     80,
+     780,
+     320,
+     880
+    ],
+    [
+     20,
+     0,
+     580,
+     880
+    ]
+   ],
+   "font_bbox": [
+    20,
+    -10,
+    580,
+    880
+   ],
+   "names": {
+    "0": "Synthetic test font made for file-corpus (MIT). Not for real use.",
+    "1": "Corpus Test",
+    "2": "Regular",
+    "3": "file-corpus:Corpus Test Regular:2026",
+    "4": "Corpus Test Regular",
+    "5": "Version 1.000",
+    "6": "CorpusTest-Regular"
+   },
+   "tables": {
+    "head": {
+     "offset": 172,
+     "length": 54,
+     "checksum": 745607319
+    },
+    "hhea": {
+     "offset": 228,
+     "length": 36,
+     "checksum": 91881899
+    },
+    "maxp": {
+     "offset": 264,
+     "length": 32,
+     "checksum": 983086
+    },
+    "OS/2": {
+     "offset": 296,
+     "length": 96,
+     "checksum": 1591958618
+    },
+    "hmtx": {
+     "offset": 392,
+     "length": 24,
+     "checksum": 190709970
+    },
+    "cmap": {
+     "offset": 416,
+     "length": 172,
+     "checksum": 18475491
+    },
+    "loca": {
+     "offset": 588,
+     "length": 14,
+     "checksum": 14287016
+    },
+    "glyf": {
+     "offset": 604,
+     "length": 228,
+     "checksum": 1138698094
+    },
+    "name": {
+     "offset": 832,
+     "length": 451,
+     "checksum": 3416545039
+    },
+    "post": {
+     "offset": 1284,
+     "length": 32,
+     "checksum": 4288610354
+    }
+   },
+   "check_sum_adjustment": 1257562936,
+   "glyphs": [
+    {
+     "name": ".notdef",
+     "advance": 500,
+     "contours": [
+      [
+       [
+        50,
+        0,
+        1
+       ],
+       [
+        50,
+        700,
+        1
+       ],
+       [
+        450,
+        700,
+        1
+       ],
+       [
+        450,
+        0,
+        1
+       ]
+      ],
+      [
+       [
+        100,
+        50,
+        1
+       ],
+       [
+        400,
+        50,
+        1
+       ],
+       [
+        400,
+        650,
+        1
+       ],
+       [
+        100,
+        650,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "name": "space",
+     "advance": 250,
+     "contours": []
+    },
+    {
+     "name": "A",
+     "advance": 600,
+     "contours": [
+      [
+       [
+        20,
+        0,
+        1
+       ],
+       [
+        260,
+        700,
+        1
+       ],
+       [
+        340,
+        700,
+        1
+       ],
+       [
+        580,
+        0,
+        1
+       ],
+       [
+        490,
+        0,
+        1
+       ],
+       [
+        430,
+        180,
+        1
+       ],
+       [
+        170,
+        180,
+        1
+       ],
+       [
+        110,
+        0,
+        1
+       ]
+      ],
+      [
+       [
+        200,
+        260,
+        1
+       ],
+       [
+        400,
+        260,
+        1
+       ],
+       [
+        300,
+        580,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "name": "o",
+     "advance": 560,
+     "contours": [
+      [
+       [
+        280,
+        -10,
+        1
+       ],
+       [
+        130,
+        -10,
+        0
+       ],
+       [
+        40,
+        110,
+        0
+       ],
+       [
+        40,
+        250,
+        1
+       ],
+       [
+        40,
+        390,
+        0
+       ],
+       [
+        130,
+        510,
+        0
+       ],
+       [
+        280,
+        510,
+        1
+       ],
+       [
+        430,
+        510,
+        0
+       ],
+       [
+        520,
+        390,
+        0
+       ],
+       [
+        520,
+        250,
+        1
+       ],
+       [
+        520,
+        110,
+        0
+       ],
+       [
+        430,
+        -10,
+        0
+       ]
+      ],
+      [
+       [
+        280,
+        70,
+        1
+       ],
+       [
+        350,
+        70,
+        0
+       ],
+       [
+        430,
+        150,
+        0
+       ],
+       [
+        430,
+        250,
+        1
+       ],
+       [
+        430,
+        350,
+        0
+       ],
+       [
+        350,
+        430,
+        0
+       ],
+       [
+        280,
+        430,
+        1
+       ],
+       [
+        210,
+        430,
+        0
+       ],
+       [
+        130,
+        350,
+        0
+       ],
+       [
+        130,
+        250,
+        1
+       ],
+       [
+        130,
+        150,
+        0
+       ],
+       [
+        210,
+        70,
+        0
+       ]
+      ]
+     ]
+    },
+    {
+     "name": "dieresis",
+     "advance": 400,
+     "contours": [
+      [
+       [
+        80,
+        780,
+        1
+       ],
+       [
+        80,
+        880,
+        1
+       ],
+       [
+        170,
+        880,
+        1
+       ],
+       [
+        170,
+        780,
+        1
+       ]
+      ],
+      [
+       [
+        230,
+        780,
+        1
+       ],
+       [
+        230,
+        880,
+        1
+       ],
+       [
+        320,
+        880,
+        1
+       ],
+       [
+        320,
+        780,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "name": "Adieresis",
+     "advance": 600,
+     "components": [
+      [
+       "A",
+       0,
+       0
+      ],
+      [
+       "dieresis",
+       100,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f02-woff",
+   "kind": "woff",
+   "file": "font/f02-CorpusTest-Regular.woff",
+   "covers": [
+    "WOFF 1.0 of f01: tables zlib-compressed where that is smaller and stored otherwise, the original table checksums, a zlib-compressed extended metadata block and a private data block, each 4-byte aligned"
+   ],
+   "bytes": 1328,
+   "sha256": "5bc398c49c11412482b79ae90f5f9a0cac238ae15ab70a1aa02f0be2b17257d6",
+   "flavor": "TrueType",
+   "total_sfnt_size": 1316,
+   "tables": [
+    {
+     "tag": "OS/2",
+     "stored": false,
+     "comp_length": 73,
+     "orig_length": 96
+    },
+    {
+     "tag": "cmap",
+     "stored": false,
+     "comp_length": 105,
+     "orig_length": 172
+    },
+    {
+     "tag": "glyf",
+     "stored": false,
+     "comp_length": 205,
+     "orig_length": 228
+    },
+    {
+     "tag": "head",
+     "stored": false,
+     "comp_length": 48,
+     "orig_length": 54
+    },
+    {
+     "tag": "hhea",
+     "stored": false,
+     "comp_length": 30,
+     "orig_length": 36
+    },
+    {
+     "tag": "hmtx",
+     "stored": true,
+     "comp_length": 24,
+     "orig_length": 24
+    },
+    {
+     "tag": "loca",
+     "stored": true,
+     "comp_length": 14,
+     "orig_length": 14
+    },
+    {
+     "tag": "maxp",
+     "stored": false,
+     "comp_length": 28,
+     "orig_length": 32
+    },
+    {
+     "tag": "name",
+     "stored": false,
+     "comp_length": 236,
+     "orig_length": 451
+    },
+    {
+     "tag": "post",
+     "stored": false,
+     "comp_length": 20,
+     "orig_length": 32
+    }
+   ],
+   "metadata_sha256": "7215259b9bb8397489350bf1670649632b544d743558019c713a216e98fd2768",
+   "private_sha256": "8597af615f45ea25740baaa12bf88da11c2ff717fa89ca209c6800b2c8b61d16",
+   "version": [
+    1,
+    0
+   ],
+   "of": "f01-ttf"
+  }
+ ]
+}

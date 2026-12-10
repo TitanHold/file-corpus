@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="48" height="48" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" role="img"
+     aria-labelledby="title">
+  <title id="title">TitaniumOS settings icon (corpus sample)</title>
+  <desc>Gear with a gradient — Zahnrad, 歯車. Synthetic, made for file-corpus.</desc>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a73e8"/>
+      <stop offset="100%" stop-color="#34a853" stop-opacity=".8"/>
+    </linearGradient>
+    <style><![CDATA[
+      .ring { fill: none; stroke: url(#g); stroke-width: 2.5 }
+      @media (prefers-color-scheme: dark) { .hub { fill: #e8eaed } }
+    ]]></style>
+    <symbol id="tooth" viewBox="0 0 2 4"><path d="M0 0h2v4H0z"/></symbol>
+  </defs>
+  <circle class="ring" cx="12" cy="12" r="7"/>
+  <path class="hub" fill="#5f6368" d="M12 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6zm0 1.5A1.5 1.5 0 1 1 12 13.5 1.5 1.5 0 0 1 12 10.5z"/>
+  <use href="#tooth" x="11" y="1" width="2" height="4"/>
+  <use xlink:href="#tooth" x="11" y="19" width="2" height="4"/>
+  <use href="#tooth" x="11" y="19" width="2" height="4" transform="rotate(90 12 12)"/>
+  <use href="#tooth" x="11" y="1" width="2" height="4" transform="rotate(90,12,12)"/>
+  <text x="12" y="23.5" font-size="2" text-anchor="middle" xml:space="preserve">Ti  ⚙</text>
+</svg>
