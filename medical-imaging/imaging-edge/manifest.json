@@ -1,0 +1,4491 @@
+{
+ "corpus": "imaging-edge (synthetic DICOM, NIfTI, Analyze, MetaImage, NRRD and MGH files from formula phantoms, plus collected public samples)",
+ "dicom_file_count": 26,
+ "dicom_series_count": 1,
+ "volume_case_count": 23,
+ "formats_file_count": 60,
+ "third_party_file_count": 9,
+ "phantoms": [
+  {
+   "name": "ct",
+   "dims": [
+    32,
+    24,
+    6
+   ],
+   "dtype": "int16",
+   "about": "3-D CT-like volume in Hounsfield units: air -1000, a 'bone' ring, graded 'tissue', a 3000+ marker at voxel (3, 4, k)",
+   "sha256": "8385c10fe62e08f84924b14a20f388016e6d8cae6d5f44bed02d3f743363e4c8"
+  },
+  {
+   "name": "label",
+   "dims": [
+    32,
+    24,
+    6
+   ],
+   "dtype": "uint8",
+   "about": "label map of the ct phantom: 0 air, 1 ring, 2 tissue, 3 marker",
+   "sha256": "3cfe59223c2d2ecdffe79e530a1b9c4bee74cc42879de82b828b0e90878274a2"
+  },
+  {
+   "name": "mr",
+   "dims": [
+    40,
+    30,
+    1
+   ],
+   "dtype": "uint16",
+   "about": "2-D 12-bit MR-like slice (values 0..4095)",
+   "sha256": "914942fe2e4d4607db37d421a0e01b7ed1855471bacbca7241d134afe1ee8171"
+  },
+  {
+   "name": "rgb",
+   "dims": [
+    20,
+    15,
+    1
+   ],
+   "dtype": "rgb8",
+   "about": "2-D 8-bit RGB image (red follows x, green follows y)",
+   "sha256": "00fc361c45c142373c8bb95ae43792cf55a741d02637a7ecac6c6169555107f5"
+  },
+  {
+   "name": "fmri",
+   "dims": [
+    16,
+    16,
+    4,
+    3
+   ],
+   "dtype": "float32",
+   "about": "4-D float32 time series, 3 volumes; every value is a multiple of 1/8 so float32 holds it exactly",
+   "sha256": "7868e1213f55233a7c880edfe8b2356cedd3a709888d5c59a792e7d10047b85d"
+  },
+  {
+   "name": "float2d",
+   "dims": [
+    16,
+    16,
+    1
+   ],
+   "dtype": "float32",
+   "about": "slice k=1 of fmri volume 0, as a 2-D float32 image",
+   "sha256": "19ea7653e171e9f59dce850b3522492565ac6f82c3fdca4b1f714e8e9453ec6b"
+  },
+  {
+   "name": "seg",
+   "dims": [
+    7,
+    5,
+    3
+   ],
+   "dtype": "uint8",
+   "about": "3 binary frames of 7x5 (35 bits each, so frames start mid-byte when packed)",
+   "sha256": "9e403d529f3b8ec5af1238de9a397f4ea68a58c5546b06125102f19068cf9cb5"
+  }
+ ],
+ "canonical_bytes": "voxel values little-endian, x fastest then y, z, t (DICOM: column fastest, then row, then frame); rgb8/ybr8 three bytes per pixel interleaved; bit = one byte 0/1 per pixel",
+ "dicom_series": [
+  {
+   "id": "s01-ct-series",
+   "covers": [
+    "a series as one file per slice, Explicit VR Little Endian",
+    "oblique ImageOrientationPatient (direction cosines 0.8/0.6)",
+    "PixelSpacing row/column spacings differ (0.75 vs 0.5 mm), so swapping them shows",
+    "InstanceNumber runs opposite to the slice position",
+    "12 bits stored in 16, RescaleIntercept -1024 to Hounsfield units",
+    "DICOMDIR (PS3.10 media directory) with PATIENT/STUDY/SERIES/IMAGE records and byte offsets",
+    "file names without extension, as DICOM media require"
+   ],
+   "synthetic": true,
+   "transfer_syntax": "1.2.840.10008.1.2.1",
+   "transfer_syntax_name": "Explicit VR Little Endian",
+   "sop_class": "1.2.840.10008.5.1.4.1.1.2",
+   "files": [
+    {
+     "file": "dicom/ct-series/IM000001",
+     "instance_number": 1,
+     "slice_index": 5,
+     "sop_instance": "2.25.45804006637965619860748181316339310716",
+     "image_position": [
+      -8.0,
+      -5.0,
+      50.0
+     ],
+     "bytes": 2760,
+     "sha256": "8a31941fae506c5501fdcffca5e3ec30a917fdb59e93bd2a917c651f93ff6d05",
+     "pixel": {
+      "canonical": "uint16",
+      "count": 768,
+      "sha256": "a116305e6d1423abcc5cb42f6308c7093e050e0e1ae4580754d0811487a5225e",
+      "samples": [
+       [
+        0,
+        4,
+        3,
+        4029
+       ],
+       [
+        0,
+        0,
+        0,
+        24
+       ],
+       [
+        0,
+        12,
+        16,
+        1053
+       ]
+      ]
+     }
+    },
+    {
+     "file": "dicom/ct-series/IM000002",
+     "instance_number": 2,
+     "slice_index": 4,
+     "sop_instance": "2.25.66728126485833100851526181121798848532",
+     "image_position": [
+      -8.0,
+      -6.5,
+      48.0
+     ],
+     "bytes": 2762,
+     "sha256": "2daa46b0e8771168d24ad99738fe80cbfb12b74ffc44a584c500db2f6d5ab183",
+     "pixel": {
+      "canonical": "uint16",
+      "count": 768,
+      "sha256": "210e687dac23b89c66406102ca55a94368c90a4b029849096bfc67164080aa07",
+      "samples": [
+       [
+        0,
+        4,
+        3,
+        4028
+       ],
+       [
+        0,
+        0,
+        0,
+        24
+       ],
+       [
+        0,
+        12,
+        16,
+        1048
+       ]
+      ]
+     }
+    },
+    {
+     "file": "dicom/ct-series/IM000003",
+     "instance_number": 3,
+     "slice_index": 3,
+     "sop_instance": "2.25.51982581183125614747453385508582626188",
+     "image_position": [
+      -8.0,
+      -8.0,
+      46.0
+     ],
+     "bytes": 2760,
+     "sha256": "7bdd17718350c1737d889dcf3361e385ad71538b269ede8c52c65d3fe89703ec",
+     "pixel": {
+      "canonical": "uint16",
+      "count": 768,
+      "sha256": "971a9aaf4f83cacf158bace45251ec014297aa40712cb1366625787d7d72aa67",
+      "samples": [
+       [
+        0,
+        4,
+        3,
+        4027
+       ],
+       [
+        0,
+        0,
+        0,
+        24
+       ],
+       [
+        0,
+        12,
+        16,
+        1043
+       ]
+      ]
+     }
+    },
+    {
+     "file": "dicom/ct-series/IM000004",
+     "instance_number": 4,
+     "slice_index": 2,
+     "sop_instance": "2.25.79453878999151578513227778031446160608",
+     "image_position": [
+      -8.0,
+      -9.5,
+      44.0
+     ],
+     "bytes": 2762,
+     "sha256": "a07c784c2f24ae8e551edff7959c39f4a7a01d9ffe6f8c4202eecd3b1c4dbf2c",
+     "pixel": {
+      "canonical": "uint16",
+      "count": 768,
+      "sha256": "99866cd5d381324c6ec70430917fb21ffcc250a0f5a8c37228c50b964eba17ce",
+      "samples": [
+       [
+        0,
+        4,
+        3,
+        4026
+       ],
+       [
+        0,
+        0,
+        0,
+        24
+       ],
+       [
+        0,
+        12,
+        16,
+        1038
+       ]
+      ]
+     }
+    },
+    {
+     "file": "dicom/ct-series/IM000005",
+     "instance_number": 5,
+     "slice_index": 1,
+     "sop_instance": "2.25.337808260292758193255498967131809895083",
+     "image_position": [
+      -8.0,
+      -11.0,
+      42.0
+     ],
+     "bytes": 2762,
+     "sha256": "0e0522ca498d611483bad233a5dd16c29dea6a75edcf3e71e3a7ad7c74d79865",
+     "pixel": {
+      "canonical": "uint16",
+      "count": 768,
+      "sha256": "731eed69fae3b84b67de1a88991d7bf1a83c93c539aa20f99694de9d23061008",
+      "samples": [
+       [
+        0,
+        4,
+        3,
+        4025
+       ],
+       [
+        0,
+        0,
+        0,
+        24
+       ],
+       [
+        0,
+        12,
+        16,
+        1033
+       ]
+      ]
+     }
+    },
+    {
+     "file": "dicom/ct-series/IM000006",
+     "instance_number": 6,
+     "slice_index": 0,
+     "sop_instance": "2.25.271993428689818521323851492309922166317",
+     "image_position": [
+      -8.0,
+      -12.5,
+      40.0
+     ],
+     "bytes": 2764,
+     "sha256": "c310c8137087dc423b7448a1012a4a49b1385f360e9ad1587cff806c1ded067a",
+     "pixel": {
+      "canonical": "uint16",
+      "count": 768,
+      "sha256": "60e4793f8a9d8310fc4347e885071f54188947db61b78971154b4ea02384ab5e",
+      "samples": [
+       [
+        0,
+        4,
+        3,
+        4024
+       ],
+       [
+        0,
+        0,
+        0,
+        24
+       ],
+       [
+        0,
+        12,
+        16,
+        1028
+       ]
+      ]
+     }
+    }
+   ],
+   "dicomdir": {
+    "file": "dicom/ct-series/DICOMDIR",
+    "bytes": 2150,
+    "sha256": "b9413a08721addc90f77239215d8464abbd23d79a3de8114fcdfcfc37ea440dc",
+    "records": [
+     "PATIENT",
+     "STUDY",
+     "SERIES",
+     "IMAGE",
+     "IMAGE",
+     "IMAGE",
+     "IMAGE",
+     "IMAGE",
+     "IMAGE"
+    ],
+    "file_set_id": "IMAGINGEDGE"
+   },
+   "volume": {
+    "phantom": "ct",
+    "sort": "by ImagePositionPatient along the slice normal",
+    "rescale": {
+     "slope": 1,
+     "intercept": -1024
+    },
+    "hu_sha256": "8385c10fe62e08f84924b14a20f388016e6d8cae6d5f44bed02d3f743363e4c8",
+    "affine_lps": [
+     [
+      0.5,
+      0.0,
+      0.0,
+      -8.0
+     ],
+     [
+      0.0,
+      0.6,
+      1.5,
+      -12.5
+     ],
+     [
+      0.0,
+      -0.45,
+      2.0,
+      40.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "image_orientation": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.8,
+     -0.6
+    ],
+    "pixel_spacing": [
+     0.75,
+     0.5
+    ]
+   }
+  }
+ ],
+ "dicom": [
+  {
+   "id": "d01-mr-implicit-vr",
+   "covers": [
+    "Implicit VR Little Endian: no VR in the data set, a reader needs a dictionary"
+   ],
+   "synthetic": true,
+   "transfer_syntax": "1.2.840.10008.1.2",
+   "transfer_syntax_name": "Implicit VR Little Endian",
+   "sop_class": "1.2.840.10008.5.1.4.1.1.4",
+   "preamble": true,
+   "file_meta": true,
+   "attributes": {
+    "PatientName": "Corpus^Phantom",
+    "PatientID": "FC-0001",
+    "Modality": "MR",
+    "Rows": 30,
+    "Columns": 40,
+    "BitsStored": 12
+   },
+   "pixel": {
+    "phantom": "mr",
+    "rows": 30,
+    "columns": 40,
+    "frames": 1,
+    "samples": 1,
+    "photometric": "MONOCHROME2",
+    "bits_allocated": 16,
+    "bits_stored": 12,
+    "pixel_representation": 0,
+    "stored": {
+     "canonical": "uint16",
+     "count": 1200,
+     "sha256": "914942fe2e4d4607db37d421a0e01b7ed1855471bacbca7241d134afe1ee8171",
+     "samples": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       29,
+       39,
+       1456
+      ],
+      [
+       0,
+       7,
+       11,
+       1938
+      ]
+     ]
+    }
+   },
+   "file": "dicom/d01-mr-implicit-vr.dcm",
+   "bytes": 3516,
+   "sha256": "7ba9018e872dd508d4e4b1c6f565c7ff63ba064d71119d2324bcc0d4047832ad"
+  },
+  {
+   "id": "d02-mr-explicit-big-endian",
+   "covers": [
+    "Explicit VR Big Endian (retired in 2004, still found in archives): every number and pixel word byte-swapped after the file meta"
+   ],
+   "synthetic": true,
+   "transfer_syntax": "1.2.840.10008.1.2.2",
+   "transfer_syntax_name": "Explicit VR Big Endian (retired)",
+   "sop_class": "1.2.840.10008.5.1.4.1.1.4",
+   "preamble": true,
+   "file_meta": true,
+   "attributes": {
+    "PatientName": "Corpus^Phantom",
+    "PatientID": "FC-0001",
+    "Modality": "MR",
+    "Rows": 30,
+    "Columns": 40,
+    "BitsStored": 12
+   },
+   "pixel": {
+    "phantom": "mr",
+    "rows": 30,
+    "columns": 40,
+    "frames": 1,
+    "samples": 1,
+    "photometric": "MONOCHROME2",
+    "bits_allocated": 16,
+    "bits_stored": 12,
+    "pixel_representation": 0,
+    "stored": {
+     "canonical": "uint16",
+     "count": 1200,
+     "sha256": "914942fe2e4d4607db37d421a0e01b7ed1855471bacbca7241d134afe1ee8171",
+     "samples": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       29,
+       39,
+       1456
+      ],
+      [
+       0,
+       7,
+       11,
+       1938
+      ]
+     ]
+    }
+   },
+   "file": "dicom/d02-mr-explicit-big-endian.dcm",
+   "bytes": 3520,
+   "sha256": "51b53d631336233d677f6ecdfe4218288c0d664afde17d498918c986ce16e5b0"
+  },
+  {
+   "id": "d03-mr-deflated",
+   "covers": [
+    "Deflated Explicit VR Little Endian: everything after the file meta is a raw deflate stream (RFC 1951, no zlib header)"
+   ],
+   "synthetic": true,
+   "transfer_syntax": "1.2.840.10008.1.2.1.99",
+   "transfer_syntax_name": "Deflated Explicit VR Little Endian",
+   "sop_class": "1.2.840.10008.5.1.4.1.1.4",
+   "preamble": true,
+   "file_meta": true,
+   "attributes": {
+    "PatientName": "Corpus^Phantom",
+    "PatientID": "FC-0001",
+    "Modality": "MR",
+    "Rows": 30,
+    "Columns": 40,
+    "BitsStored": 12
+   },
+   "pixel": {
+    "phantom": "mr",
+    "rows": 30,
+    "columns": 40,
+    "frames": 1,
+    "samples": 1,
+    "photometric": "MONOCHROME2",
+    "bits_allocated": 16,
+    "bits_stored": 12,
+    "pixel_representation": 0,
+    "stored": {
+     "canonical": "uint16",
+     "count": 1200,
+     "sha256": "914942fe2e4d4607db37d421a0e01b7ed1855471bacbca7241d134afe1ee8171",
+     "samples": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       29,
+       39,
+       1456
+      ],
+      [
+       0,
+       7,
+       11,
+       1938
+      ]
+     ]
+    }
+   },
+   "file": "dicom/d03-mr-deflated.dcm",
+   "bytes": 3402,
+   "sha256": "1b62a4e36f9ff77911e275c2e17c384194288feec481ecae8ba12d3e60c454a3"
+  },
+  {
+   "id": "d04-ct-rle",
+   "covers": [
+    "RLE Lossless: 16-bit pixels as two PackBits segments (high bytes, then low bytes), each row encoded separately",
+    "encapsulated pixel data with an empty Basic Offset Table and one fragment"
+   ],
+   "synthetic": true,
+   "transfer_syntax": "1.2.840.10008.1.2.5",
+   "transfer_syntax_name": "RLE Lossless",
+   "sop_class": "1.2.840.10008.5.1.4.1.1.2",
+   "preamble": true,
+   "file_meta": true,
+   "attributes": {
+    "Rows": 24,
+    "Columns": 32,
+    "RescaleIntercept": "-1024"
+   },
+   "pixel": {
+    "phantom": "ct",
+    "slice_index": 2,
+    "rows": 24,
+    "columns": 32,
+    "frames": 1,
+    "samples": 1,
+    "photometric": "MONOCHROME2",
+    "bits_allocated": 16,
+    "bits_stored": 12,
+    "pixel_representation": 0,
+    "rescale": {
+     "slope": 1,
+     "intercept": -1024
+    },
+    "hu_sha256": "5499266ffc07b8b18c0c31f3e64d67a8a314eaa4877f1d53df23f283cc12c3d1",
+    "encapsulated": {
+     "fragments": 1,
+     "basic_offset_table": [],
+     "rle_segments": 2
+    },
+    "stored": {
+     "canonical": "uint16",
+     "count": 768,
+     "sha256": "99866cd5d381324c6ec70430917fb21ffcc250a0f5a8c37228c50b964eba17ce",
+     "samples": [
+      [
+       0,
+       4,
+       3,
+       4026
+      ],
+      [
+       0,
+       0,
+       0,
+       24
+      ],
+      [
+       0,
+       12,
+       16,
+       1038
+      ],
+      [
+       0,
+       23,
+       31,
+       24
+      ]
+     ]
+    }
+   },
+   "file": "dicom/d04-ct-rle.dcm",
+   "bytes": 1672,
+   "sha256": "27e7a76517e70f61cd541477cc129b6500af5854bd35183a1c3c7fb5f52bdd95"
+  },
+  {
+   "id": "d05-ct-jpeg-lossless-sv1",
+   "covers": [
+    "JPEG Lossless process 14, selection value 1 (the DICOM default lossless JPEG): SOF3, 12-bit precision, Huffman table built for this image"
+   ],
+   "synthetic": true,
+   "transfer_syntax": "1.2.840.10008.1.2.4.70",
+   "transfer_syntax_name": "JPEG Lossless, Non-Hierarchical, First-Order Prediction (Process 14, SV1)",
+   "sop_class": "1.2.840.10008.5.1.4.1.1.2",
+   "preamble": true,
+   "file_meta": true,
+   "attributes": {
+    "Rows": 24,
+    "Columns": 32,
+    "RescaleIntercept": "-1024"
+   },
+   "pixel": {
+    "phantom": "ct",
+    "slice_index": 2,
+    "rows": 24,
+    "columns": 32,
+    "frames": 1,
+    "samples": 1,
+    "photometric": "MONOCHROME2",
+    "bits_allocated": 16,
+    "bits_stored": 12,
+    "pixel_representation": 0,
+    "rescale": {
+     "slope": 1,
+     "intercept": -1024
+    },
+    "hu_sha256": "5499266ffc07b8b18c0c31f3e64d67a8a314eaa4877f1d53df23f283cc12c3d1",
+    "encapsulated": {
+     "fragments": 1,
+     "basic_offset_table": [],
+     "jpeg": {
+      "sof": "C3",
+      "precision": 12,
+      "predictor": 1
+     }
+    },
+    "stored": {
+     "canonical": "uint16",
+     "count": 768,
+     "sha256": "99866cd5d381324c6ec70430917fb21ffcc250a0f5a8c37228c50b964eba17ce",
+     "samples": [
+      [
+       0,
+       4,
+       3,
+       4026
+      ],
+      [
+       0,
+       0,
+       0,
+       24
+      ],
+      [
+       0,
+       12,
+       16,
+       1038
+      ],
+      [
+       0,
+       23,
+       31,
+       24
+      ]
+     ]
+    }
+   },
+   "file": "dicom/d05-ct-jpeg-lossless-sv1.dcm",
+   "bytes": 1488,
+   "sha256": "ee141ce3db9b84489d333e6127e733efab3fdcea7813e2f0feda50a1166bde5c"
+  },
+  {
+   "id": "d06-ct-jpeg-lossless-fragmented",
+   "covers": [
+    "JPEG Lossless process 14 with predictor 7 ((Ra+Rb)/2), 16-bit precision",
+    "one frame split across three fragments: the codestream must be joined before decoding"
+   ],
+   "synthetic": true,
+   "transfer_syntax": "1.2.840.10008.1.2.4.57",
+   "transfer_syntax_name": "JPEG Lossless, Non-Hierarchical (Process 14)",
+   "sop_class": "1.2.840.10008.5.1.4.1.1.2",
+   "preamble": true,
+   "file_meta": true,
+   "attributes": {
+    "Rows": 24,
+    "Columns": 32,
+    "RescaleIntercept": "-1024"
+   },
+   "pixel": {
+    "phantom": "ct",
+    "slice_index": 2,
+    "rows": 24,
+    "columns": 32,
+    "frames": 1,
+    "samples": 1,
+    "photometric": "MONOCHROME2",
+    "bits_allocated": 16,
+    "bits_stored": 12,
+    "pixel_representation": 0,
+    "rescale": {
+     "slope": 1,
+     "intercept": -1024
+    },
+    "hu_sha256": "5499266ffc07b8b18c0c31f3e64d67a8a314eaa4877f1d53df23f283cc12c3d1",
+    "encapsulated": {
+     "fragments": 3,
+     "basic_offset_table": [],
+     "jpeg": {
+      "sof": "C3",
+      "precision": 16,
+      "predictor": 7
+     }
+    },
+    "stored": {
+     "canonical": "uint16",
+     "count": 768,
+     "sha256": "99866cd5d381324c6ec70430917fb21ffcc250a0f5a8c37228c50b964eba17ce",
+     "samples": [
+      [
+       0,
+       4,
+       3,
+       4026
+      ],
+      [
+       0,
+       0,
+       0,
+       24
+      ],
+      [
+       0,
+       12,
+       16,
+       1038
+      ],
+      [
+       0,
+       23,
+       31,
+       24
+      ]
+     ]
+    }
+   },
+   "file": "dicom/d06-ct-jpeg-lossless-fragmented.dcm",
+   "bytes": 1714,
+   "sha256": "b1a2c5866cc5374c0949d0d43e0f7e90c63c221a6d3cc5a7f4f03fddbe4fa49a"
+  },
+  {
+   "id": "d07-rgb-interleaved",
+   "covers": [
+    "RGB, PlanarConfiguration 0: R G B R G B ..."
+   ],
+   "synthetic": true,
+   "transfer_syntax": "1.2.840.10008.1.2.1",
+   "transfer_syntax_name": "Explicit VR Little Endian",
+   "sop_class": "1.2.840.10008.5.1.4.1.1.7",
+   "preamble": true,
+   "file_meta": true,
+   "attributes": {
+    "PhotometricInterpretation": "RGB",
+    "PlanarConfiguration": 0
+   },
+   "pixel": {
+    "phantom": "rgb",
+    "rows": 15,
+    "columns": 20,
+    "frames": 1,
+    "samples": 3,
+    "photometric": "RGB",
+    "bits_allocated": 8,
+    "bits_stored": 8,
+    "pixel_representation": 0,
+    "planar_configuration": 0,
+    "stored": {
+     "canonical": "rgb8",
+     "count": 300,
+     "sha256": "00fc361c45c142373c8bb95ae43792cf55a741d02637a7ecac6c6169555107f5",
+     "samples": [
+      [
+       0,
+       0,
+       0,
+       [
+        0,
+        0,
+        40
+       ]
+      ],
+      [
+       0,
+       14,
+       19,
+       [
+        247,
+        238,
+        81
+       ]
+      ],
+      [
+       0,
+       3,
+       7,
+       [
+        91,
+        51,
+        130
+       ]
+      ]
+     ]
+    }
+   },
+   "file": "dicom/d07-rgb-interleaved.dcm",
+   "bytes": 1874,
+   "sha256": "d2667abfdccd5db4d00f05a86e62713e24b991d9ea8688f9d4e5bb5dd78fe144"
+  },
+  {
+   "id": "d08-rgb-planar",
+   "covers": [
+    "RGB, PlanarConfiguration 1: all red, then all green, then all blue"
+   ],
+   "synthetic": true,
+   "transfer_syntax": "1.2.840.10008.1.2.1",
+   "transfer_syntax_name": "Explicit VR Little Endian",
+   "sop_class": "1.2.840.10008.5.1.4.1.1.7",
+   "preamble": true,
+   "file_meta": true,
+   "attributes": {
+    "PhotometricInterpretation": "RGB",
+    "PlanarConfiguration": 1
+   },
+   "pixel": {
+    "phantom": "rgb",
+    "rows": 15,
+    "columns": 20,
+    "frames": 1,
+    "samples": 3,
+    "photometric": "RGB",
+    "bits_allocated": 8,
+    "bits_stored": 8,
+    "pixel_representation": 0,
+    "planar_configuration": 1,
+    "stored": {
+     "canonical": "rgb8",
+     "count": 300,
+     "sha256": "00fc361c45c142373c8bb95ae43792cf55a741d02637a7ecac6c6169555107f5",
+     "samples": [
+      [
+       0,
+       0,
+       0,
+       [
+        0,
+        0,
+        40
+       ]
+      ],
+      [
+       0,
+       14,
+       19,
+       [
+        247,
+        238,
+        81
+       ]
+      ],
+      [
+       0,
+       3,
+       7,
+       [
+        91,
+        51,
+        130
+       ]
+      ]
+     ]
+    }
+   },
+   "file": "dicom/d08-rgb-planar.dcm",
+   "bytes": 1874,
+   "sha256": "41f6a2677ff8f557b1c233880c31ce73ffb1e8842a1f2ceb0392687d3ab281c3"
+  },
+  {
+   "id": "d09-rgb-rle",
+   "covers": [
+    "RLE Lossless colour: three segments (R, G, B); PlanarConfiguration says 0 but RLE always stores planes, which readers must ignore"
+   ],
+   "synthetic": true,
+   "transfer_syntax": "1.2.840.10008.1.2.5",
+   "transfer_syntax_name": "RLE Lossless",
+   "sop_class": "1.2.840.10008.5.1.4.1.1.7",
+   "preamble": true,
+   "file_meta": true,
+   "attributes": {
+    "PhotometricInterpretation": "RGB"
+   },
+   "pixel": {
+    "phantom": "rgb",
+    "rows": 15,
+    "columns": 20,
+    "frames": 1,
+    "samples": 3,
+    "photometric": "RGB",
+    "bits_allocated": 8,
+    "bits_stored": 8,
+    "pixel_representation": 0,
+    "planar_configuration": 0,
+    "encapsulated": {
+     "fragments": 1,
+     "basic_offset_table": [],
+     "rle_segments": 3
+    },
+    "stored": {
+     "canonical": "rgb8",
+     "count": 300,
+     "sha256": "00fc361c45c142373c8bb95ae43792cf55a741d02637a7ecac6c6169555107f5",
+     "samples": [
+      [
+       0,
+       0,
+       0,
+       [
+        0,
+        0,
+        40
+       ]
+      ],
+      [
+       0,
+       14,
+       19,
+       [
+        247,
+        238,
+        81
+       ]
+      ],
+      [
+       0,
+       3,
+       7,
+       [
+        91,
+        51,
+        130
+       ]
+      ]
+     ]
+    }
+   },
+   "file": "dicom/d09-rgb-rle.dcm",
+   "bytes": 1724,
+   "sha256": "a3c9474f437629fd6891e0583493173c17747e2238c1362bf16317299c616c83"
+  },
+  {
+   "id": "d10-ybr-full",
+   "covers": [
+    "YBR_FULL uncompressed: Y, Cb, Cr per pixel; a reader that ignores PhotometricInterpretation shows wrong colours"
+   ],
+   "synthetic": true,
+   "transfer_syntax": "1.2.840.10008.1.2.1",
+   "transfer_syntax_name": "Explicit VR Little Endian",
+   "sop_class": "1.2.840.10008.5.1.4.1.1.7",
+   "preamble": true,
+   "file_meta": true,
+   "attributes": {
+    "PhotometricInterpretation": "YBR_FULL"
+   },
+   "pixel": {
+    "phantom": "rgb",
+    "note": "stored = PS3.3 C.7.6.3.1.2 RGB->YBR_FULL of the rgb phantom, rounded; converting back is within 1-2 of the phantom",
+    "rows": 15,
+    "columns": 20,
+    "frames": 1,
+    "samples": 3,
+    "photometric": "YBR_FULL",
+    "bits_allocated": 8,
+    "bits_stored": 8,
+    "pixel_representation": 0,
+    "planar_configuration": 0,
+    "stored": {
+     "canonical": "ybr8",
+     "count": 300,
+     "sha256": "d72718267a28bee6b25504628e39f20f82afb65090cdc97e14f231f612610cba",
+     "samples": [
+      [
+       0,
+       0,
+       0,
+       [
+        5,
+        148,
+        125
+       ]
+      ],
+      [
+       0,
+       14,
+       19,
+       [
+        223,
+        48,
+        145
+       ]
+      ],
+      [
+       0,
+       3,
+       7,
+       [
+        72,
+        161,
+        142
+       ]
+      ]
+     ]
+    }
+   },
+   "file": "dicom/d10-ybr-full.dcm",
+   "bytes": 1878,
+   "sha256": "cd567e62c3d940db6adc500369d71afbc868e2505710bb1e0207b7f703d62fa3"
+  },
+  {
+   "id": "d11-palette-color",
+   "covers": [
+    "PALETTE COLOR: 8-bit indices into 256-entry, 16-bit red/green/blue lookup tables (descriptor 256\\0\\16)"
+   ],
+   "synthetic": true,
+   "transfer_syntax": "1.2.840.10008.1.2.1",
+   "transfer_syntax_name": "Explicit VR Little Endian",
+   "sop_class": "1.2.840.10008.5.1.4.1.1.7",
+   "preamble": true,
+   "file_meta": true,
+   "attributes": {
+    "PhotometricInterpretation": "PALETTE COLOR",
+    "RedPaletteColorLookupTableDescriptor": [
+     256,
+     0,
+     16
+    ]
+   },
+   "pixel": {
+    "phantom": "ct",
+    "note": "index = min(255, (HU + 1024) >> 4) of ct slice 2",
+    "rows": 24,
+    "columns": 32,
+    "frames": 1,
+    "samples": 1,
+    "photometric": "PALETTE COLOR",
+    "bits_allocated": 8,
+    "bits_stored": 8,
+    "pixel_representation": 0,
+    "stored": {
+     "canonical": "uint8",
+     "count": 768,
+     "sha256": "320484ebc40da3a3b7a70fd551a9f3a2592233d2138411de994d53cd6d3b6e6d",
+     "samples": [
+      [
+       0,
+       4,
+       3,
+       251
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       12,
+       16,
+       64
+      ],
+      [
+       0,
+       23,
+       31,
+       1
+      ]
+     ]
+    },
+    "rgb_after_lut": {
+     "canonical": "rgb8",
+     "count": 768,
+     "sha256": "4a45e432a5f4f1f990ce148645643d6e78e6cab0a7e5266f1b78a60a79d090e0",
+     "samples": [
+      [
+       0,
+       4,
+       3,
+       [
+        251,
+        4,
+        221
+       ]
+      ],
+      [
+       0,
+       0,
+       0,
+       [
+        1,
+        254,
+        7
+       ]
+      ],
+      [
+       0,
+       12,
+       16,
+       [
+        64,
+        191,
+        192
+       ]
+      ],
+      [
+       0,
+       23,
+       31,
+       [
+        1,
+        254,
+        7
+       ]
+      ]
+     ]
+    },
+    "lut_sha256": "b87b455dd64252e771a3b814238c9de21f82597fd9fef4bdb74d4b7207bf17a9"
+   },
+   "file": "dicom/d11-palette-color.dcm",
+   "bytes": 3354,
+   "sha256": "c5c598c005064322e81697aad66c7008cf1f8cc0a57dfcf620855e2ce934ebed"
+  },
+  {
+   "id": "d12-signed-12bit-dirty-high-bits",
+   "covers": [
+    "PixelRepresentation 1 (two's complement), BitsStored 12 of 16",
+    "bits 12-15 hold 1010 rather than the sign: a reader must mask to BitsStored and sign-extend from bit 11 (HighBit)"
+   ],
+   "synthetic": true,
+   "transfer_syntax": "1.2.840.10008.1.2.1",
+   "transfer_syntax_name": "Explicit VR Little Endian",
+   "sop_class": "1.2.840.10008.5.1.4.1.1.4",
+   "preamble": true,
+   "file_meta": true,
+   "attributes": {
+    "PatientName": "Corpus^Phantom",
+    "PatientID": "FC-0001",
+    "Modality": "MR",
+    "Rows": 30,
+    "Columns": 40,
+    "BitsStored": 12,
+    "PixelRepresentation": 1
+   },
+   "pixel": {
+    "phantom": "mr",
+    "note": "stored value = mr phantom - 2048",
+    "rows": 30,
+    "columns": 40,
+    "frames": 1,
+    "samples": 1,
+    "photometric": "MONOCHROME2",
+    "bits_allocated": 16,
+    "bits_stored": 12,
+    "pixel_representation": 1,
+    "stored": {
+     "canonical": "int16",
+     "count": 1200,
+     "sha256": "f4f38d838558fc3b88d98da04b6f8c96df1f9c99a0ae48d7a11efc9579caf974",
+     "samples": [
+      [
+       0,
+       0,
+       0,
+       -2048
+      ],
+      [
+       0,
+       29,
+       39,
+       -592
+      ],
+      [
+       0,
+       7,
+       11,
+       -110
+      ]
+     ]
+    }
+   },
+   "file": "dicom/d12-signed-12bit-dirty-high-bits.dcm",
+   "bytes": 3522,
+   "sha256": "813daa555d05129f8493dda483356366886652cecd800d997eb0958d1b96a819"
+  },
+  {
+   "id": "d13-enhanced-ct-multiframe",
+   "covers": [
+    "Enhanced CT: 6 frames in one file, geometry in Shared and Per-frame Functional Groups (not top-level)",
+    "frames stored from the highest slice down; InStackPositionNumber and ImagePositionPatient give the order",
+    "sequences and items of undefined length, closed by delimitation items"
+   ],
+   "synthetic": true,
+   "transfer_syntax": "1.2.840.10008.1.2.1",
+   "transfer_syntax_name": "Explicit VR Little Endian",
+   "sop_class": "1.2.840.10008.5.1.4.1.1.2.1",
+   "preamble": true,
+   "file_meta": true,
+   "attributes": {
+    "NumberOfFrames": "6",
+    "Rows": 24,
+    "Columns": 32
+   },
+   "pixel": {
+    "phantom": "ct",
+    "rows": 24,
+    "columns": 32,
+    "frames": 6,
+    "samples": 1,
+    "photometric": "MONOCHROME2",
+    "bits_allocated": 16,
+    "bits_stored": 12,
+    "pixel_representation": 0,
+    "frame_slice_index": [
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ],
+    "rescale": {
+     "slope": 1,
+     "intercept": -1024
+    },
+    "hu_sha256_by_position": "8385c10fe62e08f84924b14a20f388016e6d8cae6d5f44bed02d3f743363e4c8",
+    "affine_lps": [
+     [
+      0.5,
+      0.0,
+      0.0,
+      -8.0
+     ],
+     [
+      0.0,
+      0.6,
+      1.5,
+      -12.5
+     ],
+     [
+      0.0,
+      -0.45,
+      2.0,
+      40.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "stored": {
+     "canonical": "uint16",
+     "count": 4608,
+     "sha256": "5295c8e964c9c6afd423ffe5982bb5676c15fb27b48f7799a35d4dfa59825237",
+     "samples": [
+      [
+       0,
+       4,
+       3,
+       4029
+      ],
+      [
+       5,
+       4,
+       3,
+       4024
+      ],
+      [
+       2,
+       12,
+       16,
+       1043
+      ]
+     ]
+    }
+   },
+   "file": "dicom/d13-enhanced-ct-multiframe.dcm",
+   "bytes": 11408,
+   "sha256": "069addd4719c7374dbff0ec64ebf860fb67cb558c25102b140f085304f3cf402"
+  },
+  {
+   "id": "d14-enhanced-ct-rle-offset-table",
+   "covers": [
+    "multi-frame RLE Lossless, one fragment per frame",
+    "Basic Offset Table filled in: each offset is from the first byte of the first fragment's item tag"
+   ],
+   "synthetic": true,
+   "transfer_syntax": "1.2.840.10008.1.2.5",
+   "transfer_syntax_name": "RLE Lossless",
+   "sop_class": "1.2.840.10008.5.1.4.1.1.2.1",
+   "preamble": true,
+   "file_meta": true,
+   "attributes": {
+    "NumberOfFrames": "6"
+   },
+   "pixel": {
+    "phantom": "ct",
+    "rows": 24,
+    "columns": 32,
+    "frames": 6,
+    "samples": 1,
+    "photometric": "MONOCHROME2",
+    "bits_allocated": 16,
+    "bits_stored": 12,
+    "pixel_representation": 0,
+    "frame_slice_index": [
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ],
+    "rescale": {
+     "slope": 1,
+     "intercept": -1024
+    },
+    "hu_sha256_by_position": "8385c10fe62e08f84924b14a20f388016e6d8cae6d5f44bed02d3f743363e4c8",
+    "affine_lps": [
+     [
+      0.5,
+      0.0,
+      0.0,
+      -8.0
+     ],
+     [
+      0.0,
+      0.6,
+      1.5,
+      -12.5
+     ],
+     [
+      0.0,
+      -0.45,
+      2.0,
+      40.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "encapsulated": {
+     "fragments": 6,
+     "basic_offset_table": [
+      0,
+      460,
+      924,
+      1388,
+      1852,
+      2316
+     ],
+     "rle_segments": 2
+    },
+    "stored": {
+     "canonical": "uint16",
+     "count": 4608,
+     "sha256": "5295c8e964c9c6afd423ffe5982bb5676c15fb27b48f7799a35d4dfa59825237",
+     "samples": [
+      [
+       0,
+       4,
+       3,
+       4029
+      ],
+      [
+       5,
+       4,
+       3,
+       4024
+      ],
+      [
+       2,
+       12,
+       16,
+       1043
+      ]
+     ]
+    }
+   },
+   "file": "dicom/d14-enhanced-ct-rle-offset-table.dcm",
+   "bytes": 4748,
+   "sha256": "ba3e15a0b30e33ac0aea5aaf7ec368b0670891843475471cfe79f7c2bc6e4614"
+  },
+  {
+   "id": "d15-enhanced-ct-jpeg-extended-offset-table",
+   "covers": [
+    "multi-frame JPEG Lossless SV1, one fragment per frame",
+    "empty Basic Offset Table with Extended Offset Table (7FE0,0001) and Extended Offset Table Lengths (7FE0,0002), 64-bit (VR OV), added in 2019"
+   ],
+   "synthetic": true,
+   "transfer_syntax": "1.2.840.10008.1.2.4.70",
+   "transfer_syntax_name": "JPEG Lossless, Non-Hierarchical, First-Order Prediction (Process 14, SV1)",
+   "sop_class": "1.2.840.10008.5.1.4.1.1.2.1",
+   "preamble": true,
+   "file_meta": true,
+   "attributes": {
+    "NumberOfFrames": "6"
+   },
+   "pixel": {
+    "phantom": "ct",
+    "rows": 24,
+    "columns": 32,
+    "frames": 6,
+    "samples": 1,
+    "photometric": "MONOCHROME2",
+    "bits_allocated": 16,
+    "bits_stored": 12,
+    "pixel_representation": 0,
+    "frame_slice_index": [
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ],
+    "rescale": {
+     "slope": 1,
+     "intercept": -1024
+    },
+    "hu_sha256_by_position": "8385c10fe62e08f84924b14a20f388016e6d8cae6d5f44bed02d3f743363e4c8",
+    "affine_lps": [
+     [
+      0.5,
+      0.0,
+      0.0,
+      -8.0
+     ],
+     [
+      0.0,
+      0.6,
+      1.5,
+      -12.5
+     ],
+     [
+      0.0,
+      -0.45,
+      2.0,
+      40.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "encapsulated": {
+     "fragments": 6,
+     "basic_offset_table": [],
+     "extended_offset_table": [
+      0,
+      278,
+      556,
+      834,
+      1112,
+      1390
+     ],
+     "extended_offset_table_lengths": [
+      270,
+      270,
+      270,
+      270,
+      270,
+      270
+     ],
+     "jpeg": {
+      "sof": "C3",
+      "precision": 12,
+      "predictor": 1
+     }
+    },
+    "stored": {
+     "canonical": "uint16",
+     "count": 4608,
+     "sha256": "5295c8e964c9c6afd423ffe5982bb5676c15fb27b48f7799a35d4dfa59825237",
+     "samples": [
+      [
+       0,
+       4,
+       3,
+       4029
+      ],
+      [
+       5,
+       4,
+       3,
+       4024
+      ],
+      [
+       2,
+       12,
+       16,
+       1043
+      ]
+     ]
+    }
+   },
+   "file": "dicom/d15-enhanced-ct-jpeg-extended-offset-table.dcm",
+   "bytes": 3734,
+   "sha256": "31e93200c89f197f3b7947eb6e52868f447a745ce4c9d027cf7ee272e5ab3695"
+  },
+  {
+   "id": "d16-segmentation-1bit",
+   "covers": [
+    "BitsAllocated 1 (Segmentation): pixels packed 8 per byte, least significant bit first",
+    "7x5 frames are 35 bits, so frames 2 and 3 start in the middle of a byte; frames are not padded",
+    "3 frames x 35 bits = 105 bits = 14 bytes (already even)"
+   ],
+   "synthetic": true,
+   "transfer_syntax": "1.2.840.10008.1.2.1",
+   "transfer_syntax_name": "Explicit VR Little Endian",
+   "sop_class": "1.2.840.10008.5.1.4.1.1.66.4",
+   "preamble": true,
+   "file_meta": true,
+   "attributes": {
+    "NumberOfFrames": "3",
+    "BitsAllocated": 1,
+    "SegmentationType": "BINARY"
+   },
+   "pixel": {
+    "phantom": "seg",
+    "rows": 5,
+    "columns": 7,
+    "frames": 3,
+    "samples": 1,
+    "photometric": "MONOCHROME2",
+    "bits_allocated": 1,
+    "bits_stored": 1,
+    "pixel_representation": 0,
+    "value_length": 14,
+    "stored": {
+     "canonical": "bit",
+     "count": 105,
+     "sha256": "9e403d529f3b8ec5af1238de9a397f4ea68a58c5546b06125102f19068cf9cb5",
+     "samples": [
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       2,
+       4,
+       6,
+       1
+      ]
+     ]
+    }
+   },
+   "file": "dicom/d16-segmentation-1bit.dcm",
+   "bytes": 1356,
+   "sha256": "61c3b217f9e5cd17a3108cff8ef6db0204a81d54eb847c17f9b1dc7e4469208f"
+  },
+  {
+   "id": "d17-float-pixel-data",
+   "covers": [
+    "Float Pixel Data (7FE0,0008), VR OF, 32-bit IEEE floats: no (7FE0,0010) at all, and no BitsStored/HighBit/PixelRepresentation"
+   ],
+   "synthetic": true,
+   "transfer_syntax": "1.2.840.10008.1.2.1",
+   "transfer_syntax_name": "Explicit VR Little Endian",
+   "sop_class": "1.2.840.10008.5.1.4.1.1.30",
+   "preamble": true,
+   "file_meta": true,
+   "attributes": {
+    "BitsAllocated": 32,
+    "Rows": 16,
+    "Columns": 16
+   },
+   "pixel": {
+    "phantom": "float2d",
+    "element": "7FE00008",
+    "rows": 16,
+    "columns": 16,
+    "frames": 1,
+    "samples": 1,
+    "photometric": "MONOCHROME2",
+    "bits_allocated": 32,
+    "stored": {
+     "canonical": "float32",
+     "count": 256,
+     "sha256": "19ea7653e171e9f59dce850b3522492565ac6f82c3fdca4b1f714e8e9453ec6b",
+     "samples": [
+      [
+       0,
+       0,
+       0,
+       10.0
+      ],
+      [
+       0,
+       15,
+       15,
+       8.125
+      ],
+      [
+       0,
+       3,
+       9,
+       1.375
+      ]
+     ]
+    }
+   },
+   "file": "dicom/d17-float-pixel-data.dcm",
+   "bytes": 2066,
+   "sha256": "428621b2ceecec46762fcc9471c91ca94b8cbe996bb170c3aeeaa20a2694eab0"
+  },
+  {
+   "id": "d18-no-preamble-no-meta",
+   "covers": [
+    "no 128-byte preamble, no DICM prefix, no file meta: a bare Implicit VR Little Endian data set as old ACR-NEMA-era tools wrote; the transfer syntax must be guessed"
+   ],
+   "synthetic": true,
+   "transfer_syntax": "1.2.840.10008.1.2",
+   "transfer_syntax_name": "Implicit VR Little Endian",
+   "sop_class": "1.2.840.10008.5.1.4.1.1.4",
+   "preamble": false,
+   "file_meta": false,
+   "attributes": {
+    "PatientName": "Corpus^Phantom",
+    "PatientID": "FC-0001",
+    "Modality": "MR",
+    "Rows": 30,
+    "Columns": 40,
+    "BitsStored": 12
+   },
+   "pixel": {
+    "phantom": "mr",
+    "rows": 30,
+    "columns": 40,
+    "frames": 1,
+    "samples": 1,
+    "photometric": "MONOCHROME2",
+    "bits_allocated": 16,
+    "bits_stored": 12,
+    "pixel_representation": 0,
+    "stored": {
+     "canonical": "uint16",
+     "count": 1200,
+     "sha256": "914942fe2e4d4607db37d421a0e01b7ed1855471bacbca7241d134afe1ee8171",
+     "samples": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       29,
+       39,
+       1456
+      ],
+      [
+       0,
+       7,
+       11,
+       1938
+      ]
+     ]
+    }
+   },
+   "file": "dicom/d18-no-preamble-no-meta.dcm",
+   "bytes": 3174,
+   "sha256": "ebee5d83c1eac3cc447a33a6abdc1fdec8551f3265fe7c37cd61fec1bc1fa606"
+  },
+  {
+   "id": "d19-meta-without-group-length",
+   "covers": [
+    "file meta without (0002,0000) File Meta Information Group Length (required, but often missing); the reader must find the end of group 0002 by tag"
+   ],
+   "synthetic": true,
+   "transfer_syntax": "1.2.840.10008.1.2.1",
+   "transfer_syntax_name": "Explicit VR Little Endian",
+   "sop_class": "1.2.840.10008.5.1.4.1.1.4",
+   "preamble": true,
+   "file_meta": true,
+   "attributes": {
+    "PatientName": "Corpus^Phantom",
+    "PatientID": "FC-0001",
+    "Modality": "MR",
+    "Rows": 30,
+    "Columns": 40,
+    "BitsStored": 12
+   },
+   "pixel": {
+    "phantom": "mr",
+    "rows": 30,
+    "columns": 40,
+    "frames": 1,
+    "samples": 1,
+    "photometric": "MONOCHROME2",
+    "bits_allocated": 16,
+    "bits_stored": 12,
+    "pixel_representation": 0,
+    "stored": {
+     "canonical": "uint16",
+     "count": 1200,
+     "sha256": "914942fe2e4d4607db37d421a0e01b7ed1855471bacbca7241d134afe1ee8171",
+     "samples": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       29,
+       39,
+       1456
+      ],
+      [
+       0,
+       7,
+       11,
+       1938
+      ]
+     ]
+    }
+   },
+   "file": "dicom/d19-meta-without-group-length.dcm",
+   "bytes": 3510,
+   "sha256": "f43552ed16aedb3b1536287f0385dfb0f0e0dd0d2ebc9c6e1ba7689aeb4b4c6d"
+  },
+  {
+   "id": "d20-charset-utf8",
+   "covers": [
+    "Specific Character Set ISO_IR 192 (UTF-8): Latin, Greek, Cyrillic, CJK and a 4-byte emoji",
+    "PatientName with all three component groups (alphabetic=ideographic=phonetic)"
+   ],
+   "synthetic": true,
+   "transfer_syntax": "1.2.840.10008.1.2.1",
+   "transfer_syntax_name": "Explicit VR Little Endian",
+   "sop_class": "1.2.840.10008.5.1.4.1.1.4",
+   "preamble": true,
+   "file_meta": true,
+   "attributes": {
+    "SpecificCharacterSet": "ISO_IR 192",
+    "PatientName": "Ærøskøbing^Zoë=山田^太郎=やまだ^たろう",
+    "StudyDescription": "Ünïcödé study 🩻 Ελληνικά Русский"
+   },
+   "raw_patient_name_hex": "c38672c3b8736bc3b862696e675e5a6fc3ab3de5b1b1e794b05ee5a4aae9838e3de38284e381bee381a05ee3819fe3828de38186",
+   "pixel": {
+    "phantom": "mr",
+    "rows": 30,
+    "columns": 40,
+    "frames": 1,
+    "samples": 1,
+    "photometric": "MONOCHROME2",
+    "bits_allocated": 16,
+    "bits_stored": 12,
+    "pixel_representation": 0,
+    "stored": {
+     "canonical": "uint16",
+     "count": 1200,
+     "sha256": "914942fe2e4d4607db37d421a0e01b7ed1855471bacbca7241d134afe1ee8171",
+     "samples": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       29,
+       39,
+       1456
+      ],
+      [
+       0,
+       7,
+       11,
+       1938
+      ]
+     ]
+    }
+   },
+   "file": "dicom/d20-charset-utf8.dcm",
+   "bytes": 3612,
+   "sha256": "828fb8cd15d9e5f65d99a427dda8efc02b170292368eef1403ba84a99d4e1122"
+  },
+  {
+   "id": "d21-charset-iso2022-jp",
+   "covers": [
+    "Specific Character Set with ISO 2022 code extensions: JIS X 0208 entered with ESC $ B and left with ESC ( B",
+    "the PS3.5 H.3.1 example name, encoded the way the standard shows it"
+   ],
+   "synthetic": true,
+   "transfer_syntax": "1.2.840.10008.1.2.1",
+   "transfer_syntax_name": "Explicit VR Little Endian",
+   "sop_class": "1.2.840.10008.5.1.4.1.1.4",
+   "preamble": true,
+   "file_meta": true,
+   "attributes": {
+    "SpecificCharacterSet": [
+     "ISO 2022 IR 6",
+     "ISO 2022 IR 87"
+    ],
+    "PatientName": "Yamada^Tarou=山田^太郎=やまだ^たろう",
+    "StudyDescription": "Corpus phantom study"
+   },
+   "raw_patient_name_hex": "59616d6164615e5461726f753d1b24423b3345441b28425e1b244242404f3a1b28423d1b24422464245e24401b28425e1b2442243f246d24261b2842",
+   "pixel": {
+    "phantom": "mr",
+    "rows": 30,
+    "columns": 40,
+    "frames": 1,
+    "samples": 1,
+    "photometric": "MONOCHROME2",
+    "bits_allocated": 16,
+    "bits_stored": 12,
+    "pixel_representation": 0,
+    "stored": {
+     "canonical": "uint16",
+     "count": 1200,
+     "sha256": "914942fe2e4d4607db37d421a0e01b7ed1855471bacbca7241d134afe1ee8171",
+     "samples": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       29,
+       39,
+       1456
+      ],
+      [
+       0,
+       7,
+       11,
+       1938
+      ]
+     ]
+    }
+   },
+   "file": "dicom/d21-charset-iso2022-jp.dcm",
+   "bytes": 3604,
+   "sha256": "68f09983dde2ef977b693817af8995e55ead5f2973ae29d898b35ccca546dfb5"
+  },
+  {
+   "id": "d22-charset-latin1",
+   "covers": [
+    "Specific Character Set ISO_IR 100 (ISO 8859-1): bytes above 0x7F that are not UTF-8"
+   ],
+   "synthetic": true,
+   "transfer_syntax": "1.2.840.10008.1.2.1",
+   "transfer_syntax_name": "Explicit VR Little Endian",
+   "sop_class": "1.2.840.10008.5.1.4.1.1.4",
+   "preamble": true,
+   "file_meta": true,
+   "attributes": {
+    "SpecificCharacterSet": "ISO_IR 100",
+    "PatientName": "Buc^Jérôme",
+    "StudyDescription": "Étude fantôme"
+   },
+   "raw_patient_name_hex": "4275635e4ae972f46d65",
+   "pixel": {
+    "phantom": "mr",
+    "rows": 30,
+    "columns": 40,
+    "frames": 1,
+    "samples": 1,
+    "photometric": "MONOCHROME2",
+    "bits_allocated": 16,
+    "bits_stored": 12,
+    "pixel_representation": 0,
+    "stored": {
+     "canonical": "uint16",
+     "count": 1200,
+     "sha256": "914942fe2e4d4607db37d421a0e01b7ed1855471bacbca7241d134afe1ee8171",
+     "samples": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       29,
+       39,
+       1456
+      ],
+      [
+       0,
+       7,
+       11,
+       1938
+      ]
+     ]
+    }
+   },
+   "file": "dicom/d22-charset-latin1.dcm",
+   "bytes": 3530,
+   "sha256": "dd4b617309211c19d1a621e946f7d136c02b16bbde1a39409237dd3ce75e61ea"
+  },
+  {
+   "id": "d23-sequences-private-vrs",
+   "covers": [
+    "sequence and items of undefined length, a nested sequence, an empty item and an empty sequence",
+    "private creator block (0029,0010) 'FILECORPUS TEST' with FD, SV, UV, AT, SS, UT, UC, UR, FL and OB elements",
+    "private sequence of undefined length",
+    "private element with VR UN and undefined length holding Implicit VR items (PS3.5 6.2.2): must be parsed as a sequence",
+    "a standard attribute, ImageComments, written with VR UN",
+    "DT with fraction and UTC offset, AS, multi-valued IS and AT"
+   ],
+   "synthetic": true,
+   "transfer_syntax": "1.2.840.10008.1.2.1",
+   "transfer_syntax_name": "Explicit VR Little Endian",
+   "sop_class": "1.2.840.10008.5.1.4.1.1.4",
+   "preamble": true,
+   "file_meta": true,
+   "attributes": {
+    "PatientName": "Corpus^Phantom",
+    "AcquisitionDateTime": "20260101090000.123456+0100",
+    "PatientAge": "035Y",
+    "LongCodeValue": "a code value longer than sixteen characters",
+    "RetrieveURL": "https://example.com/wado?study=1",
+    "00291001": [
+     1.5,
+     -2.25
+    ],
+    "00291002": [
+     -9007199254740993
+    ],
+    "00291003": [
+     18446744073709551615
+    ],
+    "00291004": [
+     "00100010",
+     "7FE00010"
+    ],
+    "00291005": [
+     -1,
+     32767,
+     -32768
+    ],
+    "00291007": [
+     "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+     "second value"
+    ],
+    "00291009": [
+     0.25,
+     -0.125
+    ],
+    "0029100A": "0001020304050600",
+    "00204000": "stored with VR UN"
+   },
+   "sequences": {
+    "ReferencedImageSequence": {
+     "items": 3,
+     "item_element_counts": [
+      2,
+      4,
+      0
+     ],
+     "nested_ReferencedSOPInstanceUID": "2.25.45804006637965619860748181316339310716"
+    },
+    "00081115": {
+     "items": 0
+    },
+    "00291010": {
+     "items": 1
+    },
+    "00291020": {
+     "vr": "UN",
+     "items": 1,
+     "parse_as": "implicit VR little endian",
+     "item_ReferencedSOPInstanceUID": "2.25.61097158617321358120597816497168232953"
+    }
+   },
+   "pixel": {
+    "phantom": "mr",
+    "rows": 30,
+    "columns": 40,
+    "frames": 1,
+    "samples": 1,
+    "photometric": "MONOCHROME2",
+    "bits_allocated": 16,
+    "bits_stored": 12,
+    "pixel_representation": 0,
+    "stored": {
+     "canonical": "uint16",
+     "count": 1200,
+     "sha256": "914942fe2e4d4607db37d421a0e01b7ed1855471bacbca7241d134afe1ee8171",
+     "samples": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       29,
+       39,
+       1456
+      ],
+      [
+       0,
+       7,
+       11,
+       1938
+      ]
+     ]
+    }
+   },
+   "file": "dicom/d23-sequences-private-vrs.dcm",
+   "bytes": 6152,
+   "sha256": "3b7c17d0d743aaa711aeab6b17de04000cc44f8aef8f1a90011cb211331751e2"
+  },
+  {
+   "id": "d24-odd-length-rgb",
+   "covers": [
+    "3x3 RGB: 27 bytes of pixel data padded to an even 28; the pad byte is not a pixel"
+   ],
+   "synthetic": true,
+   "transfer_syntax": "1.2.840.10008.1.2.1",
+   "transfer_syntax_name": "Explicit VR Little Endian",
+   "sop_class": "1.2.840.10008.5.1.4.1.1.7",
+   "preamble": true,
+   "file_meta": true,
+   "attributes": {
+    "Rows": 3,
+    "Columns": 3
+   },
+   "pixel": {
+    "phantom": null,
+    "note": "9 pixels: ((r*3+c)*28, 255-(r*3+c)*28, 128)",
+    "rows": 3,
+    "columns": 3,
+    "frames": 1,
+    "samples": 3,
+    "photometric": "RGB",
+    "bits_allocated": 8,
+    "bits_stored": 8,
+    "pixel_representation": 0,
+    "planar_configuration": 0,
+    "value_length": 28,
+    "stored": {
+     "canonical": "rgb8",
+     "count": 9,
+     "sha256": "ffafcea166d7d925feced9a91c8851b192fb070c807dd6f468452de4204bb0ad",
+     "samples": [
+      [
+       0,
+       2,
+       2,
+       [
+        224,
+        31,
+        128
+       ]
+      ]
+     ]
+    }
+   },
+   "file": "dicom/d24-odd-length-rgb.dcm",
+   "bytes": 1002,
+   "sha256": "53e149eda79f6012d18d94f36ead791bc25c1531db1ce83d6679a9110dc4b7d1"
+  },
+  {
+   "id": "d25-overlay",
+   "covers": [
+    "graphics overlay in repeating group 6000: separate Overlay Data (6000,3000), 1 bit per pixel, least significant bit first"
+   ],
+   "synthetic": true,
+   "transfer_syntax": "1.2.840.10008.1.2.1",
+   "transfer_syntax_name": "Explicit VR Little Endian",
+   "sop_class": "1.2.840.10008.5.1.4.1.1.4",
+   "preamble": true,
+   "file_meta": true,
+   "attributes": {
+    "PatientName": "Corpus^Phantom",
+    "PatientID": "FC-0001",
+    "Modality": "MR",
+    "Rows": 30,
+    "Columns": 40,
+    "BitsStored": 12
+   },
+   "overlay": {
+    "group": "6000",
+    "rows": 30,
+    "columns": 40,
+    "origin": [
+     1,
+     1
+    ],
+    "set_bits": 92,
+    "sha256": "ac085bf0c9d47ef32c8b0f94377ebc7e70edc8458050f00a2c435e004b278994",
+    "canonical": "bit"
+   },
+   "pixel": {
+    "phantom": "mr",
+    "rows": 30,
+    "columns": 40,
+    "frames": 1,
+    "samples": 1,
+    "photometric": "MONOCHROME2",
+    "bits_allocated": 16,
+    "bits_stored": 12,
+    "pixel_representation": 0,
+    "stored": {
+     "canonical": "uint16",
+     "count": 1200,
+     "sha256": "914942fe2e4d4607db37d421a0e01b7ed1855471bacbca7241d134afe1ee8171",
+     "samples": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       29,
+       39,
+       1456
+      ],
+      [
+       0,
+       7,
+       11,
+       1938
+      ]
+     ]
+    }
+   },
+   "file": "dicom/d25-overlay.dcm",
+   "bytes": 3764,
+   "sha256": "7a823bf4ddff215e5b6cd1223058efa52672d30a42b51171c50a4c7f2efb0e8c"
+  },
+  {
+   "id": "d26-mr-jpeg-lossless-ssss16",
+   "covers": [
+    "JPEG Lossless SV1 at 16-bit precision where the first pixel is 0: its prediction is 2^15, so the difference is -32768, coded as category SSSS 16 with no additional bits (T.81 H.1.2.2); decoders that read 16 extra bits lose sync"
+   ],
+   "synthetic": true,
+   "transfer_syntax": "1.2.840.10008.1.2.4.70",
+   "transfer_syntax_name": "JPEG Lossless, Non-Hierarchical, First-Order Prediction (Process 14, SV1)",
+   "sop_class": "1.2.840.10008.5.1.4.1.1.4",
+   "preamble": true,
+   "file_meta": true,
+   "attributes": {
+    "PatientName": "Corpus^Phantom",
+    "PatientID": "FC-0001",
+    "Modality": "MR",
+    "Rows": 30,
+    "Columns": 40,
+    "BitsStored": 12
+   },
+   "pixel": {
+    "phantom": "mr",
+    "rows": 30,
+    "columns": 40,
+    "frames": 1,
+    "samples": 1,
+    "photometric": "MONOCHROME2",
+    "bits_allocated": 16,
+    "bits_stored": 12,
+    "pixel_representation": 0,
+    "encapsulated": {
+     "fragments": 1,
+     "basic_offset_table": [],
+     "jpeg": {
+      "sof": "C3",
+      "precision": 16,
+      "predictor": 1
+     }
+    },
+    "stored": {
+     "canonical": "uint16",
+     "count": 1200,
+     "sha256": "914942fe2e4d4607db37d421a0e01b7ed1855471bacbca7241d134afe1ee8171",
+     "samples": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       29,
+       39,
+       1456
+      ],
+      [
+       0,
+       7,
+       11,
+       1938
+      ]
+     ]
+    }
+   },
+   "file": "dicom/d26-mr-jpeg-lossless-ssss16.dcm",
+   "bytes": 2734,
+   "sha256": "17aefdd25b00b7c3a9f8da7e972662d16edad1cca94d6b400c3a1b5a5046d1f0"
+  }
+ ],
+ "volumes": [
+  {
+   "id": "v01-nifti1-ct-qform",
+   "format": "NIfTI-1",
+   "covers": [
+    "single-file NIfTI-1 (n+1), int16, little endian",
+    "orientation only in the quaternion (qform_code 1, sform_code 0), oblique by atan(3/4)"
+   ],
+   "synthetic": true,
+   "files": [
+    {
+     "file": "nifti/v01-ct-qform.nii",
+     "bytes": 9568,
+     "sha256": "ec2e3405d21ec20b22a4b4692a7e50d18d1546fbea9e55f158ffa03011f1ba49"
+    }
+   ],
+   "phantom": "ct",
+   "dims": [
+    32,
+    24,
+    6
+   ],
+   "stored": {
+    "dtype": "int16",
+    "sha256": "8385c10fe62e08f84924b14a20f388016e6d8cae6d5f44bed02d3f743363e4c8"
+   },
+   "value_sha256": "8385c10fe62e08f84924b14a20f388016e6d8cae6d5f44bed02d3f743363e4c8",
+   "geometry": {
+    "affine_ras": [
+     [
+      -0.5,
+      0.0,
+      0.0,
+      8.0
+     ],
+     [
+      0.0,
+      -0.6,
+      -1.5,
+      12.5
+     ],
+     [
+      0.0,
+      -0.45,
+      2.0,
+      40.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "affine_lps": [
+     [
+      0.5,
+      0.0,
+      0.0,
+      -8.0
+     ],
+     [
+      0.0,
+      0.6,
+      1.5,
+      -12.5
+     ],
+     [
+      0.0,
+      -0.45,
+      2.0,
+      40.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "spacing": [
+     0.5,
+     0.75,
+     2.5
+    ],
+    "source": "qform"
+   }
+  },
+  {
+   "id": "v02-nifti1-ct-gzip",
+   "format": "NIfTI-1 (gzip)",
+   "covers": [
+    "v01 compressed with gzip (.nii.gz), as most tools write NIfTI"
+   ],
+   "synthetic": true,
+   "files": [
+    {
+     "file": "nifti/v02-ct-qform.nii.gz",
+     "bytes": 1140,
+     "sha256": "3ca95894c378b1ba28486aa5c4ca1e598ec8f2edf321a4b73a6d26dfab0dd11a"
+    }
+   ],
+   "phantom": "ct",
+   "dims": [
+    32,
+    24,
+    6
+   ],
+   "stored": {
+    "dtype": "int16",
+    "sha256": "8385c10fe62e08f84924b14a20f388016e6d8cae6d5f44bed02d3f743363e4c8"
+   },
+   "value_sha256": "8385c10fe62e08f84924b14a20f388016e6d8cae6d5f44bed02d3f743363e4c8",
+   "geometry": {
+    "affine_ras": [
+     [
+      -0.5,
+      0.0,
+      0.0,
+      8.0
+     ],
+     [
+      0.0,
+      -0.6,
+      -1.5,
+      12.5
+     ],
+     [
+      0.0,
+      -0.45,
+      2.0,
+      40.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "affine_lps": [
+     [
+      0.5,
+      0.0,
+      0.0,
+      -8.0
+     ],
+     [
+      0.0,
+      0.6,
+      1.5,
+      -12.5
+     ],
+     [
+      0.0,
+      -0.45,
+      2.0,
+      40.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "spacing": [
+     0.5,
+     0.75,
+     2.5
+    ],
+    "source": "qform"
+   }
+  },
+  {
+   "id": "v03-nifti1-ct-pair",
+   "format": "NIfTI-1 (.hdr/.img)",
+   "covers": [
+    "two-file NIfTI-1 (magic ni1, vox_offset 0): the header names no data file; readers pair them by name",
+    "qform and sform both set and equal"
+   ],
+   "synthetic": true,
+   "files": [
+    {
+     "file": "nifti/v03-ct-pair.hdr",
+     "bytes": 352,
+     "sha256": "a3d46c90650d0d3d09be211810214f8b619096b6099278c93cc8d4b078590641"
+    },
+    {
+     "file": "nifti/v03-ct-pair.img",
+     "bytes": 9216,
+     "sha256": "8385c10fe62e08f84924b14a20f388016e6d8cae6d5f44bed02d3f743363e4c8"
+    }
+   ],
+   "phantom": "ct",
+   "dims": [
+    32,
+    24,
+    6
+   ],
+   "stored": {
+    "dtype": "int16",
+    "sha256": "8385c10fe62e08f84924b14a20f388016e6d8cae6d5f44bed02d3f743363e4c8"
+   },
+   "value_sha256": "8385c10fe62e08f84924b14a20f388016e6d8cae6d5f44bed02d3f743363e4c8",
+   "geometry": {
+    "affine_ras": [
+     [
+      -0.5,
+      0.0,
+      0.0,
+      8.0
+     ],
+     [
+      0.0,
+      -0.6,
+      -1.5,
+      12.5
+     ],
+     [
+      0.0,
+      -0.45,
+      2.0,
+      40.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "affine_lps": [
+     [
+      0.5,
+      0.0,
+      0.0,
+      -8.0
+     ],
+     [
+      0.0,
+      0.6,
+      1.5,
+      -12.5
+     ],
+     [
+      0.0,
+      -0.45,
+      2.0,
+      40.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "spacing": [
+     0.5,
+     0.75,
+     2.5
+    ],
+    "source": "sform"
+   }
+  },
+  {
+   "id": "v04-nifti1-ct-big-endian",
+   "format": "NIfTI-1",
+   "covers": [
+    "big-endian NIfTI-1: detected from sizeof_hdr reading as 348 only when byte-swapped"
+   ],
+   "synthetic": true,
+   "files": [
+    {
+     "file": "nifti/v04-ct-big-endian.nii",
+     "bytes": 9568,
+     "sha256": "53dbec997d66381afd6e0e5fc0ab6e9cc4461516dc0d168455d3f7d69aefb566"
+    }
+   ],
+   "phantom": "ct",
+   "dims": [
+    32,
+    24,
+    6
+   ],
+   "stored": {
+    "dtype": "int16",
+    "sha256": "8385c10fe62e08f84924b14a20f388016e6d8cae6d5f44bed02d3f743363e4c8"
+   },
+   "value_sha256": "8385c10fe62e08f84924b14a20f388016e6d8cae6d5f44bed02d3f743363e4c8",
+   "geometry": {
+    "affine_ras": [
+     [
+      -0.5,
+      0.0,
+      0.0,
+      8.0
+     ],
+     [
+      0.0,
+      -0.6,
+      -1.5,
+      12.5
+     ],
+     [
+      0.0,
+      -0.45,
+      2.0,
+      40.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "affine_lps": [
+     [
+      0.5,
+      0.0,
+      0.0,
+      -8.0
+     ],
+     [
+      0.0,
+      0.6,
+      1.5,
+      -12.5
+     ],
+     [
+      0.0,
+      -0.45,
+      2.0,
+      40.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "spacing": [
+     0.5,
+     0.75,
+     2.5
+    ],
+    "source": "sform"
+   },
+   "endian": "big"
+  },
+  {
+   "id": "v05-nifti1-ct-scaled-extension",
+   "format": "NIfTI-1",
+   "covers": [
+    "scl_slope 0.5 and scl_inter -1024: stored integers are not Hounsfield units until scaled",
+    "orientation only in sform (qform_code 0, sform_code 2 aligned)",
+    "a header extension (ecode 6, comment; esize a multiple of 16) pushes vox_offset to 432"
+   ],
+   "synthetic": true,
+   "files": [
+    {
+     "file": "nifti/v05-ct-scaled-extension.nii",
+     "bytes": 9648,
+     "sha256": "4c1b83f4681fdc9f1ca0d3b3cf24d88b109c67d9f57fb7aa06a3ca9cd91f0829"
+    }
+   ],
+   "phantom": "ct",
+   "dims": [
+    32,
+    24,
+    6
+   ],
+   "stored": {
+    "dtype": "int16",
+    "sha256": "7db7609315542d38c82152fc7bbbbc71c63d0fe567cb6c1ccd4fca48f66e4233"
+   },
+   "value_sha256": "8385c10fe62e08f84924b14a20f388016e6d8cae6d5f44bed02d3f743363e4c8",
+   "scaling": {
+    "slope": 0.5,
+    "inter": -1024.0
+   },
+   "geometry": {
+    "affine_ras": [
+     [
+      -0.5,
+      0.0,
+      0.0,
+      8.0
+     ],
+     [
+      0.0,
+      -0.6,
+      -1.5,
+      12.5
+     ],
+     [
+      0.0,
+      -0.45,
+      2.0,
+      40.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "affine_lps": [
+     [
+      0.5,
+      0.0,
+      0.0,
+      -8.0
+     ],
+     [
+      0.0,
+      0.6,
+      1.5,
+      -12.5
+     ],
+     [
+      0.0,
+      -0.45,
+      2.0,
+      40.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "spacing": [
+     0.5,
+     0.75,
+     2.5
+    ],
+    "source": "sform"
+   },
+   "vox_offset": 432
+  },
+  {
+   "id": "v06-nifti1-fmri-4d",
+   "format": "NIfTI-1",
+   "covers": [
+    "4-D float32 time series: dim[4]=3, TR 2 s in pixdim[4], xyzt_units mm+s",
+    "dim_info (freq 1, phase 2, slice 3), slice_code 1 (sequential increasing), slice_duration 0.5 s"
+   ],
+   "synthetic": true,
+   "files": [
+    {
+     "file": "nifti/v06-fmri-4d.nii",
+     "bytes": 12640,
+     "sha256": "4fe0c7d5d64a2d1327364483e68cdcd983364480051c7413dc4e74649a3d25f0"
+    }
+   ],
+   "phantom": "fmri",
+   "dims": [
+    16,
+    16,
+    4,
+    3
+   ],
+   "stored": {
+    "dtype": "float32",
+    "sha256": "7868e1213f55233a7c880edfe8b2356cedd3a709888d5c59a792e7d10047b85d"
+   },
+   "value_sha256": "7868e1213f55233a7c880edfe8b2356cedd3a709888d5c59a792e7d10047b85d",
+   "geometry": {
+    "affine_ras": [
+     [
+      -1.5,
+      0.0,
+      0.0,
+      -10.0
+     ],
+     [
+      0.0,
+      -1.5,
+      0.0,
+      20.0
+     ],
+     [
+      0.0,
+      0.0,
+      3.0,
+      5.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "affine_lps": [
+     [
+      1.5,
+      0.0,
+      0.0,
+      10.0
+     ],
+     [
+      0.0,
+      1.5,
+      0.0,
+      -20.0
+     ],
+     [
+      0.0,
+      0.0,
+      3.0,
+      5.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "spacing": [
+     1.5,
+     1.5,
+     3.0
+    ],
+    "source": "sform",
+    "tr_seconds": 2.0
+   }
+  },
+  {
+   "id": "v07-nifti1-rgb24",
+   "format": "NIfTI-1",
+   "covers": [
+    "datatype 128 (RGB24): three bytes per voxel, interleaved"
+   ],
+   "synthetic": true,
+   "files": [
+    {
+     "file": "nifti/v07-rgb24.nii",
+     "bytes": 1252,
+     "sha256": "c23dd9dc67e1078dc3e676b200ef570b9d01f739ceff24a7cb7b50f8a2969885"
+    }
+   ],
+   "phantom": "rgb",
+   "dims": [
+    20,
+    15,
+    1
+   ],
+   "stored": {
+    "dtype": "rgb8",
+    "sha256": "00fc361c45c142373c8bb95ae43792cf55a741d02637a7ecac6c6169555107f5"
+   },
+   "value_sha256": "00fc361c45c142373c8bb95ae43792cf55a741d02637a7ecac6c6169555107f5",
+   "geometry": {
+    "affine_ras": [
+     [
+      -0.25,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.25,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "affine_lps": [
+     [
+      0.25,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.25,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "spacing": [
+     0.25,
+     0.25,
+     1.0
+    ],
+    "source": "sform"
+   }
+  },
+  {
+   "id": "v08-nifti1-label-qform-sform-differ",
+   "format": "NIfTI-1",
+   "covers": [
+    "uint8 label map, intent_code 1002 (NIFTI_INTENT_LABEL), intent_name 'labels', cal_min/max 0/3",
+    "qform (scanner) and sform (code 4, MNI) disagree by 10 mm in x: nibabel, ITK and FSL use the sform"
+   ],
+   "synthetic": true,
+   "files": [
+    {
+     "file": "nifti/v08-label-qform-sform-differ.nii",
+     "bytes": 4960,
+     "sha256": "416095ddf74ebff05ba8aa750beebb41caf7d7bf818864e4263b6dc5294eb08f"
+    }
+   ],
+   "phantom": "label",
+   "dims": [
+    32,
+    24,
+    6
+   ],
+   "stored": {
+    "dtype": "uint8",
+    "sha256": "3cfe59223c2d2ecdffe79e530a1b9c4bee74cc42879de82b828b0e90878274a2"
+   },
+   "value_sha256": "3cfe59223c2d2ecdffe79e530a1b9c4bee74cc42879de82b828b0e90878274a2",
+   "geometry": {
+    "affine_ras": [
+     [
+      -0.5,
+      0.0,
+      0.0,
+      8.0
+     ],
+     [
+      0.0,
+      -0.6,
+      -1.5,
+      12.5
+     ],
+     [
+      0.0,
+      -0.45,
+      2.0,
+      40.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "affine_lps": [
+     [
+      0.5,
+      0.0,
+      0.0,
+      -8.0
+     ],
+     [
+      0.0,
+      0.6,
+      1.5,
+      -12.5
+     ],
+     [
+      0.0,
+      -0.45,
+      2.0,
+      40.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "spacing": [
+     0.5,
+     0.75,
+     2.5
+    ],
+    "source": "qform",
+    "affine_ras_sform": [
+     [
+      -0.5,
+      0.0,
+      0.0,
+      18.0
+     ],
+     [
+      0.0,
+      -0.6,
+      -1.5,
+      12.5
+     ],
+     [
+      0.0,
+      -0.45,
+      2.0,
+      40.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "sform_code": 4,
+    "qform_code": 1
+   }
+  },
+  {
+   "id": "v09-nifti2-ct",
+   "format": "NIfTI-2",
+   "covers": [
+    "NIfTI-2: 540-byte header, 64-bit dims and doubles, magic n+2 with the \\r\\n\\x1a\\n guard bytes, vox_offset 544"
+   ],
+   "synthetic": true,
+   "files": [
+    {
+     "file": "nifti/v09-ct-nifti2.nii",
+     "bytes": 9760,
+     "sha256": "d2fcef8fa4f6d8ca02370f5b485a8ee3f60c366e6088070fd897ba5f2a91cc4a"
+    }
+   ],
+   "phantom": "ct",
+   "dims": [
+    32,
+    24,
+    6
+   ],
+   "stored": {
+    "dtype": "int16",
+    "sha256": "8385c10fe62e08f84924b14a20f388016e6d8cae6d5f44bed02d3f743363e4c8"
+   },
+   "value_sha256": "8385c10fe62e08f84924b14a20f388016e6d8cae6d5f44bed02d3f743363e4c8",
+   "geometry": {
+    "affine_ras": [
+     [
+      -0.5,
+      0.0,
+      0.0,
+      8.0
+     ],
+     [
+      0.0,
+      -0.6,
+      -1.5,
+      12.5
+     ],
+     [
+      0.0,
+      -0.45,
+      2.0,
+      40.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "affine_lps": [
+     [
+      0.5,
+      0.0,
+      0.0,
+      -8.0
+     ],
+     [
+      0.0,
+      0.6,
+      1.5,
+      -12.5
+     ],
+     [
+      0.0,
+      -0.45,
+      2.0,
+      40.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "spacing": [
+     0.5,
+     0.75,
+     2.5
+    ],
+    "source": "sform"
+   }
+  },
+  {
+   "id": "v10-analyze75-ct",
+   "format": "Analyze 7.5",
+   "covers": [
+    "Analyze 7.5 (.hdr/.img): no orientation at all, only voxel sizes; SPM's origin voxel (17, 13, 3, 1-based) in the originator field",
+    "same 348-byte size as NIfTI-1 but no magic; a NIfTI reader must not assume an affine"
+   ],
+   "synthetic": true,
+   "files": [
+    {
+     "file": "analyze/v10-ct.hdr",
+     "bytes": 348,
+     "sha256": "5e0778b453af9b7534ce7597ff8b5f78c1390cc93a6cece4bfb0157883de6a1b"
+    },
+    {
+     "file": "analyze/v10-ct.img",
+     "bytes": 9216,
+     "sha256": "8385c10fe62e08f84924b14a20f388016e6d8cae6d5f44bed02d3f743363e4c8"
+    }
+   ],
+   "phantom": "ct",
+   "dims": [
+    32,
+    24,
+    6
+   ],
+   "stored": {
+    "dtype": "int16",
+    "sha256": "8385c10fe62e08f84924b14a20f388016e6d8cae6d5f44bed02d3f743363e4c8"
+   },
+   "value_sha256": "8385c10fe62e08f84924b14a20f388016e6d8cae6d5f44bed02d3f743363e4c8",
+   "geometry": {
+    "spacing": [
+     0.5,
+     0.75,
+     2.5
+    ],
+    "orientation": null,
+    "spm_origin_voxel": [
+     17,
+     13,
+     3
+    ]
+   }
+  },
+  {
+   "id": "v11-metaimage-ct-mha",
+   "format": "MetaImage",
+   "covers": [
+    "single-file MetaImage (.mha, ElementDataFile = LOCAL): text header then raw data",
+    "TransformMatrix holds the direction of each axis in turn (LPS), Offset is the first voxel centre"
+   ],
+   "synthetic": true,
+   "files": [
+    {
+     "file": "metaimage/v11-ct.mha",
+     "bytes": 9532,
+     "sha256": "d2cc67fbb679906689d3ba94278cd0743a32695cea62a0a91048babc3566b73a"
+    }
+   ],
+   "phantom": "ct",
+   "dims": [
+    32,
+    24,
+    6
+   ],
+   "stored": {
+    "dtype": "int16",
+    "sha256": "8385c10fe62e08f84924b14a20f388016e6d8cae6d5f44bed02d3f743363e4c8"
+   },
+   "value_sha256": "8385c10fe62e08f84924b14a20f388016e6d8cae6d5f44bed02d3f743363e4c8",
+   "geometry": {
+    "affine_ras": [
+     [
+      -0.5,
+      0.0,
+      0.0,
+      8.0
+     ],
+     [
+      0.0,
+      -0.6,
+      -1.5,
+      12.5
+     ],
+     [
+      0.0,
+      -0.45,
+      2.0,
+      40.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "affine_lps": [
+     [
+      0.5,
+      0.0,
+      0.0,
+      -8.0
+     ],
+     [
+      0.0,
+      0.6,
+      1.5,
+      -12.5
+     ],
+     [
+      0.0,
+      -0.45,
+      2.0,
+      40.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "spacing": [
+     0.5,
+     0.75,
+     2.5
+    ]
+   }
+  },
+  {
+   "id": "v12-metaimage-ct-mhd-raw",
+   "format": "MetaImage (.mhd/.raw)",
+   "covers": [
+    "detached MetaImage: .mhd header naming a .raw file in the same folder"
+   ],
+   "synthetic": true,
+   "files": [
+    {
+     "file": "metaimage/v12-ct.mhd",
+     "bytes": 321,
+     "sha256": "dc939371c5366240b28997f99733dba281ba5b50a12dc8cd84312bf984845c6d"
+    },
+    {
+     "file": "metaimage/v12-ct.raw",
+     "bytes": 9216,
+     "sha256": "8385c10fe62e08f84924b14a20f388016e6d8cae6d5f44bed02d3f743363e4c8"
+    }
+   ],
+   "phantom": "ct",
+   "dims": [
+    32,
+    24,
+    6
+   ],
+   "stored": {
+    "dtype": "int16",
+    "sha256": "8385c10fe62e08f84924b14a20f388016e6d8cae6d5f44bed02d3f743363e4c8"
+   },
+   "value_sha256": "8385c10fe62e08f84924b14a20f388016e6d8cae6d5f44bed02d3f743363e4c8",
+   "geometry": {
+    "affine_ras": [
+     [
+      -0.5,
+      0.0,
+      0.0,
+      8.0
+     ],
+     [
+      0.0,
+      -0.6,
+      -1.5,
+      12.5
+     ],
+     [
+      0.0,
+      -0.45,
+      2.0,
+      40.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "affine_lps": [
+     [
+      0.5,
+      0.0,
+      0.0,
+      -8.0
+     ],
+     [
+      0.0,
+      0.6,
+      1.5,
+      -12.5
+     ],
+     [
+      0.0,
+      -0.45,
+      2.0,
+      40.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "spacing": [
+     0.5,
+     0.75,
+     2.5
+    ]
+   }
+  },
+  {
+   "id": "v13-metaimage-fmri-compressed",
+   "format": "MetaImage",
+   "covers": [
+    "4-D MetaImage, MET_FLOAT",
+    "CompressedData = True: a zlib stream (RFC 1950) with CompressedDataSize"
+   ],
+   "synthetic": true,
+   "files": [
+    {
+     "file": "metaimage/v13-fmri-4d.mha",
+     "bytes": 3709,
+     "sha256": "b6f5fcc81d3d3e2de5a843bf5844e90c3978e13b359a469b0968bdeaaa1c6883"
+    }
+   ],
+   "phantom": "fmri",
+   "dims": [
+    16,
+    16,
+    4,
+    3
+   ],
+   "stored": {
+    "dtype": "float32",
+    "sha256": "7868e1213f55233a7c880edfe8b2356cedd3a709888d5c59a792e7d10047b85d"
+   },
+   "value_sha256": "7868e1213f55233a7c880edfe8b2356cedd3a709888d5c59a792e7d10047b85d",
+   "geometry": {
+    "affine_ras": [
+     [
+      -1.5,
+      0.0,
+      0.0,
+      -10.0
+     ],
+     [
+      0.0,
+      -1.5,
+      0.0,
+      20.0
+     ],
+     [
+      0.0,
+      0.0,
+      3.0,
+      5.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "affine_lps": [
+     [
+      1.5,
+      0.0,
+      0.0,
+      10.0
+     ],
+     [
+      0.0,
+      1.5,
+      0.0,
+      -20.0
+     ],
+     [
+      0.0,
+      0.0,
+      3.0,
+      5.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "spacing": [
+     1.5,
+     1.5,
+     3.0
+    ],
+    "time_spacing": 2.0
+   }
+  },
+  {
+   "id": "v14-metaimage-rgb",
+   "format": "MetaImage",
+   "covers": [
+    "ElementNumberOfChannels = 3: interleaved RGB, MET_UCHAR"
+   ],
+   "synthetic": true,
+   "files": [
+    {
+     "file": "metaimage/v14-rgb.mha",
+     "bytes": 1228,
+     "sha256": "0d885d30e89e68ee8324af483941d586a0b11e40292d501186db29cf38efe301"
+    }
+   ],
+   "phantom": "rgb",
+   "dims": [
+    20,
+    15,
+    1
+   ],
+   "stored": {
+    "dtype": "rgb8",
+    "sha256": "00fc361c45c142373c8bb95ae43792cf55a741d02637a7ecac6c6169555107f5"
+   },
+   "value_sha256": "00fc361c45c142373c8bb95ae43792cf55a741d02637a7ecac6c6169555107f5",
+   "geometry": {
+    "affine_ras": [
+     [
+      -0.25,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.25,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "affine_lps": [
+     [
+      0.25,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.25,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "spacing": [
+     0.25,
+     0.25,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "v15-metaimage-ct-msb",
+   "format": "MetaImage",
+   "covers": [
+    "BinaryDataByteOrderMSB = True: big-endian voxels"
+   ],
+   "synthetic": true,
+   "files": [
+    {
+     "file": "metaimage/v15-ct-big-endian.mha",
+     "bytes": 9531,
+     "sha256": "86bdd9d95b6bf0f4b0f88f2a93d684f177a5672e5c389cf426e7cf03eae96e25"
+    }
+   ],
+   "phantom": "ct",
+   "dims": [
+    32,
+    24,
+    6
+   ],
+   "stored": {
+    "dtype": "int16",
+    "sha256": "8385c10fe62e08f84924b14a20f388016e6d8cae6d5f44bed02d3f743363e4c8"
+   },
+   "value_sha256": "8385c10fe62e08f84924b14a20f388016e6d8cae6d5f44bed02d3f743363e4c8",
+   "geometry": {
+    "affine_ras": [
+     [
+      -0.5,
+      0.0,
+      0.0,
+      8.0
+     ],
+     [
+      0.0,
+      -0.6,
+      -1.5,
+      12.5
+     ],
+     [
+      0.0,
+      -0.45,
+      2.0,
+      40.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "affine_lps": [
+     [
+      0.5,
+      0.0,
+      0.0,
+      -8.0
+     ],
+     [
+      0.0,
+      0.6,
+      1.5,
+      -12.5
+     ],
+     [
+      0.0,
+      -0.45,
+      2.0,
+      40.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "spacing": [
+     0.5,
+     0.75,
+     2.5
+    ]
+   },
+   "endian": "big"
+  },
+  {
+   "id": "v16-nrrd-ct-raw",
+   "format": "NRRD",
+   "covers": [
+    "attached NRRD, encoding raw: header, blank line, data",
+    "space left-posterior-superior, oblique space directions (one vector per axis, spacing folded in)"
+   ],
+   "synthetic": true,
+   "files": [
+    {
+     "file": "nrrd/v16-ct.nrrd",
+     "bytes": 9555,
+     "sha256": "07b43a01a00e7bcd8d38fe68d1b222fc9210d24c489669f4329de951d7005306"
+    }
+   ],
+   "phantom": "ct",
+   "dims": [
+    32,
+    24,
+    6
+   ],
+   "stored": {
+    "dtype": "int16",
+    "sha256": "8385c10fe62e08f84924b14a20f388016e6d8cae6d5f44bed02d3f743363e4c8"
+   },
+   "value_sha256": "8385c10fe62e08f84924b14a20f388016e6d8cae6d5f44bed02d3f743363e4c8",
+   "geometry": {
+    "affine_ras": [
+     [
+      -0.5,
+      0.0,
+      0.0,
+      8.0
+     ],
+     [
+      0.0,
+      -0.6,
+      -1.5,
+      12.5
+     ],
+     [
+      0.0,
+      -0.45,
+      2.0,
+      40.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "affine_lps": [
+     [
+      0.5,
+      0.0,
+      0.0,
+      -8.0
+     ],
+     [
+      0.0,
+      0.6,
+      1.5,
+      -12.5
+     ],
+     [
+      0.0,
+      -0.45,
+      2.0,
+      40.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "spacing": [
+     0.5,
+     0.75,
+     2.5
+    ]
+   }
+  },
+  {
+   "id": "v17-nrrd-ct-gzip",
+   "format": "NRRD",
+   "covers": [
+    "encoding gzip: the data after the header is a gzip member"
+   ],
+   "synthetic": true,
+   "files": [
+    {
+     "file": "nrrd/v17-ct-gzip.nrrd",
+     "bytes": 1297,
+     "sha256": "81d3bfb57b414a4ea3bfba5dce028f8e40266da49ce64e686ce114d8b131bd64"
+    }
+   ],
+   "phantom": "ct",
+   "dims": [
+    32,
+    24,
+    6
+   ],
+   "stored": {
+    "dtype": "int16",
+    "sha256": "8385c10fe62e08f84924b14a20f388016e6d8cae6d5f44bed02d3f743363e4c8"
+   },
+   "value_sha256": "8385c10fe62e08f84924b14a20f388016e6d8cae6d5f44bed02d3f743363e4c8",
+   "geometry": {
+    "affine_ras": [
+     [
+      -0.5,
+      0.0,
+      0.0,
+      8.0
+     ],
+     [
+      0.0,
+      -0.6,
+      -1.5,
+      12.5
+     ],
+     [
+      0.0,
+      -0.45,
+      2.0,
+      40.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "affine_lps": [
+     [
+      0.5,
+      0.0,
+      0.0,
+      -8.0
+     ],
+     [
+      0.0,
+      0.6,
+      1.5,
+      -12.5
+     ],
+     [
+      0.0,
+      -0.45,
+      2.0,
+      40.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "spacing": [
+     0.5,
+     0.75,
+     2.5
+    ]
+   }
+  },
+  {
+   "id": "v18-nrrd-ct-detached",
+   "format": "NRRD (.nhdr/.raw)",
+   "covers": [
+    "detached header (.nhdr) with 'data file:' naming a raw file relative to the header"
+   ],
+   "synthetic": true,
+   "files": [
+    {
+     "file": "nrrd/v18-ct.nhdr",
+     "bytes": 360,
+     "sha256": "1c265a700b4507c6b9160f57c63c5d477c55c58b1a601db14610ab06f60530df"
+    },
+    {
+     "file": "nrrd/v18-ct.raw",
+     "bytes": 9216,
+     "sha256": "8385c10fe62e08f84924b14a20f388016e6d8cae6d5f44bed02d3f743363e4c8"
+    }
+   ],
+   "phantom": "ct",
+   "dims": [
+    32,
+    24,
+    6
+   ],
+   "stored": {
+    "dtype": "int16",
+    "sha256": "8385c10fe62e08f84924b14a20f388016e6d8cae6d5f44bed02d3f743363e4c8"
+   },
+   "value_sha256": "8385c10fe62e08f84924b14a20f388016e6d8cae6d5f44bed02d3f743363e4c8",
+   "geometry": {
+    "affine_ras": [
+     [
+      -0.5,
+      0.0,
+      0.0,
+      8.0
+     ],
+     [
+      0.0,
+      -0.6,
+      -1.5,
+      12.5
+     ],
+     [
+      0.0,
+      -0.45,
+      2.0,
+      40.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "affine_lps": [
+     [
+      0.5,
+      0.0,
+      0.0,
+      -8.0
+     ],
+     [
+      0.0,
+      0.6,
+      1.5,
+      -12.5
+     ],
+     [
+      0.0,
+      -0.45,
+      2.0,
+      40.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "spacing": [
+     0.5,
+     0.75,
+     2.5
+    ]
+   }
+  },
+  {
+   "id": "v19-nrrd-label-ascii",
+   "format": "NRRD",
+   "covers": [
+    "encoding ascii: whitespace-separated numbers, one image row per line, no endian field"
+   ],
+   "synthetic": true,
+   "files": [
+    {
+     "file": "nrrd/v19-label-ascii.nrrd",
+     "bytes": 9542,
+     "sha256": "f20d07c41632ee9294cc05738babeef2a85ac4358da283421af8fc20e2ffcacc"
+    }
+   ],
+   "phantom": "label",
+   "dims": [
+    32,
+    24,
+    6
+   ],
+   "stored": {
+    "dtype": "uint8",
+    "sha256": "3cfe59223c2d2ecdffe79e530a1b9c4bee74cc42879de82b828b0e90878274a2"
+   },
+   "value_sha256": "3cfe59223c2d2ecdffe79e530a1b9c4bee74cc42879de82b828b0e90878274a2",
+   "geometry": {
+    "affine_ras": [
+     [
+      -0.5,
+      0.0,
+      0.0,
+      8.0
+     ],
+     [
+      0.0,
+      -0.6,
+      -1.5,
+      12.5
+     ],
+     [
+      0.0,
+      -0.45,
+      2.0,
+      40.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "affine_lps": [
+     [
+      0.5,
+      0.0,
+      0.0,
+      -8.0
+     ],
+     [
+      0.0,
+      0.6,
+      1.5,
+      -12.5
+     ],
+     [
+      0.0,
+      -0.45,
+      2.0,
+      40.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "spacing": [
+     0.5,
+     0.75,
+     2.5
+    ]
+   }
+  },
+  {
+   "id": "v20-nrrd-fmri-big-endian",
+   "format": "NRRD",
+   "covers": [
+    "4-D float, endian big; the fourth axis has kind list and space direction none"
+   ],
+   "synthetic": true,
+   "files": [
+    {
+     "file": "nrrd/v20-fmri-4d-big-endian.nrrd",
+     "bytes": 12627,
+     "sha256": "6bdfa7b57bd26d0027ffbf16a483dca6490c6e4cfa98245ae0a324a181a85ff3"
+    }
+   ],
+   "phantom": "fmri",
+   "dims": [
+    16,
+    16,
+    4,
+    3
+   ],
+   "stored": {
+    "dtype": "float32",
+    "sha256": "7868e1213f55233a7c880edfe8b2356cedd3a709888d5c59a792e7d10047b85d"
+   },
+   "value_sha256": "7868e1213f55233a7c880edfe8b2356cedd3a709888d5c59a792e7d10047b85d",
+   "geometry": {
+    "affine_ras": [
+     [
+      -1.5,
+      0.0,
+      0.0,
+      -10.0
+     ],
+     [
+      0.0,
+      -1.5,
+      0.0,
+      20.0
+     ],
+     [
+      0.0,
+      0.0,
+      3.0,
+      5.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "affine_lps": [
+     [
+      1.5,
+      0.0,
+      0.0,
+      10.0
+     ],
+     [
+      0.0,
+      1.5,
+      0.0,
+      -20.0
+     ],
+     [
+      0.0,
+      0.0,
+      3.0,
+      5.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "spacing": [
+     1.5,
+     1.5,
+     3.0
+    ]
+   },
+   "endian": "big"
+  },
+  {
+   "id": "v21-nrrd-rgb",
+   "format": "NRRD",
+   "covers": [
+    "colour as a fastest axis of size 3 with kind RGB-color; no space field, per-axis spacings with NaN for the colour axis"
+   ],
+   "synthetic": true,
+   "files": [
+    {
+     "file": "nrrd/v21-rgb.nrrd",
+     "bytes": 1112,
+     "sha256": "a54616bb3f84cabbba4732f04d9049cade61ce237d80aeb1c02ae0f10ecb716e"
+    }
+   ],
+   "phantom": "rgb",
+   "dims": [
+    20,
+    15,
+    1
+   ],
+   "stored": {
+    "dtype": "rgb8",
+    "sha256": "00fc361c45c142373c8bb95ae43792cf55a741d02637a7ecac6c6169555107f5"
+   },
+   "value_sha256": "00fc361c45c142373c8bb95ae43792cf55a741d02637a7ecac6c6169555107f5",
+   "geometry": {
+    "spacing": [
+     0.25,
+     0.25
+    ],
+    "orientation": null
+   }
+  },
+  {
+   "id": "v22-mgh-ct",
+   "format": "MGH",
+   "covers": [
+    "FreeSurfer MGH: big-endian, 284-byte header, type 4 (short), goodRASFlag 1",
+    "orientation as Mdc direction cosines plus c_ras, the RAS of the volume centre (voxel dims/2), stored as float32",
+    "optional tail with TR, flip angle, TE and TI after the data"
+   ],
+   "synthetic": true,
+   "files": [
+    {
+     "file": "mgh/v22-ct.mgh",
+     "bytes": 9516,
+     "sha256": "721ce98baf0fe8ed9289780bf90f663d5b242e93b41b0e70ddc27133eeb55e41"
+    }
+   ],
+   "phantom": "ct",
+   "dims": [
+    32,
+    24,
+    6
+   ],
+   "stored": {
+    "dtype": "int16",
+    "sha256": "8385c10fe62e08f84924b14a20f388016e6d8cae6d5f44bed02d3f743363e4c8"
+   },
+   "value_sha256": "8385c10fe62e08f84924b14a20f388016e6d8cae6d5f44bed02d3f743363e4c8",
+   "geometry": {
+    "affine_ras": [
+     [
+      -0.5,
+      0.0,
+      0.0,
+      8.0
+     ],
+     [
+      0.0,
+      -0.6,
+      -1.5,
+      12.5
+     ],
+     [
+      0.0,
+      -0.45,
+      2.0,
+      40.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "affine_lps": [
+     [
+      0.5,
+      0.0,
+      0.0,
+      -8.0
+     ],
+     [
+      0.0,
+      0.6,
+      1.5,
+      -12.5
+     ],
+     [
+      0.0,
+      -0.45,
+      2.0,
+      40.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "spacing": [
+     0.5,
+     0.75,
+     2.5
+    ],
+    "tolerance": 1e-05
+   },
+   "endian": "big"
+  },
+  {
+   "id": "v23-mgz-ct",
+   "format": "MGZ",
+   "covers": [
+    "MGZ: the same bytes gzip-compressed"
+   ],
+   "synthetic": true,
+   "files": [
+    {
+     "file": "mgh/v23-ct.mgz",
+     "bytes": 970,
+     "sha256": "b7efb5537e1411de9951c034d1b6dab21b6669cbc58507ea9d65292a54a672cd"
+    }
+   ],
+   "phantom": "ct",
+   "dims": [
+    32,
+    24,
+    6
+   ],
+   "stored": {
+    "dtype": "int16",
+    "sha256": "8385c10fe62e08f84924b14a20f388016e6d8cae6d5f44bed02d3f743363e4c8"
+   },
+   "value_sha256": "8385c10fe62e08f84924b14a20f388016e6d8cae6d5f44bed02d3f743363e4c8",
+   "geometry": {
+    "affine_ras": [
+     [
+      -0.5,
+      0.0,
+      0.0,
+      8.0
+     ],
+     [
+      0.0,
+      -0.6,
+      -1.5,
+      12.5
+     ],
+     [
+      0.0,
+      -0.45,
+      2.0,
+      40.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "affine_lps": [
+     [
+      0.5,
+      0.0,
+      0.0,
+      -8.0
+     ],
+     [
+      0.0,
+      0.6,
+      1.5,
+      -12.5
+     ],
+     [
+      0.0,
+      -0.45,
+      2.0,
+      40.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "spacing": [
+     0.5,
+     0.75,
+     2.5
+    ],
+    "tolerance": 1e-05
+   },
+   "endian": "big"
+  }
+ ],
+ "third_party": {
+  "retrieved": "2026-12-10",
+  "policy": "only files with an explicit permissive licence or public-domain dedication, from a phantom, a synthetic generator or a data set with no patient attributes; each file is kept byte for byte as downloaded",
+  "origins": [
+   {
+    "id": "nibabel-5.5.0",
+    "project": "NiBabel",
+    "version": "5.5.0 (git tag 5.5.0)",
+    "homepage": "https://nipy.org/nibabel/",
+    "repository": "https://github.com/nipy/nibabel",
+    "license": "MIT (data under nibabel/tests/data included, except where COPYING lists otherwise)",
+    "license_file": "third-party/nibabel/LICENSE-nibabel-COPYING.txt",
+    "license_url": "https://raw.githubusercontent.com/nipy/nibabel/5.5.0/COPYING"
+   },
+   {
+    "id": "pydicom-3.0.2",
+    "project": "pydicom",
+    "version": "3.0.2 (git tag v3.0.2)",
+    "homepage": "https://pydicom.github.io/",
+    "repository": "https://github.com/pydicom/pydicom",
+    "license": "MIT for pydicom; files taken from GDCM are BSD-3-Clause (GDCM licence reproduced in the test-file README)",
+    "license_file": "third-party/pydicom-gdcm/LICENSE-pydicom.txt",
+    "license_url": "https://raw.githubusercontent.com/pydicom/pydicom/v3.0.2/LICENSE",
+    "provenance_file": "third-party/pydicom-gdcm/README-pydicom-test-files.txt",
+    "provenance_url": "https://raw.githubusercontent.com/pydicom/pydicom/v3.0.2/src/pydicom/data/test_files/README.txt"
+   }
+  ],
+  "files": [
+   {
+    "file": "third-party/nibabel/standard.nii.gz",
+    "origin": "nibabel-5.5.0",
+    "format": "NIfTI-1 (gzip)",
+    "url": "https://raw.githubusercontent.com/nipy/nibabel/5.5.0/nibabel/tests/data/standard.nii.gz",
+    "upstream_path": "nibabel/tests/data/standard.nii.gz",
+    "retrieved": "2026-12-10",
+    "bytes": 143,
+    "sha256": "f9556106668e78b5a3ef56a0e7bcaa06a9d6a4f9a5aab0cd5548e198095a0bbd",
+    "license": "MIT",
+    "original_source": "generated by nibabel's nibabel/tests/data/gen_standard.py (random mask, numpy seed 42)",
+    "content": "synthetic 4x5x7 uint8 mask; no subject data",
+    "expect": {
+     "sizeof_hdr": 348,
+     "dims": [
+      4,
+      5,
+      7
+     ],
+     "dtype": "uint8"
+    },
+    "upstream_expectations": "nibabel/tests/data/gen_standard.py: width 4, height 5, depth 7, voxel size (1, 3, 2), uint8 values 0/255"
+   },
+   {
+    "file": "third-party/nibabel/example_nifti2.nii.gz",
+    "origin": "nibabel-5.5.0",
+    "format": "NIfTI-2 (gzip)",
+    "url": "https://raw.githubusercontent.com/nipy/nibabel/5.5.0/nibabel/tests/data/example_nifti2.nii.gz",
+    "upstream_path": "nibabel/tests/data/example_nifti2.nii.gz",
+    "retrieved": "2026-12-10",
+    "bytes": 21160,
+    "sha256": "a53e59e70eb0d8275a4fe347422a89551aee92d0eb1137a3444b1932a28c3fe2",
+    "license": "MIT",
+    "original_source": "nibabel test data; upstream does not record how the voxels were produced",
+    "content": "32x20x12x2 int16 volume; NIfTI header has no subject fields (the format has none)",
+    "expect": {
+     "sizeof_hdr": 540,
+     "dims": [
+      32,
+      20,
+      12,
+      2
+     ],
+     "dtype": "int16"
+    },
+    "upstream_expectations": "nibabel/tests/test_nifti2.py (image_file), test_image_types.py: loads as Nifti2Image"
+   },
+   {
+    "file": "third-party/nibabel/test.mgz",
+    "origin": "nibabel-5.5.0",
+    "format": "MGZ",
+    "url": "https://raw.githubusercontent.com/nipy/nibabel/5.5.0/nibabel/tests/data/test.mgz",
+    "upstream_path": "nibabel/tests/data/test.mgz",
+    "retrieved": "2026-12-10",
+    "bytes": 680,
+    "sha256": "ee0d09022fa30dca0c16959a769893141122fe8c04b19708e2264576d2b7a6e9",
+    "license": "MIT",
+    "original_source": "made with FreeSurfer 'mri_volsynth --dim 3 4 5 2 --vol test.mgz' (comment in nibabel/freesurfer/tests/test_mghformat.py)",
+    "content": "synthetic 3x4x5 volume, 2 frames, float",
+    "expect": {
+     "dims": [
+      3,
+      4,
+      5,
+      2
+     ],
+     "mgh_type": 3
+    },
+    "upstream_expectations": "nibabel/freesurfer/tests/test_mghformat.py test_read_mgh: shape (3, 4, 5, 2), vox2ras and vox2ras-tkr matrices"
+   },
+   {
+    "file": "third-party/nibabel/tiny.mnc",
+    "origin": "nibabel-5.5.0",
+    "format": "MINC1",
+    "url": "https://raw.githubusercontent.com/nipy/nibabel/5.5.0/nibabel/tests/data/tiny.mnc",
+    "upstream_path": "nibabel/tests/data/tiny.mnc",
+    "retrieved": "2026-12-10",
+    "bytes": 7372,
+    "sha256": "638f79d4c09ccec9485e68e9c16af40b754ab606f5ede327de9f6be52a4a0cbc",
+    "license": "MIT",
+    "original_source": "nibabel test data (MINC 1, netCDF classic); upstream does not record the original scan",
+    "content": "10x20x20 uint8 volume, about 7 KB; no subject attributes in the header",
+    "expect": {
+     "netcdf_dims": {
+      "zspace": 10,
+      "yspace": 20,
+      "xspace": 20
+     }
+    },
+    "upstream_expectations": "nibabel/tests/test_minc1.py EXAMPLE_IMAGES: shape (10, 20, 20), uint8, zooms (2, 2, 2), min 0.20784314, max 0.74901961, mean 0.60602819 (values from SPM2)"
+   },
+   {
+    "file": "third-party/nibabel/minc2_1_scale.mnc",
+    "origin": "nibabel-5.5.0",
+    "format": "MINC2",
+    "url": "https://raw.githubusercontent.com/nipy/nibabel/5.5.0/nibabel/tests/data/minc2_1_scale.mnc",
+    "upstream_path": "nibabel/tests/data/minc2_1_scale.mnc",
+    "retrieved": "2026-12-10",
+    "bytes": 18268,
+    "sha256": "f8910c3cb9a6fb2e4bb0a9bfff1219861109119bc002525c7620c93b1565e49e",
+    "license": "MIT",
+    "original_source": "nibabel test data (MINC 2, HDF5); upstream does not record the original scan",
+    "content": "10x20x20 uint8 volume with a single image-wide scale",
+    "expect": {},
+    "upstream_expectations": "nibabel/tests/test_minc2.py EXAMPLE_IMAGES: shape (10, 20, 20), uint8, zooms (2, 2, 2), min 0.2082842439, max 0.2094327615, mean 0.2091292083 (mincstats)"
+   },
+   {
+    "file": "third-party/nibabel/tinypet.v",
+    "origin": "nibabel-5.5.0",
+    "format": "ECAT7",
+    "url": "https://raw.githubusercontent.com/nipy/nibabel/5.5.0/nibabel/tests/data/tinypet.v",
+    "upstream_path": "nibabel/tests/data/tinypet.v",
+    "retrieved": "2026-12-10",
+    "bytes": 2136,
+    "sha256": "1879f6c555dd77f50e72b69b2984ddf11af3fe4e2156bcd0f10446657e9c1e1f",
+    "license": "MIT",
+    "original_source": "nibabel test data (CTI/Siemens ECAT 7 PET); upstream does not record the original scan",
+    "content": "one 10x10x3 frame, about 2 KB; patient name, patient ID, physician and operator fields are empty (checked by hand on 2026-12-10)",
+    "expect": {
+     "magic": "MATRIX72v"
+    },
+    "upstream_expectations": "nibabel/tests/test_ecat.py: frame shape (10, 10, 3), int16 frame data, zooms 2.20241979, 2.20241979, 3.125; data max 248750736458.0, min 1125342630.0"
+   },
+   {
+    "file": "third-party/nibabel/phantom_EPI_asc_CLEAR_2_1.PAR",
+    "origin": "nibabel-5.5.0",
+    "format": "PAR",
+    "url": "https://raw.githubusercontent.com/nipy/nibabel/5.5.0/nibabel/tests/data/phantom_EPI_asc_CLEAR_2_1.PAR",
+    "upstream_path": "nibabel/tests/data/phantom_EPI_asc_CLEAR_2_1.PAR",
+    "retrieved": "2026-12-10",
+    "bytes": 13368,
+    "sha256": "f71ea4fc3dc7a22ef1cf1965c03d7750ca917c4c25cacabbc8c3fb65472d73f8",
+    "license": "PDDL-1.0 (Open Data Commons Public Domain Dedication and License)",
+    "original_source": "Philips Achieva phantom scan from http://psydata.ovgu.de/philips_achieva_testfiles (via nibabel; the PDDL grant is stated in nibabel's COPYING)",
+    "content": "MR scan of a test phantom, not a person (Patient name field reads 'phantom')",
+    "expect": {
+     "image_lines": 27,
+     "recon_resolution_bits": [
+      64,
+      64,
+      16
+     ]
+    },
+    "upstream_expectations": "nibabel/tests/test_parrec.py: shape (64, 64, 9, 3), uint16",
+    "license_note": "Not MIT: listed under 'Philips PAR/REC data' in nibabel's COPYING with the PDDL"
+   },
+   {
+    "file": "third-party/nibabel/phantom_EPI_asc_CLEAR_2_1.REC",
+    "origin": "nibabel-5.5.0",
+    "format": "REC",
+    "url": "https://raw.githubusercontent.com/nipy/nibabel/5.5.0/nibabel/tests/data/phantom_EPI_asc_CLEAR_2_1.REC",
+    "upstream_path": "nibabel/tests/data/phantom_EPI_asc_CLEAR_2_1.REC",
+    "retrieved": "2026-12-10",
+    "bytes": 221184,
+    "sha256": "6a27cb6d719ed93f5ce2df947c6f8dbfaba5d458cfc7fc985099dbe5424b2aac",
+    "license": "PDDL-1.0 (Open Data Commons Public Domain Dedication and License)",
+    "original_source": "pixel data for the PAR file above, same origin",
+    "content": "27 images of 64x64 16-bit pixels (9 slices x 3 dynamics)",
+    "expect": {
+     "image_lines": 27,
+     "bytes_per_image": 8192
+    },
+    "upstream_expectations": "nibabel/tests/test_parrec.py: shape (64, 64, 9, 3), uint16",
+    "license_note": "Not MIT: listed under 'Philips PAR/REC data' in nibabel's COPYING with the PDDL"
+   },
+   {
+    "file": "third-party/pydicom-gdcm/GDCMJ2K_TextGBR.dcm",
+    "origin": "pydicom-3.0.2",
+    "format": "DICOM",
+    "url": "https://raw.githubusercontent.com/pydicom/pydicom/v3.0.2/src/pydicom/data/test_files/GDCMJ2K_TextGBR.dcm",
+    "upstream_path": "src/pydicom/data/test_files/GDCMJ2K_TextGBR.dcm",
+    "retrieved": "2026-12-10",
+    "bytes": 30706,
+    "sha256": "69f5fb9e92e57a0b2ae176c891e809c3349d5af2d71f5553231847e6343439db",
+    "license": "BSD-3-Clause (GDCM), redistributed by pydicom (MIT)",
+    "license_note": "pydicom's test-file README attributes this file to GDCM and reproduces GDCM's BSD-3-Clause licence",
+    "original_source": "GDCM (Grassroots DICOM) test data, written by gdcmimg (GDCM 2.1.0) per the file's own ImplementationVersionName",
+    "content": "secondary-capture image of rendered text, 400x400 colour; the data set has no patient module at all (no group 0010)",
+    "expect": {
+     "transfer_syntax": "1.2.840.10008.1.2.4.90",
+     "rows_columns": [
+      400,
+      400
+     ],
+     "photometric": "YBR_RCT",
+     "empty_or_absent": {
+      "00100010": "",
+      "00100020": "",
+      "00100030": ""
+     },
+     "j2k_siz": {
+      "width": 400,
+      "height": 400,
+      "components": 3,
+      "jp2_wrapper": true
+     }
+    },
+    "upstream_expectations": "pydicom test_files/README.txt: JPEG 2000 Lossless transfer syntax, non-conformant Pixel Data with a JP2 header, unsigned 8-bit, 3 samples/px, YBR_RCT"
+   }
+  ],
+  "excluded": [
+   {
+    "file": "pydicom src/pydicom/data/test_files/examples_overlay.dcm",
+    "reason": "a real Siemens MR with a patient address (0010,1040) and age in the header; not de-identified enough to redistribute here"
+   },
+   {
+    "file": "pydicom-data gdcm-US-ALOKA-16.dcm",
+    "reason": "873 KB and carries a patient ID; real ultrasound"
+   },
+   {
+    "file": "pydicom test files from NEMA WG04, dclunie.com, barre.nom.fr, pcir.org (CT_small, MR_small, charset files, DICOMDIR tests)",
+    "reason": "no explicit licence from the original publisher; pydicom's README only says it believes there is no restriction"
+   },
+   {
+    "file": "nibabel example4d.nii.gz, anatomical.nii, functional.nii, 0.dcm/1.dcm, Siemens DWI DICOMs",
+    "reason": "human scans whose origin and consent aren't documented upstream"
+   },
+   {
+    "file": "TCIA collections, nifti.nimh.nih.gov samples",
+    "reason": "good candidates (CC BY / public domain) but not reachable from the build environment on 2026-12-10; see README 'Adding more'"
+   }
+  ]
+ }
+}

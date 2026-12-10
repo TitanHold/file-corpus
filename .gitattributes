@@ -17,3 +17,10 @@ archives/**/source/** -text -diff
 # archive-edge's generator and its spec are reviewable code/data, not corpus bytes.
 archives/archive-edge/source/make_sources.py text diff
 archives/archive-edge/source/spec.json -text diff
+medical-imaging/**/formats/** -text -diff
+medical-imaging/**/third-party/** -text -diff
+medical-imaging/**/manifest.json -text
+# imaging-edge's provenance records are reviewable text, not corpus bytes.
+medical-imaging/imaging-edge/third-party/SOURCES.md text diff
+medical-imaging/imaging-edge/third-party/sources.json -text diff
+medical-imaging/imaging-edge/third-party/fetch_third_party.py text diff

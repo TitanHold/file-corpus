@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [ main ]
   workflow_dispatch:
+  schedule:
+    # Monthly: also confirms that every collected third-party file is still served unchanged.
+    - cron: "17 6 3 * *"
 
 permissions:
   contents: read
@@ -70,3 +73,29 @@ jobs:
           set -euo pipefail
           dirs=$(git ls-files '*/build_corpus.py' | xargs -n1 dirname)
           python -I .github/scripts/compare_rebuild.py $dirs
+
+  # Sets that collect files from other projects record a pinned URL and SHA-256 for each
+  # (third-party/sources.json). Re-download them on demand and once a month, not on every PR,
+  # so link rot is noticed without making pull requests depend on other sites.
+  third-party:
+    name: Third-party files still match upstream
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.13"
+
+      - name: Re-download and compare
+        run: |
+          set -euo pipefail
+          for fetch in $(git ls-files '*/third-party/fetch_third_party.py'); do
+            echo "::group::$(dirname "$(dirname "$fetch")")"
+            python -I "$fetch"
+            echo "::endgroup::"
+          done

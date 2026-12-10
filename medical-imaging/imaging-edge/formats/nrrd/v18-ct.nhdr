@@ -1,0 +1,14 @@
+NRRD0004
+# Complete NRRD file format specification at:
+# http://teem.sourceforge.net/nrrd/format.html
+type: short
+dimension: 3
+space: left-posterior-superior
+sizes: 32 24 6
+space directions: (0.5,0,0) (0,0.6,-0.45) (0,1.5,2)
+kinds: domain domain domain
+space units: "mm" "mm" "mm"
+space origin: (-8,-12.5,40)
+endian: little
+encoding: raw
+data file: v18-ct.raw
