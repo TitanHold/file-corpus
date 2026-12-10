@@ -1,0 +1,313 @@
+{
+ "keys": {
+  "root": {
+   "seed": "file-corpus binary-edge TEST ONLY root CA key",
+   "p": "efd4be831d33bc47eac5e4c344b0567576d63c8ebca6f5ffc1b8079ad7d908952d5101de84541e7c7914aa70a7a77dc5568864111eeae0773ea4b8c91ce14e25032099d1b29a13b6c384abd4860de75b1d5fbb6df261047a9ce68f99861e3a7cfcfa35e566d58de0f0deb4914fe12ae072034d94e04b9065d5e6f6e4be68293d",
+   "q": "e3660c42de275f74c12cc67af801388c4df7a7d4e42077db7ce6dc945d2f1e76ba08a1482cbe94f57cd36860a8222b951f2463f757206a7e05d75b70348d9e3cd92b9491c2f700385d5eca4a53a337dfac4e24d5420a620eae284a848a0343838b39a9ba8afa1bf1f7ce32e3e00dd8e74b99f787da2604e12415045d8f4823e7",
+   "e": 65537
+  },
+  "leaf": {
+   "seed": "file-corpus binary-edge TEST ONLY code signing key",
+   "p": "faad08d93b0070a775513eefb775117c0e55f808035e26e67a96f7a7b0d839398fe6f983ea1a2f142090c084239c94f103aa749e89e544e297df215b8c952beffa98bfd193c4db26ab6e518ab9790b36bb36c7238dab70a64d5b5e6c941af538c2331c4203e425bd06b1af44445ae396f3a373f2afc961be9b657beda796fc6b",
+   "q": "d60094f7859cb7f5516fa97da7c6219f6addfe5d782f61b1873351c53eeee63ccdf15a5ada683f2dd7bb7b61ed0bc4199783cf37db006acdfce61c59c608a84e8b60ceec90a8bab9ca8dab310580b6f88381efe119ed3becba91325cd991ba60d863e943868d7074d5367c8e18d2e17708ee79773a1dd7f03c93481ec2364ed7",
+   "e": 65537
+  },
+  "minisign": {
+   "seed": "9df259a0dec7b60ed1d2df67628a3664d0a9efe46f2fd04cd681e76f09a17009",
+   "key_id": "7e5e1c0dc0ffee01"
+  },
+  "signify": {
+   "seed": "69115547253447be26ff024ae4ea23f51b3c3c9d3c5d97d26e9adb253dee0656",
+   "key_num": "5a17ab1e0b5e55ed"
+  }
+ },
+ "certs": {
+  "root": {
+   "serial": 4097,
+   "subject": [
+    [
+     "C",
+     "CA"
+    ],
+    [
+     "O",
+     "file-corpus test keys"
+    ],
+    [
+     "CN",
+     "File Corpus TEST Root CA (NOT TRUSTED)"
+    ]
+   ],
+   "issuer": "root",
+   "key": "root",
+   "not_before": 1767225600,
+   "not_after": 2082758400,
+   "ca": true,
+   "key_usage": [
+    "keyCertSign",
+    "cRLSign"
+   ],
+   "eku": []
+  },
+  "leaf": {
+   "serial": 138915363049825,
+   "subject": [
+    [
+     "C",
+     "CA"
+    ],
+    [
+     "O",
+     "file-corpus test keys"
+    ],
+    [
+     "OU",
+     "Prüfung und Signatur"
+    ],
+    [
+     "CN",
+     "File Corpus TEST Code Signing (NOT TRUSTED)"
+    ]
+   ],
+   "issuer": "root",
+   "key": "leaf",
+   "not_before": 1767225600,
+   "not_after": 1893456000,
+   "ca": false,
+   "key_usage": [
+    "digitalSignature"
+   ],
+   "eku": [
+    "codeSigning"
+   ]
+  }
+ },
+ "payload": "TitaniumOS release 2026.1 (corpus sample)\nThis file is what the signatures in this directory sign.\n",
+ "items": [
+  {
+   "id": "x01-static-exit42",
+   "kind": "elf",
+   "file": "elf/x01-static-exit42",
+   "build": "elf_static",
+   "message": "hello from the binary-edge corpus\n",
+   "exit_code": 42,
+   "covers": [
+    "ELF64 x86-64 ET_EXEC, statically linked, no interpreter: one PT_LOAD, PT_GNU_STACK",
+    "it runs: writes a line with the write syscall and exits 42",
+    "section headers (.text, .rodata, .symtab, .strtab, .shstrtab, .comment) not needed to run"
+   ]
+  },
+  {
+   "id": "x02-libanswer-so",
+   "kind": "elf",
+   "file": "elf/x02-libanswer.so.1",
+   "build": "elf_shared",
+   "soname": "libanswer.so.1",
+   "exports": [
+    {
+     "name": "answer",
+     "code": "b82a000000c3",
+     "returns": "answer() == 42"
+    },
+    {
+     "name": "add",
+     "code": "8d0437c3",
+     "returns": "add(2, 3) == 5"
+    }
+   ],
+   "covers": [
+    "ELF64 x86-64 ET_DYN shared object that dlopen() loads: PT_LOAD RX and RW, PT_DYNAMIC, PT_NOTE, PT_GNU_STACK",
+    ".dynsym and .dynstr with a SysV .hash table (no .gnu.hash), DT_SONAME, no relocations",
+    "a GNU build-id note (SHA-1 of the file with the note zeroed)"
+   ]
+  },
+  {
+   "id": "x03-aarch64-exit0",
+   "kind": "elf",
+   "file": "elf/x03-aarch64-exit0",
+   "build": "elf_aarch64",
+   "covers": [
+    "ELF64 AArch64 (EM_AARCH64) ET_EXEC: mov x0, #0; mov x8, #93; svc #0",
+    "64 KiB-aligned PT_LOAD, as arm64 kernels with 64K pages need"
+   ]
+  },
+  {
+   "id": "x04-corpus-test-ko",
+   "kind": "kmod",
+   "file": "elf/x04-corpus_test.ko",
+   "build": "kmod",
+   "modinfo": [
+    [
+     "license",
+     "GPL"
+    ],
+    [
+     "description",
+     "file-corpus TEST module (never load it)"
+    ],
+    [
+     "author",
+     "file-corpus"
+    ],
+    [
+     "name",
+     "corpus_test"
+    ],
+    [
+     "vermagic",
+     "6.6.0-titanium SMP preempt mod_unload "
+    ]
+   ],
+   "signer": "leaf",
+   "covers": [
+    "ELF64 x86-64 ET_REL relocatable kernel module: .modinfo key=value strings, .gnu.linkonce.this_module, .symtab with init_module and cleanup_module, a relocation section (.rela.gnu.linkonce.this_module) pointing at them",
+    "an appended module signature as scripts/sign-file writes it: CMS SignedData (no certificates, no signed attributes, SHA-256 with RSA), struct module_signature with id_type PKEY_ID_PKCS7, then the magic string \"~Module signature appended~\\n\""
+   ]
+  },
+  {
+   "id": "p01-console-x64-exe",
+   "kind": "pe",
+   "file": "pe/p01-console-x64.exe",
+   "build": "pe_exe",
+   "imports": {
+    "KERNEL32.dll": [
+     "ExitProcess",
+     "GetStdHandle",
+     "WriteFile"
+    ]
+   },
+   "covers": [
+    "PE32+ (x86-64) console executable: MS-DOS stub, COFF header, optional header with all 16 data directories, .text, .rdata, .data",
+    "an import directory for KERNEL32.dll: import lookup table, IAT, hint/name entries",
+    "ASLR, high-entropy VA and NX flags; the optional-header checksum filled in"
+   ]
+  },
+  {
+   "id": "p02-plugin-x86-dll",
+   "kind": "pe",
+   "file": "pe/p02-corpus_plugin.dll",
+   "build": "pe_dll",
+   "exports": [
+    "add",
+    "version",
+    "#3",
+    "GetTicks=KERNEL32.GetTickCount"
+   ],
+   "covers": [
+    "PE32 (i386) DLL: 32-bit optional header with BaseOfData",
+    "an export directory: two named exports, one exported only by ordinal (3), one forwarder (GetTicks to KERNEL32.GetTickCount); ordinal base 1; names sorted",
+    "a base relocation table (.reloc) with HIGHLOW entries for an absolute pointer"
+   ]
+  },
+  {
+   "id": "p03-bootx64-efi-signed",
+   "kind": "pe",
+   "file": "pe/p03-BOOTX64.EFI",
+   "build": "pe_efi",
+   "signer": "leaf",
+   "covers": [
+    "PE32+ EFI application (subsystem 10) as a UEFI loader at \\EFI\\BOOT\\BOOTX64.EFI: .text, .data with a DIR64 relocation, .reloc",
+    "an Authenticode signature: WIN_CERTIFICATE (revision 2.0, PKCS_SIGNED_DATA) holding SignedData with SpcIndirectDataContent (SPC_PE_IMAGE_DATA, SHA-256 of the image as Authenticode defines it), signed attributes, the signing and root certificates",
+    "the certificate table is not part of the hash; the checksum covers it"
+   ]
+  },
+  {
+   "id": "c01-test-root-ca-der",
+   "kind": "x509",
+   "file": "certs/c01-test-root-ca.der",
+   "build": "cert_der",
+   "cert": "root",
+   "covers": [
+    "X.509 v3 self-signed RSA-2048 CA certificate, DER: basicConstraints CA (critical), keyUsage keyCertSign and cRLSign (critical), subjectKeyIdentifier; UTCTime validity"
+   ]
+  },
+  {
+   "id": "c02-test-code-signing-pem",
+   "kind": "x509",
+   "file": "certs/c02-test-code-signing.pem",
+   "build": "cert_pem",
+   "cert": "leaf",
+   "covers": [
+    "X.509 v3 end-entity certificate issued by c01, PEM: extendedKeyUsage codeSigning, authorityKeyIdentifier, a UTF8String OU with non-ASCII (Prüfung), a 6-byte serial"
+   ]
+  },
+  {
+   "id": "c03-ca-bundle-pem",
+   "kind": "pem-bundle",
+   "file": "certs/c03-ca-bundle.pem",
+   "build": "bundle",
+   "covers": [
+    "a PEM bundle as distributions ship them: # comments between blocks, the leaf with CRLF line ends and the root with LF, base64 at 64 and 76 columns"
+   ]
+  },
+  {
+   "id": "c04-chain-p7b",
+   "kind": "pkcs7",
+   "file": "certs/c04-chain.p7b",
+   "build": "p7b",
+   "covers": [
+    "a degenerate PKCS#7 SignedData (certificates only, no signers), DER: the .p7b chain format Windows exports"
+   ]
+  },
+  {
+   "id": "c05-release-txt-p7s",
+   "kind": "cms",
+   "file": "certs/c05-release.txt.p7s",
+   "build": "cms_detached",
+   "signer": "leaf",
+   "content_file": "certs/c05-release.txt",
+   "covers": [
+    "a detached CMS signature (DER) over c05-release.txt: signed attributes contentType, signingTime and messageDigest; the signing certificate included"
+   ]
+  },
+  {
+   "id": "c06-code-signing-p12",
+   "kind": "pkcs12",
+   "file": "certs/c06-test-code-signing.p12",
+   "build": "p12",
+   "password": "corpus-test",
+   "iterations": 2048,
+   "covers": [
+    "PKCS#12 (PFX v3) with the leaf certificate, the root certificate and the leaf's private key in an unencrypted keyBag (openssl pkcs12 -keypbe NONE -certpbe NONE); friendlyName and localKeyID attributes; HMAC-SHA256 integrity MAC (PKCS#12 KDF), password corpus-test",
+    "the TEST key is public by construction (see source/make_sources.py)"
+   ]
+  },
+  {
+   "id": "s01-minisign",
+   "kind": "minisign",
+   "file": "sig/s01-release.txt.minisig",
+   "build": "minisign",
+   "content_file": "sig/s01-release.txt",
+   "pubkey_file": "sig/s01-minisign.pub",
+   "prehashed": true,
+   "trusted_comment": "timestamp:1767323046\tfile:s01-release.txt\thashed",
+   "covers": [
+    "a minisign signature (algorithm ED: Ed25519 over BLAKE2b-512 of the file) with its trusted comment and global signature; the public key file (Ed, key id)"
+   ]
+  },
+  {
+   "id": "s02-minisign-legacy",
+   "kind": "minisign",
+   "file": "sig/s02-release.txt.legacy.minisig",
+   "build": "minisign",
+   "content_file": "sig/s01-release.txt",
+   "pubkey_file": "sig/s01-minisign.pub",
+   "prehashed": false,
+   "trusted_comment": "timestamp:1767323046\tfile:s01-release.txt",
+   "covers": [
+    "a legacy minisign signature (algorithm Ed: Ed25519 over the file itself), as minisign before 0.10 wrote by default"
+   ]
+  },
+  {
+   "id": "s03-signify",
+   "kind": "signify",
+   "file": "sig/s03-release.txt.sig",
+   "build": "signify",
+   "content_file": "sig/s01-release.txt",
+   "pubkey_file": "sig/s03-signify.pub",
+   "covers": [
+    "an OpenBSD signify signature and public key: untrusted comment line, then base64 of \"Ed\", the 8-byte key number and the Ed25519 signature or key"
+   ]
+  }
+ ]
+}

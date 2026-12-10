@@ -42,3 +42,9 @@ text/**/source/** -text -diff
 # config-edge's generator and its spec are reviewable code/data, not corpus bytes.
 text/config-edge/source/make_sources.py text diff
 text/config-edge/source/spec.json -text diff
+executables/**/formats/** -text -diff
+executables/**/manifest.json -text
+executables/**/source/** -text -diff
+# binary-edge's generator and its spec are reviewable code/data, not corpus bytes.
+executables/binary-edge/source/make_sources.py text diff
+executables/binary-edge/source/spec.json -text diff
