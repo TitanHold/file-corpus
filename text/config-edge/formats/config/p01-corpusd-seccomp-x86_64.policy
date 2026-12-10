@@ -1,0 +1,13 @@
+# minijail seccomp policy for corpusd (x86_64)
+@include /usr/share/policy/corpus-base.policy
+read: 1
+write: 1
+openat: 1
+mmap: arg2 in ~PROT_EXEC || arg2 in ~PROT_WRITE
+mprotect: arg2 in ~PROT_EXEC
+ioctl: arg1 == TCGETS || arg1 == FIONREAD
+prctl: arg0 == PR_SET_NAME; return EPERM
+socket: arg0 == AF_UNIX && arg1 == SOCK_STREAM
+kill: return EPERM
+exit_group: 1
+@frequency ./corpusd.frequency

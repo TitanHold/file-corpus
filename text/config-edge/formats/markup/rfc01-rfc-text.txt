@@ -1,0 +1,49 @@
+
+Internet Engineering Task Force                                  Corpus
+Request for Comments: 99999                                  file-corpus
+Category: Informational                                    December 2026
+
+
+                  A Corpus Example in RFC Text Format
+
+Abstract
+
+   This document shows the plain-text layout of an RFC: a header block,
+   page breaks with running headers and footers, and numbered sections.
+
+Table of Contents
+
+   1.  Introduction  . . . . . . . . . . . . . . . . . . . . . . . .   1
+   2.  Terminology . . . . . . . . . . . . . . . . . . . . . . . . .   2
+     2.1.  Requirements Language . . . . . . . . . . . . . . . . . .   2
+   3.  Security Considerations . . . . . . . . . . . . . . . . . . .   2
+
+1.  Introduction
+
+   Readers that turn RFC text into training data must drop the page
+   footer and header lines that interrupt sentences, like this one
+   which continues on the next page after a form feed and a running
+
+
+
+Corpus                        Informational                     [Page 1]
+
+RFC 99999                    Corpus Example                December 2026
+
+
+   header.
+
+2.  Terminology
+
+2.1.  Requirements Language
+
+   The key words "MUST" and "MUST NOT" in this document are to be
+   interpreted as described in BCP 14 [RFC2119] [RFC8174].
+
+      greeting = "Hello" SP name CRLF
+
+3.  Security Considerations
+
+   This document has no security considerations.
+
+Corpus                        Informational                     [Page 2]

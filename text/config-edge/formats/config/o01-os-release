@@ -1,0 +1,12 @@
+NAME="Corpus OS"
+ID=corpusos
+ID_LIKE="chromiumos gentoo"
+PRETTY_NAME='Corpus OS 1.0 "Quartz"'
+VERSION="1.0 (\"Quartz\")"
+VERSION_ID=1.0
+HOME_URL="https://example.org/"
+# a comment
+BUG_REPORT_URL="https://example.org/bugs?a=1&b=\$2"
+ANSI_COLOR="0;38;2;60;110;180"
+LOGO=corpusos-logo
+VARIANT="Developer \\ Edition"

@@ -1,0 +1,1907 @@
+{
+ "types": {
+  "chromeos-kernel": "FE3A2A5D-4F32-41A7-B725-ACCC3285A309",
+  "chromeos-rootfs": "3CB8E202-3B7E-47DD-8A3C-7FF2A13CFCEC",
+  "chromeos-reserved": "2E0A753D-9E48-43B0-8337-B15192CB1B5E",
+  "chromeos-firmware": "CAB6E88E-ABF3-4102-A07A-D4BB9BE3C1D3",
+  "basic-data": "EBD0A0A2-B9E5-4433-87C0-68B6B72699C7",
+  "efi-system": "C12A7328-F81F-11D2-BA4B-00A0C93EC93B",
+  "linux-data": "0FC63DAF-8483-4772-8E79-3D69D8477DE4"
+ },
+ "fat_fragmented": "syslinux/vmlinuz.A",
+ "deleted_name": "DELETED.TXT",
+ "part_guid_pattern": "9D2B1A6C-0000-4C4B-8A3E-",
+ "filesystems": [
+  {
+   "id": "e01-ext2-rootfs",
+   "file": "fs/e01-ext2-rootfs.img",
+   "fs": "ext2",
+   "blocks": 512,
+   "block_size": 1024,
+   "inodes": 64,
+   "label": "ROOT-A",
+   "uuid": "1b4e28ba-2fa1-11d2-883f-0016d3cca427",
+   "covers": [
+    "ext2 revision 1, 1 KiB blocks, one block group, 256-byte inodes",
+    "direct, single-indirect and double-indirect block maps (a 275,000-byte file)",
+    "a sparse file (holes before, between and after data)",
+    "fast symlink (target in the inode) and slow symlink (target in a block); dangling link",
+    "hard link (link count 2), character and block devices, FIFO, setuid and sticky modes",
+    "security.selinux labels in an extended-attribute block shared by two inodes (refcount 2)",
+    "UTF-8 and 255-byte names; uid/gid 1000",
+    "a read-only ChromiumOS-style rootfs like TitaniumOS's ROOT-A"
+   ],
+   "tree": [
+    {
+     "path": "etc/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "etc/init/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "usr/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "usr/lib64/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "dev/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "opt/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "opt/google/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "opt/google/chrome/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "tmp/",
+     "type": "dir",
+     "mode": 1023,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "etc/lsb-release",
+     "type": "file",
+     "content": {
+      "text": "CHROMEOS_RELEASE_NAME=Chromium OS\nCHROMEOS_RELEASE_BOARD=amd64-titanium\nCHROMEOS_RELEASE_VERSION=16100.0.2026_12_10_0000\nCHROMEOS_RELEASE_TRACK=testimage-channel\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046,
+     "xattrs": {
+      "security.selinux": "u:object_r:cros_conf_file:s0\u0000"
+     }
+    },
+    {
+     "path": "etc/os-release",
+     "type": "file",
+     "content": {
+      "text": "NAME=TitaniumOS (corpus sample)\nID=chromiumos\nID_LIKE=chromiumos\nHOME_URL=https://example.invalid/\nBUILD_ID=2026.12.10.0\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046,
+     "xattrs": {
+      "security.selinux": "u:object_r:cros_conf_file:s0\u0000"
+     }
+    },
+    {
+     "path": "etc/init/shill.override",
+     "type": "file",
+     "content": {
+      "text": "# hardened_malloc guard slabs need address space\nlimit as unlimited unlimited\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "etc/init/cras.override",
+     "type": "file",
+     "content": {
+      "text": "limit as unlimited unlimited\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "etc/sysctl.d/99-titaniumos-kspp.conf",
+     "type": "file",
+     "content": {
+      "text": "vm.max_map_count = 1048576\nkernel.kptr_restrict = 2\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "usr/lib64/libhardened_malloc.so",
+     "type": "file",
+     "content": {
+      "pattern": 275000,
+      "seed": 1
+     },
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046,
+     "xattrs": {
+      "security.selinux": "u:object_r:cros_system_lib:s0\u0000"
+     }
+    },
+    {
+     "path": "opt/google/chrome/resources.pak",
+     "type": "file",
+     "content": {
+      "pattern": 3000,
+      "seed": 2
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "etc/empty-file",
+     "type": "file",
+     "content": {
+      "text": ""
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "etc/setuid-helper",
+     "type": "file",
+     "content": {
+      "text": "#!/bin/sh\necho setuid\n"
+     },
+     "mode": 2541,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/owned-by-chronos",
+     "type": "file",
+     "content": {
+      "text": "uid 1000, gid 1000\n"
+     },
+     "mode": 384,
+     "uid": 1000,
+     "gid": 1000,
+     "mtime": 1767323046
+    },
+    {
+     "path": "lib64",
+     "type": "symlink",
+     "target": "usr/lib64",
+     "mode": 511,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "etc/localtime",
+     "type": "symlink",
+     "target": "/usr/share/zoneinfo/America/Toronto/America/Toronto/America/Toronto/America/Toronto/really-long-target-over-60-bytes",
+     "mode": 511,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "etc/dangling",
+     "type": "symlink",
+     "target": "/does/not/exist",
+     "mode": 511,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "etc/os-release.hardlink",
+     "type": "hardlink",
+     "target": "etc/os-release"
+    },
+    {
+     "path": "dev/null",
+     "type": "chardev",
+     "major": 1,
+     "minor": 3,
+     "mode": 438,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "dev/loop0",
+     "type": "blockdev",
+     "major": 7,
+     "minor": 0,
+     "mode": 432,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "dev/initctl",
+     "type": "fifo",
+     "mode": 384,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "etc/sparse.bin",
+     "type": "file",
+     "content": {
+      "sparse": 40960,
+      "chunks": [
+       [
+        0,
+        {
+         "text": "head"
+        }
+       ],
+       [
+        30720,
+        {
+         "text": "tail at 30 KiB"
+        }
+       ]
+      ]
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "etc/café-日本.txt",
+     "type": "file",
+     "content": {
+      "text": "UTF-8 file name\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "etc/nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+     "type": "file",
+     "content": {
+      "text": "255-byte name\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    }
+   ]
+  },
+  {
+   "id": "e02-ext4-stateful",
+   "file": "fs/e02-ext4-stateful.img",
+   "fs": "ext4",
+   "blocks": 1024,
+   "block_size": 1024,
+   "inodes": 128,
+   "label": "STATE",
+   "uuid": "6f1d5c0e-8b7a-4c2d-9e3f-0a1b2c3d4e5f",
+   "covers": [
+    "ext4 with extents, metadata_csum (CRC32C on superblock, group descriptor, bitmaps, inodes, directory blocks and the xattr block), flex_bg, huge_file, dir_nlink, extra_isize",
+    "extent trees of depth 0 with several extents per file; an unwritten (fallocated) extent",
+    "a directory spanning three blocks (60 entries), each block ending in a checksum tail",
+    "an extended attribute stored in the inode body (after i_extra_isize)",
+    "nanosecond timestamps and creation time in the extra inode fields",
+    "a stateful partition like TitaniumOS's STATE"
+   ],
+   "tree": [
+    {
+     "path": "home/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "home/chronos/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 1000,
+     "gid": 1000,
+     "mtime": 1767323046
+    },
+    {
+     "path": "home/.shadow/",
+     "type": "dir",
+     "mode": 457,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "unencrypted/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "dev_image/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "home/.shadow/encrypted.key",
+     "type": "file",
+     "content": {
+      "pattern": 48,
+      "seed": 3
+     },
+     "mode": 384,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/messages",
+     "type": "file",
+     "content": {
+      "text": "2026-12-10T00:00:00.000000Z INFO kernel: [ 0.000000] corpus line 0\n2026-12-10T00:00:01.000000Z INFO kernel: [ 1.000000] corpus line 1\n2026-12-10T00:00:02.000000Z INFO kernel: [ 2.000000] corpus line 2\n2026-12-10T00:00:03.000000Z INFO kernel: [ 3.000000] corpus line 3\n2026-12-10T00:00:04.000000Z INFO kernel: [ 4.000000] corpus line 4\n2026-12-10T00:00:05.000000Z INFO kernel: [ 5.000000] corpus line 5\n2026-12-10T00:00:06.000000Z INFO kernel: [ 6.000000] corpus line 6\n2026-12-10T00:00:07.000000Z INFO kernel: [ 7.000000] corpus line 7\n2026-12-10T00:00:08.000000Z INFO kernel: [ 8.000000] corpus line 8\n2026-12-10T00:00:09.000000Z INFO kernel: [ 9.000000] corpus line 9\n2026-12-10T00:00:10.000000Z INFO kernel: [ 10.000000] corpus line 10\n2026-12-10T00:00:11.000000Z INFO kernel: [ 11.000000] corpus line 11\n2026-12-10T00:00:12.000000Z INFO kernel: [ 12.000000] corpus line 12\n2026-12-10T00:00:13.000000Z INFO kernel: [ 13.000000] corpus line 13\n2026-12-10T00:00:14.000000Z INFO kernel: [ 14.000000] corpus line 14\n2026-12-10T00:00:15.000000Z INFO kernel: [ 15.000000] corpus line 15\n2026-12-10T00:00:16.000000Z INFO kernel: [ 16.000000] corpus line 16\n2026-12-10T00:00:17.000000Z INFO kernel: [ 17.000000] corpus line 17\n2026-12-10T00:00:18.000000Z INFO kernel: [ 18.000000] corpus line 18\n2026-12-10T00:00:19.000000Z INFO kernel: [ 19.000000] corpus line 19\n2026-12-10T00:00:20.000000Z INFO kernel: [ 20.000000] corpus line 20\n2026-12-10T00:00:21.000000Z INFO kernel: [ 21.000000] corpus line 21\n2026-12-10T00:00:22.000000Z INFO kernel: [ 22.000000] corpus line 22\n2026-12-10T00:00:23.000000Z INFO kernel: [ 23.000000] corpus line 23\n2026-12-10T00:00:24.000000Z INFO kernel: [ 24.000000] corpus line 24\n2026-12-10T00:00:25.000000Z INFO kernel: [ 25.000000] corpus line 25\n2026-12-10T00:00:26.000000Z INFO kernel: [ 26.000000] corpus line 26\n2026-12-10T00:00:27.000000Z INFO kernel: [ 27.000000] corpus line 27\n2026-12-10T00:00:28.000000Z INFO kernel: [ 28.000000] corpus line 28\n2026-12-10T00:00:29.000000Z INFO kernel: [ 29.000000] corpus line 29\n2026-12-10T00:00:30.000000Z INFO kernel: [ 30.000000] corpus line 30\n2026-12-10T00:00:31.000000Z INFO kernel: [ 31.000000] corpus line 31\n2026-12-10T00:00:32.000000Z INFO kernel: [ 32.000000] corpus line 32\n2026-12-10T00:00:33.000000Z INFO kernel: [ 33.000000] corpus line 33\n2026-12-10T00:00:34.000000Z INFO kernel: [ 34.000000] corpus line 34\n2026-12-10T00:00:35.000000Z INFO kernel: [ 35.000000] corpus line 35\n2026-12-10T00:00:36.000000Z INFO kernel: [ 36.000000] corpus line 36\n2026-12-10T00:00:37.000000Z INFO kernel: [ 37.000000] corpus line 37\n2026-12-10T00:00:38.000000Z INFO kernel: [ 38.000000] corpus line 38\n2026-12-10T00:00:39.000000Z INFO kernel: [ 39.000000] corpus line 39\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "unencrypted/preserve.bin",
+     "type": "file",
+     "content": {
+      "pattern": 70000,
+      "seed": 4
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "unencrypted/fallocated.bin",
+     "type": "file",
+     "content": {
+      "zeros": 8192
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046,
+     "fallocate": true
+    },
+    {
+     "path": "home/chronos/Local State",
+     "type": "file",
+     "content": {
+      "text": "{\"browser\":{\"enabled_labs_experiments\":[]}}\n"
+     },
+     "mode": 420,
+     "uid": 1000,
+     "gid": 1000,
+     "mtime": 1767323046
+    },
+    {
+     "path": "dev_image/xattr-in-inode",
+     "type": "file",
+     "content": {
+      "text": "x\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046,
+     "xattrs": {
+      "user.titaniumos.note": "kept in the inode body"
+     }
+    },
+    {
+     "path": "var/lock",
+     "type": "symlink",
+     "target": "/run/lock",
+     "mode": 511,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-000.log",
+     "type": "file",
+     "content": {
+      "text": "log 0\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-001.log",
+     "type": "file",
+     "content": {
+      "text": "log 1\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-002.log",
+     "type": "file",
+     "content": {
+      "text": "log 2\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-003.log",
+     "type": "file",
+     "content": {
+      "text": "log 3\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-004.log",
+     "type": "file",
+     "content": {
+      "text": "log 4\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-005.log",
+     "type": "file",
+     "content": {
+      "text": "log 5\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-006.log",
+     "type": "file",
+     "content": {
+      "text": "log 6\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-007.log",
+     "type": "file",
+     "content": {
+      "text": "log 7\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-008.log",
+     "type": "file",
+     "content": {
+      "text": "log 8\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-009.log",
+     "type": "file",
+     "content": {
+      "text": "log 9\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-010.log",
+     "type": "file",
+     "content": {
+      "text": "log 10\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-011.log",
+     "type": "file",
+     "content": {
+      "text": "log 11\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-012.log",
+     "type": "file",
+     "content": {
+      "text": "log 12\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-013.log",
+     "type": "file",
+     "content": {
+      "text": "log 13\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-014.log",
+     "type": "file",
+     "content": {
+      "text": "log 14\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-015.log",
+     "type": "file",
+     "content": {
+      "text": "log 15\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-016.log",
+     "type": "file",
+     "content": {
+      "text": "log 16\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-017.log",
+     "type": "file",
+     "content": {
+      "text": "log 17\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-018.log",
+     "type": "file",
+     "content": {
+      "text": "log 18\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-019.log",
+     "type": "file",
+     "content": {
+      "text": "log 19\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-020.log",
+     "type": "file",
+     "content": {
+      "text": "log 20\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-021.log",
+     "type": "file",
+     "content": {
+      "text": "log 21\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-022.log",
+     "type": "file",
+     "content": {
+      "text": "log 22\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-023.log",
+     "type": "file",
+     "content": {
+      "text": "log 23\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-024.log",
+     "type": "file",
+     "content": {
+      "text": "log 24\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-025.log",
+     "type": "file",
+     "content": {
+      "text": "log 25\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-026.log",
+     "type": "file",
+     "content": {
+      "text": "log 26\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-027.log",
+     "type": "file",
+     "content": {
+      "text": "log 27\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-028.log",
+     "type": "file",
+     "content": {
+      "text": "log 28\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-029.log",
+     "type": "file",
+     "content": {
+      "text": "log 29\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-030.log",
+     "type": "file",
+     "content": {
+      "text": "log 30\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-031.log",
+     "type": "file",
+     "content": {
+      "text": "log 31\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-032.log",
+     "type": "file",
+     "content": {
+      "text": "log 32\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-033.log",
+     "type": "file",
+     "content": {
+      "text": "log 33\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-034.log",
+     "type": "file",
+     "content": {
+      "text": "log 34\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-035.log",
+     "type": "file",
+     "content": {
+      "text": "log 35\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-036.log",
+     "type": "file",
+     "content": {
+      "text": "log 36\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-037.log",
+     "type": "file",
+     "content": {
+      "text": "log 37\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-038.log",
+     "type": "file",
+     "content": {
+      "text": "log 38\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-039.log",
+     "type": "file",
+     "content": {
+      "text": "log 39\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-040.log",
+     "type": "file",
+     "content": {
+      "text": "log 40\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-041.log",
+     "type": "file",
+     "content": {
+      "text": "log 41\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-042.log",
+     "type": "file",
+     "content": {
+      "text": "log 42\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-043.log",
+     "type": "file",
+     "content": {
+      "text": "log 43\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-044.log",
+     "type": "file",
+     "content": {
+      "text": "log 44\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-045.log",
+     "type": "file",
+     "content": {
+      "text": "log 45\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-046.log",
+     "type": "file",
+     "content": {
+      "text": "log 46\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-047.log",
+     "type": "file",
+     "content": {
+      "text": "log 47\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-048.log",
+     "type": "file",
+     "content": {
+      "text": "log 48\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-049.log",
+     "type": "file",
+     "content": {
+      "text": "log 49\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-050.log",
+     "type": "file",
+     "content": {
+      "text": "log 50\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-051.log",
+     "type": "file",
+     "content": {
+      "text": "log 51\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-052.log",
+     "type": "file",
+     "content": {
+      "text": "log 52\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-053.log",
+     "type": "file",
+     "content": {
+      "text": "log 53\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-054.log",
+     "type": "file",
+     "content": {
+      "text": "log 54\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-055.log",
+     "type": "file",
+     "content": {
+      "text": "log 55\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-056.log",
+     "type": "file",
+     "content": {
+      "text": "log 56\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-057.log",
+     "type": "file",
+     "content": {
+      "text": "log 57\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-058.log",
+     "type": "file",
+     "content": {
+      "text": "log 58\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "var/log/many/entry-059.log",
+     "type": "file",
+     "content": {
+      "text": "log 59\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    }
+   ]
+  },
+  {
+   "id": "f01-fat12-esp",
+   "file": "fs/f01-fat12-esp.img",
+   "fs": "fat12",
+   "sectors": 512,
+   "cluster_sectors": 1,
+   "label": "EFI-SYSTEM",
+   "serial": "0x5A1E0001",
+   "covers": [
+    "FAT12 (1.5-byte FAT entries straddling byte boundaries), 512-byte clusters",
+    "an EFI system partition tree; long file names (VFAT LFN) with checksums, including non-ASCII; an 8.3 name; an all-lower-case name stored with the NT case flags",
+    "a fragmented file (clusters out of order); an empty file (start cluster 0); a deleted entry (0xE5) whose data is still on disk; a volume label entry"
+   ],
+   "tree": [
+    {
+     "path": "EFI/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "EFI/BOOT/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "syslinux/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "EFI/BOOT/grub.cfg",
+     "type": "file",
+     "content": {
+      "text": "set default=0\nset timeout=0\nmenuentry \"TitaniumOS\" {\n  linux /syslinux/vmlinuz.A root=PARTUUID=9d2b1a6c-0000-4c4b-8a3e-000000000003 lockdown=confidentiality\n}\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "EFI/BOOT/BOOTX64.EFI.placeholder",
+     "type": "file",
+     "content": {
+      "text": "placeholder: not an EFI binary\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "syslinux/vmlinuz.A",
+     "type": "file",
+     "content": {
+      "pattern": 20000,
+      "seed": 5
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "syslinux/root.A.cfg",
+     "type": "file",
+     "content": {
+      "text": "label chromeos-vusb.A\n  kernel vmlinuz.A\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "README.TXT",
+     "type": "file",
+     "content": {
+      "text": "8.3 name, upper case\r\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "lower.txt",
+     "type": "file",
+     "content": {
+      "text": "all lower case: stored as LOWER.TXT with the NT lower-case flags, no LFN\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "Mixed Case Long Name.txt",
+     "type": "file",
+     "content": {
+      "text": "needs long file name entries\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "café 日本.txt",
+     "type": "file",
+     "content": {
+      "text": "non-ASCII long name\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "empty.dat",
+     "type": "file",
+     "content": {
+      "text": ""
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "a.very.many.dots.name",
+     "type": "file",
+     "content": {
+      "text": "dots\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    }
+   ]
+  },
+  {
+   "id": "f02-fat16",
+   "file": "fs/f02-fat16.img",
+   "fs": "fat16",
+   "sectors": 4400,
+   "cluster_sectors": 1,
+   "label": "FAT16",
+   "serial": "0x5A1E0002",
+   "covers": [
+    "FAT16 at the smallest size that is FAT16 by the cluster-count rule (4,085 clusters or more)",
+    "the same tree as f01"
+   ],
+   "tree": [
+    {
+     "path": "EFI/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "EFI/BOOT/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "syslinux/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "EFI/BOOT/grub.cfg",
+     "type": "file",
+     "content": {
+      "text": "set default=0\nset timeout=0\nmenuentry \"TitaniumOS\" {\n  linux /syslinux/vmlinuz.A root=PARTUUID=9d2b1a6c-0000-4c4b-8a3e-000000000003 lockdown=confidentiality\n}\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "EFI/BOOT/BOOTX64.EFI.placeholder",
+     "type": "file",
+     "content": {
+      "text": "placeholder: not an EFI binary\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "syslinux/vmlinuz.A",
+     "type": "file",
+     "content": {
+      "pattern": 20000,
+      "seed": 5
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "syslinux/root.A.cfg",
+     "type": "file",
+     "content": {
+      "text": "label chromeos-vusb.A\n  kernel vmlinuz.A\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "README.TXT",
+     "type": "file",
+     "content": {
+      "text": "8.3 name, upper case\r\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "lower.txt",
+     "type": "file",
+     "content": {
+      "text": "all lower case: stored as LOWER.TXT with the NT lower-case flags, no LFN\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "Mixed Case Long Name.txt",
+     "type": "file",
+     "content": {
+      "text": "needs long file name entries\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "café 日本.txt",
+     "type": "file",
+     "content": {
+      "text": "non-ASCII long name\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "empty.dat",
+     "type": "file",
+     "content": {
+      "text": ""
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "a.very.many.dots.name",
+     "type": "file",
+     "content": {
+      "text": "dots\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    }
+   ]
+  },
+  {
+   "id": "f03-fat32",
+   "file": "fs/f03-fat32.img.zst",
+   "fs": "fat32",
+   "sectors": 67000,
+   "cluster_sectors": 1,
+   "label": "FAT32",
+   "serial": "0x5A1E0003",
+   "zstd": true,
+   "covers": [
+    "FAT32 (65,525 clusters or more): FSInfo sector, backup boot sector at sector 6, root directory as a cluster chain",
+    "stored Zstandard-compressed (RLE blocks for the empty space), as TitaniumOS ships images; decompresses to a 34,304,000-byte image"
+   ],
+   "tree": [
+    {
+     "path": "EFI/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "EFI/BOOT/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "syslinux/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "EFI/BOOT/grub.cfg",
+     "type": "file",
+     "content": {
+      "text": "set default=0\nset timeout=0\nmenuentry \"TitaniumOS\" {\n  linux /syslinux/vmlinuz.A root=PARTUUID=9d2b1a6c-0000-4c4b-8a3e-000000000003 lockdown=confidentiality\n}\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "EFI/BOOT/BOOTX64.EFI.placeholder",
+     "type": "file",
+     "content": {
+      "text": "placeholder: not an EFI binary\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "syslinux/vmlinuz.A",
+     "type": "file",
+     "content": {
+      "pattern": 20000,
+      "seed": 5
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "syslinux/root.A.cfg",
+     "type": "file",
+     "content": {
+      "text": "label chromeos-vusb.A\n  kernel vmlinuz.A\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "README.TXT",
+     "type": "file",
+     "content": {
+      "text": "8.3 name, upper case\r\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "lower.txt",
+     "type": "file",
+     "content": {
+      "text": "all lower case: stored as LOWER.TXT with the NT lower-case flags, no LFN\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "Mixed Case Long Name.txt",
+     "type": "file",
+     "content": {
+      "text": "needs long file name entries\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "café 日本.txt",
+     "type": "file",
+     "content": {
+      "text": "non-ASCII long name\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "empty.dat",
+     "type": "file",
+     "content": {
+      "text": ""
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "a.very.many.dots.name",
+     "type": "file",
+     "content": {
+      "text": "dots\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    }
+   ]
+  }
+ ],
+ "disks": [
+  {
+   "id": "i01-chromeos-gpt",
+   "file": "disk/i01-chromeos-gpt.bin",
+   "sectors": 8192,
+   "sector_size": 512,
+   "scheme": "gpt",
+   "disk_guid": "9D2B1A6C-0000-4C4B-8A3E-0000000000D1",
+   "covers": [
+    "the 12-partition ChromiumOS GPT layout TitaniumOS images use: STATE p1, KERN-A/B/C, ROOT-A/B/C, OEM, two reserved, RWFW, EFI-SYSTEM p12; partition numbers not in disk order",
+    "ChromeOS kernel partition attributes (priority bits 48-51, tries 52-55, successful 56)",
+    "protective MBR, primary and backup GPT with CRC32s; 1-sector placeholder partitions",
+    "ROOT-A holds e01 (ext2), STATE holds e02 (ext4), EFI-SYSTEM holds f01 (FAT12)",
+    "ROOT-B is all zeros (so the virtual disk formats below can leave it unallocated)"
+   ],
+   "partitions": [
+    {
+     "number": 1,
+     "name": "STATE",
+     "type": "basic-data",
+     "start": 2048,
+     "sectors": 2048,
+     "content": "e02-ext4-stateful"
+    },
+    {
+     "number": 2,
+     "name": "KERN-A",
+     "type": "chromeos-kernel",
+     "start": 64,
+     "sectors": 64,
+     "attributes": 76279718688587776,
+     "content": {
+      "text": "KERN-A placeholder: no vboot keyblock\n"
+     }
+    },
+    {
+     "number": 3,
+     "name": "ROOT-A",
+     "type": "chromeos-rootfs",
+     "start": 1024,
+     "sectors": 1024,
+     "content": "e01-ext2-rootfs"
+    },
+    {
+     "number": 4,
+     "name": "KERN-B",
+     "type": "chromeos-kernel",
+     "start": 128,
+     "sectors": 64,
+     "attributes": 67553994410557440
+    },
+    {
+     "number": 5,
+     "name": "ROOT-B",
+     "type": "chromeos-rootfs",
+     "start": 4096,
+     "sectors": 2048
+    },
+    {
+     "number": 6,
+     "name": "KERN-C",
+     "type": "chromeos-kernel",
+     "start": 192,
+     "sectors": 1
+    },
+    {
+     "number": 7,
+     "name": "ROOT-C",
+     "type": "chromeos-rootfs",
+     "start": 193,
+     "sectors": 1
+    },
+    {
+     "number": 8,
+     "name": "OEM",
+     "type": "linux-data",
+     "start": 256,
+     "sectors": 64
+    },
+    {
+     "number": 9,
+     "name": "reserved",
+     "type": "chromeos-reserved",
+     "start": 320,
+     "sectors": 1
+    },
+    {
+     "number": 10,
+     "name": "reserved",
+     "type": "chromeos-reserved",
+     "start": 321,
+     "sectors": 1
+    },
+    {
+     "number": 11,
+     "name": "RWFW",
+     "type": "chromeos-firmware",
+     "start": 384,
+     "sectors": 64
+    },
+    {
+     "number": 12,
+     "name": "EFI-SYSTEM",
+     "type": "efi-system",
+     "start": 448,
+     "sectors": 512,
+     "attributes": 4,
+     "content": "f01-fat12-esp"
+    }
+   ]
+  },
+  {
+   "id": "i02-mbr-logical",
+   "file": "disk/i02-mbr-logical.img",
+   "sectors": 8192,
+   "sector_size": 512,
+   "scheme": "mbr",
+   "disk_signature": "0x7A11C0DE",
+   "covers": [
+    "classic MBR: a bootable primary (0x80), an extended partition (0x0F) holding two logical partitions linked by EBRs, a Linux swap-type primary; CHS fields from a 255-head, 63-sector geometry",
+    "the second half of the disk is unpartitioned zeros"
+   ],
+   "partitions": [
+    {
+     "number": 1,
+     "type_id": 12,
+     "bootable": true,
+     "start": 64,
+     "sectors": 512,
+     "content": {
+      "text": "partition 1\n"
+     }
+    },
+    {
+     "number": 2,
+     "type_id": 15,
+     "start": 576,
+     "sectors": 2048,
+     "extended": true
+    },
+    {
+     "number": 3,
+     "type_id": 130,
+     "start": 2624,
+     "sectors": 512,
+     "content": {
+      "text": "partition 3 (swap type)\n"
+     }
+    },
+    {
+     "number": 5,
+     "type_id": 131,
+     "logical": true,
+     "start": 640,
+     "sectors": 512,
+     "content": {
+      "text": "logical 5\n"
+     }
+    },
+    {
+     "number": 6,
+     "type_id": 7,
+     "logical": true,
+     "start": 1216,
+     "sectors": 512,
+     "content": {
+      "text": "logical 6\n"
+     }
+    }
+   ]
+  },
+  {
+   "id": "i03-gpt-4k-sectors",
+   "file": "disk/i03-gpt-4k-sectors.img",
+   "sectors": 64,
+   "sector_size": 4096,
+   "scheme": "gpt",
+   "disk_guid": "9D2B1A6C-0000-4C4B-8A3E-0000000000D3",
+   "covers": [
+    "GPT on 4096-byte logical sectors (4Kn): header at byte 4096, entries at byte 8192, only 4 sectors of entries; a reader that assumes 512-byte sectors finds nothing",
+    "partition names using the full 36 UTF-16 code units, and a non-BMP character (surrogate pair)"
+   ],
+   "partitions": [
+    {
+     "number": 1,
+     "name": "data-😀",
+     "type": "linux-data",
+     "start": 8,
+     "sectors": 16,
+     "content": {
+      "text": "4Kn partition 1\n"
+     }
+    },
+    {
+     "number": 2,
+     "name": "abcdefghijklmnopqrstuvwxyz0123456789",
+     "type": "basic-data",
+     "start": 24,
+     "sectors": 8,
+     "content": {
+      "text": "4Kn partition 2\n"
+     }
+    }
+   ]
+  },
+  {
+   "id": "i04-gpt-primary-corrupt",
+   "file": "disk/i04-gpt-primary-corrupt.img",
+   "sectors": 2048,
+   "sector_size": 512,
+   "scheme": "gpt",
+   "disk_guid": "9D2B1A6C-0000-4C4B-8A3E-0000000000D4",
+   "corrupt_primary": true,
+   "covers": [
+    "the primary GPT header's CRC32 is wrong (one byte of its disk GUID changed after the CRC was computed); the backup header and entries at the end are intact. A reader must fall back to the backup, as the UEFI spec requires"
+   ],
+   "partitions": [
+    {
+     "number": 1,
+     "name": "only",
+     "type": "linux-data",
+     "start": 64,
+     "sectors": 1024,
+     "content": {
+      "text": "found through the backup GPT\n"
+     }
+    }
+   ]
+  }
+ ],
+ "virtual": [
+  {
+   "id": "v01-fixed-vhd",
+   "file": "vdisk/v01-fixed.vhd",
+   "kind": "vhd-fixed",
+   "disk": "i02-mbr-logical",
+   "covers": [
+    "fixed VHD: the raw disk followed by a 512-byte 'conectix' footer (big-endian fields, one's-complement checksum, CHS geometry from the spec's algorithm)"
+   ]
+  },
+  {
+   "id": "v02-dynamic-vhd",
+   "file": "vdisk/v02-dynamic.vhd",
+   "kind": "vhd-dynamic",
+   "disk": "i02-mbr-logical",
+   "covers": [
+    "dynamic VHD: footer copy at 0, 'cxsparse' dynamic header, BAT with 0xFFFFFFFF for the unallocated second block, a 2 MiB block with its 512-byte sector bitmap, footer at the end"
+   ]
+  },
+  {
+   "id": "v03-dynamic-vhdx",
+   "file": "vdisk/v03-dynamic.vhdx",
+   "kind": "vhdx",
+   "disk": "i01-chromeos-gpt",
+   "covers": [
+    "VHDX as Hyper-V and qemu-img write it: 'vhdxfile' identifier, two headers and two region tables with CRC32C, an empty 1 MiB log, metadata region (file parameters, virtual disk size, 512-byte logical / 4096-byte physical sectors, page 83 data), BAT",
+    "1 MiB blocks: three FULLY_PRESENT, one NOT_PRESENT (ROOT-B, all zeros); chunk ratio 4,096, so no sector-bitmap entry falls between the four payload entries",
+    "the ChromiumOS disk of i01: what TitaniumOS's pull-vhdx step produces"
+   ]
+  },
+  {
+   "id": "v04-vhdx-zst",
+   "file": "vdisk/v04-dynamic.vhdx.zst",
+   "kind": "zstd",
+   "of": "v03-dynamic-vhdx",
+   "covers": [
+    "v03 compressed with Zstandard as TitaniumOS archives it (.vhdx.zst): RLE blocks for runs of one byte, raw blocks otherwise, content size and checksum; starts with 'vhdxfile' once decompressed"
+   ]
+  },
+  {
+   "id": "v05-qcow2",
+   "file": "vdisk/v05-qcow2.qcow2",
+   "kind": "qcow2",
+   "disk": "i02-mbr-logical",
+   "covers": [
+    "qcow2 version 3, 64 KiB clusters: header with a feature-name table extension, L1 and L2 tables, refcount table and block",
+    "a deflate-compressed cluster (raw deflate, 4 KiB window as qemu requires), an all-zero cluster marked with the v3 zero flag, unallocated clusters, normal clusters"
+   ]
+  }
+ ],
+ "verity": [
+  {
+   "id": "r01-dm-verity",
+   "file": "fs/r01-ext4-stateful.verity",
+   "of": "e02-ext4-stateful",
+   "salt": "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90",
+   "uuid": "11111111-2222-4333-8444-555555555555",
+   "covers": [
+    "a dm-verity hash device for e02 as `veritysetup format` writes it: 512-byte version 1 superblock (padded to 4 KiB), then a two-level SHA-256 hash tree (top level first), salt prepended to every hashed block; the manifest gives the root hash. ChromiumOS verifies ROOT-A this way"
+   ]
+  }
+ ]
+}

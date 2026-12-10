@@ -1,0 +1,51 @@
+# pyproject-style TOML with every value type
+"quoted key" = "value"
+"" = "empty key"
+'literal key' = 1
+dotted.key.path = true
+site."example.org" = true
+
+[project]
+name = "corpus-tools"
+version = "0.1.0"
+description = """\
+  A multi-line basic string \
+  with line-ending backslashes."""
+regex = '''\d+\.\d+'''
+authors = [ { name = "Corpus", email = "corpus@example.org" } ]
+dependencies = [
+  "tomli>=2; python_version < '3.11'",  # comment inside an array
+]
+keywords = []
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.numbers]
+hex = 0xDEAD_BEEF
+oct = 0o755
+bin = 0b1101
+big = 9_223_372_036_854_775_807
+neg = -17
+float = 6.626e-34
+under = 1_000.5
+pos_inf = inf
+neg_inf = -inf
+nan = nan
+
+[tool.dates]
+offset = 2026-12-10T08:30:00.123-05:00
+utc = 2026-12-10T13:30:00Z
+local_dt = 2026-12-10T08:30:00
+local_date = 2026-12-10
+local_time = 08:30:00.5
+
+[[tool.matrix]]
+os = "linux"
+
+[[tool.matrix]]
+os = "windows"
+arch = ["x64", "arm64"]
+
+[tool."ünïcode"]
+"κλειδί" = "τιμή"

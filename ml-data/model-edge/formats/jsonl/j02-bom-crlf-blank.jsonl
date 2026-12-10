@@ -1,0 +1,6 @@
+﻿{"id": 1, "text": "first"}
+
+   
+{"id": 2, "text": "second\r\nwith an escaped CRLF"}
+	
+{"id": 3, "text": "last, no newline after me"}

@@ -1,0 +1,15 @@
+country: NO
+enabled: yes
+disabled: off
+mode: 0755
+mode_12: 0o755
+duration: 1:30
+version: 1.10
+code: "010"
+plain_010: 010
+infinity: .inf
+not_a_number: .NaN
+nothing: ~
+empty:
+date: 2026-12-10
+hex: 0x1F

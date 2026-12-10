@@ -1,0 +1,2626 @@
+{
+ "corpus": "config-edge (documentation markup, configuration, patches, checksums, scripts, logs; hand-specified)",
+ "item_count": 59,
+ "by_kind": {
+  "abnf": 1,
+  "alsa-conf": 2,
+  "asciidoc": 1,
+  "cf-headers": 1,
+  "checksum-list": 2,
+  "docbook": 1,
+  "dotenv": 1,
+  "ebuild": 1,
+  "gentoo-manifest": 1,
+  "html": 2,
+  "ini": 1,
+  "json": 1,
+  "jsonc": 1,
+  "lsb-release": 1,
+  "man": 1,
+  "markdown": 2,
+  "mdx": 1,
+  "nftables": 1,
+  "os-release": 1,
+  "patch": 1,
+  "patch-tree": 10,
+  "powershell": 3,
+  "rfc-text": 1,
+  "rst": 1,
+  "seccomp-policy": 1,
+  "serial-log": 1,
+  "shell": 2,
+  "sums-payload": 4,
+  "sysctl": 1,
+  "syslog": 1,
+  "tar-distfile": 1,
+  "toml": 2,
+  "upstart": 2,
+  "xorg-conf": 1,
+  "yaml": 4
+ },
+ "items": [
+  {
+   "id": "m01-commonmark-gfm",
+   "kind": "markdown",
+   "file": "markup/m01-commonmark-gfm.md",
+   "covers": [
+    "YAML front matter with the title; ATX headings with closing #s; setext level 1 and 2",
+    "`\\#` and `#5` (no space) are not headings; `#` inside inline code and inside a fenced block is not a heading",
+    "a backtick fence, a tilde fence holding a backtick fence, an indented code block",
+    "inline, titled, reference and autolinks; a link inside a nested list; a GFM table; an HTML block whose link is raw HTML, not a Markdown link"
+   ],
+   "valid": true,
+   "bytes": 755,
+   "sha256": "c3190760bfcb58904ef823b8450c5fe825ff0cf7d824ccbe8f62cc44865553ca",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 51
+   },
+   "expect": {
+    "outline": {
+     "title": "Corpus Markdown edge cases",
+     "headings": [
+      [
+       1,
+       "Overview"
+      ],
+      [
+       1,
+       "Setext level one"
+      ],
+      [
+       2,
+       "Setext level two"
+      ],
+      [
+       2,
+       "Code blocks"
+      ],
+      [
+       3,
+       "Lists and tables"
+      ]
+     ],
+     "code": [
+      [
+       "python",
+       "print(\"# not a heading\")"
+      ],
+      [
+       "text",
+       "```\nnested fence\n```"
+      ],
+      [
+       null,
+       "indented code\nsecond line"
+      ]
+     ],
+     "links": [
+      "https://example.org/a",
+      "https://example.org/ref",
+      "https://example.org/auto",
+      "./docs/inner.md"
+     ]
+    }
+   }
+  },
+  {
+   "id": "m02-mdx",
+   "kind": "mdx",
+   "file": "markup/m02-mdx.mdx",
+   "covers": [
+    "MDX: ESM import/export lines, a JSX component wrapping Markdown, a `{/* */}` expression comment",
+    "headings, a fenced PowerShell block and a link around them"
+   ],
+   "valid": true,
+   "bytes": 340,
+   "sha256": "e338f52cd0b14c2613af5b011ee64a8c49b77623255d74b7bc32f5c372fa8f3a",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 18
+   },
+   "expect": {
+    "outline": {
+     "title": null,
+     "headings": [
+      [
+       1,
+       "Install the image"
+      ],
+      [
+       2,
+       "Write the image"
+      ]
+     ],
+     "code": [
+      [
+       "powershell",
+       "Expand-Archive .\\disk.vhdx.zip"
+      ]
+     ],
+     "links": [
+      "https://example.org/wiki/install"
+     ]
+    }
+   }
+  },
+  {
+   "id": "m03-bom-crlf",
+   "kind": "markdown",
+   "file": "markup/m03-bom-crlf.md",
+   "covers": [
+    "a UTF-8 BOM right before the first `#` (a reader that keeps the BOM misses the first heading); CRLF; French text"
+   ],
+   "valid": true,
+   "bytes": 134,
+   "sha256": "6f8c6bae9bfb135c0c6b61c0f237e18599144ca077c01f3715eb51793732204f",
+   "text": {
+    "encoding": "utf-8-sig",
+    "bom": true,
+    "newline": "CRLF",
+    "final_newline": true,
+    "lines": 10
+   },
+   "expect": {
+    "outline": {
+     "title": null,
+     "headings": [
+      [
+       1,
+       "Résumé des étapes"
+      ],
+      [
+       2,
+       "Deuxième titre"
+      ]
+     ],
+     "code": [
+      [
+       "sh",
+       "echo \"fin\""
+      ]
+     ],
+     "links": []
+    }
+   }
+  },
+  {
+   "id": "r01-restructuredtext",
+   "kind": "rst",
+   "file": "markup/r01-restructuredtext.rst",
+   "covers": [
+    "a document title with overline and underline, promoted to the title; a field list (docinfo)",
+    "section levels decided by the order adornment styles first appear (`=`, `-`, `~`), not by the character",
+    "named, anonymous (`__`) and indirect hyperlink targets",
+    "an expanded `::` literal block, a `code-block` directive, a `note` directive, a comment whose second line looks like an underline"
+   ],
+   "valid": true,
+   "bytes": 677,
+   "sha256": "b5674e3acf4f27516c570f4159a0c15f01758ccb04543496494cb69a22d5df60",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 45
+   },
+   "expect": {
+    "outline": {
+     "title": "Corpus reST example",
+     "headings": [
+      [
+       1,
+       "Introduction"
+      ],
+      [
+       2,
+       "Literal blocks"
+      ],
+      [
+       1,
+       "Second section"
+      ],
+      [
+       2,
+       "Sub-section with emphasis"
+      ],
+      [
+       3,
+       "Deeper"
+      ]
+     ],
+     "code": [
+      [
+       null,
+       "$ make check\nALL OK"
+      ],
+      [
+       "python",
+       "import tomllib\nprint(tomllib.loads(\"a = 1\"))"
+      ]
+     ],
+     "links": [
+      "https://example.org/rst",
+      "https://example.org/anon",
+      "https://www.python.org/"
+     ]
+    }
+   }
+  },
+  {
+   "id": "a01-asciidoc",
+   "kind": "asciidoc",
+   "file": "markup/a01-asciidoc.adoc",
+   "covers": [
+    "AsciiDoc: a `=` document title, attribute entries, `==`/`===` sections",
+    "`==` inside a listing block, a line comment and a block comment are not headings",
+    "a URL macro with text, a `link:` macro to a relative page; an `include::` directive is not a link"
+   ],
+   "valid": true,
+   "bytes": 415,
+   "sha256": "8defa92bda0bbc42eb6b4c2fa0611eed6b67559ea7e501247593176a015e9f06",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 29
+   },
+   "expect": {
+    "outline": {
+     "title": "Build notes",
+     "headings": [
+      [
+       1,
+       "Build"
+      ],
+      [
+       2,
+       "Verify"
+      ],
+      [
+       1,
+       "Ship"
+      ]
+     ],
+     "code": [
+      [
+       "bash",
+       "== this line is inside a listing block\n./build_image --board=amd64-generic"
+      ]
+     ],
+     "links": [
+      "https://example.org/build",
+      "relative/page.html"
+     ]
+    }
+   }
+  },
+  {
+   "id": "man01-roff",
+   "kind": "man",
+   "file": "markup/man01-corpus-verify.8",
+   "covers": [
+    "a man(7) page: `.TH`, `.SH`, `.SS` with a quoted argument, `.TP` paragraphs, `.B`/`.I`, `\\fB...\\fR` font escapes",
+    "`\\-` (a real hyphen-minus, which a copied command needs) and `\\(em`; a `.\\\"` comment",
+    "a `.nf`/`.fi` example block; a `.UR`/`.UE` link"
+   ],
+   "valid": true,
+   "bytes": 573,
+   "sha256": "031b83b490fb3dd5d4f7c9ab765f0f26047ea18c846ced949688d6dcfc80b33e",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 27
+   },
+   "expect": {
+    "outline": {
+     "title": "CORPUS-VERIFY(8)",
+     "headings": [
+      [
+       1,
+       "NAME"
+      ],
+      [
+       1,
+       "SYNOPSIS"
+      ],
+      [
+       1,
+       "DESCRIPTION"
+      ],
+      [
+       2,
+       "Exit status"
+      ],
+      [
+       1,
+       "EXAMPLE"
+      ],
+      [
+       1,
+       "SEE ALSO"
+      ]
+     ],
+     "code": [
+      [
+       null,
+       "corpus-verify --strict disk.img\necho $?"
+      ]
+     ],
+     "links": [
+      "https://example.org/corpus"
+     ]
+    }
+   }
+  },
+  {
+   "id": "dbk01-docbook-refentry",
+   "kind": "docbook",
+   "file": "markup/dbk01-docbook-refentry.xml",
+   "covers": [
+    "a DocBook 5 `refentry` (the source many Linux man pages are built from): refmeta, refnamediv, a refsynopsisdiv with cmdsynopsis, nested refsect1/refsect2",
+    "XML namespaces, `xlink:href` links, `&amp;` and a numeric character reference, a CDATA section in a programlisting"
+   ],
+   "valid": true,
+   "bytes": 1104,
+   "sha256": "cf476ef5448f51ad298261436827c330ee72a221f9ccc1966c1f517c77a082f3",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 26
+   },
+   "expect": {
+    "outline": {
+     "title": "corpus-verify(8)",
+     "headings": [
+      [
+       1,
+       "Description"
+      ],
+      [
+       2,
+       "Exit status"
+      ],
+      [
+       1,
+       "Example"
+      ]
+     ],
+     "code": [
+      [
+       "sh",
+       "corpus-verify --strict disk.img && echo \"<ok>\""
+      ]
+     ],
+     "links": [
+      "https://example.org/corpus"
+     ]
+    }
+   }
+  },
+  {
+   "id": "h01-html5",
+   "kind": "html",
+   "file": "markup/h01-html5.html",
+   "covers": [
+    "HTML5: a title with entities; `<h1>` text inside `<script>`, `<style>` and a comment is not a heading",
+    "unclosed `<p>`s; a heading whose tag and text span lines (whitespace collapses); `&nbsp;` (stays U+00A0) and named entities in a heading",
+    "`<pre><code class=\"language-sh\">` with escaped `<` `>` `&` and leading spaces kept",
+    "absolute, relative-with-fragment and `mailto:` links; an `<a>` without `href` is not a link"
+   ],
+   "valid": true,
+   "bytes": 756,
+   "sha256": "a3528eaeee7e3f7b3c6b0d3ce3b2c4f8985d3a9e3d4f2f5b2b4c1936790324a9",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 22
+   },
+   "expect": {
+    "outline": {
+     "title": "Corpus & HTML — edge cases",
+     "headings": [
+      [
+       1,
+       "Top level"
+      ],
+      [
+       2,
+       "Heading split across lines"
+      ],
+      [
+       3,
+       "Non-breaking space & café"
+      ]
+     ],
+     "code": [
+      [
+       "sh",
+       "ls -l <dir>\n  indented & kept"
+      ]
+     ],
+     "links": [
+      "https://example.org/html",
+      "docs/page.html#frag",
+      "mailto:corpus@example.org"
+     ]
+    }
+   }
+  },
+  {
+   "id": "h02-windows-1252",
+   "kind": "html",
+   "file": "markup/h02-windows-1252.html",
+   "covers": [
+    "an HTML page in windows-1252 declared only by `<meta http-equiv=\"Content-Type\">`: curly quotes (0x93/0x94), the euro sign (0x80), an en dash, an ellipsis and Latin-1 letters. A reader that assumes UTF-8 fails or shows U+FFFD"
+   ],
+   "valid": true,
+   "bytes": 264,
+   "sha256": "40b5385845aa032357cb1ae7468b81db88f024de96a3ddd422a62aa191616fe4",
+   "text": {
+    "encoding": "windows-1252",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 8
+   },
+   "expect": {
+    "outline": {
+     "title": "“Smart quotes” cost €5 – naïve",
+     "headings": [
+      [
+       1,
+       "Café “menu”"
+      ]
+     ],
+     "code": [],
+     "links": [
+      "https://example.org/menu"
+     ]
+    },
+    "declared_charset": "windows-1252"
+   }
+  },
+  {
+   "id": "rfc01-rfc-text",
+   "kind": "rfc-text",
+   "file": "markup/rfc01-rfc-text.txt",
+   "covers": [
+    "the plain-text RFC layout: header block, table of contents with dot leaders, numbered section headings, a form feed between pages with a running footer and header that interrupt a sentence"
+   ],
+   "valid": true,
+   "bytes": 1492,
+   "sha256": "13d16489a2c0674d65ad1abcb9ab3b85b11e12db9850f275f648266a02752b8b",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 49
+   },
+   "expect": {
+    "pages": 2,
+    "toc_entries": 4,
+    "sections": [
+     [
+      "1",
+      "Introduction"
+     ],
+     [
+      "2",
+      "Terminology"
+     ],
+     [
+      "2.1",
+      "Requirements Language"
+     ],
+     [
+      "3",
+      "Security Considerations"
+     ]
+    ],
+    "joined_sentence": "which continues on the next page after a form feed and a running header."
+   }
+  },
+  {
+   "id": "abnf01-grammar",
+   "kind": "abnf",
+   "file": "markup/abnf01-grammar.abnf",
+   "covers": [
+    "ABNF (RFC 5234) with CRLF line ends as the RFC requires; `=/` incremental alternatives; comments; a rule continued on an indented line; `%s\"...\"` case-sensitive strings (RFC 7405); `%x41-5A` ranges and `%d13.10` concatenations; core rules used without being defined"
+   ],
+   "valid": true,
+   "bytes": 449,
+   "sha256": "3ff8c91f89f2b0659b8fd613c3ebd95cca32d3655ce575fa6b8257a2cdeea617",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "CRLF",
+    "final_newline": true,
+    "lines": 10
+   },
+   "expect": {
+    "rules": [
+     "greeting",
+     "salutation",
+     "name",
+     "title",
+     "version",
+     "upper",
+     "crlf-only"
+    ],
+    "incremental": [
+     "salutation"
+    ],
+    "core_rules_used": [
+     "ALPHA",
+     "CRLF",
+     "DIGIT",
+     "SP"
+    ],
+    "alternatives": {
+     "title": [
+      "\"Dr.\"",
+      "\"Prof.\"",
+      "\"Mx.\""
+     ]
+    }
+   }
+  },
+  {
+   "id": "y01-github-workflow",
+   "kind": "yaml",
+   "file": "config/y01-github-workflow.yml",
+   "covers": [
+    "a GitHub Actions workflow: the `on:` key is the boolean true in YAML 1.1 (PyYAML) and the string \"on\" in YAML 1.2",
+    "`python-version: [3.10, \"3.12\", 3.13]`: unquoted 3.10 is the float 3.1 in every YAML version",
+    "`${{ }}` expressions, a `run: |` block scalar, `ON: yes` (the mapping {true: true} in 1.1, {\"ON\": \"yes\"} in 1.2), an empty `pull_request:` (null)"
+   ],
+   "valid": true,
+   "bytes": 391,
+   "sha256": "35100a274e014b22414bf71bce30a1b506944168c91bb9b892eb8159d13966bb",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 20
+   },
+   "expect": {
+    "yaml_1_2": [
+     {
+      "name": "verify",
+      "on": {
+       "push": {
+        "branches": [
+         "main"
+        ]
+       },
+       "pull_request": null
+      },
+      "jobs": {
+       "test": {
+        "runs-on": "${{ matrix.os }}",
+        "strategy": {
+         "matrix": {
+          "os": [
+           "ubuntu-latest",
+           "windows-latest"
+          ],
+          "python-version": [
+           3.1,
+           "3.12",
+           3.13
+          ]
+         }
+        },
+        "steps": [
+         {
+          "uses": "actions/checkout@v4"
+         },
+         {
+          "name": "Run",
+          "run": "python -I verify_corpus.py\necho \"done\"\n",
+          "env": {
+           "ON": "yes"
+          }
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "yaml_1_1": [
+     {
+      "name": "verify",
+      "$true_key": {
+       "push": {
+        "branches": [
+         "main"
+        ]
+       },
+       "pull_request": null
+      },
+      "jobs": {
+       "test": {
+        "runs-on": "${{ matrix.os }}",
+        "strategy": {
+         "matrix": {
+          "os": [
+           "ubuntu-latest",
+           "windows-latest"
+          ],
+          "python-version": [
+           3.1,
+           "3.12",
+           3.13
+          ]
+         }
+        },
+        "steps": [
+         {
+          "uses": "actions/checkout@v4"
+         },
+         {
+          "name": "Run",
+          "run": "python -I verify_corpus.py\necho \"done\"\n",
+          "env": {
+           "$true_key": true
+          }
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "note": "in yaml_1_1, the key \"$true_key\" stands for the boolean key true, which JSON cannot hold"
+   }
+  },
+  {
+   "id": "y02-scalars-1-1-vs-1-2",
+   "kind": "yaml",
+   "file": "config/y02-scalars-1-1-vs-1-2.yaml",
+   "covers": [
+    "plain scalars that resolve differently under YAML 1.1 (PyYAML, many older tools) and the YAML 1.2 core schema: NO/yes/off, 0755, 0o755, 010, 1:30 (sexagesimal), 2026-12-10, plus 1.10, .inf, .NaN, ~, an empty value, 0x1F and a quoted \"010\"",
+    "values use JSON, with non-JSON types tagged: {\"$date\": ...}, {\"$datetime\": ...} (with offset), {\"$datetime_local\": ...}, {\"$time\": ...}, {\"$float\": \"nan\"|\"inf\"|\"-inf\"}"
+   ],
+   "valid": true,
+   "bytes": 200,
+   "sha256": "4f82215a2108e62019d93f96f9963e7d732f324f5f0be93d459c1319621e5ada",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 15
+   },
+   "expect": {
+    "yaml_1_1": [
+     {
+      "country": false,
+      "enabled": true,
+      "disabled": false,
+      "mode": 493,
+      "mode_12": "0o755",
+      "duration": 90,
+      "version": 1.1,
+      "code": "010",
+      "plain_010": 8,
+      "infinity": {
+       "$float": "inf"
+      },
+      "not_a_number": {
+       "$float": "nan"
+      },
+      "nothing": null,
+      "empty": null,
+      "date": {
+       "$date": "2026-12-10"
+      },
+      "hex": 31
+     }
+    ],
+    "yaml_1_2": [
+     {
+      "country": "NO",
+      "enabled": "yes",
+      "disabled": "off",
+      "mode": 755,
+      "mode_12": 493,
+      "duration": "1:30",
+      "version": 1.1,
+      "code": "010",
+      "plain_010": 10,
+      "infinity": {
+       "$float": "inf"
+      },
+      "not_a_number": {
+       "$float": "nan"
+      },
+      "nothing": null,
+      "empty": null,
+      "date": "2026-12-10",
+      "hex": 31
+     }
+    ]
+   }
+  },
+  {
+   "id": "y03-anchors-multidoc",
+   "kind": "yaml",
+   "file": "config/y03-anchors-multidoc.yaml",
+   "covers": [
+    "anchors, aliases and the `<<` merge key (a YAML 1.1 type that YAML 1.2 parsers still apply) with an override",
+    "block scalars `|-`, `>` and `|+` (kept trailing blank line); double-quoted escapes (`\\u00e9`, `\\\"`, `\\t`), a single-quoted `''`; a flow mapping with a quoted key; a plain scalar folded over two lines",
+    "two documents: `...` ends the first, `---` starts the second; an alias to a scalar"
+   ],
+   "valid": true,
+   "bytes": 446,
+   "sha256": "61db5b373e281c54e2af3f559b365e236c95c51cbea08d6c0f30cd0ab563c43d",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 31
+   },
+   "expect": {
+    "yaml_1_2": [
+     {
+      "defaults": {
+       "adapter": "sqlite",
+       "timeout": 30
+      },
+      "development": {
+       "adapter": "sqlite",
+       "timeout": 30,
+       "database": "dev.sqlite"
+      },
+      "test": {
+       "adapter": "sqlite",
+       "timeout": 5
+      },
+      "literal": "line one\n  indented two",
+      "folded": "folded into one\nparagraph\n",
+      "keep": "kept trailing newlines\n\n",
+      "quoted": "café \"q\" \t tab",
+      "single": "it's",
+      "flow": {
+       "a": 1,
+       "b": [
+        "x",
+        "y"
+       ],
+       "c d": null
+      },
+      "multi_plain": "this plain scalar folds"
+     },
+     [
+      "second document",
+      "anchored",
+      "anchored"
+     ]
+    ],
+    "yaml_1_1": [
+     {
+      "defaults": {
+       "adapter": "sqlite",
+       "timeout": 30
+      },
+      "development": {
+       "adapter": "sqlite",
+       "timeout": 30,
+       "database": "dev.sqlite"
+      },
+      "test": {
+       "adapter": "sqlite",
+       "timeout": 5
+      },
+      "literal": "line one\n  indented two",
+      "folded": "folded into one\nparagraph\n",
+      "keep": "kept trailing newlines\n\n",
+      "quoted": "café \"q\" \t tab",
+      "single": "it's",
+      "flow": {
+       "a": 1,
+       "b": [
+        "x",
+        "y"
+       ],
+       "c d": null
+      },
+      "multi_plain": "this plain scalar folds"
+     },
+     [
+      "second document",
+      "anchored",
+      "anchored"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "y90-tab-indent",
+   "kind": "yaml",
+   "file": "config/y90-tab-indent.yaml",
+   "covers": [
+    "*invalid:* a tab used for indentation, which YAML forbids"
+   ],
+   "valid": false,
+   "invalid_because": "line 2 is indented with a tab (YAML 1.2 section 6.1)",
+   "bytes": 15,
+   "sha256": "0b2cf58ad403b557ff91a7d73d4a35f8e658c0581972985a2a8ea8a37daabdfb",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 2
+   },
+   "expect": {}
+  },
+  {
+   "id": "t01-pyproject",
+   "kind": "toml",
+   "file": "config/t01-pyproject.toml",
+   "covers": [
+    "TOML 1.0: quoted, empty, literal and dotted keys; a multi-line basic string with line-ending backslashes; a literal multi-line string with backslashes; an array of inline tables; a comment inside an array; an empty array",
+    "hex/octal/binary integers with underscores, the largest int64, exponent floats, inf/-inf/nan",
+    "offset (with milliseconds and with Z), local date-time, local date and local time (fractional seconds)",
+    "an array of tables; a quoted non-ASCII table name and key",
+    "values use JSON, with non-JSON types tagged: {\"$date\": ...}, {\"$datetime\": ...} (with offset), {\"$datetime_local\": ...}, {\"$time\": ...}, {\"$float\": \"nan\"|\"inf\"|\"-inf\"}"
+   ],
+   "valid": true,
+   "bytes": 990,
+   "sha256": "b7e90f356226a3ba9346d2bd4826c3fe4b35c43821bbc948c8af711a36040960",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 51
+   },
+   "expect": {
+    "value": {
+     "quoted key": "value",
+     "": "empty key",
+     "literal key": 1,
+     "dotted": {
+      "key": {
+       "path": true
+      }
+     },
+     "site": {
+      "example.org": true
+     },
+     "project": {
+      "name": "corpus-tools",
+      "version": "0.1.0",
+      "description": "A multi-line basic string with line-ending backslashes.",
+      "regex": "\\d+\\.\\d+",
+      "authors": [
+       {
+        "name": "Corpus",
+        "email": "corpus@example.org"
+       }
+      ],
+      "dependencies": [
+       "tomli>=2; python_version < '3.11'"
+      ],
+      "keywords": [],
+      "optional-dependencies": {
+       "dev": [
+        "pytest"
+       ]
+      }
+     },
+     "tool": {
+      "numbers": {
+       "hex": 3735928559,
+       "oct": 493,
+       "bin": 13,
+       "big": 9223372036854775807,
+       "neg": -17,
+       "float": 6.626e-34,
+       "under": 1000.5,
+       "pos_inf": {
+        "$float": "inf"
+       },
+       "neg_inf": {
+        "$float": "-inf"
+       },
+       "nan": {
+        "$float": "nan"
+       }
+      },
+      "dates": {
+       "offset": {
+        "$datetime": "2026-12-10T08:30:00.123000-05:00"
+       },
+       "utc": {
+        "$datetime": "2026-12-10T13:30:00+00:00"
+       },
+       "local_dt": {
+        "$datetime_local": "2026-12-10T08:30:00"
+       },
+       "local_date": {
+        "$date": "2026-12-10"
+       },
+       "local_time": {
+        "$time": "08:30:00.500000"
+       }
+      },
+      "matrix": [
+       {
+        "os": "linux"
+       },
+       {
+        "os": "windows",
+        "arch": [
+         "x64",
+         "arm64"
+        ]
+       }
+      ],
+      "ünïcode": {
+       "κλειδί": "τιμή"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "t90-table-twice",
+   "kind": "toml",
+   "file": "config/t90-table-twice.toml",
+   "covers": [
+    "*invalid:* the same table defined twice"
+   ],
+   "valid": false,
+   "invalid_because": "[server] is defined twice (TOML 1.0: tables must not be defined more than once)",
+   "bytes": 50,
+   "sha256": "d2a1e30e00fb56a8bcc2eb1f84c6f73e75e2a3fb07b8cf8fc293b9b129703c11",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 5
+   },
+   "expect": {}
+  },
+  {
+   "id": "c01-tsconfig-jsonc",
+   "kind": "jsonc",
+   "file": "config/c01-tsconfig.jsonc",
+   "covers": [
+    "JSON with comments (tsconfig, VS Code settings): line and block comments, a comment inside an array, trailing commas in objects and arrays",
+    "`//` and `/*` inside strings are not comments (a glob `src/**/*.ts`, a URL, an escaped quote before `//`)"
+   ],
+   "valid": true,
+   "bytes": 400,
+   "sha256": "412f3ddd05072e16f32e2892da26e17071ff22b3fc4c429538315aaa46d13ee0",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 13
+   },
+   "expect": {
+    "value": {
+     "compilerOptions": {
+      "target": "ES2022",
+      "paths": {
+       "@/*": [
+        "./src/*"
+       ]
+      },
+      "outDir": "dist/",
+      "url": "https://example.org/a//b",
+      "glob": "src/**/*.ts",
+      "escaped": "quote \" then // still string"
+     },
+     "include": [
+      "src",
+      "tests"
+     ]
+    }
+   }
+  },
+  {
+   "id": "c02-chromium-policy",
+   "kind": "json",
+   "file": "config/c02-chromium-policy.json",
+   "covers": [
+    "a Chromium managed-policy file (`/etc/chromium/policies/managed/*.json`): booleans, integers, lists, a nested `ExtensionSettings` with a `*` key, `\\u` escapes"
+   ],
+   "valid": true,
+   "bytes": 395,
+   "sha256": "4fd3fb3b4224fceb0948bc638b15da60d5e849f095d21d9c04fd1cf0d34691d4",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 13
+   },
+   "expect": {
+    "value": {
+     "BrowserSignin": 0,
+     "SyncDisabled": true,
+     "URLBlocklist": [
+      "javascript://*",
+      "chrome://crash"
+     ],
+     "ExtensionSettings": {
+      "*": {
+       "installation_mode": "blocked"
+      },
+      "aaaabbbbccccddddeeeeffffgggghhhh": {
+       "installation_mode": "force_installed",
+       "update_url": "https://example.org/service/update2/crx"
+      }
+     },
+     "HomepageLocation": "https://example.org/été"
+    }
+   }
+  },
+  {
+   "id": "i01-configparser-ini",
+   "kind": "ini",
+   "file": "config/i01-settings.ini",
+   "covers": [
+    "INI as Python's configparser reads it: `[DEFAULT]` values inherited by every section; `=` and `:`; keys folded to lower case; `;` and `#` full-line comments; an inline `;` that is part of the value; continuation lines; an empty value; `%(name)s` interpolation (raw and interpolated); a section name with spaces"
+   ],
+   "valid": true,
+   "bytes": 335,
+   "sha256": "e4f8bff967b4c383c1c60ccb3b5554d134bb34003dcb4c59ade485d4dae9a2bb",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 18
+   },
+   "expect": {
+    "sections": [
+     "server",
+     "Section With Spaces"
+    ],
+    "raw": {
+     "DEFAULT": {
+      "base_dir": "/var/lib/corpus",
+      "log_level": "INFO"
+     },
+     "server": {
+      "host": "127.0.0.1",
+      "port": "8080",
+      "url": "http://%(host)s:%(port)s/",
+      "greeting": "hello ; not a comment for configparser",
+      "description": "first line\ncontinued line\nthird line",
+      "empty": "",
+      "base_dir": "/var/lib/corpus",
+      "log_level": "INFO"
+     },
+     "Section With Spaces": {
+      "key": "value with = sign",
+      "base_dir": "/var/lib/corpus",
+      "log_level": "INFO"
+     }
+    },
+    "interpolated": {
+     "server": {
+      "url": "http://127.0.0.1:8080/"
+     }
+    }
+   }
+  },
+  {
+   "id": "e01-dotenv",
+   "kind": "dotenv",
+   "file": "config/e01-dotenv.env",
+   "covers": [
+    "a `.env` file as python-dotenv reads it: `export` prefix; unquoted values with spaces and a trailing comment; `#` inside an unquoted value; single quotes (no escapes); double quotes (`\\n` and `\\\"`); an empty value; `=` inside a value; a double-quoted value over two lines; `${VAR}` (left alone without interpolation, expanded with it)",
+    "the token-like value says it is not a secret"
+   ],
+   "valid": true,
+   "bytes": 307,
+   "sha256": "3d2f066b869901286064bf714555d3cd582ebaa3c45761db3eef0bd38b4d3d96",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 12
+   },
+   "expect": {
+    "values": {
+     "APP_ENV": "production",
+     "PLAIN": "value with spaces",
+     "HASH_IN_VALUE": "abc#def",
+     "SINGLE": "literal $HOME \\n stays",
+     "DOUBLE": "line1\nline2 \"quoted\"",
+     "EMPTY": "",
+     "EQUALS": "a=b=c",
+     "MULTI": "first\nsecond",
+     "EXPANDED": "${APP_ENV}-suffix",
+     "API_TOKEN": "changeme-not-a-real-secret"
+    },
+    "interpolated": {
+     "EXPANDED": "production-suffix"
+    }
+   }
+  },
+  {
+   "id": "o01-os-release",
+   "kind": "os-release",
+   "file": "config/o01-os-release",
+   "covers": [
+    "os-release(5): double-quoted values with `\\\"`, `\\$` and `\\\\` escapes; a single-quoted value holding double quotes; unquoted values; a comment; `ID_LIKE` as a space-separated list"
+   ],
+   "valid": true,
+   "bytes": 313,
+   "sha256": "9a8fb025c42a92f1733b86bbe1fd8e94ce0d30fe8549164c1e24c1bcadb563be",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 12
+   },
+   "expect": {
+    "values": {
+     "NAME": "Corpus OS",
+     "ID": "corpusos",
+     "ID_LIKE": "chromiumos gentoo",
+     "PRETTY_NAME": "Corpus OS 1.0 \"Quartz\"",
+     "VERSION": "1.0 (\"Quartz\")",
+     "VERSION_ID": "1.0",
+     "HOME_URL": "https://example.org/",
+     "BUG_REPORT_URL": "https://example.org/bugs?a=1&b=$2",
+     "ANSI_COLOR": "0;38;2;60;110;180",
+     "LOGO": "corpusos-logo",
+     "VARIANT": "Developer \\ Edition"
+    },
+    "id_like": [
+     "chromiumos",
+     "gentoo"
+    ]
+   }
+  },
+  {
+   "id": "o02-lsb-release",
+   "kind": "lsb-release",
+   "file": "config/o02-lsb-release",
+   "covers": [
+    "a ChromiumOS `/etc/lsb-release`: `KEY=rest of line`, unquoted, with spaces, parentheses and braces that a shell `source` would choke on"
+   ],
+   "valid": true,
+   "bytes": 523,
+   "sha256": "f6eabb47bee4bf43a0def9be9088bf2db11bd04e0a46e1d2e5cd0d589595c803",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 11
+   },
+   "expect": {
+    "values": {
+     "CHROMEOS_RELEASE_APPID": "{DEADBEEF-0000-4000-8000-000000000001}",
+     "CHROMEOS_BOARD_APPID": "{DEADBEEF-0000-4000-8000-000000000001}",
+     "CHROMEOS_RELEASE_BOARD": "amd64-generic",
+     "CHROMEOS_RELEASE_BRANCH_NUMBER": "0",
+     "CHROMEOS_RELEASE_BUILD_TYPE": "Developer Build - corpus",
+     "CHROMEOS_RELEASE_DESCRIPTION": "16371.0.0 (Developer Build - corpus) developer-build amd64-generic",
+     "CHROMEOS_RELEASE_NAME": "Chromium OS",
+     "CHROMEOS_RELEASE_TRACK": "testimage-channel",
+     "CHROMEOS_RELEASE_VERSION": "16371.0.0",
+     "GOOGLE_RELEASE": "16371.0.0",
+     "CHROMEOS_AUSERVER": "http://localhost:8080/update"
+    }
+   }
+  },
+  {
+   "id": "s01-sysctl",
+   "kind": "sysctl",
+   "file": "config/s01-99-hardening.conf",
+   "covers": [
+    "sysctl.d(5): `#` and `;` comments; `/` as the separator (same as `.`); spaces around `=` or none; leading whitespace; a value with inner spaces kept; trailing spaces dropped; a `-` prefix (ignore failure); a `*` glob (systemd-sysctl)"
+   ],
+   "valid": true,
+   "bytes": 274,
+   "sha256": "03a4795037fc94bbb62dc73c3b54d1ffb36de745c731b736f1cd5e3bcaff6078",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 9
+   },
+   "expect": {
+    "settings": [
+     [
+      "kernel.kptr_restrict",
+      "2",
+      false
+     ],
+     [
+      "kernel.dmesg_restrict",
+      "1",
+      false
+     ],
+     [
+      "net.ipv4.ip_local_port_range",
+      "32768   60999",
+      false
+     ],
+     [
+      "net.ipv4.conf.all.rp_filter",
+      "1",
+      true
+     ],
+     [
+      "net.ipv4.conf.*.accept_redirects",
+      "0",
+      false
+     ],
+     [
+      "vm.mmap_min_addr",
+      "65536",
+      false
+     ],
+     [
+      "kernel.yama.ptrace_scope",
+      "2",
+      false
+     ]
+    ],
+    "note": "each setting is [key with dots, value, ignore_failure]"
+   }
+  },
+  {
+   "id": "u01-upstart-job",
+   "kind": "upstart",
+   "file": "config/u01-corpusd.conf",
+   "covers": [
+    "an Upstart job as ChromiumOS writes them: `start on` with an event expression continued inside parentheses over two lines; `stop on`; `oom score`; `respawn` and `respawn limit`; two `env` stanzas, one quoted; a `pre-start script ... end script` block with a `#` inside; an `exec` continued with a backslash"
+   ],
+   "valid": true,
+   "bytes": 519,
+   "sha256": "1154623b0e41685bfc4516c4351a2b4929971ff7962ba269b27737c5db0b8399",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 20
+   },
+   "expect": {
+    "stanzas": [
+     [
+      "description",
+      "Corpus daemon"
+     ],
+     [
+      "author",
+      "file-corpus"
+     ],
+     [
+      "start on",
+      "started system-services and (stopped pre-startup or started boot-services)"
+     ],
+     [
+      "stop on",
+      "stopping system-services"
+     ],
+     [
+      "oom score",
+      "-100"
+     ],
+     [
+      "respawn",
+      ""
+     ],
+     [
+      "respawn limit",
+      "3 10"
+     ],
+     [
+      "env",
+      "LOG_DIR=/var/log/corpus"
+     ],
+     [
+      "env",
+      "CORPUS_ARGS=\"--verbose --strict\""
+     ],
+     [
+      "pre-start script",
+      "  mkdir -p \"${LOG_DIR}\"   # create the log directory\n  chown corpus:corpus \"${LOG_DIR}\"\n"
+     ],
+     [
+      "exec",
+      "minijail0 -u corpus -g corpus /usr/bin/corpusd ${CORPUS_ARGS}"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "u02-upstart-override",
+   "kind": "upstart",
+   "file": "config/u02-cras.override",
+   "covers": [
+    "an Upstart `.override` file: only the stanzas it replaces (`env`, `exec`)"
+   ],
+   "valid": true,
+   "bytes": 113,
+   "sha256": "cdb95ce84e800966353c646bad5187ee2a86e1eb53ebcae9aecb6fb8692c5bd2",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 3
+   },
+   "expect": {
+    "stanzas": [
+     [
+      "env",
+      "CRAS_ARGS=\"--enable_hfp\""
+     ],
+     [
+      "exec",
+      "/usr/bin/cras ${CRAS_ARGS}"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "p01-seccomp-policy",
+   "kind": "seccomp-policy",
+   "file": "config/p01-corpusd-seccomp-x86_64.policy",
+   "covers": [
+    "a minijail seccomp policy (ChromiumOS): `@include` and `@frequency` directives; `syscall: 1`; argument expressions with `==`, `in ~MASK`, `||` and `&&`; `return ERRNO` as a rule and as the action when a filter fails (`filter; return EPERM`)"
+   ],
+   "valid": true,
+   "bytes": 391,
+   "sha256": "92c26c41fe81b4da78f537b47c9866e1b84d22cb8ba99f4788790ce6a8f1d23c",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 13
+   },
+   "expect": {
+    "includes": [
+     "/usr/share/policy/corpus-base.policy"
+    ],
+    "frequency": [
+     "./corpusd.frequency"
+    ],
+    "rules": [
+     [
+      "read",
+      "1",
+      null
+     ],
+     [
+      "write",
+      "1",
+      null
+     ],
+     [
+      "openat",
+      "1",
+      null
+     ],
+     [
+      "mmap",
+      "arg2 in ~PROT_EXEC || arg2 in ~PROT_WRITE",
+      null
+     ],
+     [
+      "mprotect",
+      "arg2 in ~PROT_EXEC",
+      null
+     ],
+     [
+      "ioctl",
+      "arg1 == TCGETS || arg1 == FIONREAD",
+      null
+     ],
+     [
+      "prctl",
+      "arg0 == PR_SET_NAME",
+      "EPERM"
+     ],
+     [
+      "socket",
+      "arg0 == AF_UNIX && arg1 == SOCK_STREAM",
+      null
+     ],
+     [
+      "kill",
+      "return EPERM",
+      null
+     ],
+     [
+      "exit_group",
+      "1",
+      null
+     ]
+    ],
+    "note": "each rule is [syscall, filter, errno returned when the filter does not match or null]"
+   }
+  },
+  {
+   "id": "alsa01-ucm2-card",
+   "kind": "alsa-conf",
+   "file": "config/ucm2/corpus-card/corpus-card.conf",
+   "covers": [
+    "an ALSA UCM2 card file: `Syntax 6`; `=` and `;` as optional separators; `SectionUseCase.\"HiFi\"` (a dotted id with a quoted part); `Define.SpeakerPCM` with a `${CardId}` substitution left for alsa-lib"
+   ],
+   "valid": true,
+   "bytes": 157,
+   "sha256": "9b5cf1be9205e6aca2de4ac118250689008f4acce02ae1285bdee85f7c4f74ae",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 10
+   },
+   "expect": {
+    "tree": {
+     "Syntax": 6,
+     "Comment": "Corpus sound card",
+     "SectionUseCase": {
+      "HiFi": {
+       "File": "HiFi.conf",
+       "Comment": "Play HiFi quality music"
+      }
+     },
+     "Define": {
+      "SpeakerPCM": "hw:${CardId},0"
+     }
+    }
+   }
+  },
+  {
+   "id": "alsa02-ucm2-verb",
+   "kind": "alsa-conf",
+   "file": "config/ucm2/corpus-card/HiFi.conf",
+   "covers": [
+    "a UCM2 verb file: arrays of `cset` pairs (an array holds every token as its own value), compounds, an `If` block with `Condition`/`True`, single-quoted strings, a dotted id with a value (`Value.PlaybackPriority`), tab indentation and comments"
+   ],
+   "valid": true,
+   "bytes": 574,
+   "sha256": "0e674df18816b5e052a3cbfc3ac4ef09557646321185fb401cf22effba075580",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 35
+   },
+   "expect": {
+    "tree": {
+     "SectionVerb": {
+      "EnableSequence": [
+       "cset",
+       "name='Master Playback Switch' on",
+       "cset",
+       "name='Master Playback Volume' 80%"
+      ],
+      "Value": {
+       "TQ": "HiFi"
+      }
+     },
+     "SectionDevice": {
+      "Speaker": {
+       "Comment": "Speaker",
+       "Value": {
+        "PlaybackPriority": 100,
+        "PlaybackPCM": "${var:SpeakerPCM}"
+       },
+       "EnableSequence": [
+        "cset",
+        "name='Speaker Switch' on"
+       ]
+      }
+     },
+     "If": {
+      "headphone": {
+       "Condition": {
+        "Type": "ControlExists",
+        "Control": "name='Headphone Jack'"
+       },
+       "True": {
+        "SectionDevice": {
+         "Headphones": {
+          "Comment": "Headphones",
+          "ConflictingDevice": [
+           "Speaker"
+          ],
+          "Value": {
+           "PlaybackPriority": 200
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "x01-xorg-conf",
+   "kind": "xorg-conf",
+   "file": "config/x01-20-corpus.conf",
+   "covers": [
+    "an `xorg.conf.d` snippet: three `Section`/`EndSection` blocks, `Option` entries with two quoted arguments, unquoted and quoted values, a comment after an entry"
+   ],
+   "valid": true,
+   "bytes": 450,
+   "sha256": "26dbff92e8d93492f482c6bddee3db03b781541f845dd57250565a6913bdcd22",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 19
+   },
+   "expect": {
+    "sections": [
+     {
+      "section": "Device",
+      "entries": [
+       [
+        "Identifier",
+        "Corpus Graphics"
+       ],
+       [
+        "Driver",
+        "modesetting"
+       ],
+       [
+        "Option",
+        "TearFree",
+        "true"
+       ],
+       [
+        "Option",
+        "DRI",
+        "3"
+       ]
+      ]
+     },
+     {
+      "section": "InputClass",
+      "entries": [
+       [
+        "Identifier",
+        "touchpad"
+       ],
+       [
+        "MatchIsTouchpad",
+        "on"
+       ],
+       [
+        "MatchDevicePath",
+        "/dev/input/event*"
+       ],
+       [
+        "Driver",
+        "libinput"
+       ],
+       [
+        "Option",
+        "Tapping",
+        "on"
+       ]
+      ]
+     },
+     {
+      "section": "ServerFlags",
+      "entries": [
+       [
+        "Option",
+        "AutoAddGPU",
+        "off"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "n01-nftables",
+   "kind": "nftables",
+   "file": "config/n01-firewall.nft",
+   "covers": [
+    "an nftables ruleset as `nft -f` loads it: shebang, `flush ruleset`, `define` variables, an `inet` table with a named set and three base chains (type/hook/priority/policy on one line with `;`), anonymous sets, `ct state`, a comment after a rule, an `ip` nat table with `masquerade`"
+   ],
+   "valid": true,
+   "bytes": 784,
+   "sha256": "5b3085aba03ccfe4cda5ba0135f7abad1634cbba3fcbe3d2dbea383524a564a0",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 38
+   },
+   "expect": {
+    "defines": {
+     "ssh_port": "22",
+     "lan": "192.168.0.0/16"
+    },
+    "tables": [
+     {
+      "family": "inet",
+      "name": "filter",
+      "sets": [
+       "allowed_tcp"
+      ],
+      "chains": [
+       {
+        "name": "input",
+        "type": "filter",
+        "hook": "input",
+        "priority": "filter",
+        "policy": "drop",
+        "rules": 6
+       },
+       {
+        "name": "forward",
+        "type": "filter",
+        "hook": "forward",
+        "priority": "filter",
+        "policy": "drop",
+        "rules": 0
+       },
+       {
+        "name": "output",
+        "type": "filter",
+        "hook": "output",
+        "priority": "filter",
+        "policy": "accept",
+        "rules": 0
+       }
+      ]
+     },
+     {
+      "family": "ip",
+      "name": "nat",
+      "sets": [],
+      "chains": [
+       {
+        "name": "postrouting",
+        "type": "nat",
+        "hook": "postrouting",
+        "priority": "srcnat",
+        "policy": "accept",
+        "rules": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "hd01-pages-headers",
+   "kind": "cf-headers",
+   "file": "config/hd01-_headers",
+   "covers": [
+    "a Cloudflare Pages `_headers` file: URL patterns with a splat, a `:placeholder` and an absolute `https://:project.pages.dev/*` pattern; indented `Name: value` lines; a strict `'self'` CSP with `;` inside the value; `! Name` to detach a header set by an earlier rule; comments"
+   ],
+   "valid": true,
+   "bytes": 488,
+   "sha256": "5a425dd6e08de1278d67381f4f4991fe5226f874a65dfd4a8842e316fa55ce3e",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 18
+   },
+   "expect": {
+    "rules": [
+     {
+      "pattern": "/*",
+      "set": [
+       [
+        "X-Frame-Options",
+        "DENY"
+       ],
+       [
+        "X-Content-Type-Options",
+        "nosniff"
+       ],
+       [
+        "Referrer-Policy",
+        "no-referrer"
+       ],
+       [
+        "Content-Security-Policy",
+        "default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'"
+       ],
+       [
+        "Cross-Origin-Embedder-Policy",
+        "require-corp"
+       ],
+       [
+        "Cross-Origin-Opener-Policy",
+        "same-origin"
+       ]
+      ],
+      "detach": []
+     },
+     {
+      "pattern": "/assets/*",
+      "set": [
+       [
+        "Cache-Control",
+        "public, max-age=31536000, immutable"
+       ]
+      ],
+      "detach": [
+       "Referrer-Policy"
+      ]
+     },
+     {
+      "pattern": "/:lang/docs/*",
+      "set": [
+       [
+        "X-Robots-Tag",
+        "noindex"
+       ]
+      ],
+      "detach": []
+     },
+     {
+      "pattern": "https://:project.pages.dev/*",
+      "set": [
+       [
+        "X-Robots-Tag",
+        "noindex"
+       ]
+      ],
+      "detach": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "d01-before-README-txt",
+   "kind": "patch-tree",
+   "file": "patch/before/README.txt",
+   "covers": [
+    "a file the patch applies to"
+   ],
+   "valid": true,
+   "bytes": 40,
+   "sha256": "ff2839ec605049290e9d949d7d2d5676d602325c0a80aa92b2b1ae44b451a310",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": false,
+    "lines": 3
+   },
+   "expect": {}
+  },
+  {
+   "id": "d01-before-old_name-cfg",
+   "kind": "patch-tree",
+   "file": "patch/before/old_name.cfg",
+   "covers": [
+    "a file the patch applies to"
+   ],
+   "valid": true,
+   "bytes": 8,
+   "sha256": "52c159c121e79d90d6fb6488a4129b94a334dfcec99451f231751594db0c5a82",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 1
+   },
+   "expect": {}
+  },
+  {
+   "id": "d01-before-remove_me-txt",
+   "kind": "patch-tree",
+   "file": "patch/before/remove_me.txt",
+   "covers": [
+    "a file the patch applies to"
+   ],
+   "valid": true,
+   "bytes": 9,
+   "sha256": "abdcccf4a6a5fae3da2c8232d6fbf33b61d5db886742c35218e724b8e5c6b0e0",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 1
+   },
+   "expect": {}
+  },
+  {
+   "id": "d01-before-src-hello-py",
+   "kind": "patch-tree",
+   "file": "patch/before/src/hello.py",
+   "covers": [
+    "a file the patch applies to"
+   ],
+   "valid": true,
+   "bytes": 32,
+   "sha256": "93abc5563fe7f3dd9446f2a1ec0bbb0c0732a5b97deeb875128cc9912a2efcae",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 2
+   },
+   "expect": {}
+  },
+  {
+   "id": "d01-before-windows-bat",
+   "kind": "patch-tree",
+   "file": "patch/before/windows.bat",
+   "covers": [
+    "a file the patch applies to"
+   ],
+   "valid": true,
+   "bytes": 21,
+   "sha256": "5512dc2328dbce18ed138b7a28dc9774131a108d3a9023f50ec219f9438d339d",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "CRLF",
+    "final_newline": true,
+    "lines": 2
+   },
+   "expect": {}
+  },
+  {
+   "id": "d01-after-README-txt",
+   "kind": "patch-tree",
+   "file": "patch/after/README.txt",
+   "covers": [
+    "what the file must be after the patch"
+   ],
+   "valid": true,
+   "bytes": 41,
+   "sha256": "5f87ea4b9dc4a65f7e857d2faff163b15c241788d84b408ded6047ee25b9b3d8",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 3
+   },
+   "mode": "0o644",
+   "expect": {}
+  },
+  {
+   "id": "d01-after-new_name-cfg",
+   "kind": "patch-tree",
+   "file": "patch/after/new_name.cfg",
+   "covers": [
+    "what the file must be after the patch"
+   ],
+   "valid": true,
+   "bytes": 8,
+   "sha256": "52c159c121e79d90d6fb6488a4129b94a334dfcec99451f231751594db0c5a82",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 1
+   },
+   "mode": "0o644",
+   "expect": {}
+  },
+  {
+   "id": "d01-after-scripts-run-sh",
+   "kind": "patch-tree",
+   "file": "patch/after/scripts/run.sh",
+   "covers": [
+    "what the file must be after the patch"
+   ],
+   "valid": true,
+   "bytes": 19,
+   "sha256": "a4e0317eafab5cf1bc4a0041c7c8aeb6ece56fe72e7b2b3017a8a6574614cd35",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 2
+   },
+   "mode": "0o755",
+   "expect": {}
+  },
+  {
+   "id": "d01-after-src-hello-py",
+   "kind": "patch-tree",
+   "file": "patch/after/src/hello.py",
+   "covers": [
+    "what the file must be after the patch"
+   ],
+   "valid": true,
+   "bytes": 52,
+   "sha256": "1cbb7338ce9ae615cf6ec038c6b017a0e7e1a9180eca1d9c9d28d90b4e6b33fe",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 2
+   },
+   "mode": "0o644",
+   "expect": {}
+  },
+  {
+   "id": "d01-after-windows-bat",
+   "kind": "patch-tree",
+   "file": "patch/after/windows.bat",
+   "covers": [
+    "what the file must be after the patch"
+   ],
+   "valid": true,
+   "bytes": 21,
+   "sha256": "5416d5799aac3d0e617aa921e47f0f1a3cfe5d19bedf0383c4b5da5757f9dc98",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "CRLF",
+    "final_newline": true,
+    "lines": 2
+   },
+   "mode": "0o644",
+   "expect": {}
+  },
+  {
+   "id": "d01-format-patch",
+   "kind": "patch",
+   "file": "patch/0001-rework-hello.patch",
+   "covers": [
+    "`git format-patch` output: an mbox `From ` line, an RFC 2047 encoded author, a subject folded over two lines, a diffstat, the `-- ` signature",
+    "a modification, a pure rename (similarity 100%), a deletion, a new executable file, `\\ No newline at end of file` on the old side, a hunk with `+0,0` and one with `-0,0`, a file with CRLF lines (so the patch has mixed line ends)",
+    "`index` lines carry the abbreviated SHA-1 blob ids of the files in `before/` and `after/`"
+   ],
+   "valid": true,
+   "bytes": 1688,
+   "sha256": "0a1941d8dfcc2d47e8f1f3d7c5b6247bc67ddd520efb5c1b08351195567b29db",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "mixed",
+    "final_newline": true,
+    "lines": 68
+   },
+   "expect": {
+    "author": "Corpus Contributéur <corpus@example.org>",
+    "subject": "Rework hello, rename config, add run script with a folded subject line",
+    "files": [
+     {
+      "status": "M",
+      "old": "README.txt",
+      "new": "README.txt"
+     },
+     {
+      "status": "R",
+      "old": "old_name.cfg",
+      "new": "new_name.cfg"
+     },
+     {
+      "status": "D",
+      "old": "remove_me.txt",
+      "new": null
+     },
+     {
+      "status": "A",
+      "old": null,
+      "new": "scripts/run.sh",
+      "mode": "100755"
+     },
+     {
+      "status": "M",
+      "old": "src/hello.py",
+      "new": "src/hello.py"
+     },
+     {
+      "status": "M",
+      "old": "windows.bat",
+      "new": "windows.bat"
+     }
+    ],
+    "insertions": 6,
+    "deletions": 5,
+    "applies_to": "patch/before",
+    "result": "patch/after"
+   }
+  },
+  {
+   "id": "eb01-ebuild",
+   "kind": "ebuild",
+   "file": "gentoo/app-misc/corpus-tools/corpus-tools-1.2.3_rc1-r2.ebuild",
+   "covers": [
+    "a Gentoo ebuild (EAPI 8): the version in the file name (`_rc1` suffix, `-r2` revision); `PYTHON_COMPAT` with brace expansion; `inherit`; a multi-line `SRC_URI` with `->` renaming and a USE-conditional group; `KEYWORDS` with `~` and `-`; `IUSE` defaults (`+seccomp`); `|| ( )` any-of dependencies; a tab-stripped here-document in `src_install`"
+   ],
+   "valid": true,
+   "bytes": 815,
+   "sha256": "9ab5ceb2dbf63fc0227e27057a5e3c4143aa589623ab735fc0a1c196dc740586",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 33
+   },
+   "expect": {
+    "category": "app-misc",
+    "PN": "corpus-tools",
+    "PV": "1.2.3_rc1",
+    "PR": "r2",
+    "PVR": "1.2.3_rc1-r2",
+    "P": "corpus-tools-1.2.3_rc1",
+    "version": {
+     "numbers": [
+      1,
+      2,
+      3
+     ],
+     "letter": null,
+     "suffixes": [
+      [
+       "rc",
+       1
+      ]
+     ],
+     "revision": 2
+    },
+    "vars": {
+     "EAPI": "8",
+     "LICENSE": "MIT",
+     "SLOT": "0",
+     "KEYWORDS": [
+      "~amd64",
+      "~arm64",
+      "-x86"
+     ],
+     "IUSE": [
+      [
+       "seccomp",
+       true
+      ],
+      [
+       "doc",
+       false
+      ],
+      [
+       "test",
+       false
+      ]
+     ],
+     "SRC_URI": [
+      "https://example.org/releases/v1.2.3_rc1.tar",
+      "->",
+      "corpus-tools-1.2.3_rc1.tar",
+      "doc?",
+      "(",
+      "https://example.org/releases/corpus-tools-docs-1.2.3_rc1.tar.xz",
+      ")"
+     ]
+    },
+    "inherit": [
+     "python-single-r1",
+     "systemd"
+    ],
+    "functions": [
+     "src_install"
+    ],
+    "distfiles_always": [
+     "corpus-tools-1.2.3_rc1.tar"
+    ]
+   }
+  },
+  {
+   "id": "eb02-distfile",
+   "kind": "tar-distfile",
+   "file": "gentoo/distfiles/corpus-tools-1.2.3_rc1.tar",
+   "covers": [
+    "the distfile the ebuild fetches: a ustar archive written here (fixed owner and times), so its size and hashes in `Manifest` can be checked"
+   ],
+   "valid": true,
+   "bytes": 10240,
+   "sha256": "84760d8bf3fe485c2cd3aa517c7ce5b78fc72540a23050677dfb37bda09f7bd9",
+   "expect": {
+    "members": [
+     [
+      "corpus-tools-1.2.3_rc1/",
+      "dir"
+     ],
+     [
+      "corpus-tools-1.2.3_rc1/corpus-verify",
+      "file"
+     ],
+     [
+      "corpus-tools-1.2.3_rc1/README",
+      "file"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "eb03-manifest",
+   "kind": "gentoo-manifest",
+   "file": "gentoo/app-misc/corpus-tools/Manifest",
+   "covers": [
+    "a thin Gentoo `Manifest`: one `DIST` line with the size, BLAKE2B and SHA512 of the distfile above"
+   ],
+   "valid": true,
+   "bytes": 311,
+   "sha256": "0bd5bbd1455556d7df7de295b576198d2a0e4a3dbb429340ec2c631e50257472",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 1
+   },
+   "expect": {
+    "entries": [
+     [
+      "DIST",
+      "corpus-tools-1.2.3_rc1.tar",
+      "gentoo/distfiles/corpus-tools-1.2.3_rc1.tar"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "k00-alpha-txt",
+   "kind": "sums-payload",
+   "file": "checksums/payload/alpha.txt",
+   "covers": [
+    "a file listed in the checksum files"
+   ],
+   "valid": true,
+   "bytes": 6,
+   "sha256": "b6a98d9ce9a2d9149288fa3df42d377c3e42737afdcdaf714e33c0a100b51060",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 1
+   },
+   "expect": {}
+  },
+  {
+   "id": "k00-name-with-spaces-txt",
+   "kind": "sums-payload",
+   "file": "checksums/payload/name with spaces.txt",
+   "covers": [
+    "a file listed in the checksum files"
+   ],
+   "valid": true,
+   "bytes": 7,
+   "sha256": "e47fbedb2823cf1ae4d4cdb8273635be2024cb870588e259c9b23d76ae49d484",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 1
+   },
+   "expect": {}
+  },
+  {
+   "id": "k00-binary-bin",
+   "kind": "sums-payload",
+   "file": "checksums/payload/binary.bin",
+   "covers": [
+    "a file listed in the checksum files"
+   ],
+   "valid": true,
+   "bytes": 4,
+   "sha256": "3d1f57c984978ef98a18378c8166c1cb8ede02c03eeb6aee7e2f121dfeee3e56",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "none",
+    "final_newline": false,
+    "lines": 1
+   },
+   "expect": {}
+  },
+  {
+   "id": "k00-tagged-txt",
+   "kind": "sums-payload",
+   "file": "checksums/payload/tagged.txt",
+   "covers": [
+    "a file listed in the checksum files"
+   ],
+   "valid": true,
+   "bytes": 7,
+   "sha256": "f714d1bcd49a02f62aa22e47ea818ce5b4d653cf2220eeb8a4fa3aaa02a14370",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 1
+   },
+   "expect": {}
+  },
+  {
+   "id": "k01-sha512sums",
+   "kind": "checksum-list",
+   "file": "checksums/SHA512SUMS",
+   "covers": [
+    "`sha512sum` output: text-mode (two spaces) and binary-mode (` *`) lines, a file name with spaces, and a BSD-style tagged line (`SHA512 (name) = ...`, as `sha512sum --tag` writes) in the same file"
+   ],
+   "valid": true,
+   "bytes": 615,
+   "sha256": "f115ca0aedf1601f5266913ad3d2eeccc3cb61787532a90044f8f64a43a4c4ac",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 4
+   },
+   "expect": {
+    "entries": [
+     [
+      "payload/alpha.txt",
+      "text"
+     ],
+     [
+      "payload/binary.bin",
+      "binary"
+     ],
+     [
+      "payload/name with spaces.txt",
+      "text"
+     ],
+     [
+      "payload/tagged.txt",
+      "tag"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "k02-sha256sums-crlf",
+   "kind": "checksum-list",
+   "file": "checksums/SHA256SUMS-windows.txt",
+   "covers": [
+    "the same list for SHA-256 written on Windows: CRLF line ends and upper-case hex digits"
+   ],
+   "valid": true,
+   "bytes": 267,
+   "sha256": "b1839853392315b5477e5a2c75ac0cb2689aadb66a0c05aa8c7592afdf48ae0b",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "CRLF",
+    "final_newline": true,
+    "lines": 3
+   },
+   "expect": {
+    "entries": [
+     [
+      "payload/alpha.txt",
+      "text"
+     ],
+     [
+      "payload/binary.bin",
+      "binary"
+     ],
+     [
+      "payload/name with spaces.txt",
+      "text"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ps01-utf8-bom-crlf",
+   "kind": "powershell",
+   "file": "scripts/ps01-utf8-bom-crlf.ps1",
+   "covers": [
+    "PowerShell with a UTF-8 BOM and CRLF: what Windows PowerShell 5.1 needs to read non-ASCII text correctly; `#Requires`, a `param()` block, single- and double-quoted here-strings, a backtick escape"
+   ],
+   "valid": true,
+   "bytes": 308,
+   "sha256": "9cecca89b5659376419cda4cd06371b9563d6b461a8f25222c97e7b274d4e0d9",
+   "text": {
+    "encoding": "utf-8-sig",
+    "bom": true,
+    "newline": "CRLF",
+    "final_newline": true,
+    "lines": 15
+   },
+   "expect": {
+    "windows_powershell_5_1_reads_as": "utf-8",
+    "lines": {
+     "$dash": "$dash = \"—\"",
+     "$name": "$name = 'Résumé'"
+    }
+   }
+  },
+  {
+   "id": "ps02-utf8-no-bom",
+   "kind": "powershell",
+   "file": "scripts/ps02-utf8-no-bom.ps1",
+   "covers": [
+    "the same script in UTF-8 without a BOM and with LF: PowerShell 7 reads it as UTF-8, Windows PowerShell 5.1 reads it in the ANSI code page (windows-1252 on an English system), so `—` becomes `â€”` and `é` becomes `Ã©`"
+   ],
+   "valid": true,
+   "bytes": 290,
+   "sha256": "d0647a3406755a9e6247ec6d32c977800055260aabd62db6c2d09dc2a8d7de4a",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 15
+   },
+   "expect": {
+    "windows_powershell_5_1_reads_as": "windows-1252",
+    "lines": {
+     "$dash": "$dash = \"—\"",
+     "$name": "$name = 'Résumé'"
+    },
+    "windows_powershell_5_1_sees": {
+     "$dash": "$dash = \"â€”\"",
+     "$name": "$name = 'RÃ©sumÃ©'"
+    }
+   }
+  },
+  {
+   "id": "ps03-utf16le-bom",
+   "kind": "powershell",
+   "file": "scripts/ps03-utf16le-bom.ps1",
+   "covers": [
+    "the same script in UTF-16LE with a BOM and CRLF, what Windows PowerShell 5.1's `Out-File` and `>` write by default; a reader that assumes UTF-8 sees NUL bytes between letters"
+   ],
+   "valid": true,
+   "bytes": 600,
+   "sha256": "7a23331a39b6d817e3164dea82e9690d36f0247bf0d2167708c6d2efcf6ec670",
+   "text": {
+    "encoding": "utf-16-le-bom",
+    "bom": true,
+    "newline": "CRLF",
+    "final_newline": true,
+    "lines": 15
+   },
+   "expect": {
+    "windows_powershell_5_1_reads_as": "utf-16-le",
+    "lines": {
+     "$dash": "$dash = \"—\"",
+     "$name": "$name = 'Résumé'"
+    }
+   }
+  },
+  {
+   "id": "sh01-bash-lf",
+   "kind": "shell",
+   "file": "scripts/sh01-bash-lf.sh",
+   "covers": [
+    "a Bash script: `env` shebang, `set -euo pipefail`, parameter defaults, arrays with mixed quoting, ANSI-C `$'...'` quoting, a quoted here-document (no expansion) and a `<<-` one with tab-stripped lines"
+   ],
+   "valid": true,
+   "bytes": 282,
+   "sha256": "40af548e5c4124d2e4a1af9ad60f6277a5b186ca542de76360fb40a4499a79ac",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 16
+   },
+   "mode": "0o755",
+   "expect": {
+    "shebang": "/usr/bin/env bash",
+    "heredocs": [
+     "EOF",
+     "EOF"
+    ]
+   }
+  },
+  {
+   "id": "sh90-bash-crlf",
+   "kind": "shell",
+   "file": "scripts/sh90-bash-crlf.sh",
+   "covers": [
+    "*invalid:* the same script with CRLF line ends, as a Windows checkout without `.gitattributes` makes it: Bash reads the carriage returns as part of each word"
+   ],
+   "valid": false,
+   "invalid_because": "CRLF line ends: bash treats \\r as part of words, so `set -euo pipefail\\r` fails and `then\\r` is not the keyword `then`",
+   "bytes": 298,
+   "sha256": "b779b003737031f03c2e9c56f140b1c13486df26729652327c466f80d272a7ee",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "CRLF",
+    "final_newline": true,
+    "lines": 16
+   },
+   "mode": "0o755",
+   "expect": {
+    "shebang": "/usr/bin/env bash\r"
+   }
+  },
+  {
+   "id": "l01-serial-console",
+   "kind": "serial-log",
+   "file": "logs/l01-serial-console.log",
+   "covers": [
+    "a serial console capture: NUL bytes before the first line, CRLF, ANSI colour escapes, a progress line rewritten with bare CRs, two bytes of line noise that are not UTF-8, no newline after the login prompt"
+   ],
+   "valid": true,
+   "bytes": 285,
+   "sha256": "2a13f3c4cc705a8aebad5aeb582a704f02e7fb1a4722721c64ede3a68a03c58e",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "CRLF",
+    "final_newline": false,
+    "lines": 6
+   },
+   "expect": {
+    "lines": 6,
+    "nul_bytes": 2,
+    "ansi_sequences": 2,
+    "bare_carriage_returns": 2,
+    "invalid_utf8_bytes": 2,
+    "final_newline": false,
+    "rendered": [
+     "[    0.000000] Linux version 6.6.0-corpus (builder@corpus) #1 SMP PREEMPT",
+     "[    0.004000] Command line: BOOT_IMAGE=/syslinux/vmlinuz.A root=/dev/dm-0 dm_verity.error_behavior=3",
+     "[  OK  ] Started corpusd.",
+     "Progress: 100%",
+     "line noise: ��",
+     "login: "
+    ],
+    "note": "rendered: NULs dropped, ANSI escapes removed, each bare CR returns to the start of the line, invalid bytes replaced by U+FFFD"
+   }
+  },
+  {
+   "id": "l02-syslog",
+   "kind": "syslog",
+   "file": "logs/l02-syslog.log",
+   "covers": [
+    "RFC 5424 lines: fractional-second and Z timestamps, structured data with several parameters and escaped `\\\"` and `\\]` in a value, a BOM before a UTF-8 MSG (as the RFC allows), NILVALUEs, a line that is all NILVALUEs with no MSG",
+    "RFC 3164 (BSD) lines in the same file: `Mmm dd hh:mm:ss`, a space-padded day, a `tag:`"
+   ],
+   "valid": true,
+   "bytes": 459,
+   "sha256": "2bd08b43c108c2f03f46d8dc5742d6fd6737d9c60a4945c454dea200714e514b",
+   "text": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "final_newline": true,
+    "lines": 5
+   },
+   "expect": {
+    "records": [
+     {
+      "format": "rfc5424",
+      "facility": 20,
+      "severity": 5,
+      "version": 1,
+      "timestamp": "2026-12-10T08:30:00.003Z",
+      "hostname": "host.example.org",
+      "app": "corpusd",
+      "procid": "1234",
+      "msgid": "ID47",
+      "sd": [
+       [
+        "exampleSDID@32473",
+        [
+         [
+          "iut",
+          "3"
+         ],
+         [
+          "eventSource",
+          "Application"
+         ],
+         [
+          "eventID",
+          "1011"
+         ]
+        ]
+       ],
+       [
+        "meta@32473",
+        [
+         [
+          "note",
+          "a \"q\" ] end"
+         ]
+        ]
+       ]
+      ],
+      "msg": "An application event with a BOM",
+      "msg_bom": true
+     },
+     {
+      "format": "rfc5424",
+      "facility": 4,
+      "severity": 2,
+      "version": 1,
+      "timestamp": "2026-12-10T08:30:01Z",
+      "hostname": "host.example.org",
+      "app": "su",
+      "procid": null,
+      "msgid": "ID48",
+      "sd": [],
+      "msg": "'su root' failed for corpus on /dev/pts/8",
+      "msg_bom": false
+     },
+     {
+      "format": "rfc5424",
+      "facility": 1,
+      "severity": 5,
+      "version": 1,
+      "timestamp": null,
+      "hostname": null,
+      "app": null,
+      "procid": null,
+      "msgid": null,
+      "sd": [],
+      "msg": null,
+      "msg_bom": false
+     },
+     {
+      "format": "rfc3164",
+      "facility": 4,
+      "severity": 2,
+      "timestamp": "Dec 10 08:30:02",
+      "hostname": "host",
+      "tag": "su",
+      "msg": "'su root' failed for corpus on /dev/pts/8"
+     },
+     {
+      "format": "rfc3164",
+      "facility": 23,
+      "severity": 6,
+      "timestamp": "Dec  1 08:30:03",
+      "hostname": "host",
+      "tag": "kernel",
+      "msg": "[ 12.000000] padded day of month"
+     }
+    ]
+   }
+  }
+ ]
+}
