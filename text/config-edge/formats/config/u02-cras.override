@@ -1,0 +1,3 @@
+# Override for the cras job: extra environment only
+env CRAS_ARGS="--enable_hfp"
+exec /usr/bin/cras ${CRAS_ARGS}

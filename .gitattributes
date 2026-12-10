@@ -36,3 +36,9 @@ disk-images/**/source/** -text -diff
 # disk-edge's generator and its spec are reviewable code/data, not corpus bytes.
 disk-images/disk-edge/source/make_sources.py text diff
 disk-images/disk-edge/source/spec.json -text diff
+text/**/formats/** -text -diff
+text/**/manifest.json -text
+text/**/source/** -text -diff
+# config-edge's generator and its spec are reviewable code/data, not corpus bytes.
+text/config-edge/source/make_sources.py text diff
+text/config-edge/source/spec.json -text diff

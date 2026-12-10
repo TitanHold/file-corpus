@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Corpus &amp; HTML &mdash; edge cases</title>
+<style>h1 { color: red } /* <h1>not a heading</h1> */</style>
+<script>document.write("<h1>not a heading</h1>");</script>
+</head>
+<body>
+<!-- <h2>commented out</h2> -->
+<h1>Top <em>level</em></h1>
+<p>Unclosed paragraph with a <a href="https://example.org/html">link</a>
+<p>Second paragraph, relative <a href="docs/page.html#frag">link</a> and an anchor without href <a name="x">here</a>.
+<h2
+  id="multi">Heading split
+  across lines</h2>
+<pre><code class="language-sh">ls -l &lt;dir&gt;
+  indented &amp; kept</code></pre>
+<h3>Non-breaking&nbsp;space &amp; caf&eacute;</h3>
+<p><a href="mailto:corpus@example.org">mail</a></p>
+</body>
+</html>

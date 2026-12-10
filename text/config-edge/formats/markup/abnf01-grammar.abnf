@@ -1,0 +1,10 @@
+; Corpus ABNF example (RFC 5234, case-sensitive strings from RFC 7405)
+greeting    = salutation SP name [ "," SP title ] CRLF
+salutation  = %s"Hello" / %s"Hi"
+salutation  =/ "Bonjour"          ; incremental alternative, case-insensitive
+name        = 1*( ALPHA / DIGIT / "-" )
+title       = "Dr." / "Prof."
+            / "Mx."               ; continuation line
+version     = 1*DIGIT "." 1*DIGIT
+upper       = %x41-5A
+crlf-only   = %d13.10

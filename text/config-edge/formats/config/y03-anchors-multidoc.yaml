@@ -1,0 +1,31 @@
+# document 1
+defaults: &defaults
+  adapter: sqlite
+  timeout: 30
+development:
+  <<: *defaults
+  database: dev.sqlite
+test:
+  <<: *defaults
+  timeout: 5
+literal: |-
+  line one
+    indented two
+folded: >
+  folded
+  into one
+
+  paragraph
+keep: |+
+  kept trailing newlines
+
+quoted: "caf\u00e9 \"q\" \t tab"
+single: 'it''s'
+flow: {a: 1, b: [x, y], "c d": null}
+multi_plain: this plain
+  scalar folds
+...
+---
+- second document
+- &item anchored
+- *item

@@ -1,0 +1,2346 @@
+{
+ "corpus": "config-edge",
+ "items": [
+  {
+   "id": "m01-commonmark-gfm",
+   "file": "markup/m01-commonmark-gfm.md",
+   "kind": "markdown",
+   "covers": [
+    "YAML front matter with the title; ATX headings with closing #s; setext level 1 and 2",
+    "`\\#` and `#5` (no space) are not headings; `#` inside inline code and inside a fenced block is not a heading",
+    "a backtick fence, a tilde fence holding a backtick fence, an indented code block",
+    "inline, titled, reference and autolinks; a link inside a nested list; a GFM table; an HTML block whose link is raw HTML, not a Markdown link"
+   ],
+   "encoding": "utf-8",
+   "newline": "LF",
+   "text": "---\ntitle: Corpus Markdown edge cases\ntags: [corpus, markdown]\n---\n\n# Overview #\n\nPlain paragraph with `inline # code`, a [link](https://example.org/a \"Title\"),\na reference [link][ref] and an autolink <https://example.org/auto>.\n\n\\# not a heading\n\n#5 not a heading either\n\nSetext level one\n================\n\nSetext level two\n----------------\n\n## Code blocks\n\n```python\nprint(\"# not a heading\")\n```\n\n~~~~text\n```\nnested fence\n```\n~~~~\n\n    indented code\n    second line\n\n### Lists and *tables*\n\n- item one\n  - nested item with [inner](./docs/inner.md)\n- item two\n\n| Column | Value |\n| ------ | ----: |\n| a      |     1 |\n| b      |     2 |\n\n<div align=\"center\">\n  <a href=\"https://example.org/html\">raw HTML link</a>\n</div>\n\n[ref]: https://example.org/ref\n",
+   "valid": true,
+   "expect": {
+    "outline": {
+     "title": "Corpus Markdown edge cases",
+     "headings": [
+      [
+       1,
+       "Overview"
+      ],
+      [
+       1,
+       "Setext level one"
+      ],
+      [
+       2,
+       "Setext level two"
+      ],
+      [
+       2,
+       "Code blocks"
+      ],
+      [
+       3,
+       "Lists and tables"
+      ]
+     ],
+     "code": [
+      [
+       "python",
+       "print(\"# not a heading\")"
+      ],
+      [
+       "text",
+       "```\nnested fence\n```"
+      ],
+      [
+       null,
+       "indented code\nsecond line"
+      ]
+     ],
+     "links": [
+      "https://example.org/a",
+      "https://example.org/ref",
+      "https://example.org/auto",
+      "./docs/inner.md"
+     ]
+    }
+   }
+  },
+  {
+   "id": "m02-mdx",
+   "file": "markup/m02-mdx.mdx",
+   "kind": "mdx",
+   "covers": [
+    "MDX: ESM import/export lines, a JSX component wrapping Markdown, a `{/* */}` expression comment",
+    "headings, a fenced PowerShell block and a link around them"
+   ],
+   "encoding": "utf-8",
+   "newline": "LF",
+   "text": "import { Callout } from \"../components/Callout\";\nexport const meta = { title: \"Install\" };\n\n# Install the image\n\n<Callout type=\"warning\">\n  Back up the disk first. {meta.title}\n</Callout>\n\n## Write the image\n\n```powershell\nExpand-Archive .\\disk.vhdx.zip\n```\n\n{/* MDX comment, not text */}\n\nSee [the wiki](https://example.org/wiki/install).\n",
+   "valid": true,
+   "expect": {
+    "outline": {
+     "title": null,
+     "headings": [
+      [
+       1,
+       "Install the image"
+      ],
+      [
+       2,
+       "Write the image"
+      ]
+     ],
+     "code": [
+      [
+       "powershell",
+       "Expand-Archive .\\disk.vhdx.zip"
+      ]
+     ],
+     "links": [
+      "https://example.org/wiki/install"
+     ]
+    }
+   }
+  },
+  {
+   "id": "m03-bom-crlf",
+   "file": "markup/m03-bom-crlf.md",
+   "kind": "markdown",
+   "covers": [
+    "a UTF-8 BOM right before the first `#` (a reader that keeps the BOM misses the first heading); CRLF; French text"
+   ],
+   "encoding": "utf-8-sig",
+   "newline": "CRLF",
+   "text": "# Résumé des étapes\n\nTexte avec des accents : « guillemets ».\n\nDeuxième titre\n--------------\n\n```sh\necho \"fin\"\n```\n",
+   "valid": true,
+   "expect": {
+    "outline": {
+     "title": null,
+     "headings": [
+      [
+       1,
+       "Résumé des étapes"
+      ],
+      [
+       2,
+       "Deuxième titre"
+      ]
+     ],
+     "code": [
+      [
+       "sh",
+       "echo \"fin\""
+      ]
+     ],
+     "links": []
+    }
+   }
+  },
+  {
+   "id": "r01-restructuredtext",
+   "file": "markup/r01-restructuredtext.rst",
+   "kind": "rst",
+   "covers": [
+    "a document title with overline and underline, promoted to the title; a field list (docinfo)",
+    "section levels decided by the order adornment styles first appear (`=`, `-`, `~`), not by the character",
+    "named, anonymous (`__`) and indirect hyperlink targets",
+    "an expanded `::` literal block, a `code-block` directive, a `note` directive, a comment whose second line looks like an underline"
+   ],
+   "encoding": "utf-8",
+   "newline": "LF",
+   "text": "=====================\n Corpus reST example\n=====================\n\n:Author: file-corpus\n:Version: 1.0\n\nIntroduction\n============\n\nA paragraph with a `hyperlink <https://example.org/rst>`_, an\nanonymous one `here <https://example.org/anon>`__ and a reference to Python_.\n\n.. _Python: https://www.python.org/\n\nLiteral blocks\n--------------\n\nAn expanded literal block follows::\n\n    $ make check\n    ALL OK\n\n.. code-block:: python\n\n   import tomllib\n   print(tomllib.loads(\"a = 1\"))\n\n.. note::\n\n   A directive, not a section.\n\n.. This is a comment\n   ===================\n\nSecond section\n==============\n\nSub-section with *emphasis*\n---------------------------\n\nDeeper\n~~~~~~\n\nText.\n",
+   "valid": true,
+   "expect": {
+    "outline": {
+     "title": "Corpus reST example",
+     "headings": [
+      [
+       1,
+       "Introduction"
+      ],
+      [
+       2,
+       "Literal blocks"
+      ],
+      [
+       1,
+       "Second section"
+      ],
+      [
+       2,
+       "Sub-section with emphasis"
+      ],
+      [
+       3,
+       "Deeper"
+      ]
+     ],
+     "code": [
+      [
+       null,
+       "$ make check\nALL OK"
+      ],
+      [
+       "python",
+       "import tomllib\nprint(tomllib.loads(\"a = 1\"))"
+      ]
+     ],
+     "links": [
+      "https://example.org/rst",
+      "https://example.org/anon",
+      "https://www.python.org/"
+     ]
+    }
+   }
+  },
+  {
+   "id": "a01-asciidoc",
+   "file": "markup/a01-asciidoc.adoc",
+   "kind": "asciidoc",
+   "covers": [
+    "AsciiDoc: a `=` document title, attribute entries, `==`/`===` sections",
+    "`==` inside a listing block, a line comment and a block comment are not headings",
+    "a URL macro with text, a `link:` macro to a relative page; an `include::` directive is not a link"
+   ],
+   "encoding": "utf-8",
+   "newline": "LF",
+   "text": "= Build notes\n:toc: left\n:source-highlighter: rouge\n\n// A line comment: == not a heading\n\n== Build\n\nRun the build on a Linux VM, see https://example.org/build[the build guide].\n\n[source,bash]\n----\n== this line is inside a listing block\n./build_image --board=amd64-generic\n----\n\n=== Verify\n\n////\n== inside a block comment\n////\n\ninclude::partials/verify.adoc[]\n\nlink:relative/page.html[Relative page]\n\n== Ship\n\nDone.\n",
+   "valid": true,
+   "expect": {
+    "outline": {
+     "title": "Build notes",
+     "headings": [
+      [
+       1,
+       "Build"
+      ],
+      [
+       2,
+       "Verify"
+      ],
+      [
+       1,
+       "Ship"
+      ]
+     ],
+     "code": [
+      [
+       "bash",
+       "== this line is inside a listing block\n./build_image --board=amd64-generic"
+      ]
+     ],
+     "links": [
+      "https://example.org/build",
+      "relative/page.html"
+     ]
+    }
+   }
+  },
+  {
+   "id": "man01-roff",
+   "file": "markup/man01-corpus-verify.8",
+   "kind": "man",
+   "covers": [
+    "a man(7) page: `.TH`, `.SH`, `.SS` with a quoted argument, `.TP` paragraphs, `.B`/`.I`, `\\fB...\\fR` font escapes",
+    "`\\-` (a real hyphen-minus, which a copied command needs) and `\\(em`; a `.\\\"` comment",
+    "a `.nf`/`.fi` example block; a `.UR`/`.UE` link"
+   ],
+   "encoding": "utf-8",
+   "newline": "LF",
+   "text": ".\\\" Man page for corpus-verify, a made-up command.\n.TH CORPUS-VERIFY 8 \"2026-12-10\" \"file-corpus 1.0\" \"System Administration\"\n.SH NAME\ncorpus-verify \\- check a disk image against its manifest\n.SH SYNOPSIS\n.B corpus-verify\n[\\fB\\-\\-strict\\fR]\n.I image\n.SH DESCRIPTION\n.B corpus-verify\nreads \\fIimage\\fP and compares every file \\(em including symlinks \\(em with the manifest.\n.SS \"Exit status\"\n.TP\n.B 0\nAll files match.\n.TP\n.B 1\nA file differs.\n.SH EXAMPLE\n.nf\ncorpus-verify \\-\\-strict disk.img\necho $?\n.fi\n.SH SEE ALSO\n.UR https://example.org/corpus\nthe corpus home page\n.UE\n",
+   "valid": true,
+   "expect": {
+    "outline": {
+     "title": "CORPUS-VERIFY(8)",
+     "headings": [
+      [
+       1,
+       "NAME"
+      ],
+      [
+       1,
+       "SYNOPSIS"
+      ],
+      [
+       1,
+       "DESCRIPTION"
+      ],
+      [
+       2,
+       "Exit status"
+      ],
+      [
+       1,
+       "EXAMPLE"
+      ],
+      [
+       1,
+       "SEE ALSO"
+      ]
+     ],
+     "code": [
+      [
+       null,
+       "corpus-verify --strict disk.img\necho $?"
+      ]
+     ],
+     "links": [
+      "https://example.org/corpus"
+     ]
+    }
+   }
+  },
+  {
+   "id": "dbk01-docbook-refentry",
+   "file": "markup/dbk01-docbook-refentry.xml",
+   "kind": "docbook",
+   "covers": [
+    "a DocBook 5 `refentry` (the source many Linux man pages are built from): refmeta, refnamediv, a refsynopsisdiv with cmdsynopsis, nested refsect1/refsect2",
+    "XML namespaces, `xlink:href` links, `&amp;` and a numeric character reference, a CDATA section in a programlisting"
+   ],
+   "encoding": "utf-8",
+   "newline": "LF",
+   "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<refentry xmlns=\"http://docbook.org/ns/docbook\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:id=\"corpus-verify\">\n  <refmeta>\n    <refentrytitle>corpus-verify</refentrytitle>\n    <manvolnum>8</manvolnum>\n  </refmeta>\n  <refnamediv>\n    <refname>corpus-verify</refname>\n    <refpurpose>check a disk image against its manifest</refpurpose>\n  </refnamediv>\n  <refsynopsisdiv>\n    <cmdsynopsis><command>corpus-verify</command> <arg choice=\"opt\"><option>--strict</option></arg> <arg choice=\"plain\"><replaceable>image</replaceable></arg></cmdsynopsis>\n  </refsynopsisdiv>\n  <refsect1>\n    <title>Description</title>\n    <para>Compares files &amp; links with the manifest &#x2014; see <link xlink:href=\"https://example.org/corpus\">the corpus</link>.</para>\n    <refsect2>\n      <title>Exit status</title>\n      <para>0 when everything matches.</para>\n    </refsect2>\n  </refsect1>\n  <refsect1>\n    <title>Example</title>\n    <programlisting language=\"sh\"><![CDATA[corpus-verify --strict disk.img && echo \"<ok>\"]]></programlisting>\n  </refsect1>\n</refentry>\n",
+   "valid": true,
+   "expect": {
+    "outline": {
+     "title": "corpus-verify(8)",
+     "headings": [
+      [
+       1,
+       "Description"
+      ],
+      [
+       2,
+       "Exit status"
+      ],
+      [
+       1,
+       "Example"
+      ]
+     ],
+     "code": [
+      [
+       "sh",
+       "corpus-verify --strict disk.img && echo \"<ok>\""
+      ]
+     ],
+     "links": [
+      "https://example.org/corpus"
+     ]
+    }
+   }
+  },
+  {
+   "id": "h01-html5",
+   "file": "markup/h01-html5.html",
+   "kind": "html",
+   "covers": [
+    "HTML5: a title with entities; `<h1>` text inside `<script>`, `<style>` and a comment is not a heading",
+    "unclosed `<p>`s; a heading whose tag and text span lines (whitespace collapses); `&nbsp;` (stays U+00A0) and named entities in a heading",
+    "`<pre><code class=\"language-sh\">` with escaped `<` `>` `&` and leading spaces kept",
+    "absolute, relative-with-fragment and `mailto:` links; an `<a>` without `href` is not a link"
+   ],
+   "encoding": "utf-8",
+   "newline": "LF",
+   "text": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Corpus &amp; HTML &mdash; edge cases</title>\n<style>h1 { color: red } /* <h1>not a heading</h1> */</style>\n<script>document.write(\"<h1>not a heading</h1>\");</script>\n</head>\n<body>\n<!-- <h2>commented out</h2> -->\n<h1>Top <em>level</em></h1>\n<p>Unclosed paragraph with a <a href=\"https://example.org/html\">link</a>\n<p>Second paragraph, relative <a href=\"docs/page.html#frag\">link</a> and an anchor without href <a name=\"x\">here</a>.\n<h2\n  id=\"multi\">Heading split\n  across lines</h2>\n<pre><code class=\"language-sh\">ls -l &lt;dir&gt;\n  indented &amp; kept</code></pre>\n<h3>Non-breaking&nbsp;space &amp; caf&eacute;</h3>\n<p><a href=\"mailto:corpus@example.org\">mail</a></p>\n</body>\n</html>\n",
+   "valid": true,
+   "expect": {
+    "outline": {
+     "title": "Corpus & HTML — edge cases",
+     "headings": [
+      [
+       1,
+       "Top level"
+      ],
+      [
+       2,
+       "Heading split across lines"
+      ],
+      [
+       3,
+       "Non-breaking space & café"
+      ]
+     ],
+     "code": [
+      [
+       "sh",
+       "ls -l <dir>\n  indented & kept"
+      ]
+     ],
+     "links": [
+      "https://example.org/html",
+      "docs/page.html#frag",
+      "mailto:corpus@example.org"
+     ]
+    }
+   }
+  },
+  {
+   "id": "h02-windows-1252",
+   "file": "markup/h02-windows-1252.html",
+   "kind": "html",
+   "covers": [
+    "an HTML page in windows-1252 declared only by `<meta http-equiv=\"Content-Type\">`: curly quotes (0x93/0x94), the euro sign (0x80), an en dash, an ellipsis and Latin-1 letters. A reader that assumes UTF-8 fails or shows U+FFFD"
+   ],
+   "encoding": "windows-1252",
+   "newline": "LF",
+   "text": "<!DOCTYPE html>\n<html><head>\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=windows-1252\">\n<title>“Smart quotes” cost €5 – naïve</title>\n</head><body>\n<h1>Café “menu”</h1>\n<p>Price: 5 € … <a href=\"https://example.org/menu\">menu</a></p>\n</body></html>\n",
+   "valid": true,
+   "expect": {
+    "outline": {
+     "title": "“Smart quotes” cost €5 – naïve",
+     "headings": [
+      [
+       1,
+       "Café “menu”"
+      ]
+     ],
+     "code": [],
+     "links": [
+      "https://example.org/menu"
+     ]
+    },
+    "declared_charset": "windows-1252"
+   }
+  },
+  {
+   "id": "rfc01-rfc-text",
+   "file": "markup/rfc01-rfc-text.txt",
+   "kind": "rfc-text",
+   "covers": [
+    "the plain-text RFC layout: header block, table of contents with dot leaders, numbered section headings, a form feed between pages with a running footer and header that interrupt a sentence"
+   ],
+   "encoding": "utf-8",
+   "newline": "LF",
+   "parts": [
+    "\nInternet Engineering Task Force                                  Corpus\nRequest for Comments: 99999                                  file-corpus\nCategory: Informational                                    December 2026\n\n\n                  A Corpus Example in RFC Text Format\n\nAbstract\n\n   This document shows the plain-text layout of an RFC: a header block,\n   page breaks with running headers and footers, and numbered sections.\n\nTable of Contents\n\n   1.  Introduction  . . . . . . . . . . . . . . . . . . . . . . . .   1\n   2.  Terminology . . . . . . . . . . . . . . . . . . . . . . . . .   2\n     2.1.  Requirements Language . . . . . . . . . . . . . . . . . .   2\n   3.  Security Considerations . . . . . . . . . . . . . . . . . . .   2\n\n1.  Introduction\n\n   Readers that turn RFC text into training data must drop the page\n   footer and header lines that interrupt sentences, like this one\n   which continues on the next page after a form feed and a running\n\n\n\nCorpus                        Informational                     [Page 1]\n",
+    "\f",
+    "\nRFC 99999                    Corpus Example                December 2026\n\n\n   header.\n\n2.  Terminology\n\n2.1.  Requirements Language\n\n   The key words \"MUST\" and \"MUST NOT\" in this document are to be\n   interpreted as described in BCP 14 [RFC2119] [RFC8174].\n\n      greeting = \"Hello\" SP name CRLF\n\n3.  Security Considerations\n\n   This document has no security considerations.\n\nCorpus                        Informational                     [Page 2]\n"
+   ],
+   "valid": true,
+   "expect": {
+    "pages": 2,
+    "toc_entries": 4,
+    "sections": [
+     [
+      "1",
+      "Introduction"
+     ],
+     [
+      "2",
+      "Terminology"
+     ],
+     [
+      "2.1",
+      "Requirements Language"
+     ],
+     [
+      "3",
+      "Security Considerations"
+     ]
+    ],
+    "joined_sentence": "which continues on the next page after a form feed and a running header."
+   }
+  },
+  {
+   "id": "abnf01-grammar",
+   "file": "markup/abnf01-grammar.abnf",
+   "kind": "abnf",
+   "covers": [
+    "ABNF (RFC 5234) with CRLF line ends as the RFC requires; `=/` incremental alternatives; comments; a rule continued on an indented line; `%s\"...\"` case-sensitive strings (RFC 7405); `%x41-5A` ranges and `%d13.10` concatenations; core rules used without being defined"
+   ],
+   "encoding": "utf-8",
+   "newline": "CRLF",
+   "text": "; Corpus ABNF example (RFC 5234, case-sensitive strings from RFC 7405)\ngreeting    = salutation SP name [ \",\" SP title ] CRLF\nsalutation  = %s\"Hello\" / %s\"Hi\"\nsalutation  =/ \"Bonjour\"          ; incremental alternative, case-insensitive\nname        = 1*( ALPHA / DIGIT / \"-\" )\ntitle       = \"Dr.\" / \"Prof.\"\n            / \"Mx.\"               ; continuation line\nversion     = 1*DIGIT \".\" 1*DIGIT\nupper       = %x41-5A\ncrlf-only   = %d13.10\n",
+   "valid": true,
+   "expect": {
+    "rules": [
+     "greeting",
+     "salutation",
+     "name",
+     "title",
+     "version",
+     "upper",
+     "crlf-only"
+    ],
+    "incremental": [
+     "salutation"
+    ],
+    "core_rules_used": [
+     "ALPHA",
+     "CRLF",
+     "DIGIT",
+     "SP"
+    ],
+    "alternatives": {
+     "title": [
+      "\"Dr.\"",
+      "\"Prof.\"",
+      "\"Mx.\""
+     ]
+    }
+   }
+  },
+  {
+   "id": "y01-github-workflow",
+   "file": "config/y01-github-workflow.yml",
+   "kind": "yaml",
+   "covers": [
+    "a GitHub Actions workflow: the `on:` key is the boolean true in YAML 1.1 (PyYAML) and the string \"on\" in YAML 1.2",
+    "`python-version: [3.10, \"3.12\", 3.13]`: unquoted 3.10 is the float 3.1 in every YAML version",
+    "`${{ }}` expressions, a `run: |` block scalar, `ON: yes` (the mapping {true: true} in 1.1, {\"ON\": \"yes\"} in 1.2), an empty `pull_request:` (null)"
+   ],
+   "encoding": "utf-8",
+   "newline": "LF",
+   "text": "name: verify\non:\n  push:\n    branches: [main]\n  pull_request:\njobs:\n  test:\n    runs-on: ${{ matrix.os }}\n    strategy:\n      matrix:\n        os: [ubuntu-latest, windows-latest]\n        python-version: [3.10, \"3.12\", 3.13]\n    steps:\n      - uses: actions/checkout@v4\n      - name: Run\n        run: |\n          python -I verify_corpus.py\n          echo \"done\"\n        env:\n          ON: yes\n",
+   "valid": true,
+   "expect": {
+    "yaml_1_2": [
+     {
+      "name": "verify",
+      "on": {
+       "push": {
+        "branches": [
+         "main"
+        ]
+       },
+       "pull_request": null
+      },
+      "jobs": {
+       "test": {
+        "runs-on": "${{ matrix.os }}",
+        "strategy": {
+         "matrix": {
+          "os": [
+           "ubuntu-latest",
+           "windows-latest"
+          ],
+          "python-version": [
+           3.1,
+           "3.12",
+           3.13
+          ]
+         }
+        },
+        "steps": [
+         {
+          "uses": "actions/checkout@v4"
+         },
+         {
+          "name": "Run",
+          "run": "python -I verify_corpus.py\necho \"done\"\n",
+          "env": {
+           "ON": "yes"
+          }
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "yaml_1_1": [
+     {
+      "name": "verify",
+      "$true_key": {
+       "push": {
+        "branches": [
+         "main"
+        ]
+       },
+       "pull_request": null
+      },
+      "jobs": {
+       "test": {
+        "runs-on": "${{ matrix.os }}",
+        "strategy": {
+         "matrix": {
+          "os": [
+           "ubuntu-latest",
+           "windows-latest"
+          ],
+          "python-version": [
+           3.1,
+           "3.12",
+           3.13
+          ]
+         }
+        },
+        "steps": [
+         {
+          "uses": "actions/checkout@v4"
+         },
+         {
+          "name": "Run",
+          "run": "python -I verify_corpus.py\necho \"done\"\n",
+          "env": {
+           "$true_key": true
+          }
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "note": "in yaml_1_1, the key \"$true_key\" stands for the boolean key true, which JSON cannot hold"
+   }
+  },
+  {
+   "id": "y02-scalars-1-1-vs-1-2",
+   "file": "config/y02-scalars-1-1-vs-1-2.yaml",
+   "kind": "yaml",
+   "covers": [
+    "plain scalars that resolve differently under YAML 1.1 (PyYAML, many older tools) and the YAML 1.2 core schema: NO/yes/off, 0755, 0o755, 010, 1:30 (sexagesimal), 2026-12-10, plus 1.10, .inf, .NaN, ~, an empty value, 0x1F and a quoted \"010\"",
+    "values use JSON, with non-JSON types tagged: {\"$date\": ...}, {\"$datetime\": ...} (with offset), {\"$datetime_local\": ...}, {\"$time\": ...}, {\"$float\": \"nan\"|\"inf\"|\"-inf\"}"
+   ],
+   "encoding": "utf-8",
+   "newline": "LF",
+   "text": "country: NO\nenabled: yes\ndisabled: off\nmode: 0755\nmode_12: 0o755\nduration: 1:30\nversion: 1.10\ncode: \"010\"\nplain_010: 010\ninfinity: .inf\nnot_a_number: .NaN\nnothing: ~\nempty:\ndate: 2026-12-10\nhex: 0x1F\n",
+   "valid": true,
+   "expect": {
+    "yaml_1_1": [
+     {
+      "country": false,
+      "enabled": true,
+      "disabled": false,
+      "mode": 493,
+      "mode_12": "0o755",
+      "duration": 90,
+      "version": 1.1,
+      "code": "010",
+      "plain_010": 8,
+      "infinity": {
+       "$float": "inf"
+      },
+      "not_a_number": {
+       "$float": "nan"
+      },
+      "nothing": null,
+      "empty": null,
+      "date": {
+       "$date": "2026-12-10"
+      },
+      "hex": 31
+     }
+    ],
+    "yaml_1_2": [
+     {
+      "country": "NO",
+      "enabled": "yes",
+      "disabled": "off",
+      "mode": 755,
+      "mode_12": 493,
+      "duration": "1:30",
+      "version": 1.1,
+      "code": "010",
+      "plain_010": 10,
+      "infinity": {
+       "$float": "inf"
+      },
+      "not_a_number": {
+       "$float": "nan"
+      },
+      "nothing": null,
+      "empty": null,
+      "date": "2026-12-10",
+      "hex": 31
+     }
+    ]
+   }
+  },
+  {
+   "id": "y03-anchors-multidoc",
+   "file": "config/y03-anchors-multidoc.yaml",
+   "kind": "yaml",
+   "covers": [
+    "anchors, aliases and the `<<` merge key (a YAML 1.1 type that YAML 1.2 parsers still apply) with an override",
+    "block scalars `|-`, `>` and `|+` (kept trailing blank line); double-quoted escapes (`\\u00e9`, `\\\"`, `\\t`), a single-quoted `''`; a flow mapping with a quoted key; a plain scalar folded over two lines",
+    "two documents: `...` ends the first, `---` starts the second; an alias to a scalar"
+   ],
+   "encoding": "utf-8",
+   "newline": "LF",
+   "text": "# document 1\ndefaults: &defaults\n  adapter: sqlite\n  timeout: 30\ndevelopment:\n  <<: *defaults\n  database: dev.sqlite\ntest:\n  <<: *defaults\n  timeout: 5\nliteral: |-\n  line one\n    indented two\nfolded: >\n  folded\n  into one\n\n  paragraph\nkeep: |+\n  kept trailing newlines\n\nquoted: \"caf\\u00e9 \\\"q\\\" \\t tab\"\nsingle: 'it''s'\nflow: {a: 1, b: [x, y], \"c d\": null}\nmulti_plain: this plain\n  scalar folds\n...\n---\n- second document\n- &item anchored\n- *item\n",
+   "valid": true,
+   "expect": {
+    "yaml_1_2": [
+     {
+      "defaults": {
+       "adapter": "sqlite",
+       "timeout": 30
+      },
+      "development": {
+       "adapter": "sqlite",
+       "timeout": 30,
+       "database": "dev.sqlite"
+      },
+      "test": {
+       "adapter": "sqlite",
+       "timeout": 5
+      },
+      "literal": "line one\n  indented two",
+      "folded": "folded into one\nparagraph\n",
+      "keep": "kept trailing newlines\n\n",
+      "quoted": "café \"q\" \t tab",
+      "single": "it's",
+      "flow": {
+       "a": 1,
+       "b": [
+        "x",
+        "y"
+       ],
+       "c d": null
+      },
+      "multi_plain": "this plain scalar folds"
+     },
+     [
+      "second document",
+      "anchored",
+      "anchored"
+     ]
+    ],
+    "yaml_1_1": [
+     {
+      "defaults": {
+       "adapter": "sqlite",
+       "timeout": 30
+      },
+      "development": {
+       "adapter": "sqlite",
+       "timeout": 30,
+       "database": "dev.sqlite"
+      },
+      "test": {
+       "adapter": "sqlite",
+       "timeout": 5
+      },
+      "literal": "line one\n  indented two",
+      "folded": "folded into one\nparagraph\n",
+      "keep": "kept trailing newlines\n\n",
+      "quoted": "café \"q\" \t tab",
+      "single": "it's",
+      "flow": {
+       "a": 1,
+       "b": [
+        "x",
+        "y"
+       ],
+       "c d": null
+      },
+      "multi_plain": "this plain scalar folds"
+     },
+     [
+      "second document",
+      "anchored",
+      "anchored"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "y90-tab-indent",
+   "file": "config/y90-tab-indent.yaml",
+   "kind": "yaml",
+   "covers": [
+    "*invalid:* a tab used for indentation, which YAML forbids"
+   ],
+   "encoding": "utf-8",
+   "newline": "LF",
+   "text": "key:\n\tchild: 1\n",
+   "valid": false,
+   "invalid_because": "line 2 is indented with a tab (YAML 1.2 section 6.1)",
+   "expect": {}
+  },
+  {
+   "id": "t01-pyproject",
+   "file": "config/t01-pyproject.toml",
+   "kind": "toml",
+   "covers": [
+    "TOML 1.0: quoted, empty, literal and dotted keys; a multi-line basic string with line-ending backslashes; a literal multi-line string with backslashes; an array of inline tables; a comment inside an array; an empty array",
+    "hex/octal/binary integers with underscores, the largest int64, exponent floats, inf/-inf/nan",
+    "offset (with milliseconds and with Z), local date-time, local date and local time (fractional seconds)",
+    "an array of tables; a quoted non-ASCII table name and key",
+    "values use JSON, with non-JSON types tagged: {\"$date\": ...}, {\"$datetime\": ...} (with offset), {\"$datetime_local\": ...}, {\"$time\": ...}, {\"$float\": \"nan\"|\"inf\"|\"-inf\"}"
+   ],
+   "encoding": "utf-8",
+   "newline": "LF",
+   "text": "# pyproject-style TOML with every value type\n\"quoted key\" = \"value\"\n\"\" = \"empty key\"\n'literal key' = 1\ndotted.key.path = true\nsite.\"example.org\" = true\n\n[project]\nname = \"corpus-tools\"\nversion = \"0.1.0\"\ndescription = \"\"\"\\\n  A multi-line basic string \\\n  with line-ending backslashes.\"\"\"\nregex = '''\\d+\\.\\d+'''\nauthors = [ { name = \"Corpus\", email = \"corpus@example.org\" } ]\ndependencies = [\n  \"tomli>=2; python_version < '3.11'\",  # comment inside an array\n]\nkeywords = []\n\n[project.optional-dependencies]\ndev = [\"pytest\"]\n\n[tool.numbers]\nhex = 0xDEAD_BEEF\noct = 0o755\nbin = 0b1101\nbig = 9_223_372_036_854_775_807\nneg = -17\nfloat = 6.626e-34\nunder = 1_000.5\npos_inf = inf\nneg_inf = -inf\nnan = nan\n\n[tool.dates]\noffset = 2026-12-10T08:30:00.123-05:00\nutc = 2026-12-10T13:30:00Z\nlocal_dt = 2026-12-10T08:30:00\nlocal_date = 2026-12-10\nlocal_time = 08:30:00.5\n\n[[tool.matrix]]\nos = \"linux\"\n\n[[tool.matrix]]\nos = \"windows\"\narch = [\"x64\", \"arm64\"]\n\n[tool.\"ünïcode\"]\n\"κλειδί\" = \"τιμή\"\n",
+   "valid": true,
+   "expect": {
+    "value": {
+     "quoted key": "value",
+     "": "empty key",
+     "literal key": 1,
+     "dotted": {
+      "key": {
+       "path": true
+      }
+     },
+     "site": {
+      "example.org": true
+     },
+     "project": {
+      "name": "corpus-tools",
+      "version": "0.1.0",
+      "description": "A multi-line basic string with line-ending backslashes.",
+      "regex": "\\d+\\.\\d+",
+      "authors": [
+       {
+        "name": "Corpus",
+        "email": "corpus@example.org"
+       }
+      ],
+      "dependencies": [
+       "tomli>=2; python_version < '3.11'"
+      ],
+      "keywords": [],
+      "optional-dependencies": {
+       "dev": [
+        "pytest"
+       ]
+      }
+     },
+     "tool": {
+      "numbers": {
+       "hex": 3735928559,
+       "oct": 493,
+       "bin": 13,
+       "big": 9223372036854775807,
+       "neg": -17,
+       "float": 6.626e-34,
+       "under": 1000.5,
+       "pos_inf": {
+        "$float": "inf"
+       },
+       "neg_inf": {
+        "$float": "-inf"
+       },
+       "nan": {
+        "$float": "nan"
+       }
+      },
+      "dates": {
+       "offset": {
+        "$datetime": "2026-12-10T08:30:00.123000-05:00"
+       },
+       "utc": {
+        "$datetime": "2026-12-10T13:30:00+00:00"
+       },
+       "local_dt": {
+        "$datetime_local": "2026-12-10T08:30:00"
+       },
+       "local_date": {
+        "$date": "2026-12-10"
+       },
+       "local_time": {
+        "$time": "08:30:00.500000"
+       }
+      },
+      "matrix": [
+       {
+        "os": "linux"
+       },
+       {
+        "os": "windows",
+        "arch": [
+         "x64",
+         "arm64"
+        ]
+       }
+      ],
+      "ünïcode": {
+       "κλειδί": "τιμή"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "t90-table-twice",
+   "file": "config/t90-table-twice.toml",
+   "kind": "toml",
+   "covers": [
+    "*invalid:* the same table defined twice"
+   ],
+   "encoding": "utf-8",
+   "newline": "LF",
+   "text": "[server]\nport = 80\n\n[server]\nhost = \"example.org\"\n",
+   "valid": false,
+   "invalid_because": "[server] is defined twice (TOML 1.0: tables must not be defined more than once)",
+   "expect": {}
+  },
+  {
+   "id": "c01-tsconfig-jsonc",
+   "file": "config/c01-tsconfig.jsonc",
+   "kind": "jsonc",
+   "covers": [
+    "JSON with comments (tsconfig, VS Code settings): line and block comments, a comment inside an array, trailing commas in objects and arrays",
+    "`//` and `/*` inside strings are not comments (a glob `src/**/*.ts`, a URL, an escaped quote before `//`)"
+   ],
+   "encoding": "utf-8",
+   "newline": "LF",
+   "text": "// tsconfig-style JSON with comments\n{\n  /* block comment */\n  \"compilerOptions\": {\n    \"target\": \"ES2022\", // trailing line comment\n    \"paths\": { \"@/*\": [\"./src/*\"] },\n    \"outDir\": \"dist/\",\n    \"url\": \"https://example.org/a//b\", // \"//\" inside a string is not a comment\n    \"glob\": \"src/**/*.ts\",\n    \"escaped\": \"quote \\\" then // still string\",\n  },\n  \"include\": [\"src\", /* inline */ \"tests\",],\n}\n",
+   "valid": true,
+   "expect": {
+    "value": {
+     "compilerOptions": {
+      "target": "ES2022",
+      "paths": {
+       "@/*": [
+        "./src/*"
+       ]
+      },
+      "outDir": "dist/",
+      "url": "https://example.org/a//b",
+      "glob": "src/**/*.ts",
+      "escaped": "quote \" then // still string"
+     },
+     "include": [
+      "src",
+      "tests"
+     ]
+    }
+   }
+  },
+  {
+   "id": "c02-chromium-policy",
+   "file": "config/c02-chromium-policy.json",
+   "kind": "json",
+   "covers": [
+    "a Chromium managed-policy file (`/etc/chromium/policies/managed/*.json`): booleans, integers, lists, a nested `ExtensionSettings` with a `*` key, `\\u` escapes"
+   ],
+   "encoding": "utf-8",
+   "newline": "LF",
+   "text": "{\n  \"BrowserSignin\": 0,\n  \"SyncDisabled\": true,\n  \"URLBlocklist\": [\"javascript://*\", \"chrome://crash\"],\n  \"ExtensionSettings\": {\n    \"*\": { \"installation_mode\": \"blocked\" },\n    \"aaaabbbbccccddddeeeeffffgggghhhh\": {\n      \"installation_mode\": \"force_installed\",\n      \"update_url\": \"https://example.org/service/update2/crx\"\n    }\n  },\n  \"HomepageLocation\": \"https://example.org/\\u00e9t\\u00e9\"\n}\n",
+   "valid": true,
+   "expect": {
+    "value": {
+     "BrowserSignin": 0,
+     "SyncDisabled": true,
+     "URLBlocklist": [
+      "javascript://*",
+      "chrome://crash"
+     ],
+     "ExtensionSettings": {
+      "*": {
+       "installation_mode": "blocked"
+      },
+      "aaaabbbbccccddddeeeeffffgggghhhh": {
+       "installation_mode": "force_installed",
+       "update_url": "https://example.org/service/update2/crx"
+      }
+     },
+     "HomepageLocation": "https://example.org/été"
+    }
+   }
+  },
+  {
+   "id": "i01-configparser-ini",
+   "file": "config/i01-settings.ini",
+   "kind": "ini",
+   "covers": [
+    "INI as Python's configparser reads it: `[DEFAULT]` values inherited by every section; `=` and `:`; keys folded to lower case; `;` and `#` full-line comments; an inline `;` that is part of the value; continuation lines; an empty value; `%(name)s` interpolation (raw and interpolated); a section name with spaces"
+   ],
+   "encoding": "utf-8",
+   "newline": "LF",
+   "text": "; configparser-style INI\n[DEFAULT]\nbase_dir = /var/lib/corpus\nLog_Level = INFO\n\n[server]\nhost = 127.0.0.1\nport: 8080\nurl = http://%(host)s:%(port)s/\ngreeting = hello ; not a comment for configparser\n# a full-line comment\ndescription = first line\n    continued line\n    third line\nempty =\n\n[Section With Spaces]\nkey = value with = sign\n",
+   "valid": true,
+   "expect": {
+    "sections": [
+     "server",
+     "Section With Spaces"
+    ],
+    "raw": {
+     "DEFAULT": {
+      "base_dir": "/var/lib/corpus",
+      "log_level": "INFO"
+     },
+     "server": {
+      "host": "127.0.0.1",
+      "port": "8080",
+      "url": "http://%(host)s:%(port)s/",
+      "greeting": "hello ; not a comment for configparser",
+      "description": "first line\ncontinued line\nthird line",
+      "empty": "",
+      "base_dir": "/var/lib/corpus",
+      "log_level": "INFO"
+     },
+     "Section With Spaces": {
+      "key": "value with = sign",
+      "base_dir": "/var/lib/corpus",
+      "log_level": "INFO"
+     }
+    },
+    "interpolated": {
+     "server": {
+      "url": "http://127.0.0.1:8080/"
+     }
+    }
+   }
+  },
+  {
+   "id": "e01-dotenv",
+   "file": "config/e01-dotenv.env",
+   "kind": "dotenv",
+   "covers": [
+    "a `.env` file as python-dotenv reads it: `export` prefix; unquoted values with spaces and a trailing comment; `#` inside an unquoted value; single quotes (no escapes); double quotes (`\\n` and `\\\"`); an empty value; `=` inside a value; a double-quoted value over two lines; `${VAR}` (left alone without interpolation, expanded with it)",
+    "the token-like value says it is not a secret"
+   ],
+   "encoding": "utf-8",
+   "newline": "LF",
+   "text": "# dotenv file (python-dotenv rules)\nexport APP_ENV=production\nPLAIN=value with spaces   # comment after whitespace\nHASH_IN_VALUE=abc#def\nSINGLE='literal $HOME \\n stays'\nDOUBLE=\"line1\\nline2 \\\"quoted\\\"\"\nEMPTY=\nEQUALS=a=b=c\nMULTI=\"first\nsecond\"\nEXPANDED=${APP_ENV}-suffix\nAPI_TOKEN=changeme-not-a-real-secret\n",
+   "valid": true,
+   "expect": {
+    "values": {
+     "APP_ENV": "production",
+     "PLAIN": "value with spaces",
+     "HASH_IN_VALUE": "abc#def",
+     "SINGLE": "literal $HOME \\n stays",
+     "DOUBLE": "line1\nline2 \"quoted\"",
+     "EMPTY": "",
+     "EQUALS": "a=b=c",
+     "MULTI": "first\nsecond",
+     "EXPANDED": "${APP_ENV}-suffix",
+     "API_TOKEN": "changeme-not-a-real-secret"
+    },
+    "interpolated": {
+     "EXPANDED": "production-suffix"
+    }
+   }
+  },
+  {
+   "id": "o01-os-release",
+   "file": "config/o01-os-release",
+   "kind": "os-release",
+   "covers": [
+    "os-release(5): double-quoted values with `\\\"`, `\\$` and `\\\\` escapes; a single-quoted value holding double quotes; unquoted values; a comment; `ID_LIKE` as a space-separated list"
+   ],
+   "encoding": "utf-8",
+   "newline": "LF",
+   "text": "NAME=\"Corpus OS\"\nID=corpusos\nID_LIKE=\"chromiumos gentoo\"\nPRETTY_NAME='Corpus OS 1.0 \"Quartz\"'\nVERSION=\"1.0 (\\\"Quartz\\\")\"\nVERSION_ID=1.0\nHOME_URL=\"https://example.org/\"\n# a comment\nBUG_REPORT_URL=\"https://example.org/bugs?a=1&b=\\$2\"\nANSI_COLOR=\"0;38;2;60;110;180\"\nLOGO=corpusos-logo\nVARIANT=\"Developer \\\\ Edition\"\n",
+   "valid": true,
+   "expect": {
+    "values": {
+     "NAME": "Corpus OS",
+     "ID": "corpusos",
+     "ID_LIKE": "chromiumos gentoo",
+     "PRETTY_NAME": "Corpus OS 1.0 \"Quartz\"",
+     "VERSION": "1.0 (\"Quartz\")",
+     "VERSION_ID": "1.0",
+     "HOME_URL": "https://example.org/",
+     "BUG_REPORT_URL": "https://example.org/bugs?a=1&b=$2",
+     "ANSI_COLOR": "0;38;2;60;110;180",
+     "LOGO": "corpusos-logo",
+     "VARIANT": "Developer \\ Edition"
+    },
+    "id_like": [
+     "chromiumos",
+     "gentoo"
+    ]
+   }
+  },
+  {
+   "id": "o02-lsb-release",
+   "file": "config/o02-lsb-release",
+   "kind": "lsb-release",
+   "covers": [
+    "a ChromiumOS `/etc/lsb-release`: `KEY=rest of line`, unquoted, with spaces, parentheses and braces that a shell `source` would choke on"
+   ],
+   "encoding": "utf-8",
+   "newline": "LF",
+   "text": "CHROMEOS_RELEASE_APPID={DEADBEEF-0000-4000-8000-000000000001}\nCHROMEOS_BOARD_APPID={DEADBEEF-0000-4000-8000-000000000001}\nCHROMEOS_RELEASE_BOARD=amd64-generic\nCHROMEOS_RELEASE_BRANCH_NUMBER=0\nCHROMEOS_RELEASE_BUILD_TYPE=Developer Build - corpus\nCHROMEOS_RELEASE_DESCRIPTION=16371.0.0 (Developer Build - corpus) developer-build amd64-generic\nCHROMEOS_RELEASE_NAME=Chromium OS\nCHROMEOS_RELEASE_TRACK=testimage-channel\nCHROMEOS_RELEASE_VERSION=16371.0.0\nGOOGLE_RELEASE=16371.0.0\nCHROMEOS_AUSERVER=http://localhost:8080/update\n",
+   "valid": true,
+   "expect": {
+    "values": {
+     "CHROMEOS_RELEASE_APPID": "{DEADBEEF-0000-4000-8000-000000000001}",
+     "CHROMEOS_BOARD_APPID": "{DEADBEEF-0000-4000-8000-000000000001}",
+     "CHROMEOS_RELEASE_BOARD": "amd64-generic",
+     "CHROMEOS_RELEASE_BRANCH_NUMBER": "0",
+     "CHROMEOS_RELEASE_BUILD_TYPE": "Developer Build - corpus",
+     "CHROMEOS_RELEASE_DESCRIPTION": "16371.0.0 (Developer Build - corpus) developer-build amd64-generic",
+     "CHROMEOS_RELEASE_NAME": "Chromium OS",
+     "CHROMEOS_RELEASE_TRACK": "testimage-channel",
+     "CHROMEOS_RELEASE_VERSION": "16371.0.0",
+     "GOOGLE_RELEASE": "16371.0.0",
+     "CHROMEOS_AUSERVER": "http://localhost:8080/update"
+    }
+   }
+  },
+  {
+   "id": "s01-sysctl",
+   "file": "config/s01-99-hardening.conf",
+   "kind": "sysctl",
+   "covers": [
+    "sysctl.d(5): `#` and `;` comments; `/` as the separator (same as `.`); spaces around `=` or none; leading whitespace; a value with inner spaces kept; trailing spaces dropped; a `-` prefix (ignore failure); a `*` glob (systemd-sysctl)"
+   ],
+   "encoding": "utf-8",
+   "newline": "LF",
+   "text": "# sysctl.d hardening (KSPP-style)\nkernel.kptr_restrict = 2\nkernel/dmesg_restrict=1\n; semicolon comment\n net.ipv4.ip_local_port_range = 32768   60999\n-net.ipv4.conf.all.rp_filter = 1\nnet.ipv4.conf.*.accept_redirects = 0\nvm.mmap_min_addr=65536\nkernel.yama.ptrace_scope = 2   \n",
+   "valid": true,
+   "expect": {
+    "settings": [
+     [
+      "kernel.kptr_restrict",
+      "2",
+      false
+     ],
+     [
+      "kernel.dmesg_restrict",
+      "1",
+      false
+     ],
+     [
+      "net.ipv4.ip_local_port_range",
+      "32768   60999",
+      false
+     ],
+     [
+      "net.ipv4.conf.all.rp_filter",
+      "1",
+      true
+     ],
+     [
+      "net.ipv4.conf.*.accept_redirects",
+      "0",
+      false
+     ],
+     [
+      "vm.mmap_min_addr",
+      "65536",
+      false
+     ],
+     [
+      "kernel.yama.ptrace_scope",
+      "2",
+      false
+     ]
+    ],
+    "note": "each setting is [key with dots, value, ignore_failure]"
+   }
+  },
+  {
+   "id": "u01-upstart-job",
+   "file": "config/u01-corpusd.conf",
+   "kind": "upstart",
+   "covers": [
+    "an Upstart job as ChromiumOS writes them: `start on` with an event expression continued inside parentheses over two lines; `stop on`; `oom score`; `respawn` and `respawn limit`; two `env` stanzas, one quoted; a `pre-start script ... end script` block with a `#` inside; an `exec` continued with a backslash"
+   ],
+   "encoding": "utf-8",
+   "newline": "LF",
+   "text": "# Upstart job (ChromiumOS style)\ndescription     \"Corpus daemon\"\nauthor          \"file-corpus\"\n\nstart on started system-services and (stopped pre-startup or\n          started boot-services)\nstop on stopping system-services\noom score -100\nrespawn\nrespawn limit 3 10\nenv LOG_DIR=/var/log/corpus\nenv CORPUS_ARGS=\"--verbose --strict\"\n\npre-start script\n  mkdir -p \"${LOG_DIR}\"   # create the log directory\n  chown corpus:corpus \"${LOG_DIR}\"\nend script\n\nexec minijail0 -u corpus -g corpus \\\n  /usr/bin/corpusd ${CORPUS_ARGS}\n",
+   "valid": true,
+   "expect": {
+    "stanzas": [
+     [
+      "description",
+      "Corpus daemon"
+     ],
+     [
+      "author",
+      "file-corpus"
+     ],
+     [
+      "start on",
+      "started system-services and (stopped pre-startup or started boot-services)"
+     ],
+     [
+      "stop on",
+      "stopping system-services"
+     ],
+     [
+      "oom score",
+      "-100"
+     ],
+     [
+      "respawn",
+      ""
+     ],
+     [
+      "respawn limit",
+      "3 10"
+     ],
+     [
+      "env",
+      "LOG_DIR=/var/log/corpus"
+     ],
+     [
+      "env",
+      "CORPUS_ARGS=\"--verbose --strict\""
+     ],
+     [
+      "pre-start script",
+      "  mkdir -p \"${LOG_DIR}\"   # create the log directory\n  chown corpus:corpus \"${LOG_DIR}\"\n"
+     ],
+     [
+      "exec",
+      "minijail0 -u corpus -g corpus /usr/bin/corpusd ${CORPUS_ARGS}"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "u02-upstart-override",
+   "file": "config/u02-cras.override",
+   "kind": "upstart",
+   "covers": [
+    "an Upstart `.override` file: only the stanzas it replaces (`env`, `exec`)"
+   ],
+   "encoding": "utf-8",
+   "newline": "LF",
+   "text": "# Override for the cras job: extra environment only\nenv CRAS_ARGS=\"--enable_hfp\"\nexec /usr/bin/cras ${CRAS_ARGS}\n",
+   "valid": true,
+   "expect": {
+    "stanzas": [
+     [
+      "env",
+      "CRAS_ARGS=\"--enable_hfp\""
+     ],
+     [
+      "exec",
+      "/usr/bin/cras ${CRAS_ARGS}"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "p01-seccomp-policy",
+   "file": "config/p01-corpusd-seccomp-x86_64.policy",
+   "kind": "seccomp-policy",
+   "covers": [
+    "a minijail seccomp policy (ChromiumOS): `@include` and `@frequency` directives; `syscall: 1`; argument expressions with `==`, `in ~MASK`, `||` and `&&`; `return ERRNO` as a rule and as the action when a filter fails (`filter; return EPERM`)"
+   ],
+   "encoding": "utf-8",
+   "newline": "LF",
+   "text": "# minijail seccomp policy for corpusd (x86_64)\n@include /usr/share/policy/corpus-base.policy\nread: 1\nwrite: 1\nopenat: 1\nmmap: arg2 in ~PROT_EXEC || arg2 in ~PROT_WRITE\nmprotect: arg2 in ~PROT_EXEC\nioctl: arg1 == TCGETS || arg1 == FIONREAD\nprctl: arg0 == PR_SET_NAME; return EPERM\nsocket: arg0 == AF_UNIX && arg1 == SOCK_STREAM\nkill: return EPERM\nexit_group: 1\n@frequency ./corpusd.frequency\n",
+   "valid": true,
+   "expect": {
+    "includes": [
+     "/usr/share/policy/corpus-base.policy"
+    ],
+    "frequency": [
+     "./corpusd.frequency"
+    ],
+    "rules": [
+     [
+      "read",
+      "1",
+      null
+     ],
+     [
+      "write",
+      "1",
+      null
+     ],
+     [
+      "openat",
+      "1",
+      null
+     ],
+     [
+      "mmap",
+      "arg2 in ~PROT_EXEC || arg2 in ~PROT_WRITE",
+      null
+     ],
+     [
+      "mprotect",
+      "arg2 in ~PROT_EXEC",
+      null
+     ],
+     [
+      "ioctl",
+      "arg1 == TCGETS || arg1 == FIONREAD",
+      null
+     ],
+     [
+      "prctl",
+      "arg0 == PR_SET_NAME",
+      "EPERM"
+     ],
+     [
+      "socket",
+      "arg0 == AF_UNIX && arg1 == SOCK_STREAM",
+      null
+     ],
+     [
+      "kill",
+      "return EPERM",
+      null
+     ],
+     [
+      "exit_group",
+      "1",
+      null
+     ]
+    ],
+    "note": "each rule is [syscall, filter, errno returned when the filter does not match or null]"
+   }
+  },
+  {
+   "id": "alsa01-ucm2-card",
+   "file": "config/ucm2/corpus-card/corpus-card.conf",
+   "kind": "alsa-conf",
+   "covers": [
+    "an ALSA UCM2 card file: `Syntax 6`; `=` and `;` as optional separators; `SectionUseCase.\"HiFi\"` (a dotted id with a quoted part); `Define.SpeakerPCM` with a `${CardId}` substitution left for alsa-lib"
+   ],
+   "encoding": "utf-8",
+   "newline": "LF",
+   "text": "Syntax 6\n\nComment = \"Corpus sound card\";\n\nSectionUseCase.\"HiFi\" {\n\tFile \"HiFi.conf\"\n\tComment \"Play HiFi quality music\"\n}\n\nDefine.SpeakerPCM \"hw:${CardId},0\"\n",
+   "valid": true,
+   "expect": {
+    "tree": {
+     "Syntax": 6,
+     "Comment": "Corpus sound card",
+     "SectionUseCase": {
+      "HiFi": {
+       "File": "HiFi.conf",
+       "Comment": "Play HiFi quality music"
+      }
+     },
+     "Define": {
+      "SpeakerPCM": "hw:${CardId},0"
+     }
+    }
+   }
+  },
+  {
+   "id": "alsa02-ucm2-verb",
+   "file": "config/ucm2/corpus-card/HiFi.conf",
+   "kind": "alsa-conf",
+   "covers": [
+    "a UCM2 verb file: arrays of `cset` pairs (an array holds every token as its own value), compounds, an `If` block with `Condition`/`True`, single-quoted strings, a dotted id with a value (`Value.PlaybackPriority`), tab indentation and comments"
+   ],
+   "encoding": "utf-8",
+   "newline": "LF",
+   "text": "# HiFi verb for the corpus card\nSectionVerb {\n\tEnableSequence [\n\t\tcset \"name='Master Playback Switch' on\"\n\t\tcset \"name='Master Playback Volume' 80%\"\n\t]\n\tValue {\n\t\tTQ \"HiFi\"\n\t}\n}\n\nSectionDevice.\"Speaker\" {\n\tComment \"Speaker\"\n\tValue {\n\t\tPlaybackPriority 100\n\t\tPlaybackPCM \"${var:SpeakerPCM}\"\n\t}\n\tEnableSequence [\n\t\tcset \"name='Speaker Switch' on\"\n\t]\n}\n\nIf.headphone {\n\tCondition {\n\t\tType ControlExists\n\t\tControl \"name='Headphone Jack'\"\n\t}\n\tTrue {\n\t\tSectionDevice.\"Headphones\" {\n\t\t\tComment 'Headphones'\n\t\t\tConflictingDevice [ \"Speaker\" ]\n\t\t\tValue.PlaybackPriority 200\n\t\t}\n\t}\n}\n",
+   "valid": true,
+   "expect": {
+    "tree": {
+     "SectionVerb": {
+      "EnableSequence": [
+       "cset",
+       "name='Master Playback Switch' on",
+       "cset",
+       "name='Master Playback Volume' 80%"
+      ],
+      "Value": {
+       "TQ": "HiFi"
+      }
+     },
+     "SectionDevice": {
+      "Speaker": {
+       "Comment": "Speaker",
+       "Value": {
+        "PlaybackPriority": 100,
+        "PlaybackPCM": "${var:SpeakerPCM}"
+       },
+       "EnableSequence": [
+        "cset",
+        "name='Speaker Switch' on"
+       ]
+      }
+     },
+     "If": {
+      "headphone": {
+       "Condition": {
+        "Type": "ControlExists",
+        "Control": "name='Headphone Jack'"
+       },
+       "True": {
+        "SectionDevice": {
+         "Headphones": {
+          "Comment": "Headphones",
+          "ConflictingDevice": [
+           "Speaker"
+          ],
+          "Value": {
+           "PlaybackPriority": 200
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "x01-xorg-conf",
+   "file": "config/x01-20-corpus.conf",
+   "kind": "xorg-conf",
+   "covers": [
+    "an `xorg.conf.d` snippet: three `Section`/`EndSection` blocks, `Option` entries with two quoted arguments, unquoted and quoted values, a comment after an entry"
+   ],
+   "encoding": "utf-8",
+   "newline": "LF",
+   "text": "# X.org configuration snippet\nSection \"Device\"\n    Identifier  \"Corpus Graphics\"\n    Driver      \"modesetting\"\n    Option      \"TearFree\" \"true\"\n    Option      \"DRI\"      \"3\"\nEndSection\n\nSection \"InputClass\"\n    Identifier \"touchpad\"\n    MatchIsTouchpad \"on\"\n    MatchDevicePath \"/dev/input/event*\"\n    Driver \"libinput\"\n    Option \"Tapping\" \"on\"   # comment after an entry\nEndSection\n\nSection \"ServerFlags\"\n    Option \"AutoAddGPU\" \"off\"\nEndSection\n",
+   "valid": true,
+   "expect": {
+    "sections": [
+     {
+      "section": "Device",
+      "entries": [
+       [
+        "Identifier",
+        "Corpus Graphics"
+       ],
+       [
+        "Driver",
+        "modesetting"
+       ],
+       [
+        "Option",
+        "TearFree",
+        "true"
+       ],
+       [
+        "Option",
+        "DRI",
+        "3"
+       ]
+      ]
+     },
+     {
+      "section": "InputClass",
+      "entries": [
+       [
+        "Identifier",
+        "touchpad"
+       ],
+       [
+        "MatchIsTouchpad",
+        "on"
+       ],
+       [
+        "MatchDevicePath",
+        "/dev/input/event*"
+       ],
+       [
+        "Driver",
+        "libinput"
+       ],
+       [
+        "Option",
+        "Tapping",
+        "on"
+       ]
+      ]
+     },
+     {
+      "section": "ServerFlags",
+      "entries": [
+       [
+        "Option",
+        "AutoAddGPU",
+        "off"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "n01-nftables",
+   "file": "config/n01-firewall.nft",
+   "kind": "nftables",
+   "covers": [
+    "an nftables ruleset as `nft -f` loads it: shebang, `flush ruleset`, `define` variables, an `inet` table with a named set and three base chains (type/hook/priority/policy on one line with `;`), anonymous sets, `ct state`, a comment after a rule, an `ip` nat table with `masquerade`"
+   ],
+   "encoding": "utf-8",
+   "newline": "LF",
+   "text": "#!/usr/sbin/nft -f\n# Host firewall (corpus)\nflush ruleset\n\ndefine ssh_port = 22\ndefine lan = 192.168.0.0/16\n\ntable inet filter {\n\tset allowed_tcp {\n\t\ttype inet_service\n\t\telements = { $ssh_port, 80, 443 }\n\t}\n\n\tchain input {\n\t\ttype filter hook input priority filter; policy drop;\n\t\tct state established,related accept\n\t\tct state invalid drop\n\t\tiif \"lo\" accept\n\t\tip saddr $lan tcp dport @allowed_tcp accept\n\t\tmeta l4proto { icmp, ipv6-icmp } accept   # ping\n\t\tcounter comment \"dropped by policy\"\n\t}\n\n\tchain forward {\n\t\ttype filter hook forward priority filter; policy drop;\n\t}\n\n\tchain output {\n\t\ttype filter hook output priority filter; policy accept;\n\t}\n}\n\ntable ip nat {\n\tchain postrouting {\n\t\ttype nat hook postrouting priority srcnat; policy accept;\n\t\toifname \"eth0\" masquerade\n\t}\n}\n",
+   "valid": true,
+   "expect": {
+    "defines": {
+     "ssh_port": "22",
+     "lan": "192.168.0.0/16"
+    },
+    "tables": [
+     {
+      "family": "inet",
+      "name": "filter",
+      "sets": [
+       "allowed_tcp"
+      ],
+      "chains": [
+       {
+        "name": "input",
+        "type": "filter",
+        "hook": "input",
+        "priority": "filter",
+        "policy": "drop",
+        "rules": 6
+       },
+       {
+        "name": "forward",
+        "type": "filter",
+        "hook": "forward",
+        "priority": "filter",
+        "policy": "drop",
+        "rules": 0
+       },
+       {
+        "name": "output",
+        "type": "filter",
+        "hook": "output",
+        "priority": "filter",
+        "policy": "accept",
+        "rules": 0
+       }
+      ]
+     },
+     {
+      "family": "ip",
+      "name": "nat",
+      "sets": [],
+      "chains": [
+       {
+        "name": "postrouting",
+        "type": "nat",
+        "hook": "postrouting",
+        "priority": "srcnat",
+        "policy": "accept",
+        "rules": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "hd01-pages-headers",
+   "file": "config/hd01-_headers",
+   "kind": "cf-headers",
+   "covers": [
+    "a Cloudflare Pages `_headers` file: URL patterns with a splat, a `:placeholder` and an absolute `https://:project.pages.dev/*` pattern; indented `Name: value` lines; a strict `'self'` CSP with `;` inside the value; `! Name` to detach a header set by an earlier rule; comments"
+   ],
+   "encoding": "utf-8",
+   "newline": "LF",
+   "text": "# Cloudflare Pages _headers\n/*\n  X-Frame-Options: DENY\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  Content-Security-Policy: default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'\n  Cross-Origin-Embedder-Policy: require-corp\n  Cross-Origin-Opener-Policy: same-origin\n\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n  ! Referrer-Policy\n\n/:lang/docs/*\n  X-Robots-Tag: noindex\n\nhttps://:project.pages.dev/*\n  X-Robots-Tag: noindex\n",
+   "valid": true,
+   "expect": {
+    "rules": [
+     {
+      "pattern": "/*",
+      "set": [
+       [
+        "X-Frame-Options",
+        "DENY"
+       ],
+       [
+        "X-Content-Type-Options",
+        "nosniff"
+       ],
+       [
+        "Referrer-Policy",
+        "no-referrer"
+       ],
+       [
+        "Content-Security-Policy",
+        "default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'"
+       ],
+       [
+        "Cross-Origin-Embedder-Policy",
+        "require-corp"
+       ],
+       [
+        "Cross-Origin-Opener-Policy",
+        "same-origin"
+       ]
+      ],
+      "detach": []
+     },
+     {
+      "pattern": "/assets/*",
+      "set": [
+       [
+        "Cache-Control",
+        "public, max-age=31536000, immutable"
+       ]
+      ],
+      "detach": [
+       "Referrer-Policy"
+      ]
+     },
+     {
+      "pattern": "/:lang/docs/*",
+      "set": [
+       [
+        "X-Robots-Tag",
+        "noindex"
+       ]
+      ],
+      "detach": []
+     },
+     {
+      "pattern": "https://:project.pages.dev/*",
+      "set": [
+       [
+        "X-Robots-Tag",
+        "noindex"
+       ]
+      ],
+      "detach": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "d01-before-README-txt",
+   "file": "patch/before/README.txt",
+   "kind": "patch-tree",
+   "covers": [
+    "a file the patch applies to"
+   ],
+   "encoding": "utf-8",
+   "newline": "raw",
+   "parts": [
+    "Corpus patch example\nline two\nline three"
+   ],
+   "valid": true,
+   "expect": {}
+  },
+  {
+   "id": "d01-before-old_name-cfg",
+   "file": "patch/before/old_name.cfg",
+   "kind": "patch-tree",
+   "covers": [
+    "a file the patch applies to"
+   ],
+   "encoding": "utf-8",
+   "newline": "raw",
+   "parts": [
+    "key = 1\n"
+   ],
+   "valid": true,
+   "expect": {}
+  },
+  {
+   "id": "d01-before-remove_me-txt",
+   "file": "patch/before/remove_me.txt",
+   "kind": "patch-tree",
+   "covers": [
+    "a file the patch applies to"
+   ],
+   "encoding": "utf-8",
+   "newline": "raw",
+   "parts": [
+    "obsolete\n"
+   ],
+   "valid": true,
+   "expect": {}
+  },
+  {
+   "id": "d01-before-src-hello-py",
+   "file": "patch/before/src/hello.py",
+   "kind": "patch-tree",
+   "covers": [
+    "a file the patch applies to"
+   ],
+   "encoding": "utf-8",
+   "newline": "raw",
+   "parts": [
+    "def hello():\n    return \"hello\"\n"
+   ],
+   "valid": true,
+   "expect": {}
+  },
+  {
+   "id": "d01-before-windows-bat",
+   "file": "patch/before/windows.bat",
+   "kind": "patch-tree",
+   "covers": [
+    "a file the patch applies to"
+   ],
+   "encoding": "utf-8",
+   "newline": "raw",
+   "parts": [
+    "@echo off\r\necho one\r\n"
+   ],
+   "valid": true,
+   "expect": {}
+  },
+  {
+   "id": "d01-after-README-txt",
+   "file": "patch/after/README.txt",
+   "kind": "patch-tree",
+   "covers": [
+    "what the file must be after the patch"
+   ],
+   "encoding": "utf-8",
+   "newline": "raw",
+   "parts": [
+    "Corpus patch example\nline two\nline three\n"
+   ],
+   "valid": true,
+   "expect": {},
+   "mode": 420
+  },
+  {
+   "id": "d01-after-new_name-cfg",
+   "file": "patch/after/new_name.cfg",
+   "kind": "patch-tree",
+   "covers": [
+    "what the file must be after the patch"
+   ],
+   "encoding": "utf-8",
+   "newline": "raw",
+   "parts": [
+    "key = 1\n"
+   ],
+   "valid": true,
+   "expect": {},
+   "mode": 420
+  },
+  {
+   "id": "d01-after-scripts-run-sh",
+   "file": "patch/after/scripts/run.sh",
+   "kind": "patch-tree",
+   "covers": [
+    "what the file must be after the patch"
+   ],
+   "encoding": "utf-8",
+   "newline": "raw",
+   "parts": [
+    "#!/bin/sh\necho run\n"
+   ],
+   "valid": true,
+   "expect": {},
+   "mode": 493
+  },
+  {
+   "id": "d01-after-src-hello-py",
+   "file": "patch/after/src/hello.py",
+   "kind": "patch-tree",
+   "covers": [
+    "what the file must be after the patch"
+   ],
+   "encoding": "utf-8",
+   "newline": "raw",
+   "parts": [
+    "def hello(name=\"world\"):\n    return f\"hello {name}\"\n"
+   ],
+   "valid": true,
+   "expect": {},
+   "mode": 420
+  },
+  {
+   "id": "d01-after-windows-bat",
+   "file": "patch/after/windows.bat",
+   "kind": "patch-tree",
+   "covers": [
+    "what the file must be after the patch"
+   ],
+   "encoding": "utf-8",
+   "newline": "raw",
+   "parts": [
+    "@echo off\r\necho two\r\n"
+   ],
+   "valid": true,
+   "expect": {},
+   "mode": 420
+  },
+  {
+   "id": "d01-format-patch",
+   "file": "patch/0001-rework-hello.patch",
+   "kind": "patch",
+   "covers": [
+    "`git format-patch` output: an mbox `From ` line, an RFC 2047 encoded author, a subject folded over two lines, a diffstat, the `-- ` signature",
+    "a modification, a pure rename (similarity 100%), a deletion, a new executable file, `\\ No newline at end of file` on the old side, a hunk with `+0,0` and one with `-0,0`, a file with CRLF lines (so the patch has mixed line ends)",
+    "`index` lines carry the abbreviated SHA-1 blob ids of the files in `before/` and `after/`"
+   ],
+   "encoding": "utf-8",
+   "newline": "raw",
+   "parts": [
+    "From 0123456789abcdef0123456789abcdef01234567 Mon Sep 17 00:00:00 2001\nFrom: =?UTF-8?q?Corpus=20Contribut=C3=A9ur?= <corpus@example.org>\nDate: Thu, 10 Dec 2026 08:30:00 -0500\nSubject: [PATCH] Rework hello, rename config, add run script\n with a folded subject line\n\nBody text of the commit message.\n---\n README.txt                   | 2 +-\n old_name.cfg => new_name.cfg | 0\n remove_me.txt                | 1 -\n scripts/run.sh               | 2 ++\n src/hello.py                 | 4 ++--\n windows.bat                  | 2 +-\n 6 files changed, 6 insertions(+), 5 deletions(-)\n rename old_name.cfg => new_name.cfg (100%)\n delete mode 100644 remove_me.txt\n create mode 100755 scripts/run.sh\n\ndiff --git a/README.txt b/README.txt\nindex 1913fa4..2686e6d 100644\n--- a/README.txt\n+++ b/README.txt\n@@ -1,3 +1,3 @@\n Corpus patch example\n line two\n-line three\n\\ No newline at end of file\n+line three\ndiff --git a/old_name.cfg b/new_name.cfg\nsimilarity index 100%\nrename from old_name.cfg\nrename to new_name.cfg\ndiff --git a/remove_me.txt b/remove_me.txt\ndeleted file mode 100644\nindex 6e263ab..0000000\n--- a/remove_me.txt\n+++ /dev/null\n@@ -1 +0,0 @@\n-obsolete\ndiff --git a/scripts/run.sh b/scripts/run.sh\nnew file mode 100755\nindex 0000000..85ba14d\n--- /dev/null\n+++ b/scripts/run.sh\n@@ -0,0 +1,2 @@\n+#!/bin/sh\n+echo run\ndiff --git a/src/hello.py b/src/hello.py\nindex d58c878..ef504c7 100644\n--- a/src/hello.py\n+++ b/src/hello.py\n@@ -1,2 +1,2 @@\n-def hello():\n-    return \"hello\"\n+def hello(name=\"world\"):\n+    return f\"hello {name}\"\ndiff --git a/windows.bat b/windows.bat\nindex 46b707e..ceaff72 100644\n--- a/windows.bat\n+++ b/windows.bat\n@@ -1,2 +1,2 @@\n @echo off\r\n-echo one\r\n+echo two\r\n-- \n2.47.0\n\n"
+   ],
+   "valid": true,
+   "expect": {
+    "author": "Corpus Contributéur <corpus@example.org>",
+    "subject": "Rework hello, rename config, add run script with a folded subject line",
+    "files": [
+     {
+      "status": "M",
+      "old": "README.txt",
+      "new": "README.txt"
+     },
+     {
+      "status": "R",
+      "old": "old_name.cfg",
+      "new": "new_name.cfg"
+     },
+     {
+      "status": "D",
+      "old": "remove_me.txt",
+      "new": null
+     },
+     {
+      "status": "A",
+      "old": null,
+      "new": "scripts/run.sh",
+      "mode": "100755"
+     },
+     {
+      "status": "M",
+      "old": "src/hello.py",
+      "new": "src/hello.py"
+     },
+     {
+      "status": "M",
+      "old": "windows.bat",
+      "new": "windows.bat"
+     }
+    ],
+    "insertions": 6,
+    "deletions": 5,
+    "applies_to": "patch/before",
+    "result": "patch/after"
+   }
+  },
+  {
+   "id": "eb01-ebuild",
+   "file": "gentoo/app-misc/corpus-tools/corpus-tools-1.2.3_rc1-r2.ebuild",
+   "kind": "ebuild",
+   "covers": [
+    "a Gentoo ebuild (EAPI 8): the version in the file name (`_rc1` suffix, `-r2` revision); `PYTHON_COMPAT` with brace expansion; `inherit`; a multi-line `SRC_URI` with `->` renaming and a USE-conditional group; `KEYWORDS` with `~` and `-`; `IUSE` defaults (`+seccomp`); `|| ( )` any-of dependencies; a tab-stripped here-document in `src_install`"
+   ],
+   "encoding": "utf-8",
+   "newline": "LF",
+   "text": "# Copyright 2026 file-corpus\n# Distributed under the terms of the MIT License\n\nEAPI=8\n\nPYTHON_COMPAT=( python3_{12..13} )\ninherit python-single-r1 systemd\n\nDESCRIPTION=\"Corpus tools: build and verify test fixtures\"\nHOMEPAGE=\"https://example.org/corpus-tools\"\nSRC_URI=\"https://example.org/releases/v${PV}.tar -> ${P}.tar\n\tdoc? ( https://example.org/releases/${PN}-docs-${PV}.tar.xz )\"\n\nLICENSE=\"MIT\"\nSLOT=\"0\"\nKEYWORDS=\"~amd64 ~arm64 -x86\"\nIUSE=\"+seccomp doc test\"\nRESTRICT=\"!test? ( test )\"\nREQUIRED_USE=\"${PYTHON_REQUIRED_USE}\"\n\nRDEPEND=\"${PYTHON_DEPS}\n\tseccomp? ( sys-libs/libseccomp )\n\t|| ( app-arch/zstd app-arch/xz-utils )\"\nDEPEND=\"${RDEPEND}\"\n\nsrc_install() {\n\tpython_doscript corpus-verify\n\tnewinitd \"${FILESDIR}\"/corpusd.initd corpusd\n\tinsinto /etc/corpus\n\tnewins - corpus.conf <<-EOF\n\t\tstrict = true\n\tEOF\n}\n",
+   "valid": true,
+   "expect": {
+    "category": "app-misc",
+    "PN": "corpus-tools",
+    "PV": "1.2.3_rc1",
+    "PR": "r2",
+    "PVR": "1.2.3_rc1-r2",
+    "P": "corpus-tools-1.2.3_rc1",
+    "version": {
+     "numbers": [
+      1,
+      2,
+      3
+     ],
+     "letter": null,
+     "suffixes": [
+      [
+       "rc",
+       1
+      ]
+     ],
+     "revision": 2
+    },
+    "vars": {
+     "EAPI": "8",
+     "LICENSE": "MIT",
+     "SLOT": "0",
+     "KEYWORDS": [
+      "~amd64",
+      "~arm64",
+      "-x86"
+     ],
+     "IUSE": [
+      [
+       "seccomp",
+       true
+      ],
+      [
+       "doc",
+       false
+      ],
+      [
+       "test",
+       false
+      ]
+     ],
+     "SRC_URI": [
+      "https://example.org/releases/v1.2.3_rc1.tar",
+      "->",
+      "corpus-tools-1.2.3_rc1.tar",
+      "doc?",
+      "(",
+      "https://example.org/releases/corpus-tools-docs-1.2.3_rc1.tar.xz",
+      ")"
+     ]
+    },
+    "inherit": [
+     "python-single-r1",
+     "systemd"
+    ],
+    "functions": [
+     "src_install"
+    ],
+    "distfiles_always": [
+     "corpus-tools-1.2.3_rc1.tar"
+    ]
+   }
+  },
+  {
+   "id": "eb02-distfile",
+   "file": "gentoo/distfiles/corpus-tools-1.2.3_rc1.tar",
+   "kind": "tar-distfile",
+   "covers": [
+    "the distfile the ebuild fetches: a ustar archive written here (fixed owner and times), so its size and hashes in `Manifest` can be checked"
+   ],
+   "encoding": "utf-8",
+   "newline": "LF",
+   "valid": true,
+   "expect": {
+    "members": [
+     [
+      "corpus-tools-1.2.3_rc1/",
+      "dir"
+     ],
+     [
+      "corpus-tools-1.2.3_rc1/corpus-verify",
+      "file"
+     ],
+     [
+      "corpus-tools-1.2.3_rc1/README",
+      "file"
+     ]
+    ]
+   },
+   "tar_members": [
+    {
+     "name": "corpus-tools-1.2.3_rc1/",
+     "type": "dir",
+     "mode": 493
+    },
+    {
+     "name": "corpus-tools-1.2.3_rc1/corpus-verify",
+     "type": "file",
+     "mode": 493,
+     "data": "#!/usr/bin/env python3\nprint('ALL OK')\n"
+    },
+    {
+     "name": "corpus-tools-1.2.3_rc1/README",
+     "type": "file",
+     "mode": 420,
+     "data": "corpus-tools: build and verify test fixtures\n"
+    }
+   ]
+  },
+  {
+   "id": "eb03-manifest",
+   "file": "gentoo/app-misc/corpus-tools/Manifest",
+   "kind": "gentoo-manifest",
+   "covers": [
+    "a thin Gentoo `Manifest`: one `DIST` line with the size, BLAKE2B and SHA512 of the distfile above"
+   ],
+   "encoding": "utf-8",
+   "newline": "LF",
+   "valid": true,
+   "expect": {
+    "entries": [
+     [
+      "DIST",
+      "corpus-tools-1.2.3_rc1.tar",
+      "gentoo/distfiles/corpus-tools-1.2.3_rc1.tar"
+     ]
+    ]
+   },
+   "generated": "manifest-dist",
+   "dist": "gentoo/distfiles/corpus-tools-1.2.3_rc1.tar"
+  },
+  {
+   "id": "k00-alpha-txt",
+   "file": "checksums/payload/alpha.txt",
+   "kind": "sums-payload",
+   "covers": [
+    "a file listed in the checksum files"
+   ],
+   "encoding": "utf-8",
+   "newline": "raw",
+   "parts": [
+    "alpha\n"
+   ],
+   "valid": true,
+   "expect": {}
+  },
+  {
+   "id": "k00-name-with-spaces-txt",
+   "file": "checksums/payload/name with spaces.txt",
+   "kind": "sums-payload",
+   "covers": [
+    "a file listed in the checksum files"
+   ],
+   "encoding": "utf-8",
+   "newline": "raw",
+   "parts": [
+    "spaces\n"
+   ],
+   "valid": true,
+   "expect": {}
+  },
+  {
+   "id": "k00-binary-bin",
+   "file": "checksums/payload/binary.bin",
+   "kind": "sums-payload",
+   "covers": [
+    "a file listed in the checksum files"
+   ],
+   "encoding": "utf-8",
+   "newline": "raw",
+   "parts": [
+    {
+     "b64": "AAEC/w=="
+    }
+   ],
+   "valid": true,
+   "expect": {}
+  },
+  {
+   "id": "k00-tagged-txt",
+   "file": "checksums/payload/tagged.txt",
+   "kind": "sums-payload",
+   "covers": [
+    "a file listed in the checksum files"
+   ],
+   "encoding": "utf-8",
+   "newline": "raw",
+   "parts": [
+    "tagged\n"
+   ],
+   "valid": true,
+   "expect": {}
+  },
+  {
+   "id": "k01-sha512sums",
+   "file": "checksums/SHA512SUMS",
+   "kind": "checksum-list",
+   "covers": [
+    "`sha512sum` output: text-mode (two spaces) and binary-mode (` *`) lines, a file name with spaces, and a BSD-style tagged line (`SHA512 (name) = ...`, as `sha512sum --tag` writes) in the same file"
+   ],
+   "encoding": "utf-8",
+   "newline": "LF",
+   "valid": true,
+   "expect": {
+    "entries": [
+     [
+      "payload/alpha.txt",
+      "text"
+     ],
+     [
+      "payload/binary.bin",
+      "binary"
+     ],
+     [
+      "payload/name with spaces.txt",
+      "text"
+     ],
+     [
+      "payload/tagged.txt",
+      "tag"
+     ]
+    ]
+   },
+   "generated": "sums",
+   "algo": "sha512",
+   "lines": [
+    [
+     "text",
+     "payload/alpha.txt"
+    ],
+    [
+     "binary",
+     "payload/binary.bin"
+    ],
+    [
+     "text",
+     "payload/name with spaces.txt"
+    ],
+    [
+     "tag",
+     "payload/tagged.txt"
+    ]
+   ]
+  },
+  {
+   "id": "k02-sha256sums-crlf",
+   "file": "checksums/SHA256SUMS-windows.txt",
+   "kind": "checksum-list",
+   "covers": [
+    "the same list for SHA-256 written on Windows: CRLF line ends and upper-case hex digits"
+   ],
+   "encoding": "utf-8",
+   "newline": "CRLF",
+   "valid": true,
+   "expect": {
+    "entries": [
+     [
+      "payload/alpha.txt",
+      "text"
+     ],
+     [
+      "payload/binary.bin",
+      "binary"
+     ],
+     [
+      "payload/name with spaces.txt",
+      "text"
+     ]
+    ]
+   },
+   "generated": "sums",
+   "algo": "sha256",
+   "upper": true,
+   "lines": [
+    [
+     "text",
+     "payload/alpha.txt"
+    ],
+    [
+     "binary",
+     "payload/binary.bin"
+    ],
+    [
+     "text",
+     "payload/name with spaces.txt"
+    ]
+   ]
+  },
+  {
+   "id": "ps01-utf8-bom-crlf",
+   "file": "scripts/ps01-utf8-bom-crlf.ps1",
+   "kind": "powershell",
+   "covers": [
+    "PowerShell with a UTF-8 BOM and CRLF: what Windows PowerShell 5.1 needs to read non-ASCII text correctly; `#Requires`, a `param()` block, single- and double-quoted here-strings, a backtick escape"
+   ],
+   "encoding": "utf-8-sig",
+   "newline": "CRLF",
+   "text": "#Requires -Version 5.1\nparam(\n    [string]$Image = \"disk.vhdx\",\n    [switch]$Strict\n)\n$ErrorActionPreference = 'Stop'\n$dash = \"—\"\n$name = 'Résumé'\n$literal = @'\nNo $expansion here — single-quoted here-string\n'@\n$expanded = @\"\nImage: $Image `t tab\n\"@\nWrite-Host \"$name $dash $literal\"\n",
+   "valid": true,
+   "expect": {
+    "windows_powershell_5_1_reads_as": "utf-8",
+    "lines": {
+     "$dash": "$dash = \"—\"",
+     "$name": "$name = 'Résumé'"
+    }
+   }
+  },
+  {
+   "id": "ps02-utf8-no-bom",
+   "file": "scripts/ps02-utf8-no-bom.ps1",
+   "kind": "powershell",
+   "covers": [
+    "the same script in UTF-8 without a BOM and with LF: PowerShell 7 reads it as UTF-8, Windows PowerShell 5.1 reads it in the ANSI code page (windows-1252 on an English system), so `—` becomes `â€”` and `é` becomes `Ã©`"
+   ],
+   "encoding": "utf-8",
+   "newline": "LF",
+   "text": "#Requires -Version 5.1\nparam(\n    [string]$Image = \"disk.vhdx\",\n    [switch]$Strict\n)\n$ErrorActionPreference = 'Stop'\n$dash = \"—\"\n$name = 'Résumé'\n$literal = @'\nNo $expansion here — single-quoted here-string\n'@\n$expanded = @\"\nImage: $Image `t tab\n\"@\nWrite-Host \"$name $dash $literal\"\n",
+   "valid": true,
+   "expect": {
+    "windows_powershell_5_1_reads_as": "windows-1252",
+    "lines": {
+     "$dash": "$dash = \"—\"",
+     "$name": "$name = 'Résumé'"
+    },
+    "windows_powershell_5_1_sees": {
+     "$dash": "$dash = \"â€”\"",
+     "$name": "$name = 'RÃ©sumÃ©'"
+    }
+   }
+  },
+  {
+   "id": "ps03-utf16le-bom",
+   "file": "scripts/ps03-utf16le-bom.ps1",
+   "kind": "powershell",
+   "covers": [
+    "the same script in UTF-16LE with a BOM and CRLF, what Windows PowerShell 5.1's `Out-File` and `>` write by default; a reader that assumes UTF-8 sees NUL bytes between letters"
+   ],
+   "encoding": "utf-16-le-bom",
+   "newline": "CRLF",
+   "text": "#Requires -Version 5.1\nparam(\n    [string]$Image = \"disk.vhdx\",\n    [switch]$Strict\n)\n$ErrorActionPreference = 'Stop'\n$dash = \"—\"\n$name = 'Résumé'\n$literal = @'\nNo $expansion here — single-quoted here-string\n'@\n$expanded = @\"\nImage: $Image `t tab\n\"@\nWrite-Host \"$name $dash $literal\"\n",
+   "valid": true,
+   "expect": {
+    "windows_powershell_5_1_reads_as": "utf-16-le",
+    "lines": {
+     "$dash": "$dash = \"—\"",
+     "$name": "$name = 'Résumé'"
+    }
+   }
+  },
+  {
+   "id": "sh01-bash-lf",
+   "file": "scripts/sh01-bash-lf.sh",
+   "kind": "shell",
+   "covers": [
+    "a Bash script: `env` shebang, `set -euo pipefail`, parameter defaults, arrays with mixed quoting, ANSI-C `$'...'` quoting, a quoted here-document (no expansion) and a `<<-` one with tab-stripped lines"
+   ],
+   "encoding": "utf-8",
+   "newline": "LF",
+   "text": "#!/usr/bin/env bash\n# Bash edge cases\nset -euo pipefail\nreadonly IMAGE=\"${1:-disk.img}\"\ndeclare -a parts=(STATE \"KERN-A\" 'ROOT A')\nprintf '%s\\n' \"${parts[@]}\"\ntab=$'a\\tb'\ncat <<'EOF'\nliteral $IMAGE\nEOF\ncat <<-EOF\n\texpanded ${IMAGE}\n\tEOF\nif [[ -f \"$IMAGE\" ]]; then\n  echo \"found\"\nfi\n",
+   "valid": true,
+   "expect": {
+    "shebang": "/usr/bin/env bash",
+    "heredocs": [
+     "EOF",
+     "EOF"
+    ]
+   },
+   "mode": 493
+  },
+  {
+   "id": "sh90-bash-crlf",
+   "file": "scripts/sh90-bash-crlf.sh",
+   "kind": "shell",
+   "covers": [
+    "*invalid:* the same script with CRLF line ends, as a Windows checkout without `.gitattributes` makes it: Bash reads the carriage returns as part of each word"
+   ],
+   "encoding": "utf-8",
+   "newline": "CRLF",
+   "text": "#!/usr/bin/env bash\n# Bash edge cases\nset -euo pipefail\nreadonly IMAGE=\"${1:-disk.img}\"\ndeclare -a parts=(STATE \"KERN-A\" 'ROOT A')\nprintf '%s\\n' \"${parts[@]}\"\ntab=$'a\\tb'\ncat <<'EOF'\nliteral $IMAGE\nEOF\ncat <<-EOF\n\texpanded ${IMAGE}\n\tEOF\nif [[ -f \"$IMAGE\" ]]; then\n  echo \"found\"\nfi\n",
+   "valid": false,
+   "invalid_because": "CRLF line ends: bash treats \\r as part of words, so `set -euo pipefail\\r` fails and `then\\r` is not the keyword `then`",
+   "expect": {
+    "shebang": "/usr/bin/env bash\r"
+   },
+   "mode": 493
+  },
+  {
+   "id": "l01-serial-console",
+   "file": "logs/l01-serial-console.log",
+   "kind": "serial-log",
+   "covers": [
+    "a serial console capture: NUL bytes before the first line, CRLF, ANSI colour escapes, a progress line rewritten with bare CRs, two bytes of line noise that are not UTF-8, no newline after the login prompt"
+   ],
+   "encoding": "utf-8",
+   "newline": "raw",
+   "parts": [
+    {
+     "b64": "AAA="
+    },
+    "[    0.000000] Linux version 6.6.0-corpus (builder@corpus) #1 SMP PREEMPT\r\n[    0.004000] Command line: BOOT_IMAGE=/syslinux/vmlinuz.A root=/dev/dm-0 dm_verity.error_behavior=3\r\n\u001b[0;32m[  OK  ]\u001b[0m Started corpusd.\r\nProgress: 10%\rProgress: 50%\rProgress: 100%\r\nline noise: ",
+    {
+     "b64": "//4="
+    },
+    "\r\nlogin: "
+   ],
+   "valid": true,
+   "expect": {
+    "lines": 6,
+    "nul_bytes": 2,
+    "ansi_sequences": 2,
+    "bare_carriage_returns": 2,
+    "invalid_utf8_bytes": 2,
+    "final_newline": false,
+    "rendered": [
+     "[    0.000000] Linux version 6.6.0-corpus (builder@corpus) #1 SMP PREEMPT",
+     "[    0.004000] Command line: BOOT_IMAGE=/syslinux/vmlinuz.A root=/dev/dm-0 dm_verity.error_behavior=3",
+     "[  OK  ] Started corpusd.",
+     "Progress: 100%",
+     "line noise: ��",
+     "login: "
+    ],
+    "note": "rendered: NULs dropped, ANSI escapes removed, each bare CR returns to the start of the line, invalid bytes replaced by U+FFFD"
+   }
+  },
+  {
+   "id": "l02-syslog",
+   "file": "logs/l02-syslog.log",
+   "kind": "syslog",
+   "covers": [
+    "RFC 5424 lines: fractional-second and Z timestamps, structured data with several parameters and escaped `\\\"` and `\\]` in a value, a BOM before a UTF-8 MSG (as the RFC allows), NILVALUEs, a line that is all NILVALUEs with no MSG",
+    "RFC 3164 (BSD) lines in the same file: `Mmm dd hh:mm:ss`, a space-padded day, a `tag:`"
+   ],
+   "encoding": "utf-8",
+   "newline": "raw",
+   "parts": [
+    "<165>1 2026-12-10T08:30:00.003Z host.example.org corpusd 1234 ID47 [exampleSDID@32473 iut=\"3\" eventSource=\"Application\" eventID=\"1011\"][meta@32473 note=\"a \\\"q\\\" \\] end\"] ",
+    {
+     "b64": "77u/"
+    },
+    "An application event with a BOM\n<34>1 2026-12-10T08:30:01Z host.example.org su - ID48 - 'su root' failed for corpus on /dev/pts/8\n<13>1 - - - - - -\n<34>Dec 10 08:30:02 host su: 'su root' failed for corpus on /dev/pts/8\n<190>Dec  1 08:30:03 host kernel: [ 12.000000] padded day of month\n"
+   ],
+   "valid": true,
+   "expect": {
+    "records": [
+     {
+      "format": "rfc5424",
+      "facility": 20,
+      "severity": 5,
+      "version": 1,
+      "timestamp": "2026-12-10T08:30:00.003Z",
+      "hostname": "host.example.org",
+      "app": "corpusd",
+      "procid": "1234",
+      "msgid": "ID47",
+      "sd": [
+       [
+        "exampleSDID@32473",
+        [
+         [
+          "iut",
+          "3"
+         ],
+         [
+          "eventSource",
+          "Application"
+         ],
+         [
+          "eventID",
+          "1011"
+         ]
+        ]
+       ],
+       [
+        "meta@32473",
+        [
+         [
+          "note",
+          "a \"q\" ] end"
+         ]
+        ]
+       ]
+      ],
+      "msg": "An application event with a BOM",
+      "msg_bom": true
+     },
+     {
+      "format": "rfc5424",
+      "facility": 4,
+      "severity": 2,
+      "version": 1,
+      "timestamp": "2026-12-10T08:30:01Z",
+      "hostname": "host.example.org",
+      "app": "su",
+      "procid": null,
+      "msgid": "ID48",
+      "sd": [],
+      "msg": "'su root' failed for corpus on /dev/pts/8",
+      "msg_bom": false
+     },
+     {
+      "format": "rfc5424",
+      "facility": 1,
+      "severity": 5,
+      "version": 1,
+      "timestamp": null,
+      "hostname": null,
+      "app": null,
+      "procid": null,
+      "msgid": null,
+      "sd": [],
+      "msg": null,
+      "msg_bom": false
+     },
+     {
+      "format": "rfc3164",
+      "facility": 4,
+      "severity": 2,
+      "timestamp": "Dec 10 08:30:02",
+      "hostname": "host",
+      "tag": "su",
+      "msg": "'su root' failed for corpus on /dev/pts/8"
+     },
+     {
+      "format": "rfc3164",
+      "facility": 23,
+      "severity": 6,
+      "timestamp": "Dec  1 08:30:03",
+      "hostname": "host",
+      "tag": "kernel",
+      "msg": "[ 12.000000] padded day of month"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+= Build notes
+:toc: left
+:source-highlighter: rouge
+
+// A line comment: == not a heading
+
+== Build
+
+Run the build on a Linux VM, see https://example.org/build[the build guide].
+
+[source,bash]
+----
+== this line is inside a listing block
+./build_image --board=amd64-generic
+----
+
+=== Verify
+
+////
+== inside a block comment
+////
+
+include::partials/verify.adoc[]
+
+link:relative/page.html[Relative page]
+
+== Ship
+
+Done.

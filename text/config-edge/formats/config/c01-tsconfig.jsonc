@@ -1,0 +1,13 @@
+// tsconfig-style JSON with comments
+{
+  /* block comment */
+  "compilerOptions": {
+    "target": "ES2022", // trailing line comment
+    "paths": { "@/*": ["./src/*"] },
+    "outDir": "dist/",
+    "url": "https://example.org/a//b", // "//" inside a string is not a comment
+    "glob": "src/**/*.ts",
+    "escaped": "quote \" then // still string",
+  },
+  "include": ["src", /* inline */ "tests",],
+}

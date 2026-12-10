@@ -1,0 +1,27 @@
+.\" Man page for corpus-verify, a made-up command.
+.TH CORPUS-VERIFY 8 "2026-12-10" "file-corpus 1.0" "System Administration"
+.SH NAME
+corpus-verify \- check a disk image against its manifest
+.SH SYNOPSIS
+.B corpus-verify
+[\fB\-\-strict\fR]
+.I image
+.SH DESCRIPTION
+.B corpus-verify
+reads \fIimage\fP and compares every file \(em including symlinks \(em with the manifest.
+.SS "Exit status"
+.TP
+.B 0
+All files match.
+.TP
+.B 1
+A file differs.
+.SH EXAMPLE
+.nf
+corpus-verify \-\-strict disk.img
+echo $?
+.fi
+.SH SEE ALSO
+.UR https://example.org/corpus
+the corpus home page
+.UE

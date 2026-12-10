@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.0" xml:id="corpus-verify">
+  <refmeta>
+    <refentrytitle>corpus-verify</refentrytitle>
+    <manvolnum>8</manvolnum>
+  </refmeta>
+  <refnamediv>
+    <refname>corpus-verify</refname>
+    <refpurpose>check a disk image against its manifest</refpurpose>
+  </refnamediv>
+  <refsynopsisdiv>
+    <cmdsynopsis><command>corpus-verify</command> <arg choice="opt"><option>--strict</option></arg> <arg choice="plain"><replaceable>image</replaceable></arg></cmdsynopsis>
+  </refsynopsisdiv>
+  <refsect1>
+    <title>Description</title>
+    <para>Compares files &amp; links with the manifest &#x2014; see <link xlink:href="https://example.org/corpus">the corpus</link>.</para>
+    <refsect2>
+      <title>Exit status</title>
+      <para>0 when everything matches.</para>
+    </refsect2>
+  </refsect1>
+  <refsect1>
+    <title>Example</title>
+    <programlisting language="sh"><![CDATA[corpus-verify --strict disk.img && echo "<ok>"]]></programlisting>
+  </refsect1>
+</refentry>

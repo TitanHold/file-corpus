@@ -1,0 +1,38 @@
+#!/usr/sbin/nft -f
+# Host firewall (corpus)
+flush ruleset
+
+define ssh_port = 22
+define lan = 192.168.0.0/16
+
+table inet filter {
+	set allowed_tcp {
+		type inet_service
+		elements = { $ssh_port, 80, 443 }
+	}
+
+	chain input {
+		type filter hook input priority filter; policy drop;
+		ct state established,related accept
+		ct state invalid drop
+		iif "lo" accept
+		ip saddr $lan tcp dport @allowed_tcp accept
+		meta l4proto { icmp, ipv6-icmp } accept   # ping
+		counter comment "dropped by policy"
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+	}
+
+	chain output {
+		type filter hook output priority filter; policy accept;
+	}
+}
+
+table ip nat {
+	chain postrouting {
+		type nat hook postrouting priority srcnat; policy accept;
+		oifname "eth0" masquerade
+	}
+}

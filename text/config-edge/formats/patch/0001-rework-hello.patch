@@ -1,0 +1,68 @@
+From 0123456789abcdef0123456789abcdef01234567 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Corpus=20Contribut=C3=A9ur?= <corpus@example.org>
+Date: Thu, 10 Dec 2026 08:30:00 -0500
+Subject: [PATCH] Rework hello, rename config, add run script
+ with a folded subject line
+
+Body text of the commit message.
+---
+ README.txt                   | 2 +-
+ old_name.cfg => new_name.cfg | 0
+ remove_me.txt                | 1 -
+ scripts/run.sh               | 2 ++
+ src/hello.py                 | 4 ++--
+ windows.bat                  | 2 +-
+ 6 files changed, 6 insertions(+), 5 deletions(-)
+ rename old_name.cfg => new_name.cfg (100%)
+ delete mode 100644 remove_me.txt
+ create mode 100755 scripts/run.sh
+
+diff --git a/README.txt b/README.txt
+index 1913fa4..2686e6d 100644
+--- a/README.txt
++++ b/README.txt
+@@ -1,3 +1,3 @@
+ Corpus patch example
+ line two
+-line three
+\ No newline at end of file
++line three
+diff --git a/old_name.cfg b/new_name.cfg
+similarity index 100%
+rename from old_name.cfg
+rename to new_name.cfg
+diff --git a/remove_me.txt b/remove_me.txt
+deleted file mode 100644
+index 6e263ab..0000000
+--- a/remove_me.txt
++++ /dev/null
+@@ -1 +0,0 @@
+-obsolete
+diff --git a/scripts/run.sh b/scripts/run.sh
+new file mode 100755
+index 0000000..85ba14d
+--- /dev/null
++++ b/scripts/run.sh
+@@ -0,0 +1,2 @@
++#!/bin/sh
++echo run
+diff --git a/src/hello.py b/src/hello.py
+index d58c878..ef504c7 100644
+--- a/src/hello.py
++++ b/src/hello.py
+@@ -1,2 +1,2 @@
+-def hello():
+-    return "hello"
++def hello(name="world"):
++    return f"hello {name}"
+diff --git a/windows.bat b/windows.bat
+index 46b707e..ceaff72 100644
+--- a/windows.bat
++++ b/windows.bat
+@@ -1,2 +1,2 @@
+ @echo off
+-echo one
++echo two
+-- 
+2.47.0
+
