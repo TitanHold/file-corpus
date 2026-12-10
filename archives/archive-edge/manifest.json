@@ -1,0 +1,6131 @@
+{
+ "corpus": "archive-edge (hand-specified archives and compressed streams, spec-built)",
+ "archive_count": 58,
+ "by_format": {
+  "7z": 4,
+  "bzip2": 3,
+  "compress": 2,
+  "cpio": 3,
+  "gzip": 6,
+  "lzma": 1,
+  "tar": 16,
+  "xz": 4,
+  "zip": 17,
+  "zstd": 2
+ },
+ "archives": [
+  {
+   "id": "z01-basic",
+   "format": "zip",
+   "file": "zip/z01-basic.zip",
+   "covers": [
+    "stored and deflated entries",
+    "explicit directory entries",
+    "Unix modes 0755/0600 in external attributes",
+    "CRLF content kept as is"
+   ],
+   "byte_exact": true,
+   "bytes": 4937,
+   "sha256": "8670658bbc350cb52690c8563d92f469322cf8f6b98175bd426f5154414e89a1",
+   "entry_count": 21,
+   "entries": [
+    {
+     "path": "hello.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 16,
+     "sha256": "3879bc820566fdae36e4d4eee7b90958d7cac5fde1b1494bb67abf03ec21989c",
+     "method": "store",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "docs/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046,
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "docs/readme.md",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 128,
+     "sha256": "5b4bdad5949f777d6cc20524be9c4abe571696afc08575946d7fcfc4ed7aea91",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "docs/crlf.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 41,
+     "sha256": "51301814afee127f153f5334b49d11d0620185bfadea2550bbc8665e41dcc7aa",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "data/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046,
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "data/all-bytes.bin",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 256,
+     "sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880",
+     "method": "store",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "data/lorem.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 6000,
+     "sha256": "9bb7575707888e0ad074bb8a7cb052f076e9948bb3ec0db76bcf82dbd2fa8923",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "empty.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "method": "store",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "empty-dir/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046,
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "deep/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046,
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "deep/a/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046,
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "deep/a/b/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046,
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "deep/a/b/c/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046,
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "deep/a/b/c/d/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046,
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "deep/a/b/c/d/e/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046,
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046,
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/g/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046,
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/g/leaf.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 24,
+     "sha256": "d97e6f6b8ae334009a052dec2d8d82c6047e1f9adc7f4ca8b5534641cae83253",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "bin/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046,
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "bin/run.sh",
+     "type": "file",
+     "mode": 493,
+     "mtime": 1767323046,
+     "size": 18,
+     "sha256": "b4d644d4279594903f1a9911956432d9473041f2984fc6014c14d7402c7d126c",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "private.key",
+     "type": "file",
+     "mode": 384,
+     "mtime": 1767323046,
+     "size": 31,
+     "sha256": "3507bd02f3244f5a054ed7c2a810df58601613503a8ae7731c93e432f3a90e1d",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "z02-utf8-names",
+   "format": "zip",
+   "file": "zip/z02-utf8-names.zip",
+   "covers": [
+    "UTF-8 names with general purpose bit 11 (EFS) set",
+    "NFC and NFD spellings of the same name as two entries",
+    "CJK, Greek, Cyrillic, Hebrew, Arabic, 4-byte emoji"
+   ],
+   "utf8_flag": true,
+   "byte_exact": true,
+   "bytes": 2093,
+   "sha256": "4c39411fea39ea667714ed07d35c13465c6c914aa2ef146a8061900439e4abb8",
+   "entry_count": 15,
+   "entries": [
+    {
+     "path": "café.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 36,
+     "sha256": "f0a7ea2ca6860a067dc73063fedd3f4a70d244140848d9187cd0e75ef439cfec",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "café.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 50,
+     "sha256": "032d467b14c40c1486285ceae8baca236b83a8d78d748d5bc4f102b30a8a7569",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "日本語/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046,
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "日本語/ファイル.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 40,
+     "sha256": "83322d163cb10b757bd329f561c66974133ea8471e68df8bad552ed12dddefa0",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "Ελληνικά/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046,
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "Ελληνικά/αρχείο.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 40,
+     "sha256": "9f1ed2e60e1c1cf9d8343e26b2909b004f25a849ae3bfb48a1d3d87ed31cf4ca",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "Русский/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046,
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "Русский/файл.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 36,
+     "sha256": "9bf8f89e35462ac73cbf500a731e605ada5907a89387013dd29089fd7ad557a4",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "עברית.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 38,
+     "sha256": "8320c440461a87255ffb8d8577a01af1ea23ace3427452fa6be3b9ba36877f8e",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "العربية.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 42,
+     "sha256": "5432593b5335a009d59599d6940b973302f4904c38eda1e44d09f60289254a94",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "中文 空格.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 41,
+     "sha256": "34266de503434597d2233e90aa1f9943f5ba0c40412f2f95bea02bc9a1146b4d",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "📦/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046,
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "📦/🎁 gift.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 37,
+     "sha256": "8128c046baf576358d974161bfacb7088b6380d23c21c4949ef08dd037a2d9ba",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "naïve résumé.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 43,
+     "sha256": "1c7051f94c1a0361eb630b832cc64ae2fbbd6312e6a9e8145d2f5896d21fe36f",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "Ünïcödé-ДИР/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046,
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "z03-cp437-names",
+   "format": "zip",
+   "file": "zip/z03-cp437-names.zip",
+   "covers": [
+    "non-ASCII names in IBM code page 437, bit 11 clear",
+    "the default a reader must assume when bit 11 is clear"
+   ],
+   "utf8_flag": false,
+   "byte_exact": true,
+   "bytes": 750,
+   "sha256": "83a7d1295bdb908287ca75fb7f7e94def3fbca752125c5598c1f58ea4e4cb92e",
+   "entry_count": 6,
+   "entries": [
+    {
+     "path": "café.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 33,
+     "sha256": "87089edd5c7bdee2547f4931d53c88dde01c0f12cf6317592b571ce8bab59271",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "naïve.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 34,
+     "sha256": "dd41c3519d1d895dd0425e7fbb0ed3092677e927644d8199e87948733bc7689d",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "Größe.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 35,
+     "sha256": "359e2b817274281951bf8d6b69a78598dba3b67d4981510a497ca5d9ab7cc62c",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "±½°.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 34,
+     "sha256": "110c999914bc884c7f319414efbcef610f23e53aeae7dc461a477571231dda09",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "ÄÖÜ/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046,
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "ÄÖÜ/über.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 33,
+     "sha256": "b040134ce44d530118e78b1fd369f8865d80b4fb654e75841c78b06ae37a5480",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "z04-unicode-path-extra",
+   "format": "zip",
+   "file": "zip/z04-unicode-path-extra.zip",
+   "covers": [
+    "Info-ZIP Unicode Path extra field (0x7075) holding the real UTF-8 name",
+    "header name is a lossy cp437 fallback with '?' for what cp437 lacks",
+    "a reader that ignores 0x7075 sees the fallback names"
+   ],
+   "utf8_flag": false,
+   "unicode_path_extra": true,
+   "byte_exact": true,
+   "bytes": 574,
+   "sha256": "33fe115cad2165cbc64c5cc95c080de2a2e994f88a3f2df2fb5d072ff990645e",
+   "entry_count": 3,
+   "entries": [
+    {
+     "path": "日本語.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 37,
+     "sha256": "e55a80257d026d31b8d3829ad5b30975e671033e72ef6c349f6e49959d104667",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "Ελληνικά.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 44,
+     "sha256": "1beacd7d6fe0401c12ca65933c0fd541d6de41e17669308c1decaed7e0cadeb1",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "café ☕.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 37,
+     "sha256": "2921478859869cd18594e73c96ac1de8e74eaa1471b937f353f8033995535e69",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "z05-empty-archive",
+   "format": "zip",
+   "file": "zip/z05-empty-archive.zip",
+   "covers": [
+    "no entries: only the 22-byte end of central directory record"
+   ],
+   "byte_exact": true,
+   "bytes": 22,
+   "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+   "entry_count": 0,
+   "entries": []
+  },
+  {
+   "id": "z06-empty-entries",
+   "format": "zip",
+   "file": "zip/z06-empty-entries.zip",
+   "covers": [
+    "zero-length stored file",
+    "zero-length deflated file (a 2-byte deflate stream)",
+    "directory entry with nothing in it",
+    "file whose parent directory has no entry of its own"
+   ],
+   "byte_exact": true,
+   "bytes": 494,
+   "sha256": "ad950b298f5a66e40d249b721275d5a67aefcd2f556b3896a8cffc889a4ca8ae",
+   "entry_count": 4,
+   "entries": [
+    {
+     "path": "empty-stored.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "method": "store",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "empty-deflated.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "only-a-dir/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046,
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "no-dir-entry/child.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 31,
+     "sha256": "79222a7d960d69837f8069f9734bfe7129f4386eb79d73dd493afb5918bdab02",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "z07-symlinks-and-attrs",
+   "format": "zip",
+   "file": "zip/z07-symlinks-and-attrs.zip",
+   "covers": [
+    "Unix symlinks (S_IFLNK in the high 16 bits of external attributes, target as data)",
+    "a dangling symlink and a symlink to a directory",
+    "entries made on Windows (version made by = 0): read-only, hidden and archive DOS attributes",
+    "a mode with setuid and sticky bits"
+   ],
+   "byte_exact": true,
+   "bytes": 1064,
+   "sha256": "460471b85a2b8200773ec4ed108ae2ea1ddae3ae0ccab3780d635c7845e73ac5",
+   "entry_count": 9,
+   "entries": [
+    {
+     "path": "target.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 15,
+     "sha256": "1e59ac207aa508a6de66f4689e0a87ae96724aacf05bcf5a3c70c880ecb7cabf",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "link-to-file",
+     "type": "symlink",
+     "mode": 511,
+     "mtime": 1767323046,
+     "size": 10,
+     "sha256": "199b3badd968634ea14e351d1134ada738894a90a2efa66983101ece99a33572",
+     "target": "target.txt",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "real-dir/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046,
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "link-to-dir",
+     "type": "symlink",
+     "mode": 511,
+     "mtime": 1767323046,
+     "size": 8,
+     "sha256": "cecc25cca6256f99432df01faa747b551709b337646f79ee7017997e1c8f25ab",
+     "target": "real-dir",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "dangling-link",
+     "type": "symlink",
+     "mode": 511,
+     "mtime": 1767323046,
+     "size": 18,
+     "sha256": "384b0ac49b6d76adf081bdd4d025a7c0b83d70ce07b7fb6eefc3e985a2ced646",
+     "target": "does/not/exist.txt",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "windows-readonly.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 28,
+     "sha256": "d8a17817e56b6d222f0c7c0c3ad898ab91a017113ffdc0b567379d78651bf174",
+     "method": "deflate",
+     "host": "windows",
+     "dos_attrs": 33,
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "windows-hidden.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 25,
+     "sha256": "28d0ad10967ce88a5bf6e8ef64c49f342959821cf89e3565803ca0741067cb20",
+     "method": "deflate",
+     "host": "windows",
+     "dos_attrs": 34,
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "windows-dir/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046,
+     "host": "windows",
+     "dos_attrs": 16,
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "setuid-sticky",
+     "type": "file",
+     "mode": 3053,
+     "mtime": 1767323046,
+     "size": 10,
+     "sha256": "a8076d3d28d21e02012b20eaf7dbf75409a6277134439025f282e368e3305abf",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "z08-zip64-small",
+   "format": "zip",
+   "file": "zip/z08-zip64-small.zip",
+   "covers": [
+    "Zip64 extra fields (0x0001) in local and central headers of small entries",
+    "0xFFFFFFFF placeholders in the 32-bit size and offset fields",
+    "Zip64 end of central directory record and locator, 0xFFFF counts in the classic record",
+    "what a streaming writer emits when it can't know sizes in advance"
+   ],
+   "zip64": true,
+   "byte_exact": true,
+   "bytes": 6039,
+   "sha256": "f9cc266ebd855169da6f8fb973fd4c8ac17ab55a786e16863077f7ecf8d1575f",
+   "entry_count": 21,
+   "entries": [
+    {
+     "path": "hello.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 16,
+     "sha256": "3879bc820566fdae36e4d4eee7b90958d7cac5fde1b1494bb67abf03ec21989c",
+     "method": "store",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "docs/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046,
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "docs/readme.md",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 128,
+     "sha256": "5b4bdad5949f777d6cc20524be9c4abe571696afc08575946d7fcfc4ed7aea91",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "docs/crlf.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 41,
+     "sha256": "51301814afee127f153f5334b49d11d0620185bfadea2550bbc8665e41dcc7aa",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "data/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046,
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "data/all-bytes.bin",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 256,
+     "sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "data/lorem.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 6000,
+     "sha256": "9bb7575707888e0ad074bb8a7cb052f076e9948bb3ec0db76bcf82dbd2fa8923",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "empty.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "empty-dir/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046,
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "deep/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046,
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "deep/a/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046,
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "deep/a/b/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046,
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "deep/a/b/c/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046,
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "deep/a/b/c/d/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046,
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "deep/a/b/c/d/e/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046,
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046,
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/g/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046,
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/g/leaf.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 24,
+     "sha256": "d97e6f6b8ae334009a052dec2d8d82c6047e1f9adc7f4ca8b5534641cae83253",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "bin/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046,
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "bin/run.sh",
+     "type": "file",
+     "mode": 493,
+     "mtime": 1767323046,
+     "size": 18,
+     "sha256": "b4d644d4279594903f1a9911956432d9473041f2984fc6014c14d7402c7d126c",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "private.key",
+     "type": "file",
+     "mode": 384,
+     "mtime": 1767323046,
+     "size": 31,
+     "sha256": "3507bd02f3244f5a054ed7c2a810df58601613503a8ae7731c93e432f3a90e1d",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "z09-data-descriptors",
+   "format": "zip",
+   "file": "zip/z09-data-descriptors.zip",
+   "covers": [
+    "general purpose bit 3: CRC and sizes are zero in the local header and follow the data",
+    "data descriptor with its optional signature 0x08074b50",
+    "data descriptor without the signature",
+    "a stored entry with a data descriptor (a streaming reader can't find its end)"
+   ],
+   "byte_exact": true,
+   "bytes": 2663,
+   "sha256": "6acde627301f66ea05e6fbc315d4414f7d800a39c6fe08a1e50a06df8d35aa7d",
+   "entry_count": 3,
+   "entries": [
+    {
+     "path": "deflated-with-sig.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 3000,
+     "sha256": "9a40ebed9abc0886493a7271e3583615d9919c68829ca098874c577abbdf6854",
+     "method": "deflate",
+     "descriptor": "signed",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "deflated-no-sig.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 2000,
+     "sha256": "21d8b990edfaa963f9d30e6173b070d95cc48e03db946e4a8c194dad9955e3a8",
+     "method": "deflate",
+     "descriptor": "unsigned",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "stored-with-sig.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 30,
+     "sha256": "1e410ed9d2d836cad36447cc7c8d3fedcfac05933444d443e5665c43e49f1c63",
+     "method": "store",
+     "descriptor": "signed",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "z10-comments-and-extras",
+   "format": "zip",
+   "file": "zip/z10-comments-and-extras.zip",
+   "covers": [
+    "archive comment (UTF-8, several lines)",
+    "per-entry comments",
+    "extended timestamp extra (0x5455) with a 1975 time that a DOS date can't hold",
+    "odd second: the DOS time stores 2 s resolution, the 0x5455 field the exact second",
+    "NTFS extra (0x000a) with 100 ns times",
+    "an unknown extra field id that readers must skip"
+   ],
+   "comment": "archive-edge z10\nA comment over two lines, with ünïcödé.\n",
+   "byte_exact": true,
+   "bytes": 887,
+   "sha256": "2d8e09cf5896b7a1b1a3bc1eafa66eb8885f9ab229160ac962c37a6257e31083",
+   "entry_count": 5,
+   "entries": [
+    {
+     "path": "commented.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 26,
+     "sha256": "3d1cdac4b451ae967a5c3f32197093120ce749925443be3e9294f5bbccb5a9bf",
+     "method": "deflate",
+     "comment": "Entry comment: ünïcödé is fine here too.",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "old-1975.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 173923200,
+     "size": 18,
+     "sha256": "a9ceb41065f4e8a3eb8b5950f847fbd7aded6bae88339ac48ffad36c5b55df70",
+     "method": "store",
+     "extras": [
+      "ut"
+     ],
+     "dos_datetime": [
+      1980,
+      1,
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "path": "odd-second.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323047,
+     "size": 27,
+     "sha256": "13b415d333c1ca39bb01d6df87df9db423e1e385dcbba69a2c39c57f6438b77c",
+     "method": "store",
+     "extras": [
+      "ut"
+     ],
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "ntfs-times.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 17,
+     "sha256": "405d4409ab3f2f3ef491cdcf61b4ecddec0c6704dd729e9dabe36a86598b6e4a",
+     "method": "store",
+     "extras": [
+      "ntfs"
+     ],
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "unknown-extra.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 28,
+     "sha256": "1c987cb1c145f645a65edafb17b535fe8cedfbff953e855608d0d5d17007beed",
+     "method": "store",
+     "extras": [
+      "unknown"
+     ],
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "z11-nested",
+   "format": "zip",
+   "file": "zip/z11-nested.zip",
+   "covers": [
+    "a zip inside a zip inside a zip (three levels)",
+    "a tar and a tar.gz stored inside a zip",
+    "inner archives stored, outer entry deflated"
+   ],
+   "byte_exact": true,
+   "bytes": 1121,
+   "sha256": "f6cd8a38302f013cb88dbb0402465391a1b6ab4759f87c588f1a3b826cc56df5",
+   "entry_count": 4,
+   "entries": [
+    {
+     "path": "level-1.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 11,
+     "sha256": "c00f51c46e7e2546df6fd192a4a0a7a428fed6a3838de4bdff0cca8733d998b2",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "inner.zip",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 376,
+     "sha256": "e3649af8504a98d707b87b97388e01c2f8ec132be4086a317a52cf42c86f0251",
+     "method": "store",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ],
+     "nested": {
+      "id": "n-zip-level2",
+      "format": "zip",
+      "covers": [
+       "middle zip"
+      ],
+      "byte_exact": true,
+      "bytes": 376,
+      "sha256": "e3649af8504a98d707b87b97388e01c2f8ec132be4086a317a52cf42c86f0251",
+      "entry_count": 2,
+      "entries": [
+       {
+        "path": "level-2.txt",
+        "type": "file",
+        "mode": 420,
+        "mtime": 1767323046,
+        "size": 15,
+        "sha256": "dc408cf2688ae87be1109f96516815616279878d47ff4b9d68c6aba9c9548dc0",
+        "method": "deflate",
+        "dos_datetime": [
+         2026,
+         1,
+         2,
+         3,
+         4,
+         6
+        ]
+       },
+       {
+        "path": "innermost.zip",
+        "type": "file",
+        "mode": 420,
+        "mtime": 1767323046,
+        "size": 137,
+        "sha256": "2930e8c94bc47a1a90a7c15679dd25ec36c3e58241a196e3a52b5cd6f48bfb29",
+        "method": "store",
+        "dos_datetime": [
+         2026,
+         1,
+         2,
+         3,
+         4,
+         6
+        ],
+        "nested": {
+         "id": "n-zip-level3",
+         "format": "zip",
+         "covers": [
+          "innermost zip"
+         ],
+         "byte_exact": true,
+         "bytes": 137,
+         "sha256": "2930e8c94bc47a1a90a7c15679dd25ec36c3e58241a196e3a52b5cd6f48bfb29",
+         "entry_count": 1,
+         "entries": [
+          {
+           "path": "level-3.txt",
+           "type": "file",
+           "mode": 420,
+           "mtime": 1767323046,
+           "size": 17,
+           "sha256": "2c9e303b60bf54732b0b4ee70e49691c217b33fa3554706d95ed3d657c4abfe7",
+           "method": "store",
+           "dos_datetime": [
+            2026,
+            1,
+            2,
+            3,
+            4,
+            6
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "path": "inner.tar",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 10240,
+     "sha256": "365dfbca92ceaf5a6ef699c3ef5d580ce567ff4683175c13610ee727a06f2927",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ],
+     "nested": {
+      "id": "n-tar-inner",
+      "format": "tar",
+      "covers": [
+       "innermost tar"
+      ],
+      "tar_format": "ustar",
+      "byte_exact": true,
+      "bytes": 10240,
+      "sha256": "365dfbca92ceaf5a6ef699c3ef5d580ce567ff4683175c13610ee727a06f2927",
+      "entry_count": 1,
+      "entries": [
+       {
+        "path": "in-tar.txt",
+        "type": "file",
+        "mode": 420,
+        "mtime": 1767323046,
+        "size": 14,
+        "sha256": "5873672fdf5f0a005c13dbcf254550983270528dae0d83b5a8bf6ed27728fb88"
+       }
+      ]
+     }
+    },
+    {
+     "path": "inner.tar.gz",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 171,
+     "sha256": "fac149f79b40931f43ca3097df1773523cf1ed505d4f9534819c77b291eaab29",
+     "method": "store",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ],
+     "nested": {
+      "id": "n-tgz-inner",
+      "format": "gzip",
+      "covers": [
+       "tar.gz inside other archives"
+      ],
+      "byte_exact": true,
+      "bytes": 171,
+      "sha256": "fac149f79b40931f43ca3097df1773523cf1ed505d4f9534819c77b291eaab29",
+      "decompressed_bytes": 10240,
+      "decompressed_sha256": "365dfbca92ceaf5a6ef699c3ef5d580ce567ff4683175c13610ee727a06f2927",
+      "members": [
+       {
+        "bytes": 10240
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "z12-sfx-prefix",
+   "format": "zip",
+   "file": "zip/z12-sfx-prefix.zip",
+   "covers": [
+    "4 KiB of other bytes before the first local header (like a self-extracting stub)",
+    "offsets in the central directory count from the start of the file (zip -A style)"
+   ],
+   "prefix_bytes": 4096,
+   "byte_exact": true,
+   "bytes": 4892,
+   "sha256": "1b691cbca4eaa3ece35581a8b268434ea9ed5cfb37cdc450823cc72e339e2e54",
+   "entry_count": 3,
+   "entries": [
+    {
+     "path": "payload.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 22,
+     "sha256": "16b1c77a6179027929924c7f38ba0ecf0b4c8ca603a851936a8d12b0b62f0df6",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "more/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046,
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "more/second.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 800,
+     "sha256": "59c4fef35caf353b0b8f9865ec0d42506e1ef24494900a5ef46db26171afb4ca",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "z13-zipcrypto",
+   "format": "zip",
+   "file": "zip/z13-zipcrypto.zip",
+   "covers": [
+    "traditional PKWARE encryption (ZipCrypto), password \"corpus\"",
+    "one stored and one deflated encrypted entry, one unencrypted entry",
+    "encryption header check byte from the CRC (bit 3 clear)"
+   ],
+   "password": "corpus",
+   "byte_exact": true,
+   "bytes": 1040,
+   "sha256": "6e662356e42e6e9fde71d3a7a3b71b5ed02aff5d1af61d4f16d74b527880f168",
+   "entry_count": 3,
+   "entries": [
+    {
+     "path": "secret-stored.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 24,
+     "sha256": "a7ef250bb9d7b6863ecbf0059bfa88a5eef0fa4bf99a2dcd553bc40d2bfeea5e",
+     "method": "store",
+     "encrypt": true,
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "secret-deflated.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 1200,
+     "sha256": "e7fc59caee7344acce9cfaca14951a1aa5dfc33ad1176b8e2388d1212bc3994b",
+     "method": "deflate",
+     "encrypt": true,
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "plain.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 15,
+     "sha256": "05f4bc1516f4976dd8f17ca01e4e25056bafdfe398b8cf5c8f9327ca5604cba0",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "z14-duplicate-names",
+   "format": "zip",
+   "file": "zip/z14-duplicate-names.zip",
+   "covers": [
+    "two entries with the same name and different content (the later one usually wins)",
+    "a/b and a\\b: same path on Windows, different entries elsewhere",
+    "a file entry and a directory entry with the same name"
+   ],
+   "byte_exact": true,
+   "bytes": 635,
+   "sha256": "06a0c2d93f74580c302ec1e514a2a58262d76cd6e0b2cd82915a49baa59ea25c",
+   "entry_count": 6,
+   "entries": [
+    {
+     "path": "dup.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 12,
+     "sha256": "b022560eae49d09b9ba00b5f2c594537dbf4f52b6e8e94752e39da7c0939b860",
+     "method": "store",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "dup.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 41,
+     "sha256": "85226a74db8dd689f68da7caf50fb11f4a608168907f30f09b5314ec81b572a0",
+     "method": "store",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "a/b",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 15,
+     "sha256": "aab60ecc86c860c3f7e1dc0b55198e1c3bd64e9f30677a096850037a76e075e7",
+     "method": "store",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "a\\b",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 11,
+     "sha256": "813e49d2a1d8a9a9a69f4a1b45647a2e60d5b31693ba21fa41ac933144af4183",
+     "method": "store",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "same",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 20,
+     "sha256": "d771a9e8fdb693de84a7e2d2039430937e6fb6051690360164ce47f2be90c1b4",
+     "method": "store",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "same/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046,
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "z15-unsafe-paths",
+   "format": "zip",
+   "file": "zip/z15-unsafe-paths.zip",
+   "covers": [
+    "\"zip slip\" fixtures for extractors: ../ traversal, an absolute path, a symlink out",
+    "a file written through a symlink that points outside",
+    "contents are harmless text"
+   ],
+   "byte_exact": true,
+   "bytes": 862,
+   "sha256": "6013e2b575a35cb236d28f2459cdebbca63079270ea0a430331d62bc800054a9",
+   "entry_count": 6,
+   "entries": [
+    {
+     "path": "safe.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 29,
+     "sha256": "cba00c6c7e2ae2c040398bfe21856a9e72066c891ef7f8edbfd40f72b94a9bf2",
+     "method": "store",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "../escaped.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 39,
+     "sha256": "29412cfd082ce4a6da27f0115bac288e522c16b07465977416ce65f9670abf29",
+     "method": "store",
+     "unsafe": "parent traversal",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "sub/../../escaped-2.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 44,
+     "sha256": "c2b2a442c80f9e74a0f7b3bf9ca5f930eafc868cbf9f03a7902dc490670e3564",
+     "method": "store",
+     "unsafe": "parent traversal after a normal component",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "/tmp/absolute.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 15,
+     "sha256": "3757c2b3b24931753c551d0a3eeca7e3f78c98560c3b235263849737add476c1",
+     "method": "store",
+     "unsafe": "absolute path",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "escape-link",
+     "type": "symlink",
+     "mode": 511,
+     "mtime": 1767323046,
+     "size": 4,
+     "sha256": "2824684de3d1a19390ca88cf826e77c6f750657e552edb83d466666c37521a08",
+     "target": "/etc",
+     "unsafe": "symlink to an absolute directory",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "escape-link/written-through-link.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 35,
+     "sha256": "be91d7144a542b2183116a88b9b70787826af6aa5f1638e6df386d1125c1f631",
+     "method": "store",
+     "unsafe": "path through a symlink that points outside",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "z16-bzip2-lzma-methods",
+   "format": "zip",
+   "file": "zip/z16-bzip2-lzma-methods.zip",
+   "covers": [
+    "compression method 12 (bzip2)",
+    "method 14 (LZMA) with its 4-byte version/size prefix and EOS marker (bit 1)",
+    "method 0 and 8 alongside"
+   ],
+   "byte_exact": false,
+   "entry_count": 4,
+   "entries": [
+    {
+     "path": "bzip2.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 5000,
+     "sha256": "4c4fe9f69775432d58328ad79cf0ab0a04828fe161a8cf3765470b2f60b9159e",
+     "method": "bzip2",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "lzma.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 5000,
+     "sha256": "19867ecb9b198dcbc6cac37d5019067f4fb1b55ac627901a5c47afb179a07ba4",
+     "method": "lzma",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "deflate.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 5000,
+     "sha256": "973accbd8392e612cb4e477560e6cc1736b20c12eaa2d096c0a284dcacc6d951",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "store.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 8,
+     "sha256": "3a2479b965482083eee9a8f5f1b2f17265b5ee2de9f92776b726ef3708f9f8e3",
+     "method": "store",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "z17-high-ratio",
+   "format": "zip",
+   "file": "zip/z17-high-ratio.zip",
+   "covers": [
+    "8 MiB of zero bytes deflated to 52 KiB (about 160:1 with fixed Huffman codes), for size and ratio limits",
+    "a reader should check sizes before allocating; this one is honest about them"
+   ],
+   "byte_exact": true,
+   "bytes": 53074,
+   "sha256": "2f0d2ad0b7bd22157bd905fb2b7cb3c5fdeb7ce337868da7014ba3e77a690b3d",
+   "entry_count": 2,
+   "entries": [
+    {
+     "path": "zeros.bin",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 8388608,
+     "sha256": "2daeb1f36095b44b318410b3f4e8b5d989dcc7bb023d1426c492dab0a3053e74",
+     "method": "deflate",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "path": "note.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 27,
+     "sha256": "e70bd4a9c8380291d1abe7735b9c69e0781dd6d9e7200a7da82596305367c20f",
+     "method": "store",
+     "dos_datetime": [
+      2026,
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t01-ustar-basic",
+   "format": "tar",
+   "file": "tar/t01-ustar-basic.tar",
+   "covers": [
+    "POSIX ustar headers",
+    "directories, regular files, an empty file, modes 0755/0600",
+    "uname/gname set",
+    "padded to a 10240-byte record"
+   ],
+   "tar_format": "ustar",
+   "byte_exact": true,
+   "bytes": 30720,
+   "sha256": "bd487bd17ac99e39b0611a436b99b65a73e66a8cd4909ddf8cbfcf363186fb18",
+   "entry_count": 21,
+   "entries": [
+    {
+     "path": "hello.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 16,
+     "sha256": "3879bc820566fdae36e4d4eee7b90958d7cac5fde1b1494bb67abf03ec21989c"
+    },
+    {
+     "path": "docs/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "docs/readme.md",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 128,
+     "sha256": "5b4bdad5949f777d6cc20524be9c4abe571696afc08575946d7fcfc4ed7aea91"
+    },
+    {
+     "path": "docs/crlf.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 41,
+     "sha256": "51301814afee127f153f5334b49d11d0620185bfadea2550bbc8665e41dcc7aa"
+    },
+    {
+     "path": "data/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "data/all-bytes.bin",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 256,
+     "sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880"
+    },
+    {
+     "path": "data/lorem.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 6000,
+     "sha256": "9bb7575707888e0ad074bb8a7cb052f076e9948bb3ec0db76bcf82dbd2fa8923"
+    },
+    {
+     "path": "empty.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "path": "empty-dir/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/g/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/g/leaf.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 24,
+     "sha256": "d97e6f6b8ae334009a052dec2d8d82c6047e1f9adc7f4ca8b5534641cae83253"
+    },
+    {
+     "path": "bin/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "bin/run.sh",
+     "type": "file",
+     "mode": 493,
+     "mtime": 1767323046,
+     "size": 18,
+     "sha256": "b4d644d4279594903f1a9911956432d9473041f2984fc6014c14d7402c7d126c"
+    },
+    {
+     "path": "private.key",
+     "type": "file",
+     "mode": 384,
+     "mtime": 1767323046,
+     "size": 31,
+     "sha256": "3507bd02f3244f5a054ed7c2a810df58601613503a8ae7731c93e432f3a90e1d"
+    }
+   ]
+  },
+  {
+   "id": "t02-v7",
+   "format": "tar",
+   "file": "tar/t02-v7.tar",
+   "covers": [
+    "pre-POSIX (Version 7) headers: no magic, no owner names, no prefix",
+    "type flag NUL for files; directories marked only by a trailing /"
+   ],
+   "tar_format": "v7",
+   "byte_exact": true,
+   "bytes": 30720,
+   "sha256": "31987b203f37962669feafc8c1d6bf841b822aa1f49dfbeced98045b473a1492",
+   "entry_count": 21,
+   "entries": [
+    {
+     "path": "hello.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 16,
+     "sha256": "3879bc820566fdae36e4d4eee7b90958d7cac5fde1b1494bb67abf03ec21989c"
+    },
+    {
+     "path": "docs/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "docs/readme.md",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 128,
+     "sha256": "5b4bdad5949f777d6cc20524be9c4abe571696afc08575946d7fcfc4ed7aea91"
+    },
+    {
+     "path": "docs/crlf.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 41,
+     "sha256": "51301814afee127f153f5334b49d11d0620185bfadea2550bbc8665e41dcc7aa"
+    },
+    {
+     "path": "data/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "data/all-bytes.bin",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 256,
+     "sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880"
+    },
+    {
+     "path": "data/lorem.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 6000,
+     "sha256": "9bb7575707888e0ad074bb8a7cb052f076e9948bb3ec0db76bcf82dbd2fa8923"
+    },
+    {
+     "path": "empty.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "path": "empty-dir/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/g/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/g/leaf.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 24,
+     "sha256": "d97e6f6b8ae334009a052dec2d8d82c6047e1f9adc7f4ca8b5534641cae83253"
+    },
+    {
+     "path": "bin/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "bin/run.sh",
+     "type": "file",
+     "mode": 493,
+     "mtime": 1767323046,
+     "size": 18,
+     "sha256": "b4d644d4279594903f1a9911956432d9473041f2984fc6014c14d7402c7d126c"
+    },
+    {
+     "path": "private.key",
+     "type": "file",
+     "mode": 384,
+     "mtime": 1767323046,
+     "size": 31,
+     "sha256": "3507bd02f3244f5a054ed7c2a810df58601613503a8ae7731c93e432f3a90e1d"
+    }
+   ]
+  },
+  {
+   "id": "t03-ustar-prefix",
+   "format": "tar",
+   "file": "tar/t03-ustar-prefix.tar",
+   "covers": [
+    "ustar prefix field: paths up to 255 bytes split at a /",
+    "a 100-byte name that fills the name field exactly (no NUL)"
+   ],
+   "tar_format": "ustar",
+   "byte_exact": true,
+   "bytes": 10240,
+   "sha256": "2474d49c8d1f9eea50c5295e6d0eebd32adf222124a3fcec8dc70efafa867935",
+   "entry_count": 4,
+   "entries": [
+    {
+     "path": "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp/qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp/qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq/rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 118,
+     "sha256": "faef771bd3a92aedf8def45babda833cf6601d28060c1fc6fe75a8fc441c60dd"
+    },
+    {
+     "path": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 124,
+     "sha256": "aec964e96948326590aabe57325fa6b92516204f0768d17e5a81c75d05509e4d"
+    }
+   ]
+  },
+  {
+   "id": "t04-gnu-longnames",
+   "format": "tar",
+   "file": "tar/t04-gnu-longnames.tar",
+   "covers": [
+    "GNU ././@LongLink entries: type 'L' (long name) and 'K' (long link target)",
+    "names with spaces, trailing dot or space, colon, backslash, tab, newline",
+    "a 255-byte component and a 300-character directory path",
+    "names Windows can't create (CON, nul.txt, ?, *, |, <, >, \")"
+   ],
+   "tar_format": "gnu",
+   "byte_exact": true,
+   "bytes": 40960,
+   "sha256": "0fba2d899e7b517e6015dda1b33603264b7d754fb043665bac44e43856364ad2",
+   "entry_count": 27,
+   "entries": [
+    {
+     "path": " leading-space.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 42,
+     "sha256": "6a26314f42dcfa8cfb1f272fe90856241a6d29695910fde1b4f631b646e737d2"
+    },
+    {
+     "path": "trailing-space.txt ",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 43,
+     "sha256": "dd41f4a92f08e66834741a629e182422dd6ffc60226f2cd5abb8091cc007a955"
+    },
+    {
+     "path": "trailing-dot.",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 37,
+     "sha256": "8445018a26f3a465073bad12051fed1a1ed9fcc3f2559c1630c2c66d5099d0d4"
+    },
+    {
+     "path": "colon:in:name.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 41,
+     "sha256": "e6f3b81e2f15b83aeca16cd96ff811ed3e9f49e0f4eec0b79f53a47bccad2b72"
+    },
+    {
+     "path": "back\\slash.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 39,
+     "sha256": "ab0fb9fe00fb36db23244b2231da32dfe7e6894aba4c1a361d84ac4459e04487"
+    },
+    {
+     "path": "question?.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 37,
+     "sha256": "f865c20babaf4aacc5ad13c5d0876ec7a5b6083ea2aab327c4626905650f513c"
+    },
+    {
+     "path": "star*.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 33,
+     "sha256": "437026926c82b21e257c08905b6284d03188fef1781b629c6dfb8e46d32e9eb1"
+    },
+    {
+     "path": "quote\".txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 34,
+     "sha256": "9c58f3b072125a0c573a5d724309776e1ce03b8b7c3ed33efc688907094c7405"
+    },
+    {
+     "path": "pipe|lt<gt>.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 39,
+     "sha256": "bc52963d524972558ac5260775928baab67defe024a15937247f612e71af1db9"
+    },
+    {
+     "path": "CON",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 27,
+     "sha256": "9f56c6f0afb343a62600b2fa6646a83b6531b38062ed677b7f9e88167a4bdfc3"
+    },
+    {
+     "path": "nul.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 31,
+     "sha256": "4415d84f8149427aaffdcd9b1e809a05654a5a03465a67cef57a3c43457305b2"
+    },
+    {
+     "path": "Case.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 32,
+     "sha256": "2893c69669d356d047d34e8892bc4aba60fdfb6b583bad12ed1357e8e1482468"
+    },
+    {
+     "path": "case.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 32,
+     "sha256": "8eed60bb9be2b7c2d6c40d3425dccdff7a76d46e736eefeb2e296622c26850e8"
+    },
+    {
+     "path": "tab\tin-name.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 40,
+     "sha256": "79f63bfc02723a5b45f48de9a0c5e1845f146353a11cf457710d2eac9b812ca0"
+    },
+    {
+     "path": "new\nline.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 37,
+     "sha256": "73a92b2e1942a55f9763480498959f4d221183ff265267e817e856aecbba51de"
+    },
+    {
+     "path": "-dash-first.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 39,
+     "sha256": "6f5eb61932414580b9ac9e10531e93bfbc57dce60b023e7344bcb544064b85dd"
+    },
+    {
+     "path": ".hidden",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 31,
+     "sha256": "bb5f9e4c4908d7cfe28f9907bdbcad567e67849cc40919e046178adfd50a186b"
+    },
+    {
+     "path": "..double-dot-prefix.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 47,
+     "sha256": "4d83636e9ac323745532351ae3877adc96e95fe97473091ecd7ee3d824abc63b"
+    },
+    {
+     "path": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 279,
+     "sha256": "070ffa3e56d654ba147cdb32275ab246c4329dbfc97a2e3c9170dc53f2955d3e"
+    },
+    {
+     "path": "00-ddddddddddddddddddddddddddddddddddddddddddddddd/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "00-ddddddddddddddddddddddddddddddddddddddddddddddd/01-ddddddddddddddddddddddddddddddddddddddddddddddd/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "00-ddddddddddddddddddddddddddddddddddddddddddddddd/01-ddddddddddddddddddddddddddddddddddddddddddddddd/02-ddddddddddddddddddddddddddddddddddddddddddddddd/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "00-ddddddddddddddddddddddddddddddddddddddddddddddd/01-ddddddddddddddddddddddddddddddddddddddddddddddd/02-ddddddddddddddddddddddddddddddddddddddddddddddd/03-ddddddddddddddddddddddddddddddddddddddddddddddd/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "00-ddddddddddddddddddddddddddddddddddddddddddddddd/01-ddddddddddddddddddddddddddddddddddddddddddddddd/02-ddddddddddddddddddddddddddddddddddddddddddddddd/03-ddddddddddddddddddddddddddddddddddddddddddddddd/04-ddddddddddddddddddddddddddddddddddddddddddddddd/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "00-ddddddddddddddddddddddddddddddddddddddddddddddd/01-ddddddddddddddddddddddddddddddddddddddddddddddd/02-ddddddddddddddddddddddddddddddddddddddddddddddd/03-ddddddddddddddddddddddddddddddddddddddddddddddd/04-ddddddddddddddddddddddddddddddddddddddddddddddd/05-ddddddddddddddddddddddddddddddddddddddddddddddd/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "00-ddddddddddddddddddddddddddddddddddddddddddddddd/01-ddddddddddddddddddddddddddddddddddddddddddddddd/02-ddddddddddddddddddddddddddddddddddddddddddddddd/03-ddddddddddddddddddddddddddddddddddddddddddddddd/04-ddddddddddddddddddddddddddddddddddddddddddddddd/05-ddddddddddddddddddddddddddddddddddddddddddddddd/deep.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 32,
+     "sha256": "b02bd826f8494d9a33a392218fdaad1fe3d5ccb53614aff1f79c7ddab00aba20"
+    },
+    {
+     "path": "long-target-link",
+     "type": "symlink",
+     "mode": 511,
+     "mtime": 1767323046,
+     "size": 314,
+     "sha256": "25f5e479919065a5a32d58ccb40fe4f307cd0d3876f292dbf99601a6cd98a23d",
+     "target": "00-ddddddddddddddddddddddddddddddddddddddddddddddd/01-ddddddddddddddddddddddddddddddddddddddddddddddd/02-ddddddddddddddddddddddddddddddddddddddddddddddd/03-ddddddddddddddddddddddddddddddddddddddddddddddd/04-ddddddddddddddddddddddddddddddddddddddddddddddd/05-ddddddddddddddddddddddddddddddddddddddddddddddd/deep.txt"
+    }
+   ]
+  },
+  {
+   "id": "t05-pax-unicode",
+   "format": "tar",
+   "file": "tar/t05-pax-unicode.tar",
+   "covers": [
+    "pax extended headers ('x'): UTF-8 path and linkpath",
+    "fractional mtime, uid and gid above the octal limit, long uname",
+    "a SCHILY.xattr record"
+   ],
+   "tar_format": "pax",
+   "byte_exact": true,
+   "bytes": 40960,
+   "sha256": "edd10e63c79c03288205dc7620870cc9d448b61a5a220fb4f83998d14a530e17",
+   "entry_count": 17,
+   "entries": [
+    {
+     "path": "café.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 36,
+     "sha256": "f0a7ea2ca6860a067dc73063fedd3f4a70d244140848d9187cd0e75ef439cfec"
+    },
+    {
+     "path": "café.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 50,
+     "sha256": "032d467b14c40c1486285ceae8baca236b83a8d78d748d5bc4f102b30a8a7569"
+    },
+    {
+     "path": "日本語/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "日本語/ファイル.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 40,
+     "sha256": "83322d163cb10b757bd329f561c66974133ea8471e68df8bad552ed12dddefa0"
+    },
+    {
+     "path": "Ελληνικά/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "Ελληνικά/αρχείο.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 40,
+     "sha256": "9f1ed2e60e1c1cf9d8343e26b2909b004f25a849ae3bfb48a1d3d87ed31cf4ca"
+    },
+    {
+     "path": "Русский/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "Русский/файл.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 36,
+     "sha256": "9bf8f89e35462ac73cbf500a731e605ada5907a89387013dd29089fd7ad557a4"
+    },
+    {
+     "path": "עברית.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 38,
+     "sha256": "8320c440461a87255ffb8d8577a01af1ea23ace3427452fa6be3b9ba36877f8e"
+    },
+    {
+     "path": "العربية.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 42,
+     "sha256": "5432593b5335a009d59599d6940b973302f4904c38eda1e44d09f60289254a94"
+    },
+    {
+     "path": "中文 空格.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 41,
+     "sha256": "34266de503434597d2233e90aa1f9943f5ba0c40412f2f95bea02bc9a1146b4d"
+    },
+    {
+     "path": "📦/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "📦/🎁 gift.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 37,
+     "sha256": "8128c046baf576358d974161bfacb7088b6380d23c21c4949ef08dd037a2d9ba"
+    },
+    {
+     "path": "naïve résumé.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 43,
+     "sha256": "1c7051f94c1a0361eb630b832cc64ae2fbbd6312e6a9e8145d2f5896d21fe36f"
+    },
+    {
+     "path": "Ünïcödé-ДИР/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "链接",
+     "type": "symlink",
+     "mode": 511,
+     "mtime": 1767323046,
+     "size": 9,
+     "sha256": "5996d1f7905c244c4fa2c38e29b4f1f2374831626a311489221ccb3f233cc4e8",
+     "target": "café.txt"
+    },
+    {
+     "path": "big-ids.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 32,
+     "sha256": "2291a9b378e30310b48b62b951d05e7585eb57baf2f8f9d562ef9fa6cda02b6a",
+     "uid": 3000000000,
+     "gid": 4000000000,
+     "uname": "a-user-name-longer-than-thirty-two-bytes",
+     "mtime_frac": "1767323046.123456789",
+     "xattrs": {
+      "user.comment": "pax xattr"
+     }
+    }
+   ]
+  },
+  {
+   "id": "t06-pax-global",
+   "format": "tar",
+   "file": "tar/t06-pax-global.tar",
+   "covers": [
+    "pax global header ('g') that sets a comment and mtime for later entries",
+    "first.txt's own header mtime is 0: only the global header dates it",
+    "a per-file 'x' header that overrides the global one"
+   ],
+   "tar_format": "pax",
+   "global_pax": {
+    "comment": "archive-edge global header",
+    "mtime": "1767323046"
+   },
+   "byte_exact": true,
+   "bytes": 10240,
+   "sha256": "acc716bc82f67bcc53ce8c09b5839200c71aa38df9d78f66d712d2072452a861",
+   "entry_count": 2,
+   "entries": [
+    {
+     "path": "first.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 24,
+     "sha256": "55c45c73132524e3b0cff3fd744ad6def0fce0b1ef63881a7c20ea8bb80de027"
+    },
+    {
+     "path": "second.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 173923200,
+     "size": 14,
+     "sha256": "8ba5585c92fa2e1f0a3bf1b9336c3099479c7ab1aef844de1f83514ab446e176"
+    }
+   ]
+  },
+  {
+   "id": "t07-links",
+   "format": "tar",
+   "file": "tar/t07-links.tar",
+   "covers": [
+    "symlink to a file, to a directory, dangling, relative with ..",
+    "hard link (type '1') to an earlier entry"
+   ],
+   "tar_format": "ustar",
+   "byte_exact": true,
+   "bytes": 10240,
+   "sha256": "321b8aec5d4bc93d7c07394d01cdb3a3247ab06d0f112044beebc6b4b7c529af",
+   "entry_count": 9,
+   "entries": [
+    {
+     "path": "target.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 15,
+     "sha256": "1e59ac207aa508a6de66f4689e0a87ae96724aacf05bcf5a3c70c880ecb7cabf"
+    },
+    {
+     "path": "link-to-file",
+     "type": "symlink",
+     "mode": 511,
+     "mtime": 1767323046,
+     "size": 10,
+     "sha256": "199b3badd968634ea14e351d1134ada738894a90a2efa66983101ece99a33572",
+     "target": "target.txt"
+    },
+    {
+     "path": "real-dir/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "real-dir/inside.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 27,
+     "sha256": "3f831dce5eac4e64aa6668459bc72f4c5e0a00d2fc27c34a7e681f06ff56357f"
+    },
+    {
+     "path": "link-to-dir",
+     "type": "symlink",
+     "mode": 511,
+     "mtime": 1767323046,
+     "size": 8,
+     "sha256": "cecc25cca6256f99432df01faa747b551709b337646f79ee7017997e1c8f25ab",
+     "target": "real-dir"
+    },
+    {
+     "path": "dangling-link",
+     "type": "symlink",
+     "mode": 511,
+     "mtime": 1767323046,
+     "size": 18,
+     "sha256": "384b0ac49b6d76adf081bdd4d025a7c0b83d70ce07b7fb6eefc3e985a2ced646",
+     "target": "does/not/exist.txt"
+    },
+    {
+     "path": "sub/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "sub/up-link",
+     "type": "symlink",
+     "mode": 511,
+     "mtime": 1767323046,
+     "size": 13,
+     "sha256": "b332352dbfe490869bac1b7b2bd81ae546e2215e11ed2bb645d1dcac6a0cdaff",
+     "target": "../target.txt"
+    },
+    {
+     "path": "hardlink-to-target.txt",
+     "type": "hardlink",
+     "mode": 420,
+     "mtime": 1767323046,
+     "target": "target.txt"
+    }
+   ]
+  },
+  {
+   "id": "t08-special-files",
+   "format": "tar",
+   "file": "tar/t08-special-files.tar",
+   "covers": [
+    "FIFO (type '6')",
+    "character device 1,3 (type '3')",
+    "block device 7,0 (type '4')",
+    "contiguous file (type '7', read as a regular file)"
+   ],
+   "tar_format": "ustar",
+   "byte_exact": true,
+   "bytes": 10240,
+   "sha256": "5f3f3490cc7e3ff18eec19b52364a3268ad27c0561856f93cba8ad784d175e64",
+   "entry_count": 4,
+   "entries": [
+    {
+     "path": "fifo",
+     "type": "fifo",
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "null-device",
+     "type": "chardev",
+     "mode": 438,
+     "mtime": 1767323046,
+     "dev": [
+      1,
+      3
+     ]
+    },
+    {
+     "path": "loop-device",
+     "type": "blockdev",
+     "mode": 432,
+     "mtime": 1767323046,
+     "dev": [
+      7,
+      0
+     ]
+    },
+    {
+     "path": "contiguous.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 28,
+     "sha256": "fac22c75abe5fa99717dad92ffca6ea35b545a22169cdc27dfd206fb0c857702",
+     "contiguous": true
+    }
+   ]
+  },
+  {
+   "id": "t09-gnu-sparse",
+   "format": "tar",
+   "file": "tar/t09-gnu-sparse.tar",
+   "covers": [
+    "old GNU sparse format (type 'S') with six chunks: four in the header, two in an extension block",
+    "16 MiB real size, about 8 KiB stored",
+    "a chunk that starts mid-block (offset 3 MiB + 100)",
+    "holes read back as zero bytes"
+   ],
+   "tar_format": "gnu",
+   "byte_exact": true,
+   "bytes": 10240,
+   "sha256": "c55b22ae9ed3258238cd375ad6b76dee0d14a4fb4754efddb6b7cfff53a3e4d6",
+   "entry_count": 1,
+   "entries": [
+    {
+     "path": "sparse-16mib.bin",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 16777216,
+     "sha256": "0e57daff0733389dbbd67233867a030e9d82413d6857c24b1d7d47221fa2a3ff",
+     "sparse_data": [
+      [
+       0,
+       512
+      ],
+      [
+       1048576,
+       4096
+      ],
+      [
+       3145828,
+       1024
+      ],
+      [
+       8388608,
+       512
+      ],
+      [
+       12582912,
+       1536
+      ],
+      [
+       15728640,
+       75
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t10-pax-sparse-1-0",
+   "format": "tar",
+   "file": "tar/t10-pax-sparse-1-0.tar",
+   "covers": [
+    "GNU sparse 1.0 in pax headers (GNU.sparse.major/minor/name/realsize)",
+    "sparse map at the start of the data",
+    "file ending in a hole"
+   ],
+   "tar_format": "pax",
+   "byte_exact": true,
+   "bytes": 10240,
+   "sha256": "77fc9f8022d4ea76214792fd69b4ceb5ef48788f42deddf8863c8ed8ad1439e0",
+   "entry_count": 1,
+   "entries": [
+    {
+     "path": "sparse-ends-in-hole.bin",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 16777216,
+     "sha256": "36df3d77dc9a024a2b9c2f2212cbf55898a4ac144e9338a463219b51220ab988",
+     "sparse_data": [
+      [
+       0,
+       512
+      ],
+      [
+       1048576,
+       4096
+      ],
+      [
+       3145828,
+       1024
+      ],
+      [
+       8388608,
+       512
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t11-base256-numbers",
+   "format": "tar",
+   "file": "tar/t11-base256-numbers.tar",
+   "covers": [
+    "GNU base-256 numeric fields: negative mtime (1969) and a 3,000,000,000 uid",
+    "readers that only parse octal fail here"
+   ],
+   "tar_format": "gnu",
+   "byte_exact": true,
+   "bytes": 10240,
+   "sha256": "fa2ed258f20a7e949a414e2b9f080f0ecd67760aca64baf3a46588b8641f9095",
+   "entry_count": 2,
+   "entries": [
+    {
+     "path": "moon-landing.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": -14182940,
+     "size": 21,
+     "sha256": "eb9c9d95ea9209a51480ca85c4937d892cfaceb84bec3a0efcdafcbe72355d7b"
+    },
+    {
+     "path": "big-uid.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 16,
+     "sha256": "2b7c85bfe6cc04e5de20c390faaf9c3689ce794e64fbeaccb518fd05ce5b0aa1",
+     "uid": 3000000000
+    }
+   ]
+  },
+  {
+   "id": "t12-empty",
+   "format": "tar",
+   "file": "tar/t12-empty.tar",
+   "covers": [
+    "an empty archive: only zero blocks, one 10240-byte record"
+   ],
+   "tar_format": "ustar",
+   "byte_exact": true,
+   "bytes": 10240,
+   "sha256": "84ff92691f909a05b224e1c56abb4864f01b4f8e3c854e4bb4c7baf1d3f6d652",
+   "entry_count": 0,
+   "entries": []
+  },
+  {
+   "id": "t13-no-end-marker",
+   "format": "tar",
+   "file": "tar/t13-no-end-marker.tar",
+   "covers": [
+    "the two zero blocks that end an archive are missing",
+    "the file just stops after the last entry's data"
+   ],
+   "tar_format": "ustar",
+   "end_marker": false,
+   "byte_exact": true,
+   "bytes": 2048,
+   "sha256": "7510ebdc275bc9d1da93e35578648c75237b576c06ea37912ceb3d8f04de6a18",
+   "entry_count": 2,
+   "entries": [
+    {
+     "path": "one.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 7,
+     "sha256": "a076a75a077d82b6eeb5737e21e273a6990ce262fa77acf3d79e550815376a82"
+    },
+    {
+     "path": "two.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 24,
+     "sha256": "df38130bfbbde9283a94302ad38ca2301ffec2f2efa1a0d008a4ac96a23000ba"
+    }
+   ]
+  },
+  {
+   "id": "t14-unsafe-paths",
+   "format": "tar",
+   "file": "tar/t14-unsafe-paths.tar",
+   "covers": [
+    "\"tar slip\" fixtures: ../ traversal, an absolute path, a symlink out and a file through it",
+    "Python's tarfile 'data' filter rejects the ../ paths and the absolute symlink, strips the / from the absolute path, and lets the file through the link pass only because the link itself was refused"
+   ],
+   "tar_format": "pax",
+   "byte_exact": true,
+   "bytes": 10240,
+   "sha256": "b35f8b82959dd20f8c94e24a5fd550e9a59b817af7b59f5bc308c28184f5d12d",
+   "entry_count": 6,
+   "entries": [
+    {
+     "path": "safe.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 29,
+     "sha256": "cba00c6c7e2ae2c040398bfe21856a9e72066c891ef7f8edbfd40f72b94a9bf2"
+    },
+    {
+     "path": "../escaped.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 39,
+     "sha256": "29412cfd082ce4a6da27f0115bac288e522c16b07465977416ce65f9670abf29",
+     "unsafe": "parent traversal"
+    },
+    {
+     "path": "sub/../../escaped-2.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 44,
+     "sha256": "c2b2a442c80f9e74a0f7b3bf9ca5f930eafc868cbf9f03a7902dc490670e3564",
+     "unsafe": "parent traversal after a normal component"
+    },
+    {
+     "path": "/tmp/absolute.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 15,
+     "sha256": "3757c2b3b24931753c551d0a3eeca7e3f78c98560c3b235263849737add476c1",
+     "unsafe": "absolute path"
+    },
+    {
+     "path": "escape-link",
+     "type": "symlink",
+     "mode": 511,
+     "mtime": 1767323046,
+     "size": 4,
+     "sha256": "2824684de3d1a19390ca88cf826e77c6f750657e552edb83d466666c37521a08",
+     "target": "/etc",
+     "unsafe": "symlink to an absolute directory"
+    },
+    {
+     "path": "escape-link/written-through-link.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 35,
+     "sha256": "be91d7144a542b2183116a88b9b70787826af6aa5f1638e6df386d1125c1f631",
+     "unsafe": "path through a symlink that points outside"
+    }
+   ]
+  },
+  {
+   "id": "t15-nested",
+   "format": "tar",
+   "file": "tar/t15-nested.tar",
+   "covers": [
+    "a zip, a tar.gz and a plain tar inside a tar",
+    "the inner tar holds another tar"
+   ],
+   "tar_format": "ustar",
+   "byte_exact": true,
+   "bytes": 30720,
+   "sha256": "922950c28786dab9a3397e3d9efbbaadb224534c8959dfe50fccef2f0a1ad8b5",
+   "entry_count": 3,
+   "entries": [
+    {
+     "path": "inner.zip",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 376,
+     "sha256": "e3649af8504a98d707b87b97388e01c2f8ec132be4086a317a52cf42c86f0251",
+     "nested": {
+      "id": "n-zip-level2",
+      "format": "zip",
+      "covers": [
+       "middle zip"
+      ],
+      "byte_exact": true,
+      "bytes": 376,
+      "sha256": "e3649af8504a98d707b87b97388e01c2f8ec132be4086a317a52cf42c86f0251",
+      "entry_count": 2,
+      "entries": [
+       {
+        "path": "level-2.txt",
+        "type": "file",
+        "mode": 420,
+        "mtime": 1767323046,
+        "size": 15,
+        "sha256": "dc408cf2688ae87be1109f96516815616279878d47ff4b9d68c6aba9c9548dc0",
+        "method": "deflate",
+        "dos_datetime": [
+         2026,
+         1,
+         2,
+         3,
+         4,
+         6
+        ]
+       },
+       {
+        "path": "innermost.zip",
+        "type": "file",
+        "mode": 420,
+        "mtime": 1767323046,
+        "size": 137,
+        "sha256": "2930e8c94bc47a1a90a7c15679dd25ec36c3e58241a196e3a52b5cd6f48bfb29",
+        "method": "store",
+        "dos_datetime": [
+         2026,
+         1,
+         2,
+         3,
+         4,
+         6
+        ],
+        "nested": {
+         "id": "n-zip-level3",
+         "format": "zip",
+         "covers": [
+          "innermost zip"
+         ],
+         "byte_exact": true,
+         "bytes": 137,
+         "sha256": "2930e8c94bc47a1a90a7c15679dd25ec36c3e58241a196e3a52b5cd6f48bfb29",
+         "entry_count": 1,
+         "entries": [
+          {
+           "path": "level-3.txt",
+           "type": "file",
+           "mode": 420,
+           "mtime": 1767323046,
+           "size": 17,
+           "sha256": "2c9e303b60bf54732b0b4ee70e49691c217b33fa3554706d95ed3d657c4abfe7",
+           "method": "store",
+           "dos_datetime": [
+            2026,
+            1,
+            2,
+            3,
+            4,
+            6
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "path": "inner.tar.gz",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 171,
+     "sha256": "fac149f79b40931f43ca3097df1773523cf1ed505d4f9534819c77b291eaab29",
+     "nested": {
+      "id": "n-tgz-inner",
+      "format": "gzip",
+      "covers": [
+       "tar.gz inside other archives"
+      ],
+      "byte_exact": true,
+      "bytes": 171,
+      "sha256": "fac149f79b40931f43ca3097df1773523cf1ed505d4f9534819c77b291eaab29",
+      "decompressed_bytes": 10240,
+      "decompressed_sha256": "365dfbca92ceaf5a6ef699c3ef5d580ce567ff4683175c13610ee727a06f2927",
+      "members": [
+       {
+        "bytes": 10240
+       }
+      ]
+     }
+    },
+    {
+     "path": "inner.tar",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 20480,
+     "sha256": "c339919c622801c69bd5f495b6715cc850332004975121248e2bf3371ca43d46",
+     "nested": {
+      "id": "n-tar-outer",
+      "format": "tar",
+      "covers": [
+       "tar holding a tar"
+      ],
+      "tar_format": "ustar",
+      "byte_exact": true,
+      "bytes": 20480,
+      "sha256": "c339919c622801c69bd5f495b6715cc850332004975121248e2bf3371ca43d46",
+      "entry_count": 2,
+      "entries": [
+       {
+        "path": "readme.txt",
+        "type": "file",
+        "mode": 420,
+        "mtime": 1767323046,
+        "size": 16,
+        "sha256": "d7f169f7304673171a26398cc1f27058cd36aeb0fd75f970bcc3045fff5eba7e"
+       },
+       {
+        "path": "deeper.tar",
+        "type": "file",
+        "mode": 420,
+        "mtime": 1767323046,
+        "size": 10240,
+        "sha256": "365dfbca92ceaf5a6ef699c3ef5d580ce567ff4683175c13610ee727a06f2927",
+        "nested": {
+         "id": "n-tar-inner",
+         "format": "tar",
+         "covers": [
+          "innermost tar"
+         ],
+         "tar_format": "ustar",
+         "byte_exact": true,
+         "bytes": 10240,
+         "sha256": "365dfbca92ceaf5a6ef699c3ef5d580ce567ff4683175c13610ee727a06f2927",
+         "entry_count": 1,
+         "entries": [
+          {
+           "path": "in-tar.txt",
+           "type": "file",
+           "mode": 420,
+           "mtime": 1767323046,
+           "size": 14,
+           "sha256": "5873672fdf5f0a005c13dbcf254550983270528dae0d83b5a8bf6ed27728fb88"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "t16-raw-8bit-names",
+   "format": "tar",
+   "file": "tar/t16-raw-8bit-names.tar",
+   "covers": [
+    "names stored as raw bytes with no pax header: one UTF-8, one Latin-1 (not valid UTF-8)",
+    "a reader must not assume the bytes are UTF-8"
+   ],
+   "tar_format": "gnu",
+   "byte_exact": true,
+   "bytes": 10240,
+   "sha256": "e6ca4b5bdf55176d5f207047fe205e3e66ffa370ac88a8a5e5ab7fd145ec80fa",
+   "entry_count": 2,
+   "entries": [
+    {
+     "path": "utf8-café.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 21,
+     "sha256": "85bf6d30a93b51fd76de805373f7ca69c94f0cb7e9d0879390aec6f6a546d247"
+    },
+    {
+     "path_bytes_hex": "636166e92e747874",
+     "path": "latin1-cafe.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 36,
+     "sha256": "938c7b6e7eb651831a1a8f48d3a97eee8cb13542f30290f5551a063aba11b546"
+    }
+   ]
+  },
+  {
+   "id": "c01-newc",
+   "format": "cpio",
+   "file": "cpio/c01-newc.cpio",
+   "covers": [
+    "SVR4 \"newc\" format (070701), 4-byte alignment",
+    "hard links: same inode, data stored once on the last link",
+    "symlinks, directories, an empty file",
+    "TRAILER!!! and padding to 512 bytes"
+   ],
+   "cpio_format": "newc",
+   "byte_exact": true,
+   "bytes": 10240,
+   "sha256": "af3d417e0f9ab6574fb543ef69954d81aa29bd3ae40ab0eac26e4fe8cc0c8f68",
+   "entry_count": 25,
+   "entries": [
+    {
+     "path": "hello.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 16,
+     "sha256": "3879bc820566fdae36e4d4eee7b90958d7cac5fde1b1494bb67abf03ec21989c"
+    },
+    {
+     "path": "docs/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "docs/readme.md",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 128,
+     "sha256": "5b4bdad5949f777d6cc20524be9c4abe571696afc08575946d7fcfc4ed7aea91"
+    },
+    {
+     "path": "docs/crlf.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 41,
+     "sha256": "51301814afee127f153f5334b49d11d0620185bfadea2550bbc8665e41dcc7aa"
+    },
+    {
+     "path": "data/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "data/all-bytes.bin",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 256,
+     "sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880"
+    },
+    {
+     "path": "data/lorem.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 6000,
+     "sha256": "9bb7575707888e0ad074bb8a7cb052f076e9948bb3ec0db76bcf82dbd2fa8923"
+    },
+    {
+     "path": "empty.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "path": "empty-dir/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/g/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/g/leaf.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 24,
+     "sha256": "d97e6f6b8ae334009a052dec2d8d82c6047e1f9adc7f4ca8b5534641cae83253"
+    },
+    {
+     "path": "bin/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "bin/run.sh",
+     "type": "file",
+     "mode": 493,
+     "mtime": 1767323046,
+     "size": 18,
+     "sha256": "b4d644d4279594903f1a9911956432d9473041f2984fc6014c14d7402c7d126c"
+    },
+    {
+     "path": "private.key",
+     "type": "file",
+     "mode": 384,
+     "mtime": 1767323046,
+     "size": 31,
+     "sha256": "3507bd02f3244f5a054ed7c2a810df58601613503a8ae7731c93e432f3a90e1d"
+    },
+    {
+     "path": "links/target.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 20,
+     "sha256": "764d40200e0949536bc80a7c618fef68ce20ccb5c6129a57b9787348aa1a90a9"
+    },
+    {
+     "path": "links/second-name.txt",
+     "type": "hardlink",
+     "mode": 420,
+     "mtime": 1767323046,
+     "target": "links/target.txt"
+    },
+    {
+     "path": "links/third-name.txt",
+     "type": "hardlink",
+     "mode": 420,
+     "mtime": 1767323046,
+     "target": "links/target.txt"
+    },
+    {
+     "path": "links/symlink",
+     "type": "symlink",
+     "mode": 511,
+     "mtime": 1767323046,
+     "size": 10,
+     "sha256": "199b3badd968634ea14e351d1134ada738894a90a2efa66983101ece99a33572",
+     "target": "target.txt"
+    }
+   ]
+  },
+  {
+   "id": "c02-odc",
+   "format": "cpio",
+   "file": "cpio/c02-odc.cpio",
+   "covers": [
+    "POSIX.1 portable \"odc\" format (070707), octal fields, no alignment",
+    "hard links: every link carries the data"
+   ],
+   "cpio_format": "odc",
+   "byte_exact": true,
+   "bytes": 9216,
+   "sha256": "93b7049fb48e53658e39bbc856eaed68450302d254f1d4ed44a8555889f18c79",
+   "entry_count": 24,
+   "entries": [
+    {
+     "path": "hello.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 16,
+     "sha256": "3879bc820566fdae36e4d4eee7b90958d7cac5fde1b1494bb67abf03ec21989c"
+    },
+    {
+     "path": "docs/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "docs/readme.md",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 128,
+     "sha256": "5b4bdad5949f777d6cc20524be9c4abe571696afc08575946d7fcfc4ed7aea91"
+    },
+    {
+     "path": "docs/crlf.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 41,
+     "sha256": "51301814afee127f153f5334b49d11d0620185bfadea2550bbc8665e41dcc7aa"
+    },
+    {
+     "path": "data/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "data/all-bytes.bin",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 256,
+     "sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880"
+    },
+    {
+     "path": "data/lorem.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 6000,
+     "sha256": "9bb7575707888e0ad074bb8a7cb052f076e9948bb3ec0db76bcf82dbd2fa8923"
+    },
+    {
+     "path": "empty.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "path": "empty-dir/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/g/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/g/leaf.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 24,
+     "sha256": "d97e6f6b8ae334009a052dec2d8d82c6047e1f9adc7f4ca8b5534641cae83253"
+    },
+    {
+     "path": "bin/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "bin/run.sh",
+     "type": "file",
+     "mode": 493,
+     "mtime": 1767323046,
+     "size": 18,
+     "sha256": "b4d644d4279594903f1a9911956432d9473041f2984fc6014c14d7402c7d126c"
+    },
+    {
+     "path": "private.key",
+     "type": "file",
+     "mode": 384,
+     "mtime": 1767323046,
+     "size": 31,
+     "sha256": "3507bd02f3244f5a054ed7c2a810df58601613503a8ae7731c93e432f3a90e1d"
+    },
+    {
+     "path": "links/target.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 14,
+     "sha256": "429751f44f452788f052d3fda26ac3b75c83717fb3000d9ba1e4631d88d9cabd"
+    },
+    {
+     "path": "links/second-name.txt",
+     "type": "hardlink",
+     "mode": 420,
+     "mtime": 1767323046,
+     "target": "links/target.txt"
+    },
+    {
+     "path": "links/symlink",
+     "type": "symlink",
+     "mode": 511,
+     "mtime": 1767323046,
+     "size": 10,
+     "sha256": "199b3badd968634ea14e351d1134ada738894a90a2efa66983101ece99a33572",
+     "target": "target.txt"
+    }
+   ]
+  },
+  {
+   "id": "c03-newc-crc",
+   "format": "cpio",
+   "file": "cpio/c03-newc-crc.cpio",
+   "covers": [
+    "\"crc\" variant (070702): the check field is the byte sum of the data",
+    "UTF-8 names"
+   ],
+   "cpio_format": "crc",
+   "byte_exact": true,
+   "bytes": 2560,
+   "sha256": "adb05d0e8f28767009656ac186fcdb5c2d4550c1903990975288842d413ed5ec",
+   "entry_count": 15,
+   "entries": [
+    {
+     "path": "café.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 36,
+     "sha256": "f0a7ea2ca6860a067dc73063fedd3f4a70d244140848d9187cd0e75ef439cfec"
+    },
+    {
+     "path": "café.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 50,
+     "sha256": "032d467b14c40c1486285ceae8baca236b83a8d78d748d5bc4f102b30a8a7569"
+    },
+    {
+     "path": "日本語/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "日本語/ファイル.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 40,
+     "sha256": "83322d163cb10b757bd329f561c66974133ea8471e68df8bad552ed12dddefa0"
+    },
+    {
+     "path": "Ελληνικά/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "Ελληνικά/αρχείο.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 40,
+     "sha256": "9f1ed2e60e1c1cf9d8343e26b2909b004f25a849ae3bfb48a1d3d87ed31cf4ca"
+    },
+    {
+     "path": "Русский/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "Русский/файл.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 36,
+     "sha256": "9bf8f89e35462ac73cbf500a731e605ada5907a89387013dd29089fd7ad557a4"
+    },
+    {
+     "path": "עברית.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 38,
+     "sha256": "8320c440461a87255ffb8d8577a01af1ea23ace3427452fa6be3b9ba36877f8e"
+    },
+    {
+     "path": "العربية.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 42,
+     "sha256": "5432593b5335a009d59599d6940b973302f4904c38eda1e44d09f60289254a94"
+    },
+    {
+     "path": "中文 空格.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 41,
+     "sha256": "34266de503434597d2233e90aa1f9943f5ba0c40412f2f95bea02bc9a1146b4d"
+    },
+    {
+     "path": "📦/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "📦/🎁 gift.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 37,
+     "sha256": "8128c046baf576358d974161bfacb7088b6380d23c21c4949ef08dd037a2d9ba"
+    },
+    {
+     "path": "naïve résumé.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 43,
+     "sha256": "1c7051f94c1a0361eb630b832cc64ae2fbbd6312e6a9e8145d2f5896d21fe36f"
+    },
+    {
+     "path": "Ünïcödé-ДИР/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    }
+   ]
+  },
+  {
+   "id": "s01-copy",
+   "format": "7z",
+   "file": "7z/s01-copy.7z",
+   "covers": [
+    "Copy coder (method 00): data stored uncompressed",
+    "plain (not encoded) header",
+    "empty files and an empty directory via kEmptyStream/kEmptyFile",
+    "mtimes (FILETIME) and attributes with the Unix-mode extension (0x8000)"
+   ],
+   "coder": "copy",
+   "byte_exact": true,
+   "bytes": 7402,
+   "sha256": "804294ddfa1dc89f807ec538e24a04d378e518f0ce248aeabff31021ba40afa5",
+   "entry_count": 21,
+   "entries": [
+    {
+     "path": "hello.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 16,
+     "sha256": "3879bc820566fdae36e4d4eee7b90958d7cac5fde1b1494bb67abf03ec21989c"
+    },
+    {
+     "path": "docs/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "docs/readme.md",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 128,
+     "sha256": "5b4bdad5949f777d6cc20524be9c4abe571696afc08575946d7fcfc4ed7aea91"
+    },
+    {
+     "path": "docs/crlf.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 41,
+     "sha256": "51301814afee127f153f5334b49d11d0620185bfadea2550bbc8665e41dcc7aa"
+    },
+    {
+     "path": "data/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "data/all-bytes.bin",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 256,
+     "sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880"
+    },
+    {
+     "path": "data/lorem.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 6000,
+     "sha256": "9bb7575707888e0ad074bb8a7cb052f076e9948bb3ec0db76bcf82dbd2fa8923"
+    },
+    {
+     "path": "empty.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "path": "empty-dir/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/g/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/g/leaf.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 24,
+     "sha256": "d97e6f6b8ae334009a052dec2d8d82c6047e1f9adc7f4ca8b5534641cae83253"
+    },
+    {
+     "path": "bin/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "bin/run.sh",
+     "type": "file",
+     "mode": 493,
+     "mtime": 1767323046,
+     "size": 18,
+     "sha256": "b4d644d4279594903f1a9911956432d9473041f2984fc6014c14d7402c7d126c"
+    },
+    {
+     "path": "private.key",
+     "type": "file",
+     "mode": 384,
+     "mtime": 1767323046,
+     "size": 31,
+     "sha256": "3507bd02f3244f5a054ed7c2a810df58601613503a8ae7731c93e432f3a90e1d"
+    }
+   ]
+  },
+  {
+   "id": "s02-lzma2-unicode",
+   "format": "7z",
+   "file": "7z/s02-lzma2-unicode.7z",
+   "covers": [
+    "LZMA2 coder, solid: every file in one folder",
+    "UTF-16LE names: NFC/NFD pair, CJK, RTL scripts, emoji (surrogate pairs)",
+    "odd names: colon, backslash, trailing dot/space, tab, newline, 300-char path"
+   ],
+   "coder": "lzma2",
+   "byte_exact": false,
+   "entry_count": 41,
+   "entries": [
+    {
+     "path": "café.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 36,
+     "sha256": "f0a7ea2ca6860a067dc73063fedd3f4a70d244140848d9187cd0e75ef439cfec"
+    },
+    {
+     "path": "café.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 50,
+     "sha256": "032d467b14c40c1486285ceae8baca236b83a8d78d748d5bc4f102b30a8a7569"
+    },
+    {
+     "path": "日本語/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "日本語/ファイル.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 40,
+     "sha256": "83322d163cb10b757bd329f561c66974133ea8471e68df8bad552ed12dddefa0"
+    },
+    {
+     "path": "Ελληνικά/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "Ελληνικά/αρχείο.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 40,
+     "sha256": "9f1ed2e60e1c1cf9d8343e26b2909b004f25a849ae3bfb48a1d3d87ed31cf4ca"
+    },
+    {
+     "path": "Русский/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "Русский/файл.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 36,
+     "sha256": "9bf8f89e35462ac73cbf500a731e605ada5907a89387013dd29089fd7ad557a4"
+    },
+    {
+     "path": "עברית.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 38,
+     "sha256": "8320c440461a87255ffb8d8577a01af1ea23ace3427452fa6be3b9ba36877f8e"
+    },
+    {
+     "path": "العربية.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 42,
+     "sha256": "5432593b5335a009d59599d6940b973302f4904c38eda1e44d09f60289254a94"
+    },
+    {
+     "path": "中文 空格.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 41,
+     "sha256": "34266de503434597d2233e90aa1f9943f5ba0c40412f2f95bea02bc9a1146b4d"
+    },
+    {
+     "path": "📦/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "📦/🎁 gift.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 37,
+     "sha256": "8128c046baf576358d974161bfacb7088b6380d23c21c4949ef08dd037a2d9ba"
+    },
+    {
+     "path": "naïve résumé.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 43,
+     "sha256": "1c7051f94c1a0361eb630b832cc64ae2fbbd6312e6a9e8145d2f5896d21fe36f"
+    },
+    {
+     "path": "Ünïcödé-ДИР/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": " leading-space.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 42,
+     "sha256": "6a26314f42dcfa8cfb1f272fe90856241a6d29695910fde1b4f631b646e737d2"
+    },
+    {
+     "path": "trailing-space.txt ",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 43,
+     "sha256": "dd41f4a92f08e66834741a629e182422dd6ffc60226f2cd5abb8091cc007a955"
+    },
+    {
+     "path": "trailing-dot.",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 37,
+     "sha256": "8445018a26f3a465073bad12051fed1a1ed9fcc3f2559c1630c2c66d5099d0d4"
+    },
+    {
+     "path": "colon:in:name.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 41,
+     "sha256": "e6f3b81e2f15b83aeca16cd96ff811ed3e9f49e0f4eec0b79f53a47bccad2b72"
+    },
+    {
+     "path": "back\\slash.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 39,
+     "sha256": "ab0fb9fe00fb36db23244b2231da32dfe7e6894aba4c1a361d84ac4459e04487"
+    },
+    {
+     "path": "question?.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 37,
+     "sha256": "f865c20babaf4aacc5ad13c5d0876ec7a5b6083ea2aab327c4626905650f513c"
+    },
+    {
+     "path": "star*.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 33,
+     "sha256": "437026926c82b21e257c08905b6284d03188fef1781b629c6dfb8e46d32e9eb1"
+    },
+    {
+     "path": "quote\".txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 34,
+     "sha256": "9c58f3b072125a0c573a5d724309776e1ce03b8b7c3ed33efc688907094c7405"
+    },
+    {
+     "path": "pipe|lt<gt>.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 39,
+     "sha256": "bc52963d524972558ac5260775928baab67defe024a15937247f612e71af1db9"
+    },
+    {
+     "path": "CON",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 27,
+     "sha256": "9f56c6f0afb343a62600b2fa6646a83b6531b38062ed677b7f9e88167a4bdfc3"
+    },
+    {
+     "path": "nul.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 31,
+     "sha256": "4415d84f8149427aaffdcd9b1e809a05654a5a03465a67cef57a3c43457305b2"
+    },
+    {
+     "path": "Case.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 32,
+     "sha256": "2893c69669d356d047d34e8892bc4aba60fdfb6b583bad12ed1357e8e1482468"
+    },
+    {
+     "path": "case.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 32,
+     "sha256": "8eed60bb9be2b7c2d6c40d3425dccdff7a76d46e736eefeb2e296622c26850e8"
+    },
+    {
+     "path": "tab\tin-name.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 40,
+     "sha256": "79f63bfc02723a5b45f48de9a0c5e1845f146353a11cf457710d2eac9b812ca0"
+    },
+    {
+     "path": "new\nline.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 37,
+     "sha256": "73a92b2e1942a55f9763480498959f4d221183ff265267e817e856aecbba51de"
+    },
+    {
+     "path": "-dash-first.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 39,
+     "sha256": "6f5eb61932414580b9ac9e10531e93bfbc57dce60b023e7344bcb544064b85dd"
+    },
+    {
+     "path": ".hidden",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 31,
+     "sha256": "bb5f9e4c4908d7cfe28f9907bdbcad567e67849cc40919e046178adfd50a186b"
+    },
+    {
+     "path": "..double-dot-prefix.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 47,
+     "sha256": "4d83636e9ac323745532351ae3877adc96e95fe97473091ecd7ee3d824abc63b"
+    },
+    {
+     "path": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 279,
+     "sha256": "070ffa3e56d654ba147cdb32275ab246c4329dbfc97a2e3c9170dc53f2955d3e"
+    },
+    {
+     "path": "00-ddddddddddddddddddddddddddddddddddddddddddddddd/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "00-ddddddddddddddddddddddddddddddddddddddddddddddd/01-ddddddddddddddddddddddddddddddddddddddddddddddd/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "00-ddddddddddddddddddddddddddddddddddddddddddddddd/01-ddddddddddddddddddddddddddddddddddddddddddddddd/02-ddddddddddddddddddddddddddddddddddddddddddddddd/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "00-ddddddddddddddddddddddddddddddddddddddddddddddd/01-ddddddddddddddddddddddddddddddddddddddddddddddd/02-ddddddddddddddddddddddddddddddddddddddddddddddd/03-ddddddddddddddddddddddddddddddddddddddddddddddd/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "00-ddddddddddddddddddddddddddddddddddddddddddddddd/01-ddddddddddddddddddddddddddddddddddddddddddddddd/02-ddddddddddddddddddddddddddddddddddddddddddddddd/03-ddddddddddddddddddddddddddddddddddddddddddddddd/04-ddddddddddddddddddddddddddddddddddddddddddddddd/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "00-ddddddddddddddddddddddddddddddddddddddddddddddd/01-ddddddddddddddddddddddddddddddddddddddddddddddd/02-ddddddddddddddddddddddddddddddddddddddddddddddd/03-ddddddddddddddddddddddddddddddddddddddddddddddd/04-ddddddddddddddddddddddddddddddddddddddddddddddd/05-ddddddddddddddddddddddddddddddddddddddddddddddd/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "00-ddddddddddddddddddddddddddddddddddddddddddddddd/01-ddddddddddddddddddddddddddddddddddddddddddddddd/02-ddddddddddddddddddddddddddddddddddddddddddddddd/03-ddddddddddddddddddddddddddddddddddddddddddddddd/04-ddddddddddddddddddddddddddddddddddddddddddddddd/05-ddddddddddddddddddddddddddddddddddddddddddddddd/deep.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 32,
+     "sha256": "b02bd826f8494d9a33a392218fdaad1fe3d5ccb53614aff1f79c7ddab00aba20"
+    }
+   ]
+  },
+  {
+   "id": "s03-encoded-header",
+   "format": "7z",
+   "file": "7z/s03-encoded-header.7z",
+   "covers": [
+    "header compressed with LZMA2 (kEncodedHeader), as 7-Zip writes by default",
+    "the files are LZMA2 too"
+   ],
+   "coder": "lzma2",
+   "encode_header": true,
+   "byte_exact": false,
+   "entry_count": 21,
+   "entries": [
+    {
+     "path": "hello.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 16,
+     "sha256": "3879bc820566fdae36e4d4eee7b90958d7cac5fde1b1494bb67abf03ec21989c"
+    },
+    {
+     "path": "docs/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "docs/readme.md",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 128,
+     "sha256": "5b4bdad5949f777d6cc20524be9c4abe571696afc08575946d7fcfc4ed7aea91"
+    },
+    {
+     "path": "docs/crlf.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 41,
+     "sha256": "51301814afee127f153f5334b49d11d0620185bfadea2550bbc8665e41dcc7aa"
+    },
+    {
+     "path": "data/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "data/all-bytes.bin",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 256,
+     "sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880"
+    },
+    {
+     "path": "data/lorem.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 6000,
+     "sha256": "9bb7575707888e0ad074bb8a7cb052f076e9948bb3ec0db76bcf82dbd2fa8923"
+    },
+    {
+     "path": "empty.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "path": "empty-dir/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/g/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/g/leaf.txt",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "size": 24,
+     "sha256": "d97e6f6b8ae334009a052dec2d8d82c6047e1f9adc7f4ca8b5534641cae83253"
+    },
+    {
+     "path": "bin/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "bin/run.sh",
+     "type": "file",
+     "mode": 493,
+     "mtime": 1767323046,
+     "size": 18,
+     "sha256": "b4d644d4279594903f1a9911956432d9473041f2984fc6014c14d7402c7d126c"
+    },
+    {
+     "path": "private.key",
+     "type": "file",
+     "mode": 384,
+     "mtime": 1767323046,
+     "size": 31,
+     "sha256": "3507bd02f3244f5a054ed7c2a810df58601613503a8ae7731c93e432f3a90e1d"
+    }
+   ]
+  },
+  {
+   "id": "s04-empty",
+   "format": "7z",
+   "file": "7z/s04-empty.7z",
+   "covers": [
+    "no files: a 32-byte signature header with a zero-length next header"
+   ],
+   "coder": "copy",
+   "byte_exact": true,
+   "bytes": 32,
+   "sha256": "5bc3a0638e7c9286a5b28dd5f32cd096bf5dd9c56e2c45afbd5e27d5353ce4ba",
+   "entry_count": 0,
+   "entries": []
+  },
+  {
+   "id": "tar-gz",
+   "format": "gzip",
+   "file": "compressed/t01-ustar-basic.tar.gz",
+   "covers": [
+    "t01 as .tar.gz (gzip, deflate)"
+   ],
+   "byte_exact": true,
+   "bytes": 3425,
+   "sha256": "3c417b6d30425505125f8f6e00ade10e893d1f96934cfd141877e4c857e20d0c",
+   "decompressed_bytes": 30720,
+   "decompressed_sha256": "bd487bd17ac99e39b0611a436b99b65a73e66a8cd4909ddf8cbfcf363186fb18",
+   "members": [
+    {
+     "mtime": 1767323046,
+     "bytes": 30720
+    }
+   ],
+   "payload": {
+    "id": "t01-ustar-basic",
+    "format": "tar",
+    "file": "tar/t01-ustar-basic.tar",
+    "covers": [
+     "POSIX ustar headers",
+     "directories, regular files, an empty file, modes 0755/0600",
+     "uname/gname set",
+     "padded to a 10240-byte record"
+    ],
+    "tar_format": "ustar",
+    "byte_exact": true,
+    "bytes": 30720,
+    "sha256": "bd487bd17ac99e39b0611a436b99b65a73e66a8cd4909ddf8cbfcf363186fb18",
+    "entry_count": 21,
+    "entries": [
+     {
+      "path": "hello.txt",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 16,
+      "sha256": "3879bc820566fdae36e4d4eee7b90958d7cac5fde1b1494bb67abf03ec21989c"
+     },
+     {
+      "path": "docs/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "docs/readme.md",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 128,
+      "sha256": "5b4bdad5949f777d6cc20524be9c4abe571696afc08575946d7fcfc4ed7aea91"
+     },
+     {
+      "path": "docs/crlf.txt",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 41,
+      "sha256": "51301814afee127f153f5334b49d11d0620185bfadea2550bbc8665e41dcc7aa"
+     },
+     {
+      "path": "data/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "data/all-bytes.bin",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 256,
+      "sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880"
+     },
+     {
+      "path": "data/lorem.txt",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 6000,
+      "sha256": "9bb7575707888e0ad074bb8a7cb052f076e9948bb3ec0db76bcf82dbd2fa8923"
+     },
+     {
+      "path": "empty.txt",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     {
+      "path": "empty-dir/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/c/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/c/d/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/c/d/e/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/c/d/e/f/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/c/d/e/f/g/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/c/d/e/f/g/leaf.txt",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 24,
+      "sha256": "d97e6f6b8ae334009a052dec2d8d82c6047e1f9adc7f4ca8b5534641cae83253"
+     },
+     {
+      "path": "bin/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "bin/run.sh",
+      "type": "file",
+      "mode": 493,
+      "mtime": 1767323046,
+      "size": 18,
+      "sha256": "b4d644d4279594903f1a9911956432d9473041f2984fc6014c14d7402c7d126c"
+     },
+     {
+      "path": "private.key",
+      "type": "file",
+      "mode": 384,
+      "mtime": 1767323046,
+      "size": 31,
+      "sha256": "3507bd02f3244f5a054ed7c2a810df58601613503a8ae7731c93e432f3a90e1d"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tar-bz2",
+   "format": "bzip2",
+   "file": "compressed/t01-ustar-basic.tar.bz2",
+   "covers": [
+    "t01 as .tar.bz2"
+   ],
+   "byte_exact": false,
+   "decompressed_bytes": 30720,
+   "decompressed_sha256": "bd487bd17ac99e39b0611a436b99b65a73e66a8cd4909ddf8cbfcf363186fb18",
+   "stream_count": 1,
+   "payload": {
+    "id": "t01-ustar-basic",
+    "format": "tar",
+    "file": "tar/t01-ustar-basic.tar",
+    "covers": [
+     "POSIX ustar headers",
+     "directories, regular files, an empty file, modes 0755/0600",
+     "uname/gname set",
+     "padded to a 10240-byte record"
+    ],
+    "tar_format": "ustar",
+    "byte_exact": true,
+    "bytes": 30720,
+    "sha256": "bd487bd17ac99e39b0611a436b99b65a73e66a8cd4909ddf8cbfcf363186fb18",
+    "entry_count": 21,
+    "entries": [
+     {
+      "path": "hello.txt",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 16,
+      "sha256": "3879bc820566fdae36e4d4eee7b90958d7cac5fde1b1494bb67abf03ec21989c"
+     },
+     {
+      "path": "docs/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "docs/readme.md",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 128,
+      "sha256": "5b4bdad5949f777d6cc20524be9c4abe571696afc08575946d7fcfc4ed7aea91"
+     },
+     {
+      "path": "docs/crlf.txt",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 41,
+      "sha256": "51301814afee127f153f5334b49d11d0620185bfadea2550bbc8665e41dcc7aa"
+     },
+     {
+      "path": "data/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "data/all-bytes.bin",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 256,
+      "sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880"
+     },
+     {
+      "path": "data/lorem.txt",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 6000,
+      "sha256": "9bb7575707888e0ad074bb8a7cb052f076e9948bb3ec0db76bcf82dbd2fa8923"
+     },
+     {
+      "path": "empty.txt",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     {
+      "path": "empty-dir/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/c/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/c/d/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/c/d/e/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/c/d/e/f/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/c/d/e/f/g/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/c/d/e/f/g/leaf.txt",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 24,
+      "sha256": "d97e6f6b8ae334009a052dec2d8d82c6047e1f9adc7f4ca8b5534641cae83253"
+     },
+     {
+      "path": "bin/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "bin/run.sh",
+      "type": "file",
+      "mode": 493,
+      "mtime": 1767323046,
+      "size": 18,
+      "sha256": "b4d644d4279594903f1a9911956432d9473041f2984fc6014c14d7402c7d126c"
+     },
+     {
+      "path": "private.key",
+      "type": "file",
+      "mode": 384,
+      "mtime": 1767323046,
+      "size": 31,
+      "sha256": "3507bd02f3244f5a054ed7c2a810df58601613503a8ae7731c93e432f3a90e1d"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tar-xz",
+   "format": "xz",
+   "file": "compressed/t01-ustar-basic.tar.xz",
+   "covers": [
+    "t01 as .tar.xz (CRC64 check)"
+   ],
+   "byte_exact": false,
+   "decompressed_bytes": 30720,
+   "decompressed_sha256": "bd487bd17ac99e39b0611a436b99b65a73e66a8cd4909ddf8cbfcf363186fb18",
+   "stream_count": 1,
+   "checks": [
+    "crc64"
+   ],
+   "payload": {
+    "id": "t01-ustar-basic",
+    "format": "tar",
+    "file": "tar/t01-ustar-basic.tar",
+    "covers": [
+     "POSIX ustar headers",
+     "directories, regular files, an empty file, modes 0755/0600",
+     "uname/gname set",
+     "padded to a 10240-byte record"
+    ],
+    "tar_format": "ustar",
+    "byte_exact": true,
+    "bytes": 30720,
+    "sha256": "bd487bd17ac99e39b0611a436b99b65a73e66a8cd4909ddf8cbfcf363186fb18",
+    "entry_count": 21,
+    "entries": [
+     {
+      "path": "hello.txt",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 16,
+      "sha256": "3879bc820566fdae36e4d4eee7b90958d7cac5fde1b1494bb67abf03ec21989c"
+     },
+     {
+      "path": "docs/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "docs/readme.md",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 128,
+      "sha256": "5b4bdad5949f777d6cc20524be9c4abe571696afc08575946d7fcfc4ed7aea91"
+     },
+     {
+      "path": "docs/crlf.txt",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 41,
+      "sha256": "51301814afee127f153f5334b49d11d0620185bfadea2550bbc8665e41dcc7aa"
+     },
+     {
+      "path": "data/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "data/all-bytes.bin",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 256,
+      "sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880"
+     },
+     {
+      "path": "data/lorem.txt",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 6000,
+      "sha256": "9bb7575707888e0ad074bb8a7cb052f076e9948bb3ec0db76bcf82dbd2fa8923"
+     },
+     {
+      "path": "empty.txt",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     {
+      "path": "empty-dir/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/c/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/c/d/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/c/d/e/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/c/d/e/f/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/c/d/e/f/g/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/c/d/e/f/g/leaf.txt",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 24,
+      "sha256": "d97e6f6b8ae334009a052dec2d8d82c6047e1f9adc7f4ca8b5534641cae83253"
+     },
+     {
+      "path": "bin/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "bin/run.sh",
+      "type": "file",
+      "mode": 493,
+      "mtime": 1767323046,
+      "size": 18,
+      "sha256": "b4d644d4279594903f1a9911956432d9473041f2984fc6014c14d7402c7d126c"
+     },
+     {
+      "path": "private.key",
+      "type": "file",
+      "mode": 384,
+      "mtime": 1767323046,
+      "size": 31,
+      "sha256": "3507bd02f3244f5a054ed7c2a810df58601613503a8ae7731c93e432f3a90e1d"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tar-lzma",
+   "format": "lzma",
+   "file": "compressed/t01-ustar-basic.tar.lzma",
+   "covers": [
+    "t01 as .tar.lzma (LZMA \"alone\" format, unknown size, end marker)"
+   ],
+   "byte_exact": false,
+   "decompressed_bytes": 30720,
+   "decompressed_sha256": "bd487bd17ac99e39b0611a436b99b65a73e66a8cd4909ddf8cbfcf363186fb18",
+   "payload": {
+    "id": "t01-ustar-basic",
+    "format": "tar",
+    "file": "tar/t01-ustar-basic.tar",
+    "covers": [
+     "POSIX ustar headers",
+     "directories, regular files, an empty file, modes 0755/0600",
+     "uname/gname set",
+     "padded to a 10240-byte record"
+    ],
+    "tar_format": "ustar",
+    "byte_exact": true,
+    "bytes": 30720,
+    "sha256": "bd487bd17ac99e39b0611a436b99b65a73e66a8cd4909ddf8cbfcf363186fb18",
+    "entry_count": 21,
+    "entries": [
+     {
+      "path": "hello.txt",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 16,
+      "sha256": "3879bc820566fdae36e4d4eee7b90958d7cac5fde1b1494bb67abf03ec21989c"
+     },
+     {
+      "path": "docs/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "docs/readme.md",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 128,
+      "sha256": "5b4bdad5949f777d6cc20524be9c4abe571696afc08575946d7fcfc4ed7aea91"
+     },
+     {
+      "path": "docs/crlf.txt",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 41,
+      "sha256": "51301814afee127f153f5334b49d11d0620185bfadea2550bbc8665e41dcc7aa"
+     },
+     {
+      "path": "data/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "data/all-bytes.bin",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 256,
+      "sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880"
+     },
+     {
+      "path": "data/lorem.txt",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 6000,
+      "sha256": "9bb7575707888e0ad074bb8a7cb052f076e9948bb3ec0db76bcf82dbd2fa8923"
+     },
+     {
+      "path": "empty.txt",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     {
+      "path": "empty-dir/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/c/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/c/d/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/c/d/e/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/c/d/e/f/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/c/d/e/f/g/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/c/d/e/f/g/leaf.txt",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 24,
+      "sha256": "d97e6f6b8ae334009a052dec2d8d82c6047e1f9adc7f4ca8b5534641cae83253"
+     },
+     {
+      "path": "bin/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "bin/run.sh",
+      "type": "file",
+      "mode": 493,
+      "mtime": 1767323046,
+      "size": 18,
+      "sha256": "b4d644d4279594903f1a9911956432d9473041f2984fc6014c14d7402c7d126c"
+     },
+     {
+      "path": "private.key",
+      "type": "file",
+      "mode": 384,
+      "mtime": 1767323046,
+      "size": 31,
+      "sha256": "3507bd02f3244f5a054ed7c2a810df58601613503a8ae7731c93e432f3a90e1d"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tar-Z",
+   "format": "compress",
+   "file": "compressed/t01-ustar-basic.tar.Z",
+   "covers": [
+    "t01 as .tar.Z (Unix compress, LZW, 16-bit, block mode)"
+   ],
+   "byte_exact": true,
+   "bytes": 4145,
+   "sha256": "521143028fdfe4a44e201a94ab0890833a5173ca5be1f7f23fc9eb89810d4896",
+   "decompressed_bytes": 30720,
+   "decompressed_sha256": "bd487bd17ac99e39b0611a436b99b65a73e66a8cd4909ddf8cbfcf363186fb18",
+   "payload": {
+    "id": "t01-ustar-basic",
+    "format": "tar",
+    "file": "tar/t01-ustar-basic.tar",
+    "covers": [
+     "POSIX ustar headers",
+     "directories, regular files, an empty file, modes 0755/0600",
+     "uname/gname set",
+     "padded to a 10240-byte record"
+    ],
+    "tar_format": "ustar",
+    "byte_exact": true,
+    "bytes": 30720,
+    "sha256": "bd487bd17ac99e39b0611a436b99b65a73e66a8cd4909ddf8cbfcf363186fb18",
+    "entry_count": 21,
+    "entries": [
+     {
+      "path": "hello.txt",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 16,
+      "sha256": "3879bc820566fdae36e4d4eee7b90958d7cac5fde1b1494bb67abf03ec21989c"
+     },
+     {
+      "path": "docs/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "docs/readme.md",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 128,
+      "sha256": "5b4bdad5949f777d6cc20524be9c4abe571696afc08575946d7fcfc4ed7aea91"
+     },
+     {
+      "path": "docs/crlf.txt",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 41,
+      "sha256": "51301814afee127f153f5334b49d11d0620185bfadea2550bbc8665e41dcc7aa"
+     },
+     {
+      "path": "data/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "data/all-bytes.bin",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 256,
+      "sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880"
+     },
+     {
+      "path": "data/lorem.txt",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 6000,
+      "sha256": "9bb7575707888e0ad074bb8a7cb052f076e9948bb3ec0db76bcf82dbd2fa8923"
+     },
+     {
+      "path": "empty.txt",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     {
+      "path": "empty-dir/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/c/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/c/d/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/c/d/e/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/c/d/e/f/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/c/d/e/f/g/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/c/d/e/f/g/leaf.txt",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 24,
+      "sha256": "d97e6f6b8ae334009a052dec2d8d82c6047e1f9adc7f4ca8b5534641cae83253"
+     },
+     {
+      "path": "bin/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "bin/run.sh",
+      "type": "file",
+      "mode": 493,
+      "mtime": 1767323046,
+      "size": 18,
+      "sha256": "b4d644d4279594903f1a9911956432d9473041f2984fc6014c14d7402c7d126c"
+     },
+     {
+      "path": "private.key",
+      "type": "file",
+      "mode": 384,
+      "mtime": 1767323046,
+      "size": 31,
+      "sha256": "3507bd02f3244f5a054ed7c2a810df58601613503a8ae7731c93e432f3a90e1d"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tar-zst",
+   "format": "zstd",
+   "file": "compressed/t01-ustar-basic.tar.zst",
+   "covers": [
+    "t01 as .tar.zst: one frame of raw blocks (no entropy coding), content size and checksum"
+   ],
+   "byte_exact": true,
+   "bytes": 30734,
+   "sha256": "c4594a7e01d2b849b0939af3e89a70dcf92edc7b012879f683ac3af4f75aa24d",
+   "decompressed_bytes": 30720,
+   "decompressed_sha256": "bd487bd17ac99e39b0611a436b99b65a73e66a8cd4909ddf8cbfcf363186fb18",
+   "frames": [
+    {
+     "blocks": 1,
+     "checksum": true,
+     "content_size": true
+    }
+   ],
+   "payload": {
+    "id": "t01-ustar-basic",
+    "format": "tar",
+    "file": "tar/t01-ustar-basic.tar",
+    "covers": [
+     "POSIX ustar headers",
+     "directories, regular files, an empty file, modes 0755/0600",
+     "uname/gname set",
+     "padded to a 10240-byte record"
+    ],
+    "tar_format": "ustar",
+    "byte_exact": true,
+    "bytes": 30720,
+    "sha256": "bd487bd17ac99e39b0611a436b99b65a73e66a8cd4909ddf8cbfcf363186fb18",
+    "entry_count": 21,
+    "entries": [
+     {
+      "path": "hello.txt",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 16,
+      "sha256": "3879bc820566fdae36e4d4eee7b90958d7cac5fde1b1494bb67abf03ec21989c"
+     },
+     {
+      "path": "docs/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "docs/readme.md",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 128,
+      "sha256": "5b4bdad5949f777d6cc20524be9c4abe571696afc08575946d7fcfc4ed7aea91"
+     },
+     {
+      "path": "docs/crlf.txt",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 41,
+      "sha256": "51301814afee127f153f5334b49d11d0620185bfadea2550bbc8665e41dcc7aa"
+     },
+     {
+      "path": "data/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "data/all-bytes.bin",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 256,
+      "sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880"
+     },
+     {
+      "path": "data/lorem.txt",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 6000,
+      "sha256": "9bb7575707888e0ad074bb8a7cb052f076e9948bb3ec0db76bcf82dbd2fa8923"
+     },
+     {
+      "path": "empty.txt",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     {
+      "path": "empty-dir/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/c/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/c/d/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/c/d/e/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/c/d/e/f/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/c/d/e/f/g/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "deep/a/b/c/d/e/f/g/leaf.txt",
+      "type": "file",
+      "mode": 420,
+      "mtime": 1767323046,
+      "size": 24,
+      "sha256": "d97e6f6b8ae334009a052dec2d8d82c6047e1f9adc7f4ca8b5534641cae83253"
+     },
+     {
+      "path": "bin/",
+      "type": "dir",
+      "mode": 493,
+      "mtime": 1767323046
+     },
+     {
+      "path": "bin/run.sh",
+      "type": "file",
+      "mode": 493,
+      "mtime": 1767323046,
+      "size": 18,
+      "sha256": "b4d644d4279594903f1a9911956432d9473041f2984fc6014c14d7402c7d126c"
+     },
+     {
+      "path": "private.key",
+      "type": "file",
+      "mode": 384,
+      "mtime": 1767323046,
+      "size": 31,
+      "sha256": "3507bd02f3244f5a054ed7c2a810df58601613503a8ae7731c93e432f3a90e1d"
+     }
+    ]
+   }
+  },
+  {
+   "id": "g01-header-fields",
+   "format": "gzip",
+   "file": "compressed/g01-header-fields.txt.gz",
+   "covers": [
+    "gzip FNAME in Latin-1, FCOMMENT, FEXTRA with two subfields, FHCRC",
+    "OS byte 11 (NTFS), non-zero mtime"
+   ],
+   "byte_exact": true,
+   "bytes": 1372,
+   "sha256": "40e491257459ae25de5402112eab01c51b137adb7b5dbd6b1a7d02fa3d81edcd",
+   "decompressed_bytes": 3000,
+   "decompressed_sha256": "d4b436f81a0a19018bf826e850133cd9574ca64f00c2d578d1683263898859a7",
+   "members": [
+    {
+     "name": "résumé.txt",
+     "comment": "gzip comment, Latin-1: déjà vu",
+     "extra": [
+      [
+       "AE",
+       "01020304"
+      ],
+      [
+       "XY",
+       ""
+      ]
+     ],
+     "hcrc": true,
+     "mtime": 1767323046,
+     "os": 11,
+     "bytes": 3000
+    }
+   ]
+  },
+  {
+   "id": "g02-multi-member",
+   "format": "gzip",
+   "file": "compressed/g02-multi-member.txt.gz",
+   "covers": [
+    "three gzip members in one file; gunzip concatenates them",
+    "a reader that stops after the first member loses data"
+   ],
+   "byte_exact": true,
+   "bytes": 1027,
+   "sha256": "f4ea29eab9ddd4f35edaec80e6b78fd1a77561856465a5a6153d6cbe3c68857d",
+   "decompressed_bytes": 2024,
+   "decompressed_sha256": "b178f0589b9cfd6d8bee4a1ba978100c9f6404ee130c2e55c1394c33878bf79f",
+   "members": [
+    {
+     "name": "one.txt",
+     "bytes": 12
+    },
+    {
+     "name": "two.txt",
+     "bytes": 12
+    },
+    {
+     "bytes": 2000
+    }
+   ]
+  },
+  {
+   "id": "g03-empty",
+   "format": "gzip",
+   "file": "compressed/g03-empty.gz",
+   "covers": [
+    "gzip of zero bytes"
+   ],
+   "byte_exact": true,
+   "bytes": 20,
+   "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2",
+   "decompressed_bytes": 0,
+   "decompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "members": [
+    {
+     "bytes": 0
+    }
+   ]
+  },
+  {
+   "id": "g04-stored-blocks",
+   "format": "gzip",
+   "file": "compressed/g04-stored-blocks.bin.gz",
+   "covers": [
+    "deflate stored (uncompressed) blocks, including an empty one, then a fixed-Huffman block",
+    "a 70,000-byte stored stretch that needs two stored blocks (limit 65,535)"
+   ],
+   "byte_exact": true,
+   "bytes": 70586,
+   "sha256": "ee64649741d4fdc8fb3ae1adc2c3c799ea4579f5c8ef3ab58be282e376a1e214",
+   "decompressed_bytes": 71000,
+   "decompressed_sha256": "56748db0a46d3064893cd493def8c6dd784f0bc4a4d4931c139c03eb7747fbdd",
+   "members": [
+    {
+     "mtime": 0,
+     "bytes": 71000
+    }
+   ]
+  },
+  {
+   "id": "g05-trailing-zeros",
+   "format": "gzip",
+   "file": "compressed/g05-trailing-zeros.txt.gz",
+   "covers": [
+    "a member followed by 512 zero bytes of padding (as on tapes); gzip ignores them"
+   ],
+   "trailing_zeros": 512,
+   "byte_exact": true,
+   "bytes": 544,
+   "sha256": "26119c7f5c0cfefa97c2aa3fe959fcce28318d8f99dcde3635b03679dff27133",
+   "decompressed_bytes": 12,
+   "decompressed_sha256": "0ea8f9f4320bfde20feca033430d02e258e3b4fb0e0f8aa90ee473a9fbe324dc",
+   "members": [
+    {
+     "bytes": 12
+    }
+   ]
+  },
+  {
+   "id": "b01-multi-stream",
+   "format": "bzip2",
+   "file": "compressed/b01-multi-stream.txt.bz2",
+   "covers": [
+    "two bzip2 streams back to back; bunzip2 concatenates them"
+   ],
+   "byte_exact": false,
+   "decompressed_bytes": 4015,
+   "decompressed_sha256": "76e298649b45f507f839d299f0360d8bd9d238f8780e450fa166e9023435d269",
+   "stream_count": 2
+  },
+  {
+   "id": "b02-empty",
+   "format": "bzip2",
+   "file": "compressed/b02-empty.bz2",
+   "covers": [
+    "bzip2 of zero bytes (a stream with no blocks)"
+   ],
+   "byte_exact": false,
+   "decompressed_bytes": 0,
+   "decompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stream_count": 1
+  },
+  {
+   "id": "x01-sha256",
+   "format": "xz",
+   "file": "compressed/x01-sha256.txt.xz",
+   "covers": [
+    "xz with a SHA-256 integrity check"
+   ],
+   "byte_exact": false,
+   "decompressed_bytes": 3000,
+   "decompressed_sha256": "0a1ab1becc9db320f947e7a7bc3a9694dbacef2240f23dbb9d1e2853421fbb3f",
+   "stream_count": 1,
+   "checks": [
+    "sha256"
+   ]
+  },
+  {
+   "id": "x02-multi-stream-padding",
+   "format": "xz",
+   "file": "compressed/x02-multi-stream-padding.txt.xz",
+   "covers": [
+    "two xz streams (CRC32, then no check) with 8 bytes of stream padding between them"
+   ],
+   "padding": 8,
+   "byte_exact": false,
+   "decompressed_bytes": 45,
+   "decompressed_sha256": "3b75b6c0e9960ac54b700704075065b670a24ce52704949beaa6e09c68eae6a5",
+   "stream_count": 2,
+   "checks": [
+    "crc32",
+    "none"
+   ]
+  },
+  {
+   "id": "x03-empty",
+   "format": "xz",
+   "file": "compressed/x03-empty.xz",
+   "covers": [
+    "xz of zero bytes (a stream with no blocks)"
+   ],
+   "byte_exact": false,
+   "decompressed_bytes": 0,
+   "decompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stream_count": 1,
+   "checks": [
+    "crc64"
+   ]
+  },
+  {
+   "id": "Z01-clear-code",
+   "format": "compress",
+   "file": "compressed/Z01-clear-code.txt.Z",
+   "covers": [
+    "12-bit maximum code width (compress -b12) in the header",
+    "the 4,096-entry table fills several times, so CLEAR codes (256) restart it",
+    "code width grows 9 to 12 bits, with compress's padding of each 8-code group whenever the width changes"
+   ],
+   "maxbits": 12,
+   "byte_exact": true,
+   "bytes": 30617,
+   "sha256": "137df5ec3f4ffca4835378bec0afabe7bdfac0f3bf761423f7b8df179a057280",
+   "decompressed_bytes": 60000,
+   "decompressed_sha256": "ac55bde6dc2003905f13b45a0b6e9c330ad4304e935cd563efe7d4087ba740ef"
+  },
+  {
+   "id": "zs01-frames",
+   "format": "zstd",
+   "file": "compressed/zs01-frames.txt.zst",
+   "covers": [
+    "three frames: raw and RLE blocks with checksum; a skippable frame; a frame with a window descriptor and no content size",
+    "an empty last block",
+    "decoders must concatenate frames and skip the skippable one"
+   ],
+   "byte_exact": true,
+   "bytes": 2121,
+   "sha256": "c878797896b487f7291fd2a97c5ba75818f53ac3d518dd6871c971e8baf615d2",
+   "decompressed_bytes": 3035,
+   "decompressed_sha256": "56a306047ec006febefb73d3e29920999474f2af73c2b4c2a79c727c524fafcc",
+   "frames": [
+    {
+     "blocks": 3,
+     "checksum": true,
+     "content_size": true
+    },
+    {
+     "skippable": 0,
+     "bytes": 45
+    },
+    {
+     "blocks": 2,
+     "checksum": false,
+     "content_size": false
+    }
+   ]
+  }
+ ]
+}

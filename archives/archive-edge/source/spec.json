@@ -1,0 +1,4236 @@
+{
+ "password": "corpus",
+ "archives": [
+  {
+   "id": "z01-basic",
+   "format": "zip",
+   "file": "zip/z01-basic.zip",
+   "covers": [
+    "stored and deflated entries",
+    "explicit directory entries",
+    "Unix modes 0755/0600 in external attributes",
+    "CRLF content kept as is"
+   ],
+   "entries": [
+    {
+     "path": "hello.txt",
+     "type": "file",
+     "content": {
+      "text": "Hello, archive!\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "store"
+    },
+    {
+     "path": "docs/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "docs/readme.md",
+     "type": "file",
+     "content": {
+      "text": "# archive-edge\n\nA small tree that every format holds.\n\n- one file with CRLF line endings\n- one empty file\n- one empty directory\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate"
+    },
+    {
+     "path": "docs/crlf.txt",
+     "type": "file",
+     "content": {
+      "text": "line one\r\nline two\r\nno newline at the end"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate"
+    },
+    {
+     "path": "data/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "data/all-bytes.bin",
+     "type": "file",
+     "content": {
+      "range": [
+       0,
+       256
+      ]
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "store"
+    },
+    {
+     "path": "data/lorem.txt",
+     "type": "file",
+     "content": {
+      "lorem": 6000,
+      "seed": 1
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate"
+    },
+    {
+     "path": "empty.txt",
+     "type": "file",
+     "content": {
+      "text": ""
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "store"
+    },
+    {
+     "path": "empty-dir/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/g/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/g/leaf.txt",
+     "type": "file",
+     "content": {
+      "text": "Eight directories down.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate"
+    },
+    {
+     "path": "bin/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "bin/run.sh",
+     "type": "file",
+     "content": {
+      "text": "#!/bin/sh\necho ok\n"
+     },
+     "mode": 493,
+     "mtime": 1767323046,
+     "method": "deflate"
+    },
+    {
+     "path": "private.key",
+     "type": "file",
+     "content": {
+      "text": "not a real key, just mode 0600\n"
+     },
+     "mode": 384,
+     "mtime": 1767323046,
+     "method": "deflate"
+    }
+   ]
+  },
+  {
+   "id": "z02-utf8-names",
+   "format": "zip",
+   "file": "zip/z02-utf8-names.zip",
+   "covers": [
+    "UTF-8 names with general purpose bit 11 (EFS) set",
+    "NFC and NFD spellings of the same name as two entries",
+    "CJK, Greek, Cyrillic, Hebrew, Arabic, 4-byte emoji"
+   ],
+   "entries": [
+    {
+     "path": "café.txt",
+     "type": "file",
+     "content": {
+      "text": "NFC: é is one code point (U+00E9).\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate"
+    },
+    {
+     "path": "café.txt",
+     "type": "file",
+     "content": {
+      "text": "NFD: e followed by U+0301 COMBINING ACUTE ACCENT.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate"
+    },
+    {
+     "path": "日本語/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "日本語/ファイル.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'ファイル.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate"
+    },
+    {
+     "path": "Ελληνικά/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "Ελληνικά/αρχείο.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'αρχείο.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate"
+    },
+    {
+     "path": "Русский/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "Русский/файл.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'файл.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate"
+    },
+    {
+     "path": "עברית.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'עברית.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate"
+    },
+    {
+     "path": "العربية.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'العربية.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate"
+    },
+    {
+     "path": "中文 空格.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called '中文 空格.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate"
+    },
+    {
+     "path": "📦/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "📦/🎁 gift.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called '🎁 gift.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate"
+    },
+    {
+     "path": "naïve résumé.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'naïve résumé.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate"
+    },
+    {
+     "path": "Ünïcödé-ДИР/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    }
+   ],
+   "utf8_flag": true
+  },
+  {
+   "id": "z03-cp437-names",
+   "format": "zip",
+   "file": "zip/z03-cp437-names.zip",
+   "covers": [
+    "non-ASCII names in IBM code page 437, bit 11 clear",
+    "the default a reader must assume when bit 11 is clear"
+   ],
+   "entries": [
+    {
+     "path": "café.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'café.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate"
+    },
+    {
+     "path": "naïve.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'naïve.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate"
+    },
+    {
+     "path": "Größe.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'Größe.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate"
+    },
+    {
+     "path": "±½°.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called '±½°.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate"
+    },
+    {
+     "path": "ÄÖÜ/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "ÄÖÜ/über.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'über.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate"
+    }
+   ],
+   "utf8_flag": false
+  },
+  {
+   "id": "z04-unicode-path-extra",
+   "format": "zip",
+   "file": "zip/z04-unicode-path-extra.zip",
+   "covers": [
+    "Info-ZIP Unicode Path extra field (0x7075) holding the real UTF-8 name",
+    "header name is a lossy cp437 fallback with '?' for what cp437 lacks",
+    "a reader that ignores 0x7075 sees the fallback names"
+   ],
+   "entries": [
+    {
+     "path": "日本語.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called '日本語.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate"
+    },
+    {
+     "path": "Ελληνικά.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'Ελληνικά.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate"
+    },
+    {
+     "path": "café ☕.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'café ☕.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate"
+    }
+   ],
+   "utf8_flag": false,
+   "unicode_path_extra": true
+  },
+  {
+   "id": "z05-empty-archive",
+   "format": "zip",
+   "file": "zip/z05-empty-archive.zip",
+   "covers": [
+    "no entries: only the 22-byte end of central directory record"
+   ],
+   "entries": []
+  },
+  {
+   "id": "z06-empty-entries",
+   "format": "zip",
+   "file": "zip/z06-empty-entries.zip",
+   "covers": [
+    "zero-length stored file",
+    "zero-length deflated file (a 2-byte deflate stream)",
+    "directory entry with nothing in it",
+    "file whose parent directory has no entry of its own"
+   ],
+   "entries": [
+    {
+     "path": "empty-stored.txt",
+     "type": "file",
+     "content": {
+      "text": ""
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "store"
+    },
+    {
+     "path": "empty-deflated.txt",
+     "type": "file",
+     "content": {
+      "text": ""
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate"
+    },
+    {
+     "path": "only-a-dir/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "no-dir-entry/child.txt",
+     "type": "file",
+     "content": {
+      "text": "My parent folder has no entry.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate"
+    }
+   ]
+  },
+  {
+   "id": "z07-symlinks-and-attrs",
+   "format": "zip",
+   "file": "zip/z07-symlinks-and-attrs.zip",
+   "covers": [
+    "Unix symlinks (S_IFLNK in the high 16 bits of external attributes, target as data)",
+    "a dangling symlink and a symlink to a directory",
+    "entries made on Windows (version made by = 0): read-only, hidden and archive DOS attributes",
+    "a mode with setuid and sticky bits"
+   ],
+   "entries": [
+    {
+     "path": "target.txt",
+     "type": "file",
+     "content": {
+      "text": "The real file.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate"
+    },
+    {
+     "path": "link-to-file",
+     "type": "symlink",
+     "target": "target.txt",
+     "mode": 511,
+     "mtime": 1767323046
+    },
+    {
+     "path": "real-dir/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "link-to-dir",
+     "type": "symlink",
+     "target": "real-dir",
+     "mode": 511,
+     "mtime": 1767323046
+    },
+    {
+     "path": "dangling-link",
+     "type": "symlink",
+     "target": "does/not/exist.txt",
+     "mode": 511,
+     "mtime": 1767323046
+    },
+    {
+     "path": "windows-readonly.txt",
+     "type": "file",
+     "content": {
+      "text": "Made on Windows, read-only.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "host": "windows",
+     "dos_attrs": 33,
+     "method": "deflate"
+    },
+    {
+     "path": "windows-hidden.txt",
+     "type": "file",
+     "content": {
+      "text": "Made on Windows, hidden.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "host": "windows",
+     "dos_attrs": 34,
+     "method": "deflate"
+    },
+    {
+     "path": "windows-dir/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046,
+     "host": "windows",
+     "dos_attrs": 16
+    },
+    {
+     "path": "setuid-sticky",
+     "type": "file",
+     "content": {
+      "text": "#!/bin/sh\n"
+     },
+     "mode": 3053,
+     "mtime": 1767323046,
+     "method": "deflate"
+    }
+   ]
+  },
+  {
+   "id": "z08-zip64-small",
+   "format": "zip",
+   "file": "zip/z08-zip64-small.zip",
+   "covers": [
+    "Zip64 extra fields (0x0001) in local and central headers of small entries",
+    "0xFFFFFFFF placeholders in the 32-bit size and offset fields",
+    "Zip64 end of central directory record and locator, 0xFFFF counts in the classic record",
+    "what a streaming writer emits when it can't know sizes in advance"
+   ],
+   "entries": [
+    {
+     "path": "hello.txt",
+     "type": "file",
+     "content": {
+      "text": "Hello, archive!\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "store"
+    },
+    {
+     "path": "docs/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "docs/readme.md",
+     "type": "file",
+     "content": {
+      "text": "# archive-edge\n\nA small tree that every format holds.\n\n- one file with CRLF line endings\n- one empty file\n- one empty directory\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate"
+    },
+    {
+     "path": "docs/crlf.txt",
+     "type": "file",
+     "content": {
+      "text": "line one\r\nline two\r\nno newline at the end"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate"
+    },
+    {
+     "path": "data/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "data/all-bytes.bin",
+     "type": "file",
+     "content": {
+      "range": [
+       0,
+       256
+      ]
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate"
+    },
+    {
+     "path": "data/lorem.txt",
+     "type": "file",
+     "content": {
+      "lorem": 6000,
+      "seed": 1
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate"
+    },
+    {
+     "path": "empty.txt",
+     "type": "file",
+     "content": {
+      "text": ""
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate"
+    },
+    {
+     "path": "empty-dir/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/g/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/g/leaf.txt",
+     "type": "file",
+     "content": {
+      "text": "Eight directories down.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate"
+    },
+    {
+     "path": "bin/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "bin/run.sh",
+     "type": "file",
+     "content": {
+      "text": "#!/bin/sh\necho ok\n"
+     },
+     "mode": 493,
+     "mtime": 1767323046,
+     "method": "deflate"
+    },
+    {
+     "path": "private.key",
+     "type": "file",
+     "content": {
+      "text": "not a real key, just mode 0600\n"
+     },
+     "mode": 384,
+     "mtime": 1767323046,
+     "method": "deflate"
+    }
+   ],
+   "zip64": true
+  },
+  {
+   "id": "z09-data-descriptors",
+   "format": "zip",
+   "file": "zip/z09-data-descriptors.zip",
+   "covers": [
+    "general purpose bit 3: CRC and sizes are zero in the local header and follow the data",
+    "data descriptor with its optional signature 0x08074b50",
+    "data descriptor without the signature",
+    "a stored entry with a data descriptor (a streaming reader can't find its end)"
+   ],
+   "entries": [
+    {
+     "path": "deflated-with-sig.txt",
+     "type": "file",
+     "content": {
+      "lorem": 3000,
+      "seed": 2
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate",
+     "descriptor": "signed"
+    },
+    {
+     "path": "deflated-no-sig.txt",
+     "type": "file",
+     "content": {
+      "lorem": 2000,
+      "seed": 3
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate",
+     "descriptor": "unsigned"
+    },
+    {
+     "path": "stored-with-sig.txt",
+     "type": "file",
+     "content": {
+      "text": "Stored, sizes after the data.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "store",
+     "descriptor": "signed"
+    }
+   ]
+  },
+  {
+   "id": "z10-comments-and-extras",
+   "format": "zip",
+   "file": "zip/z10-comments-and-extras.zip",
+   "covers": [
+    "archive comment (UTF-8, several lines)",
+    "per-entry comments",
+    "extended timestamp extra (0x5455) with a 1975 time that a DOS date can't hold",
+    "odd second: the DOS time stores 2 s resolution, the 0x5455 field the exact second",
+    "NTFS extra (0x000a) with 100 ns times",
+    "an unknown extra field id that readers must skip"
+   ],
+   "entries": [
+    {
+     "path": "commented.txt",
+     "type": "file",
+     "content": {
+      "text": "This entry has a comment.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate",
+     "comment": "Entry comment: ünïcödé is fine here too."
+    },
+    {
+     "path": "old-1975.txt",
+     "type": "file",
+     "content": {
+      "text": "Modified in 1975.\n"
+     },
+     "mode": 420,
+     "mtime": 173923200,
+     "method": "store",
+     "extras": [
+      "ut"
+     ]
+    },
+    {
+     "path": "odd-second.txt",
+     "type": "file",
+     "content": {
+      "text": "Modified at an odd second.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323047,
+     "method": "store",
+     "extras": [
+      "ut"
+     ]
+    },
+    {
+     "path": "ntfs-times.txt",
+     "type": "file",
+     "content": {
+      "text": "NTFS timestamps.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "store",
+     "extras": [
+      "ntfs"
+     ]
+    },
+    {
+     "path": "unknown-extra.txt",
+     "type": "file",
+     "content": {
+      "text": "Carries extra field 0xCAFE.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "store",
+     "extras": [
+      "unknown"
+     ]
+    }
+   ],
+   "comment": "archive-edge z10\nA comment over two lines, with ünïcödé.\n"
+  },
+  {
+   "id": "z11-nested",
+   "format": "zip",
+   "file": "zip/z11-nested.zip",
+   "covers": [
+    "a zip inside a zip inside a zip (three levels)",
+    "a tar and a tar.gz stored inside a zip",
+    "inner archives stored, outer entry deflated"
+   ],
+   "entries": [
+    {
+     "path": "level-1.txt",
+     "type": "file",
+     "content": {
+      "text": "Outermost.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate"
+    },
+    {
+     "path": "inner.zip",
+     "type": "file",
+     "content": {
+      "archive": "n-zip-level2"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "store"
+    },
+    {
+     "path": "inner.tar",
+     "type": "file",
+     "content": {
+      "archive": "n-tar-inner"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate"
+    },
+    {
+     "path": "inner.tar.gz",
+     "type": "file",
+     "content": {
+      "archive": "n-tgz-inner"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "store"
+    }
+   ]
+  },
+  {
+   "id": "z12-sfx-prefix",
+   "format": "zip",
+   "file": "zip/z12-sfx-prefix.zip",
+   "covers": [
+    "4 KiB of other bytes before the first local header (like a self-extracting stub)",
+    "offsets in the central directory count from the start of the file (zip -A style)"
+   ],
+   "entries": [
+    {
+     "path": "payload.txt",
+     "type": "file",
+     "content": {
+      "text": "Found after the stub.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate"
+    },
+    {
+     "path": "more/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "more/second.txt",
+     "type": "file",
+     "content": {
+      "lorem": 800,
+      "seed": 4
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate"
+    }
+   ],
+   "prefix": {
+    "lorem": 4096,
+    "seed": 5
+   }
+  },
+  {
+   "id": "z13-zipcrypto",
+   "format": "zip",
+   "file": "zip/z13-zipcrypto.zip",
+   "covers": [
+    "traditional PKWARE encryption (ZipCrypto), password \"corpus\"",
+    "one stored and one deflated encrypted entry, one unencrypted entry",
+    "encryption header check byte from the CRC (bit 3 clear)"
+   ],
+   "entries": [
+    {
+     "path": "secret-stored.txt",
+     "type": "file",
+     "content": {
+      "text": "Stored, then encrypted.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "store",
+     "encrypt": true
+    },
+    {
+     "path": "secret-deflated.txt",
+     "type": "file",
+     "content": {
+      "lorem": 1200,
+      "seed": 6
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate",
+     "encrypt": true
+    },
+    {
+     "path": "plain.txt",
+     "type": "file",
+     "content": {
+      "text": "Not encrypted.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate"
+    }
+   ],
+   "password": "corpus"
+  },
+  {
+   "id": "z14-duplicate-names",
+   "format": "zip",
+   "file": "zip/z14-duplicate-names.zip",
+   "covers": [
+    "two entries with the same name and different content (the later one usually wins)",
+    "a/b and a\\b: same path on Windows, different entries elsewhere",
+    "a file entry and a directory entry with the same name"
+   ],
+   "entries": [
+    {
+     "path": "dup.txt",
+     "type": "file",
+     "content": {
+      "text": "First copy.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "store"
+    },
+    {
+     "path": "dup.txt",
+     "type": "file",
+     "content": {
+      "text": "Second copy, which most extractors keep.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "store"
+    },
+    {
+     "path": "a/b",
+     "type": "file",
+     "content": {
+      "text": "Forward slash.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "store"
+    },
+    {
+     "path": "a\\b",
+     "type": "file",
+     "content": {
+      "text": "Backslash.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "store"
+    },
+    {
+     "path": "same",
+     "type": "file",
+     "content": {
+      "text": "A file called same.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "store"
+    },
+    {
+     "path": "same/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    }
+   ]
+  },
+  {
+   "id": "z15-unsafe-paths",
+   "format": "zip",
+   "file": "zip/z15-unsafe-paths.zip",
+   "covers": [
+    "\"zip slip\" fixtures for extractors: ../ traversal, an absolute path, a symlink out",
+    "a file written through a symlink that points outside",
+    "contents are harmless text"
+   ],
+   "entries": [
+    {
+     "path": "safe.txt",
+     "type": "file",
+     "content": {
+      "text": "Extracting this one is fine.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "store"
+    },
+    {
+     "path": "../escaped.txt",
+     "type": "file",
+     "content": {
+      "text": "Written outside the extraction folder.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "unsafe": "parent traversal",
+     "method": "store"
+    },
+    {
+     "path": "sub/../../escaped-2.txt",
+     "type": "file",
+     "content": {
+      "text": "Traversal hidden in the middle of the path.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "unsafe": "parent traversal after a normal component",
+     "method": "store"
+    },
+    {
+     "path": "/tmp/absolute.txt",
+     "type": "file",
+     "content": {
+      "text": "Absolute path.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "unsafe": "absolute path",
+     "method": "store"
+    },
+    {
+     "path": "escape-link",
+     "type": "symlink",
+     "target": "/etc",
+     "mode": 511,
+     "mtime": 1767323046,
+     "unsafe": "symlink to an absolute directory"
+    },
+    {
+     "path": "escape-link/written-through-link.txt",
+     "type": "file",
+     "content": {
+      "text": "Written through the symlink above.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "unsafe": "path through a symlink that points outside",
+     "method": "store"
+    }
+   ]
+  },
+  {
+   "id": "z16-bzip2-lzma-methods",
+   "format": "zip",
+   "file": "zip/z16-bzip2-lzma-methods.zip",
+   "covers": [
+    "compression method 12 (bzip2)",
+    "method 14 (LZMA) with its 4-byte version/size prefix and EOS marker (bit 1)",
+    "method 0 and 8 alongside"
+   ],
+   "entries": [
+    {
+     "path": "bzip2.txt",
+     "type": "file",
+     "content": {
+      "lorem": 5000,
+      "seed": 9
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "bzip2"
+    },
+    {
+     "path": "lzma.txt",
+     "type": "file",
+     "content": {
+      "lorem": 5000,
+      "seed": 10
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "lzma"
+    },
+    {
+     "path": "deflate.txt",
+     "type": "file",
+     "content": {
+      "lorem": 5000,
+      "seed": 11
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate"
+    },
+    {
+     "path": "store.txt",
+     "type": "file",
+     "content": {
+      "text": "Stored.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "store"
+    }
+   ]
+  },
+  {
+   "id": "z17-high-ratio",
+   "format": "zip",
+   "file": "zip/z17-high-ratio.zip",
+   "covers": [
+    "8 MiB of zero bytes deflated to 52 KiB (about 160:1 with fixed Huffman codes), for size and ratio limits",
+    "a reader should check sizes before allocating; this one is honest about them"
+   ],
+   "entries": [
+    {
+     "path": "zeros.bin",
+     "type": "file",
+     "content": {
+      "zeros": 8388608
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate"
+    },
+    {
+     "path": "note.txt",
+     "type": "file",
+     "content": {
+      "text": "8 MiB of zeros next to me.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "store"
+    }
+   ]
+  },
+  {
+   "id": "t01-ustar-basic",
+   "format": "tar",
+   "file": "tar/t01-ustar-basic.tar",
+   "covers": [
+    "POSIX ustar headers",
+    "directories, regular files, an empty file, modes 0755/0600",
+    "uname/gname set",
+    "padded to a 10240-byte record"
+   ],
+   "entries": [
+    {
+     "path": "hello.txt",
+     "type": "file",
+     "content": {
+      "text": "Hello, archive!\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "docs/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "docs/readme.md",
+     "type": "file",
+     "content": {
+      "text": "# archive-edge\n\nA small tree that every format holds.\n\n- one file with CRLF line endings\n- one empty file\n- one empty directory\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "docs/crlf.txt",
+     "type": "file",
+     "content": {
+      "text": "line one\r\nline two\r\nno newline at the end"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "data/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "data/all-bytes.bin",
+     "type": "file",
+     "content": {
+      "range": [
+       0,
+       256
+      ]
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "data/lorem.txt",
+     "type": "file",
+     "content": {
+      "lorem": 6000,
+      "seed": 1
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "empty.txt",
+     "type": "file",
+     "content": {
+      "text": ""
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "empty-dir/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/g/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/g/leaf.txt",
+     "type": "file",
+     "content": {
+      "text": "Eight directories down.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "bin/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "bin/run.sh",
+     "type": "file",
+     "content": {
+      "text": "#!/bin/sh\necho ok\n"
+     },
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "private.key",
+     "type": "file",
+     "content": {
+      "text": "not a real key, just mode 0600\n"
+     },
+     "mode": 384,
+     "mtime": 1767323046
+    }
+   ],
+   "tar_format": "ustar"
+  },
+  {
+   "id": "t02-v7",
+   "format": "tar",
+   "file": "tar/t02-v7.tar",
+   "covers": [
+    "pre-POSIX (Version 7) headers: no magic, no owner names, no prefix",
+    "type flag NUL for files; directories marked only by a trailing /"
+   ],
+   "entries": [
+    {
+     "path": "hello.txt",
+     "type": "file",
+     "content": {
+      "text": "Hello, archive!\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "docs/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "docs/readme.md",
+     "type": "file",
+     "content": {
+      "text": "# archive-edge\n\nA small tree that every format holds.\n\n- one file with CRLF line endings\n- one empty file\n- one empty directory\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "docs/crlf.txt",
+     "type": "file",
+     "content": {
+      "text": "line one\r\nline two\r\nno newline at the end"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "data/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "data/all-bytes.bin",
+     "type": "file",
+     "content": {
+      "range": [
+       0,
+       256
+      ]
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "data/lorem.txt",
+     "type": "file",
+     "content": {
+      "lorem": 6000,
+      "seed": 1
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "empty.txt",
+     "type": "file",
+     "content": {
+      "text": ""
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "empty-dir/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/g/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/g/leaf.txt",
+     "type": "file",
+     "content": {
+      "text": "Eight directories down.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "bin/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "bin/run.sh",
+     "type": "file",
+     "content": {
+      "text": "#!/bin/sh\necho ok\n"
+     },
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "private.key",
+     "type": "file",
+     "content": {
+      "text": "not a real key, just mode 0600\n"
+     },
+     "mode": 384,
+     "mtime": 1767323046
+    }
+   ],
+   "tar_format": "v7"
+  },
+  {
+   "id": "t03-ustar-prefix",
+   "format": "tar",
+   "file": "tar/t03-ustar-prefix.tar",
+   "covers": [
+    "ustar prefix field: paths up to 255 bytes split at a /",
+    "a 100-byte name that fills the name field exactly (no NUL)"
+   ],
+   "entries": [
+    {
+     "path": "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp/qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp/qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq/rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    }
+   ],
+   "tar_format": "ustar"
+  },
+  {
+   "id": "t04-gnu-longnames",
+   "format": "tar",
+   "file": "tar/t04-gnu-longnames.tar",
+   "covers": [
+    "GNU ././@LongLink entries: type 'L' (long name) and 'K' (long link target)",
+    "names with spaces, trailing dot or space, colon, backslash, tab, newline",
+    "a 255-byte component and a 300-character directory path",
+    "names Windows can't create (CON, nul.txt, ?, *, |, <, >, \")"
+   ],
+   "entries": [
+    {
+     "path": " leading-space.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called ' leading-space.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "trailing-space.txt ",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'trailing-space.txt '.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "trailing-dot.",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'trailing-dot.'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "colon:in:name.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'colon:in:name.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "back\\slash.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'back\\\\slash.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "question?.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'question?.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "star*.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'star*.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "quote\".txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'quote\".txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "pipe|lt<gt>.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'pipe|lt<gt>.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "CON",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'CON'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "nul.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'nul.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "Case.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'Case.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "case.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'case.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "tab\tin-name.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'tab\\tin-name.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "new\nline.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'new\\nline.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "-dash-first.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called '-dash-first.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": ".hidden",
+     "type": "file",
+     "content": {
+      "text": "This file is called '.hidden'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "..double-dot-prefix.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called '..double-dot-prefix.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "00-ddddddddddddddddddddddddddddddddddddddddddddddd/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "00-ddddddddddddddddddddddddddddddddddddddddddddddd/01-ddddddddddddddddddddddddddddddddddddddddddddddd/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "00-ddddddddddddddddddddddddddddddddddddddddddddddd/01-ddddddddddddddddddddddddddddddddddddddddddddddd/02-ddddddddddddddddddddddddddddddddddddddddddddddd/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "00-ddddddddddddddddddddddddddddddddddddddddddddddd/01-ddddddddddddddddddddddddddddddddddddddddddddddd/02-ddddddddddddddddddddddddddddddddddddddddddddddd/03-ddddddddddddddddddddddddddddddddddddddddddddddd/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "00-ddddddddddddddddddddddddddddddddddddddddddddddd/01-ddddddddddddddddddddddddddddddddddddddddddddddd/02-ddddddddddddddddddddddddddddddddddddddddddddddd/03-ddddddddddddddddddddddddddddddddddddddddddddddd/04-ddddddddddddddddddddddddddddddddddddddddddddddd/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "00-ddddddddddddddddddddddddddddddddddddddddddddddd/01-ddddddddddddddddddddddddddddddddddddddddddddddd/02-ddddddddddddddddddddddddddddddddddddddddddddddd/03-ddddddddddddddddddddddddddddddddddddddddddddddd/04-ddddddddddddddddddddddddddddddddddddddddddddddd/05-ddddddddddddddddddddddddddddddddddddddddddddddd/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "00-ddddddddddddddddddddddddddddddddddddddddddddddd/01-ddddddddddddddddddddddddddddddddddddddddddddddd/02-ddddddddddddddddddddddddddddddddddddddddddddddd/03-ddddddddddddddddddddddddddddddddddddddddddddddd/04-ddddddddddddddddddddddddddddddddddddddddddddddd/05-ddddddddddddddddddddddddddddddddddddddddddddddd/deep.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'deep.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "long-target-link",
+     "type": "symlink",
+     "target": "00-ddddddddddddddddddddddddddddddddddddddddddddddd/01-ddddddddddddddddddddddddddddddddddddddddddddddd/02-ddddddddddddddddddddddddddddddddddddddddddddddd/03-ddddddddddddddddddddddddddddddddddddddddddddddd/04-ddddddddddddddddddddddddddddddddddddddddddddddd/05-ddddddddddddddddddddddddddddddddddddddddddddddd/deep.txt",
+     "mode": 511,
+     "mtime": 1767323046
+    }
+   ],
+   "tar_format": "gnu"
+  },
+  {
+   "id": "t05-pax-unicode",
+   "format": "tar",
+   "file": "tar/t05-pax-unicode.tar",
+   "covers": [
+    "pax extended headers ('x'): UTF-8 path and linkpath",
+    "fractional mtime, uid and gid above the octal limit, long uname",
+    "a SCHILY.xattr record"
+   ],
+   "entries": [
+    {
+     "path": "café.txt",
+     "type": "file",
+     "content": {
+      "text": "NFC: é is one code point (U+00E9).\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "café.txt",
+     "type": "file",
+     "content": {
+      "text": "NFD: e followed by U+0301 COMBINING ACUTE ACCENT.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "日本語/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "日本語/ファイル.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'ファイル.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "Ελληνικά/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "Ελληνικά/αρχείο.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'αρχείο.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "Русский/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "Русский/файл.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'файл.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "עברית.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'עברית.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "العربية.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'العربية.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "中文 空格.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called '中文 空格.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "📦/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "📦/🎁 gift.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called '🎁 gift.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "naïve résumé.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'naïve résumé.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "Ünïcödé-ДИР/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "链接",
+     "type": "symlink",
+     "target": "café.txt",
+     "mode": 511,
+     "mtime": 1767323046
+    },
+    {
+     "path": "big-ids.txt",
+     "type": "file",
+     "content": {
+      "text": "uid 3000000000, gid 4000000000.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "uid": 3000000000,
+     "gid": 4000000000,
+     "uname": "a-user-name-longer-than-thirty-two-bytes",
+     "mtime_frac": "1767323046.123456789",
+     "xattrs": {
+      "user.comment": "pax xattr"
+     }
+    }
+   ],
+   "tar_format": "pax"
+  },
+  {
+   "id": "t06-pax-global",
+   "format": "tar",
+   "file": "tar/t06-pax-global.tar",
+   "covers": [
+    "pax global header ('g') that sets a comment and mtime for later entries",
+    "first.txt's own header mtime is 0: only the global header dates it",
+    "a per-file 'x' header that overrides the global one"
+   ],
+   "entries": [
+    {
+     "path": "first.txt",
+     "type": "file",
+     "content": {
+      "text": "Takes the global mtime.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "second.txt",
+     "type": "file",
+     "content": {
+      "text": "Overrides it.\n"
+     },
+     "mode": 420,
+     "mtime": 173923200
+    }
+   ],
+   "tar_format": "pax",
+   "global_pax": {
+    "comment": "archive-edge global header",
+    "mtime": "1767323046"
+   }
+  },
+  {
+   "id": "t07-links",
+   "format": "tar",
+   "file": "tar/t07-links.tar",
+   "covers": [
+    "symlink to a file, to a directory, dangling, relative with ..",
+    "hard link (type '1') to an earlier entry"
+   ],
+   "entries": [
+    {
+     "path": "target.txt",
+     "type": "file",
+     "content": {
+      "text": "The real file.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "link-to-file",
+     "type": "symlink",
+     "target": "target.txt",
+     "mode": 511,
+     "mtime": 1767323046
+    },
+    {
+     "path": "real-dir/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "real-dir/inside.txt",
+     "type": "file",
+     "content": {
+      "text": "Inside the real directory.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "link-to-dir",
+     "type": "symlink",
+     "target": "real-dir",
+     "mode": 511,
+     "mtime": 1767323046
+    },
+    {
+     "path": "dangling-link",
+     "type": "symlink",
+     "target": "does/not/exist.txt",
+     "mode": 511,
+     "mtime": 1767323046
+    },
+    {
+     "path": "sub/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "sub/up-link",
+     "type": "symlink",
+     "target": "../target.txt",
+     "mode": 511,
+     "mtime": 1767323046
+    },
+    {
+     "path": "hardlink-to-target.txt",
+     "type": "hardlink",
+     "target": "target.txt",
+     "mode": 420,
+     "mtime": 1767323046
+    }
+   ],
+   "tar_format": "ustar"
+  },
+  {
+   "id": "t08-special-files",
+   "format": "tar",
+   "file": "tar/t08-special-files.tar",
+   "covers": [
+    "FIFO (type '6')",
+    "character device 1,3 (type '3')",
+    "block device 7,0 (type '4')",
+    "contiguous file (type '7', read as a regular file)"
+   ],
+   "entries": [
+    {
+     "path": "fifo",
+     "type": "fifo",
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "null-device",
+     "type": "chardev",
+     "mode": 438,
+     "mtime": 1767323046,
+     "dev": [
+      1,
+      3
+     ]
+    },
+    {
+     "path": "loop-device",
+     "type": "blockdev",
+     "mode": 432,
+     "mtime": 1767323046,
+     "dev": [
+      7,
+      0
+     ]
+    },
+    {
+     "path": "contiguous.txt",
+     "type": "file",
+     "content": {
+      "text": "Type 7 is read like type 0.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "contiguous": true
+    }
+   ],
+   "tar_format": "ustar"
+  },
+  {
+   "id": "t09-gnu-sparse",
+   "format": "tar",
+   "file": "tar/t09-gnu-sparse.tar",
+   "covers": [
+    "old GNU sparse format (type 'S') with six chunks: four in the header, two in an extension block",
+    "16 MiB real size, about 8 KiB stored",
+    "a chunk that starts mid-block (offset 3 MiB + 100)",
+    "holes read back as zero bytes"
+   ],
+   "entries": [
+    {
+     "path": "sparse-16mib.bin",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "content": {
+      "sparse": [
+       [
+        0,
+        {
+         "lorem": 512,
+         "seed": 19
+        }
+       ],
+       [
+        1048576,
+        {
+         "lorem": 4096,
+         "seed": 7
+        }
+       ],
+       [
+        3145828,
+        {
+         "lorem": 1024,
+         "seed": 20
+        }
+       ],
+       [
+        8388608,
+        {
+         "lorem": 512,
+         "seed": 21
+        }
+       ],
+       [
+        12582912,
+        {
+         "lorem": 1536,
+         "seed": 8
+        }
+       ],
+       [
+        15728640,
+        {
+         "text": "Chunk six: the old GNU header holds four, so two go to an extension block.\n"
+        }
+       ]
+      ],
+      "size": 16777216
+     }
+    }
+   ],
+   "tar_format": "gnu"
+  },
+  {
+   "id": "t10-pax-sparse-1-0",
+   "format": "tar",
+   "file": "tar/t10-pax-sparse-1-0.tar",
+   "covers": [
+    "GNU sparse 1.0 in pax headers (GNU.sparse.major/minor/name/realsize)",
+    "sparse map at the start of the data",
+    "file ending in a hole"
+   ],
+   "entries": [
+    {
+     "path": "sparse-ends-in-hole.bin",
+     "type": "file",
+     "mode": 420,
+     "mtime": 1767323046,
+     "content": {
+      "sparse": [
+       [
+        0,
+        {
+         "lorem": 512,
+         "seed": 19
+        }
+       ],
+       [
+        1048576,
+        {
+         "lorem": 4096,
+         "seed": 7
+        }
+       ],
+       [
+        3145828,
+        {
+         "lorem": 1024,
+         "seed": 20
+        }
+       ],
+       [
+        8388608,
+        {
+         "lorem": 512,
+         "seed": 21
+        }
+       ]
+      ],
+      "size": 16777216
+     }
+    }
+   ],
+   "tar_format": "pax"
+  },
+  {
+   "id": "t11-base256-numbers",
+   "format": "tar",
+   "file": "tar/t11-base256-numbers.tar",
+   "covers": [
+    "GNU base-256 numeric fields: negative mtime (1969) and a 3,000,000,000 uid",
+    "readers that only parse octal fail here"
+   ],
+   "entries": [
+    {
+     "path": "moon-landing.txt",
+     "type": "file",
+     "content": {
+      "text": "Modified 1969-07-20.\n"
+     },
+     "mode": 420,
+     "mtime": -14182940
+    },
+    {
+     "path": "big-uid.txt",
+     "type": "file",
+     "content": {
+      "text": "uid 3000000000.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "uid": 3000000000
+    }
+   ],
+   "tar_format": "gnu"
+  },
+  {
+   "id": "t12-empty",
+   "format": "tar",
+   "file": "tar/t12-empty.tar",
+   "covers": [
+    "an empty archive: only zero blocks, one 10240-byte record"
+   ],
+   "entries": [],
+   "tar_format": "ustar"
+  },
+  {
+   "id": "t13-no-end-marker",
+   "format": "tar",
+   "file": "tar/t13-no-end-marker.tar",
+   "covers": [
+    "the two zero blocks that end an archive are missing",
+    "the file just stops after the last entry's data"
+   ],
+   "entries": [
+    {
+     "path": "one.txt",
+     "type": "file",
+     "content": {
+      "text": "First.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "two.txt",
+     "type": "file",
+     "content": {
+      "text": "Last, then end of file.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    }
+   ],
+   "tar_format": "ustar",
+   "end_marker": false
+  },
+  {
+   "id": "t14-unsafe-paths",
+   "format": "tar",
+   "file": "tar/t14-unsafe-paths.tar",
+   "covers": [
+    "\"tar slip\" fixtures: ../ traversal, an absolute path, a symlink out and a file through it",
+    "Python's tarfile 'data' filter rejects the ../ paths and the absolute symlink, strips the / from the absolute path, and lets the file through the link pass only because the link itself was refused"
+   ],
+   "entries": [
+    {
+     "path": "safe.txt",
+     "type": "file",
+     "content": {
+      "text": "Extracting this one is fine.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "../escaped.txt",
+     "type": "file",
+     "content": {
+      "text": "Written outside the extraction folder.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "unsafe": "parent traversal"
+    },
+    {
+     "path": "sub/../../escaped-2.txt",
+     "type": "file",
+     "content": {
+      "text": "Traversal hidden in the middle of the path.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "unsafe": "parent traversal after a normal component"
+    },
+    {
+     "path": "/tmp/absolute.txt",
+     "type": "file",
+     "content": {
+      "text": "Absolute path.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "unsafe": "absolute path"
+    },
+    {
+     "path": "escape-link",
+     "type": "symlink",
+     "target": "/etc",
+     "mode": 511,
+     "mtime": 1767323046,
+     "unsafe": "symlink to an absolute directory"
+    },
+    {
+     "path": "escape-link/written-through-link.txt",
+     "type": "file",
+     "content": {
+      "text": "Written through the symlink above.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "unsafe": "path through a symlink that points outside"
+    }
+   ],
+   "tar_format": "pax"
+  },
+  {
+   "id": "t15-nested",
+   "format": "tar",
+   "file": "tar/t15-nested.tar",
+   "covers": [
+    "a zip, a tar.gz and a plain tar inside a tar",
+    "the inner tar holds another tar"
+   ],
+   "entries": [
+    {
+     "path": "inner.zip",
+     "type": "file",
+     "content": {
+      "archive": "n-zip-level2"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "inner.tar.gz",
+     "type": "file",
+     "content": {
+      "archive": "n-tgz-inner"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "inner.tar",
+     "type": "file",
+     "content": {
+      "archive": "n-tar-outer"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    }
+   ],
+   "tar_format": "ustar"
+  },
+  {
+   "id": "t16-raw-8bit-names",
+   "format": "tar",
+   "file": "tar/t16-raw-8bit-names.tar",
+   "covers": [
+    "names stored as raw bytes with no pax header: one UTF-8, one Latin-1 (not valid UTF-8)",
+    "a reader must not assume the bytes are UTF-8"
+   ],
+   "entries": [
+    {
+     "path": "utf8-café.txt",
+     "type": "file",
+     "content": {
+      "text": "Name in UTF-8 bytes.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "latin1-cafe.txt",
+     "type": "file",
+     "content": {
+      "text": "Name in Latin-1 bytes: caf\\xe9.txt.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "path_bytes_hex": "636166e92e747874"
+    }
+   ],
+   "tar_format": "gnu"
+  },
+  {
+   "id": "n-zip-level3",
+   "format": "zip",
+   "file": null,
+   "covers": [
+    "innermost zip"
+   ],
+   "entries": [
+    {
+     "path": "level-3.txt",
+     "type": "file",
+     "content": {
+      "text": "Three zips down.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "store"
+    }
+   ],
+   "nested_only": true
+  },
+  {
+   "id": "n-zip-level2",
+   "format": "zip",
+   "file": null,
+   "covers": [
+    "middle zip"
+   ],
+   "entries": [
+    {
+     "path": "level-2.txt",
+     "type": "file",
+     "content": {
+      "text": "Two zips down.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "deflate"
+    },
+    {
+     "path": "innermost.zip",
+     "type": "file",
+     "content": {
+      "archive": "n-zip-level3"
+     },
+     "mode": 420,
+     "mtime": 1767323046,
+     "method": "store"
+    }
+   ],
+   "nested_only": true
+  },
+  {
+   "id": "n-tar-inner",
+   "format": "tar",
+   "file": null,
+   "covers": [
+    "innermost tar"
+   ],
+   "entries": [
+    {
+     "path": "in-tar.txt",
+     "type": "file",
+     "content": {
+      "text": "Inside a tar.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    }
+   ],
+   "tar_format": "ustar",
+   "nested_only": true
+  },
+  {
+   "id": "n-tar-outer",
+   "format": "tar",
+   "file": null,
+   "covers": [
+    "tar holding a tar"
+   ],
+   "entries": [
+    {
+     "path": "readme.txt",
+     "type": "file",
+     "content": {
+      "text": "A tar in a tar.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deeper.tar",
+     "type": "file",
+     "content": {
+      "archive": "n-tar-inner"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    }
+   ],
+   "tar_format": "ustar",
+   "nested_only": true
+  },
+  {
+   "id": "n-tgz-inner",
+   "format": "gzip",
+   "file": null,
+   "covers": [
+    "tar.gz inside other archives"
+   ],
+   "nested_only": true,
+   "members": [
+    {
+     "content": {
+      "archive": "n-tar-inner"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c01-newc",
+   "format": "cpio",
+   "file": "cpio/c01-newc.cpio",
+   "covers": [
+    "SVR4 \"newc\" format (070701), 4-byte alignment",
+    "hard links: same inode, data stored once on the last link",
+    "symlinks, directories, an empty file",
+    "TRAILER!!! and padding to 512 bytes"
+   ],
+   "entries": [
+    {
+     "path": "hello.txt",
+     "type": "file",
+     "content": {
+      "text": "Hello, archive!\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "docs/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "docs/readme.md",
+     "type": "file",
+     "content": {
+      "text": "# archive-edge\n\nA small tree that every format holds.\n\n- one file with CRLF line endings\n- one empty file\n- one empty directory\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "docs/crlf.txt",
+     "type": "file",
+     "content": {
+      "text": "line one\r\nline two\r\nno newline at the end"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "data/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "data/all-bytes.bin",
+     "type": "file",
+     "content": {
+      "range": [
+       0,
+       256
+      ]
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "data/lorem.txt",
+     "type": "file",
+     "content": {
+      "lorem": 6000,
+      "seed": 1
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "empty.txt",
+     "type": "file",
+     "content": {
+      "text": ""
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "empty-dir/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/g/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/g/leaf.txt",
+     "type": "file",
+     "content": {
+      "text": "Eight directories down.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "bin/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "bin/run.sh",
+     "type": "file",
+     "content": {
+      "text": "#!/bin/sh\necho ok\n"
+     },
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "private.key",
+     "type": "file",
+     "content": {
+      "text": "not a real key, just mode 0600\n"
+     },
+     "mode": 384,
+     "mtime": 1767323046
+    },
+    {
+     "path": "links/target.txt",
+     "type": "file",
+     "content": {
+      "text": "Linked three times.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "links/second-name.txt",
+     "type": "hardlink",
+     "target": "links/target.txt",
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "links/third-name.txt",
+     "type": "hardlink",
+     "target": "links/target.txt",
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "links/symlink",
+     "type": "symlink",
+     "target": "target.txt",
+     "mode": 511,
+     "mtime": 1767323046
+    }
+   ],
+   "cpio_format": "newc"
+  },
+  {
+   "id": "c02-odc",
+   "format": "cpio",
+   "file": "cpio/c02-odc.cpio",
+   "covers": [
+    "POSIX.1 portable \"odc\" format (070707), octal fields, no alignment",
+    "hard links: every link carries the data"
+   ],
+   "entries": [
+    {
+     "path": "hello.txt",
+     "type": "file",
+     "content": {
+      "text": "Hello, archive!\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "docs/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "docs/readme.md",
+     "type": "file",
+     "content": {
+      "text": "# archive-edge\n\nA small tree that every format holds.\n\n- one file with CRLF line endings\n- one empty file\n- one empty directory\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "docs/crlf.txt",
+     "type": "file",
+     "content": {
+      "text": "line one\r\nline two\r\nno newline at the end"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "data/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "data/all-bytes.bin",
+     "type": "file",
+     "content": {
+      "range": [
+       0,
+       256
+      ]
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "data/lorem.txt",
+     "type": "file",
+     "content": {
+      "lorem": 6000,
+      "seed": 1
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "empty.txt",
+     "type": "file",
+     "content": {
+      "text": ""
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "empty-dir/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/g/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/g/leaf.txt",
+     "type": "file",
+     "content": {
+      "text": "Eight directories down.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "bin/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "bin/run.sh",
+     "type": "file",
+     "content": {
+      "text": "#!/bin/sh\necho ok\n"
+     },
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "private.key",
+     "type": "file",
+     "content": {
+      "text": "not a real key, just mode 0600\n"
+     },
+     "mode": 384,
+     "mtime": 1767323046
+    },
+    {
+     "path": "links/target.txt",
+     "type": "file",
+     "content": {
+      "text": "Linked twice.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "links/second-name.txt",
+     "type": "hardlink",
+     "target": "links/target.txt",
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "links/symlink",
+     "type": "symlink",
+     "target": "target.txt",
+     "mode": 511,
+     "mtime": 1767323046
+    }
+   ],
+   "cpio_format": "odc"
+  },
+  {
+   "id": "c03-newc-crc",
+   "format": "cpio",
+   "file": "cpio/c03-newc-crc.cpio",
+   "covers": [
+    "\"crc\" variant (070702): the check field is the byte sum of the data",
+    "UTF-8 names"
+   ],
+   "entries": [
+    {
+     "path": "café.txt",
+     "type": "file",
+     "content": {
+      "text": "NFC: é is one code point (U+00E9).\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "café.txt",
+     "type": "file",
+     "content": {
+      "text": "NFD: e followed by U+0301 COMBINING ACUTE ACCENT.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "日本語/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "日本語/ファイル.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'ファイル.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "Ελληνικά/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "Ελληνικά/αρχείο.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'αρχείο.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "Русский/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "Русский/файл.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'файл.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "עברית.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'עברית.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "العربية.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'العربية.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "中文 空格.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called '中文 空格.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "📦/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "📦/🎁 gift.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called '🎁 gift.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "naïve résumé.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'naïve résumé.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "Ünïcödé-ДИР/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    }
+   ],
+   "cpio_format": "crc"
+  },
+  {
+   "id": "s01-copy",
+   "format": "7z",
+   "file": "7z/s01-copy.7z",
+   "covers": [
+    "Copy coder (method 00): data stored uncompressed",
+    "plain (not encoded) header",
+    "empty files and an empty directory via kEmptyStream/kEmptyFile",
+    "mtimes (FILETIME) and attributes with the Unix-mode extension (0x8000)"
+   ],
+   "entries": [
+    {
+     "path": "hello.txt",
+     "type": "file",
+     "content": {
+      "text": "Hello, archive!\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "docs/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "docs/readme.md",
+     "type": "file",
+     "content": {
+      "text": "# archive-edge\n\nA small tree that every format holds.\n\n- one file with CRLF line endings\n- one empty file\n- one empty directory\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "docs/crlf.txt",
+     "type": "file",
+     "content": {
+      "text": "line one\r\nline two\r\nno newline at the end"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "data/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "data/all-bytes.bin",
+     "type": "file",
+     "content": {
+      "range": [
+       0,
+       256
+      ]
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "data/lorem.txt",
+     "type": "file",
+     "content": {
+      "lorem": 6000,
+      "seed": 1
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "empty.txt",
+     "type": "file",
+     "content": {
+      "text": ""
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "empty-dir/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/g/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/g/leaf.txt",
+     "type": "file",
+     "content": {
+      "text": "Eight directories down.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "bin/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "bin/run.sh",
+     "type": "file",
+     "content": {
+      "text": "#!/bin/sh\necho ok\n"
+     },
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "private.key",
+     "type": "file",
+     "content": {
+      "text": "not a real key, just mode 0600\n"
+     },
+     "mode": 384,
+     "mtime": 1767323046
+    }
+   ],
+   "coder": "copy"
+  },
+  {
+   "id": "s02-lzma2-unicode",
+   "format": "7z",
+   "file": "7z/s02-lzma2-unicode.7z",
+   "covers": [
+    "LZMA2 coder, solid: every file in one folder",
+    "UTF-16LE names: NFC/NFD pair, CJK, RTL scripts, emoji (surrogate pairs)",
+    "odd names: colon, backslash, trailing dot/space, tab, newline, 300-char path"
+   ],
+   "entries": [
+    {
+     "path": "café.txt",
+     "type": "file",
+     "content": {
+      "text": "NFC: é is one code point (U+00E9).\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "café.txt",
+     "type": "file",
+     "content": {
+      "text": "NFD: e followed by U+0301 COMBINING ACUTE ACCENT.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "日本語/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "日本語/ファイル.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'ファイル.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "Ελληνικά/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "Ελληνικά/αρχείο.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'αρχείο.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "Русский/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "Русский/файл.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'файл.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "עברית.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'עברית.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "العربية.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'العربية.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "中文 空格.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called '中文 空格.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "📦/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "📦/🎁 gift.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called '🎁 gift.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "naïve résumé.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'naïve résumé.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "Ünïcödé-ДИР/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": " leading-space.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called ' leading-space.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "trailing-space.txt ",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'trailing-space.txt '.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "trailing-dot.",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'trailing-dot.'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "colon:in:name.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'colon:in:name.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "back\\slash.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'back\\\\slash.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "question?.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'question?.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "star*.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'star*.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "quote\".txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'quote\".txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "pipe|lt<gt>.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'pipe|lt<gt>.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "CON",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'CON'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "nul.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'nul.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "Case.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'Case.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "case.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'case.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "tab\tin-name.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'tab\\tin-name.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "new\nline.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'new\\nline.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "-dash-first.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called '-dash-first.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": ".hidden",
+     "type": "file",
+     "content": {
+      "text": "This file is called '.hidden'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "..double-dot-prefix.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called '..double-dot-prefix.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "00-ddddddddddddddddddddddddddddddddddddddddddddddd/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "00-ddddddddddddddddddddddddddddddddddddddddddddddd/01-ddddddddddddddddddddddddddddddddddddddddddddddd/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "00-ddddddddddddddddddddddddddddddddddddddddddddddd/01-ddddddddddddddddddddddddddddddddddddddddddddddd/02-ddddddddddddddddddddddddddddddddddddddddddddddd/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "00-ddddddddddddddddddddddddddddddddddddddddddddddd/01-ddddddddddddddddddddddddddddddddddddddddddddddd/02-ddddddddddddddddddddddddddddddddddddddddddddddd/03-ddddddddddddddddddddddddddddddddddddddddddddddd/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "00-ddddddddddddddddddddddddddddddddddddddddddddddd/01-ddddddddddddddddddddddddddddddddddddddddddddddd/02-ddddddddddddddddddddddddddddddddddddddddddddddd/03-ddddddddddddddddddddddddddddddddddddddddddddddd/04-ddddddddddddddddddddddddddddddddddddddddddddddd/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "00-ddddddddddddddddddddddddddddddddddddddddddddddd/01-ddddddddddddddddddddddddddddddddddddddddddddddd/02-ddddddddddddddddddddddddddddddddddddddddddddddd/03-ddddddddddddddddddddddddddddddddddddddddddddddd/04-ddddddddddddddddddddddddddddddddddddddddddddddd/05-ddddddddddddddddddddddddddddddddddddddddddddddd/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "00-ddddddddddddddddddddddddddddddddddddddddddddddd/01-ddddddddddddddddddddddddddddddddddddddddddddddd/02-ddddddddddddddddddddddddddddddddddddddddddddddd/03-ddddddddddddddddddddddddddddddddddddddddddddddd/04-ddddddddddddddddddddddddddddddddddddddddddddddd/05-ddddddddddddddddddddddddddddddddddddddddddddddd/deep.txt",
+     "type": "file",
+     "content": {
+      "text": "This file is called 'deep.txt'.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    }
+   ],
+   "coder": "lzma2"
+  },
+  {
+   "id": "s03-encoded-header",
+   "format": "7z",
+   "file": "7z/s03-encoded-header.7z",
+   "covers": [
+    "header compressed with LZMA2 (kEncodedHeader), as 7-Zip writes by default",
+    "the files are LZMA2 too"
+   ],
+   "entries": [
+    {
+     "path": "hello.txt",
+     "type": "file",
+     "content": {
+      "text": "Hello, archive!\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "docs/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "docs/readme.md",
+     "type": "file",
+     "content": {
+      "text": "# archive-edge\n\nA small tree that every format holds.\n\n- one file with CRLF line endings\n- one empty file\n- one empty directory\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "docs/crlf.txt",
+     "type": "file",
+     "content": {
+      "text": "line one\r\nline two\r\nno newline at the end"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "data/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "data/all-bytes.bin",
+     "type": "file",
+     "content": {
+      "range": [
+       0,
+       256
+      ]
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "data/lorem.txt",
+     "type": "file",
+     "content": {
+      "lorem": 6000,
+      "seed": 1
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "empty.txt",
+     "type": "file",
+     "content": {
+      "text": ""
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "empty-dir/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/g/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "deep/a/b/c/d/e/f/g/leaf.txt",
+     "type": "file",
+     "content": {
+      "text": "Eight directories down.\n"
+     },
+     "mode": 420,
+     "mtime": 1767323046
+    },
+    {
+     "path": "bin/",
+     "type": "dir",
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "bin/run.sh",
+     "type": "file",
+     "content": {
+      "text": "#!/bin/sh\necho ok\n"
+     },
+     "mode": 493,
+     "mtime": 1767323046
+    },
+    {
+     "path": "private.key",
+     "type": "file",
+     "content": {
+      "text": "not a real key, just mode 0600\n"
+     },
+     "mode": 384,
+     "mtime": 1767323046
+    }
+   ],
+   "coder": "lzma2",
+   "encode_header": true
+  },
+  {
+   "id": "s04-empty",
+   "format": "7z",
+   "file": "7z/s04-empty.7z",
+   "covers": [
+    "no files: a 32-byte signature header with a zero-length next header"
+   ],
+   "entries": [],
+   "coder": "copy"
+  },
+  {
+   "id": "tar-gz",
+   "format": "gzip",
+   "file": "compressed/t01-ustar-basic.tar.gz",
+   "covers": [
+    "t01 as .tar.gz (gzip, deflate)"
+   ],
+   "members": [
+    {
+     "content": {
+      "archive": "t01-ustar-basic"
+     },
+     "mtime": 1767323046
+    }
+   ],
+   "payload": "t01-ustar-basic"
+  },
+  {
+   "id": "tar-bz2",
+   "format": "bzip2",
+   "file": "compressed/t01-ustar-basic.tar.bz2",
+   "covers": [
+    "t01 as .tar.bz2"
+   ],
+   "streams": [
+    {
+     "archive": "t01-ustar-basic"
+    }
+   ],
+   "payload": "t01-ustar-basic"
+  },
+  {
+   "id": "tar-xz",
+   "format": "xz",
+   "file": "compressed/t01-ustar-basic.tar.xz",
+   "covers": [
+    "t01 as .tar.xz (CRC64 check)"
+   ],
+   "streams": [
+    {
+     "content": {
+      "archive": "t01-ustar-basic"
+     },
+     "check": "crc64"
+    }
+   ],
+   "payload": "t01-ustar-basic"
+  },
+  {
+   "id": "tar-lzma",
+   "format": "lzma",
+   "file": "compressed/t01-ustar-basic.tar.lzma",
+   "covers": [
+    "t01 as .tar.lzma (LZMA \"alone\" format, unknown size, end marker)"
+   ],
+   "content": {
+    "archive": "t01-ustar-basic"
+   },
+   "payload": "t01-ustar-basic"
+  },
+  {
+   "id": "tar-Z",
+   "format": "compress",
+   "file": "compressed/t01-ustar-basic.tar.Z",
+   "covers": [
+    "t01 as .tar.Z (Unix compress, LZW, 16-bit, block mode)"
+   ],
+   "content": {
+    "archive": "t01-ustar-basic"
+   },
+   "payload": "t01-ustar-basic"
+  },
+  {
+   "id": "tar-zst",
+   "format": "zstd",
+   "file": "compressed/t01-ustar-basic.tar.zst",
+   "covers": [
+    "t01 as .tar.zst: one frame of raw blocks (no entropy coding), content size and checksum"
+   ],
+   "payload": "t01-ustar-basic",
+   "frames": [
+    {
+     "blocks": [
+      {
+       "raw": {
+        "archive": "t01-ustar-basic"
+       }
+      }
+     ],
+     "checksum": true,
+     "content_size": true
+    }
+   ]
+  },
+  {
+   "id": "g01-header-fields",
+   "format": "gzip",
+   "file": "compressed/g01-header-fields.txt.gz",
+   "covers": [
+    "gzip FNAME in Latin-1, FCOMMENT, FEXTRA with two subfields, FHCRC",
+    "OS byte 11 (NTFS), non-zero mtime"
+   ],
+   "members": [
+    {
+     "content": {
+      "lorem": 3000,
+      "seed": 12
+     },
+     "name": "résumé.txt",
+     "comment": "gzip comment, Latin-1: déjà vu",
+     "extra": [
+      [
+       "AE",
+       "01020304"
+      ],
+      [
+       "XY",
+       ""
+      ]
+     ],
+     "hcrc": true,
+     "mtime": 1767323046,
+     "os": 11
+    }
+   ]
+  },
+  {
+   "id": "g02-multi-member",
+   "format": "gzip",
+   "file": "compressed/g02-multi-member.txt.gz",
+   "covers": [
+    "three gzip members in one file; gunzip concatenates them",
+    "a reader that stops after the first member loses data"
+   ],
+   "members": [
+    {
+     "content": {
+      "text": "Member one.\n"
+     },
+     "name": "one.txt"
+    },
+    {
+     "content": {
+      "text": "Member two.\n"
+     },
+     "name": "two.txt"
+    },
+    {
+     "content": {
+      "lorem": 2000,
+      "seed": 13
+     }
+    }
+   ]
+  },
+  {
+   "id": "g03-empty",
+   "format": "gzip",
+   "file": "compressed/g03-empty.gz",
+   "covers": [
+    "gzip of zero bytes"
+   ],
+   "members": [
+    {
+     "content": {
+      "text": ""
+     }
+    }
+   ]
+  },
+  {
+   "id": "g04-stored-blocks",
+   "format": "gzip",
+   "file": "compressed/g04-stored-blocks.bin.gz",
+   "covers": [
+    "deflate stored (uncompressed) blocks, including an empty one, then a fixed-Huffman block",
+    "a 70,000-byte stored stretch that needs two stored blocks (limit 65,535)"
+   ],
+   "members": [
+    {
+     "content": {
+      "lorem": 71000,
+      "seed": 18
+     },
+     "deflate": "stored-mix",
+     "mtime": 0
+    }
+   ]
+  },
+  {
+   "id": "g05-trailing-zeros",
+   "format": "gzip",
+   "file": "compressed/g05-trailing-zeros.txt.gz",
+   "covers": [
+    "a member followed by 512 zero bytes of padding (as on tapes); gzip ignores them"
+   ],
+   "members": [
+    {
+     "content": {
+      "text": "Then zeros.\n"
+     }
+    }
+   ],
+   "trailing_zeros": 512
+  },
+  {
+   "id": "b01-multi-stream",
+   "format": "bzip2",
+   "file": "compressed/b01-multi-stream.txt.bz2",
+   "covers": [
+    "two bzip2 streams back to back; bunzip2 concatenates them"
+   ],
+   "streams": [
+    {
+     "lorem": 4000,
+     "seed": 14
+    },
+    {
+     "text": "Second stream.\n"
+    }
+   ]
+  },
+  {
+   "id": "b02-empty",
+   "format": "bzip2",
+   "file": "compressed/b02-empty.bz2",
+   "covers": [
+    "bzip2 of zero bytes (a stream with no blocks)"
+   ],
+   "streams": [
+    {
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "x01-sha256",
+   "format": "xz",
+   "file": "compressed/x01-sha256.txt.xz",
+   "covers": [
+    "xz with a SHA-256 integrity check"
+   ],
+   "streams": [
+    {
+     "content": {
+      "lorem": 3000,
+      "seed": 15
+     },
+     "check": "sha256"
+    }
+   ]
+  },
+  {
+   "id": "x02-multi-stream-padding",
+   "format": "xz",
+   "file": "compressed/x02-multi-stream-padding.txt.xz",
+   "covers": [
+    "two xz streams (CRC32, then no check) with 8 bytes of stream padding between them"
+   ],
+   "streams": [
+    {
+     "content": {
+      "text": "First xz stream.\n"
+     },
+     "check": "crc32"
+    },
+    {
+     "content": {
+      "text": "Second xz stream, no check.\n"
+     },
+     "check": "none"
+    }
+   ],
+   "padding": 8
+  },
+  {
+   "id": "x03-empty",
+   "format": "xz",
+   "file": "compressed/x03-empty.xz",
+   "covers": [
+    "xz of zero bytes (a stream with no blocks)"
+   ],
+   "streams": [
+    {
+     "content": {
+      "text": ""
+     },
+     "check": "crc64"
+    }
+   ]
+  },
+  {
+   "id": "Z01-clear-code",
+   "format": "compress",
+   "file": "compressed/Z01-clear-code.txt.Z",
+   "covers": [
+    "12-bit maximum code width (compress -b12) in the header",
+    "the 4,096-entry table fills several times, so CLEAR codes (256) restart it",
+    "code width grows 9 to 12 bits, with compress's padding of each 8-code group whenever the width changes"
+   ],
+   "content": {
+    "lorem": 60000,
+    "seed": 16,
+    "numbered": true
+   },
+   "maxbits": 12
+  },
+  {
+   "id": "zs01-frames",
+   "format": "zstd",
+   "file": "compressed/zs01-frames.txt.zst",
+   "covers": [
+    "three frames: raw and RLE blocks with checksum; a skippable frame; a frame with a window descriptor and no content size",
+    "an empty last block",
+    "decoders must concatenate frames and skip the skippable one"
+   ],
+   "frames": [
+    {
+     "blocks": [
+      {
+       "raw": {
+        "text": "Raw block, then "
+       }
+      },
+      {
+       "rle": 42,
+       "size": 1000
+      },
+      {
+       "raw": {
+        "text": "\nend of frame one.\n"
+       }
+      }
+     ],
+     "checksum": true,
+     "content_size": true
+    },
+    {
+     "skippable": 0,
+     "data": {
+      "text": "Skippable frame: decoders ignore these bytes."
+     }
+    },
+    {
+     "blocks": [
+      {
+       "raw": {
+        "lorem": 2000,
+        "seed": 17
+       }
+      },
+      {
+       "raw": {
+        "text": ""
+       }
+      }
+     ],
+     "checksum": false,
+     "content_size": false
+    }
+   ]
+  }
+ ]
+}

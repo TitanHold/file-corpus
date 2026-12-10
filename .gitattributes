@@ -11,3 +11,9 @@ documents/**/source/** -text -diff
 # office-edge's generator and its spec are reviewable code/data, not corpus bytes.
 documents/office-edge/source/make_sources.py text diff
 documents/office-edge/source/spec.json -text diff
+archives/**/formats/** -text -diff
+archives/**/manifest.json -text
+archives/**/source/** -text -diff
+# archive-edge's generator and its spec are reviewable code/data, not corpus bytes.
+archives/archive-edge/source/make_sources.py text diff
+archives/archive-edge/source/spec.json -text diff
