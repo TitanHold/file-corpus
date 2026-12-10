@@ -7,7 +7,7 @@ AND mask, PNG), **SVG** and **SVGZ**, **WebP** lossless in the simple and extend
 **Chromium DataPack** (`.pak`) in versions 5 and 4, a **TrueType** font and its **WOFF**. They were
 chosen from what [TitaniumOS](https://titaniumos.org) ships in its Chromium-based UI (`.pak`
 resource bundles, PNG and SVG icons, WebP, web fonts) and what
-[guap-ai](https://github.com/adpaolucci/guap-ai)'s Windows tooling and web front ends carry (ICO,
+[guap-ai](https://github.com/TitanHold/guap-ai)'s Windows tooling and web front ends carry (ICO,
 PNG, SVG, WOFF).
 
 `manifest.json` records what every file is meant to show, so a reader can be checked against it:

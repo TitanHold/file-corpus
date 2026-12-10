@@ -7,7 +7,7 @@ sysctl.d, Upstart jobs, minijail seccomp policies, ALSA UCM2, xorg.conf, nftable
 `_headers`), a **`git format-patch`** with the trees it applies to, a **Gentoo ebuild** with its
 `Manifest` and distfile, **checksum lists**, **PowerShell** and **Bash** scripts in the encodings
 and line ends that break them, and **logs** (a serial console capture, RFC 5424 and RFC 3164
-syslog). They were chosen from what [guap-ai](https://github.com/adpaolucci/guap-ai)'s reference-doc
+syslog). They were chosen from what [guap-ai](https://github.com/TitanHold/guap-ai)'s reference-doc
 pipeline turns into training and retrieval data, and from what a ChromiumOS-derived overlay such as
 TitaniumOS's ships and checks (ebuilds, Upstart overrides, seccomp policies, UCM2, `os-release`,
 `SHA512SUMS`, a strict `_headers` CSP, PowerShell 5.1 build scripts).

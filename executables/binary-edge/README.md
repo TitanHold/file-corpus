@@ -8,7 +8,7 @@ EFI application**), **X.509** certificates in DER and PEM, a PEM bundle, a PKCS#
 detached **CMS** signature, a **PKCS#12** file, and **minisign** and **signify** Ed25519 signatures.
 They were chosen from what [TitaniumOS](https://titaniumos.org) builds and ships (signed kernel
 modules, a signed `\EFI\BOOT\BOOTX64.EFI`, release files with detached signatures) and what
-[guap-ai](https://github.com/adpaolucci/guap-ai)'s local stack runs and downloads (x86-64 ELF and
+[guap-ai](https://github.com/TitanHold/guap-ai)'s local stack runs and downloads (x86-64 ELF and
 PE binaries such as `llama-server`, shared libraries, signed release artefacts).
 
 `manifest.json` records what every file is meant to contain, so a reader can be checked against it:

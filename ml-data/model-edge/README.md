@@ -3,7 +3,7 @@
 53 items in 63 files covering the formats a local-model stack reads and writes: **GGUF** (10),
 **safetensors** (6), **NumPy** `.npy`/`.npz` (15), **PyTorch** zip checkpoints (3), **Parquet** (5),
 **SQLite** (6), **JSON Lines** (7) and a complete **Hugging Face model folder** (1). They were chosen
-from what [guap-ai](https://github.com/adpaolucci/guap-ai) handles: QLoRA adapters exported to GGUF
+from what [guap-ai](https://github.com/TitanHold/guap-ai) handles: QLoRA adapters exported to GGUF
 and served by `llama-server`, ChatML SFT JSONL, a Parquet export for a dataset hub, an SQLite FTS5
 RAG index and NumPy embedding caches.
 
