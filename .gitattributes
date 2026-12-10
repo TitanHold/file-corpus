@@ -11,3 +11,10 @@ documents/**/source/** -text -diff
 # office-edge's generator and its spec are reviewable code/data, not corpus bytes.
 documents/office-edge/source/make_sources.py text diff
 documents/office-edge/source/spec.json -text diff
+medical-imaging/**/formats/** -text -diff
+medical-imaging/**/third-party/** -text -diff
+medical-imaging/**/manifest.json -text
+# imaging-edge's provenance records are reviewable text, not corpus bytes.
+medical-imaging/imaging-edge/third-party/SOURCES.md text diff
+medical-imaging/imaging-edge/third-party/sources.json -text diff
+medical-imaging/imaging-edge/third-party/fetch_third_party.py text diff
