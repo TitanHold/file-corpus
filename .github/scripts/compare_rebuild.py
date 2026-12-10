@@ -9,12 +9,16 @@ file whose deflate stream differs is accepted when everything it holds is identi
 (gzip header and uncompressed bytes; zip entry order, names, timestamps, attributes,
 CRCs and contents). Zip-based document formats (.docx, .xlsx, .odt, .ods) count as zip. Different zlib builds (zlib, zlib-ng, Apple's) compress the same
 input to different bytes, so the compressed stream alone is not a property of the
-build script. New, deleted or otherwise changed files fail.
+build script. For the same reason a .bz2, .xz or .lzma file (libbzip2, liblzma) is
+accepted when it decompresses to the same bytes. New, deleted or otherwise changed
+files fail.
 """
 from __future__ import annotations
 
+import bz2
 import gzip
 import io
+import lzma
 import subprocess
 import sys
 import zipfile
@@ -44,6 +48,14 @@ def same_gzip(old: bytes, new: bytes) -> bool:
     return gzip_header(old) == gzip_header(new) and gzip.decompress(old) == gzip.decompress(new)
 
 
+def same_stream(path: str, old: bytes, new: bytes) -> bool:
+    if path.endswith(".bz2"):
+        return bz2.decompress(old) == bz2.decompress(new)
+    fmt = lzma.FORMAT_ALONE if path.endswith(".lzma") else lzma.FORMAT_XZ
+    return lzma.decompress(old, format=fmt) == lzma.decompress(new, format=fmt)
+
+
+STREAM_EXTENSIONS = (".bz2", ".xz", ".lzma")
 ZIP_EXTENSIONS = (".zip", ".docx", ".xlsx", ".odt", ".ods")
 ZIP_FIELDS = ("filename", "date_time", "compress_type", "comment", "extra", "create_system",
               "create_version", "extract_version", "flag_bits", "internal_attr",
@@ -81,13 +93,16 @@ def main(paths: list[str]) -> int:
             if path.endswith(ZIP_EXTENSIONS) and same_zip(old, new):
                 equivalent.append(path)
                 continue
-        except (ValueError, OSError, EOFError, zipfile.BadZipFile) as e:
+            if path.endswith(STREAM_EXTENSIONS) and same_stream(path, old, new):
+                equivalent.append(path)
+                continue
+        except (ValueError, OSError, EOFError, zipfile.BadZipFile, lzma.LZMAError) as e:
             failures.append(f"M {path}: could not compare ({e})")
             continue
         failures.append(f"M {path}: content differs from the committed file")
 
     for path in equivalent:
-        print(f"same content, different deflate bytes: {path}")
+        print(f"same content, different compressed bytes: {path}")
     if failures:
         print("\nThe rebuild does not match the committed corpus:", file=sys.stderr)
         for line in failures:
