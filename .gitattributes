@@ -30,3 +30,9 @@ ml-data/**/source/** -text -diff
 # model-edge's generator and its spec are reviewable code/data, not corpus bytes.
 ml-data/model-edge/source/make_sources.py text diff
 ml-data/model-edge/source/spec.json -text diff
+disk-images/**/formats/** -text -diff
+disk-images/**/manifest.json -text
+disk-images/**/source/** -text -diff
+# disk-edge's generator and its spec are reviewable code/data, not corpus bytes.
+disk-images/disk-edge/source/make_sources.py text diff
+disk-images/disk-edge/source/spec.json -text diff
