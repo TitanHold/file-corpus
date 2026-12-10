@@ -36,7 +36,7 @@ from typing import Dict, List, Optional, Sequence, Tuple
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "formats")
 THIRD = os.path.join(ROOT, "third-party")
-NAMESPACE = "https://github.com/adpaolucci/file-corpus/medical-imaging/imaging-edge/"
+NAMESPACE = "https://github.com/TitanHold/file-corpus/medical-imaging/imaging-edge/"
 
 
 def uid(name: str) -> str:

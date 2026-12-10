@@ -718,7 +718,7 @@ def build_woff(ttf: bytes) -> Tuple[bytes, Dict]:
         recs.append((tag, cs, data, data if stored else z))
     meta_xml = ('<?xml version="1.0" encoding="UTF-8"?>\n<metadata version="1.0">\n'
                 '  <uniqueid id="file-corpus:Corpus Test Regular:2026"/>\n'
-                '  <vendor name="file-corpus" url="https://github.com/adpaolucci/file-corpus"/>\n'
+                '  <vendor name="file-corpus" url="https://github.com/TitanHold/file-corpus"/>\n'
                 '  <license url="https://opensource.org/license/mit"><text xml:lang="en">MIT</text></license>\n'
                 '</metadata>\n').encode()
     meta = zlib_stream(meta_xml)

@@ -91,7 +91,7 @@ are welcome.
   against the manifest, plus a structural Babyl check that doesn't rely on Python reading
   its own output: `python3 verify_corpus.py` (prints `ALL OK`).
 - `smoke_mail2mail.py`: an example of testing a converter with the corpus. It converts
-  every format with [mail2mail](https://github.com/adpaolucci/mail2mail) and reports
+  every format with [mail2mail](https://github.com/TitanHold/mail2mail) and reports
   missing or changed messages: `python3 smoke_mail2mail.py /path/to/mail2mail`.
 
 ## How it was generated
