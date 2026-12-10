@@ -2044,6 +2044,263 @@
    ]
   }
  ],
+ "iso9660": [
+  {
+   "id": "o01-iso9660-installer",
+   "file": "iso/o01-iso9660-installer.iso",
+   "volume_id": "TITANIUMOS_INSTALL",
+   "joliet_volume_id": "TitaniumOS-USB",
+   "system_id": "LINUX",
+   "publisher": "FILE-CORPUS DISK-EDGE (SYNTHETIC)",
+   "preparer": "BUILD_CORPUS.PY",
+   "application": "FILE-CORPUS SPEC-BUILT ISO 9660",
+   "mbr_signature": 2048658709,
+   "covers": [
+    "an installer-style hybrid ISO: ISO 9660 level 1 names (8.3, upper case, ';1') in the primary tree, L and M path tables, both-endian fields, 2048-byte sectors",
+    "Rock Ridge (RRIP 1.10, as genisoimage -R writes): SP and ER in the root, PX, TF, NM, SL with ROOT, CURRENT and PARENT components; a continuation area (CE) for the root's ER and for a name too long for the directory record",
+    "Joliet (UCS-2, level 3 escape %/E) with names up to 64 characters; a longer name cut to 64; symbolic links left out of Joliet, as genisoimage does",
+    "El Torito: boot record, validation entry with checksum, a BIOS no-emulation default entry, an EFI section (platform 0xEF) whose image is f01 (the FAT12 ESP); boot catalog visible as boot/boot.cat",
+    "an isohybrid-style MBR in the system area: partition 1 (0x17) the whole image, partition 2 (0xEF) the EFI image, so a USB stick written from it boots on UEFI",
+    "8.3 name collisions, a hard link (two records, one extent, nlink 2), empty files at extent 0, q01 (squashfs) nested as the live rootfs"
+   ],
+   "boot": {
+    "catalog": "boot/boot.cat",
+    "catalog_id": "TITANIUMOS CORPUS",
+    "bios": "boot/isolinux.bin",
+    "bios_load_sectors": 4,
+    "efi": "boot/efi.img"
+   },
+   "tree": [
+    {
+     "path": "boot/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "boot/grub/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "docs/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "docs/licenses/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "live/",
+     "type": "dir",
+     "mode": 493,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "boot/boot.cat",
+     "type": "file",
+     "content": {
+      "boot_catalog": true
+     },
+     "mode": 292,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "boot/isolinux.bin",
+     "type": "file",
+     "content": {
+      "text": "placeholder for a BIOS boot loader: not executable code\nplaceholder for a BIOS boot loader: not executable code\nplaceholder for a BIOS boot loader: not executable code\nplaceholder for a BIOS boot loader: not executable code\nplaceholder for a BIOS boot loader: not executable code\nplaceholder for a BIOS boot loader: not executable code\nplaceholder for a BIOS boot loader: not executable code\nplaceholder for a BIOS boot loader: not executable code\nplaceholder for a BIOS boot loader: not executable code\nplaceholder for a BIOS boot loader: not executable code\nplaceholder for a BIOS boot loader: not executable code\nplaceholder for a BIOS boot loader: not executable code\nplaceholder for a BIOS boot loader: not executable code\nplaceholder for a BIOS boot loader: not executable code\nplaceholder for a BIOS boot loader: not executable code\nplaceholder for a BIOS boot loader: not executable code\nplaceholder for a BIOS boot loader: not executable code\nplaceholder for a BIOS boot loader: not executable code\nplaceholder for a BIOS boot loader: not executable code\nplaceholder for a BIOS boot loader: not executable code\nplaceholder for a BIOS boot loader: not executable code\nplaceholder for a BIOS boot loader: not executable code\nplaceholder for a BIOS boot loader: not executable code\nplaceholder for a BIOS boot loader: not executable code\nplaceholder for a BIOS boot loader: not executable code\nplaceholder for a BIOS boot loader: not executable code\nplaceholder for a BIOS boot loader: not executable code\nplaceholder for a BIOS boot loader: not executable code\nplaceholder for a BIOS boot loader: not executable code\nplaceholder for a BIOS boot loader: not executable code\nplaceholder for a BIOS boot loader: not executable code\nplaceholder for a BIOS boot loader: not executable code\nplaceholder for a BIOS boot loader: not executable code\nplaceholder for a BIOS boot loader: not executable code\nplaceholder for a BIOS boot loader: not executable code\nplaceholder for a BIOS boot loader: not executable code\nplaceholder for a BIOS boot loader: not executable code\nplaceholder for a BIOS boot loader: not executable code\nplaceholder for a BIOS boot loader: not executable code\nplaceholder for a BIOS boot loader: not executable code\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "boot/efi.img",
+     "type": "file",
+     "content": {
+      "image": "f01-fat12-esp"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "boot/grub/grub.cfg",
+     "type": "file",
+     "content": {
+      "text": "set timeout=5\nmenuentry 'TitaniumOS live (corpus sample)' {\n  linux /live/vmlinuz root=live:LABEL=TITANIUMOS_INSTALL\n}\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "live/rootfs.sqfs",
+     "type": "file",
+     "content": {
+      "image": "q01-squashfs-gzip-rootfs"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "live/vmlinuz",
+     "type": "file",
+     "content": {
+      "pattern": 70000,
+      "seed": 12
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "README.TXT",
+     "type": "file",
+     "content": {
+      "text": "TitaniumOS installer image (synthetic corpus sample).\r\n"
+     },
+     "mode": 292,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "docs/readme-copy.txt",
+     "type": "hardlink",
+     "target": "README.TXT"
+    },
+    {
+     "path": "docs/Release notes – TitaniumOS 2026.txt",
+     "type": "file",
+     "content": {
+      "text": "Release notes: nothing real here.\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "docs/a-very-long-file-name-a-very-long-file-name-a-very-long-file-name-a-very-long-file-name-a-very-long-file-name-a-very-long-file-name-end.md",
+     "type": "file",
+     "content": {
+      "text": "# long name\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "docs/notes-one.txt",
+     "type": "file",
+     "content": {
+      "text": "one\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "docs/notes-two.txt",
+     "type": "file",
+     "content": {
+      "text": "two\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "docs/archive.tar.gz.sig",
+     "type": "file",
+     "content": {
+      "text": "not a real signature\n"
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "docs/empty.txt",
+     "type": "file",
+     "content": {
+      "text": ""
+     },
+     "mode": 420,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "docs/licenses/LICENSE",
+     "type": "file",
+     "content": {
+      "text": "MIT License (corpus sample)\n"
+     },
+     "mode": 420,
+     "uid": 1000,
+     "gid": 1000,
+     "mtime": 1767323046
+    },
+    {
+     "path": "latest.sqfs",
+     "type": "symlink",
+     "target": "live/rootfs.sqfs",
+     "mode": 511,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "docs/abs-link",
+     "type": "symlink",
+     "target": "/usr/share/doc",
+     "mode": 511,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    },
+    {
+     "path": "docs/dotdot",
+     "type": "symlink",
+     "target": "../live/./rootfs.sqfs",
+     "mode": 511,
+     "uid": 0,
+     "gid": 0,
+     "mtime": 1767323046
+    }
+   ]
+  }
+ ],
  "disks": [
   {
    "id": "i01-chromeos-gpt",

@@ -219,6 +219,48 @@ SPEC = {
                   F("README", text("squashfs without fragments\n")),
                   SYM("data/link", "pattern.bin")]},
     ],
+    "iso9660": [
+        {"id": "o01-iso9660-installer", "file": "iso/o01-iso9660-installer.iso",
+         "volume_id": "TITANIUMOS_INSTALL", "joliet_volume_id": "TitaniumOS-USB", "system_id": "LINUX",
+         "publisher": "FILE-CORPUS DISK-EDGE (SYNTHETIC)", "preparer": "BUILD_CORPUS.PY",
+         "application": "FILE-CORPUS SPEC-BUILT ISO 9660", "mbr_signature": 0x7A1C0D15,
+         "covers": ["an installer-style hybrid ISO: ISO 9660 level 1 names (8.3, upper case, ';1') in the primary "
+                    "tree, L and M path tables, both-endian fields, 2048-byte sectors",
+                    "Rock Ridge (RRIP 1.10, as genisoimage -R writes): SP and ER in the root, PX, TF, NM, SL with "
+                    "ROOT, CURRENT and PARENT components; a continuation area (CE) for the root's ER and for a name "
+                    "too long for the directory record",
+                    "Joliet (UCS-2, level 3 escape %/E) with names up to 64 characters; a longer name cut to 64; "
+                    "symbolic links left out of Joliet, as genisoimage does",
+                    "El Torito: boot record, validation entry with checksum, a BIOS no-emulation default entry, an "
+                    "EFI section (platform 0xEF) whose image is f01 (the FAT12 ESP); boot catalog visible as "
+                    "boot/boot.cat",
+                    "an isohybrid-style MBR in the system area: partition 1 (0x17) the whole image, partition 2 "
+                    "(0xEF) the EFI image, so a USB stick written from it boots on UEFI",
+                    "8.3 name collisions, a hard link (two records, one extent, nlink 2), empty files at extent 0, "
+                    "q01 (squashfs) nested as the live rootfs"],
+         "boot": {"catalog": "boot/boot.cat", "catalog_id": "TITANIUMOS CORPUS", "bios": "boot/isolinux.bin",
+                  "bios_load_sectors": 4, "efi": "boot/efi.img"},
+         "tree": [D("boot/"), D("boot/grub/"), D("docs/"), D("docs/licenses/"), D("live/"),
+                  F("boot/boot.cat", {"boot_catalog": True}, mode=0o444),
+                  F("boot/isolinux.bin", text("placeholder for a BIOS boot loader: not executable code\n" * 40)),
+                  F("boot/efi.img", {"image": "f01-fat12-esp"}),
+                  F("boot/grub/grub.cfg", text("set timeout=5\nmenuentry 'TitaniumOS live (corpus sample)' {\n"
+                                               "  linux /live/vmlinuz root=live:LABEL=TITANIUMOS_INSTALL\n}\n")),
+                  F("live/rootfs.sqfs", {"image": "q01-squashfs-gzip-rootfs"}),
+                  F("live/vmlinuz", pattern(70000, 12)),
+                  F("README.TXT", text("TitaniumOS installer image (synthetic corpus sample).\r\n"), mode=0o444),
+                  HARD("docs/readme-copy.txt", "README.TXT"),
+                  F("docs/Release notes \u2013 TitaniumOS 2026.txt", text("Release notes: nothing real here.\n")),
+                  F("docs/" + "a-very-long-file-name-" * 6 + "end.md", text("# long name\n")),
+                  F("docs/notes-one.txt", text("one\n")),
+                  F("docs/notes-two.txt", text("two\n")),
+                  F("docs/archive.tar.gz.sig", text("not a real signature\n")),
+                  F("docs/empty.txt", text("")),
+                  F("docs/licenses/LICENSE", text("MIT License (corpus sample)\n"), uid=1000, gid=1000),
+                  SYM("latest.sqfs", "live/rootfs.sqfs"),
+                  SYM("docs/abs-link", "/usr/share/doc"),
+                  SYM("docs/dotdot", "../live/./rootfs.sqfs")]},
+    ],
     "disks": [
         {"id": "i01-chromeos-gpt", "file": "disk/i01-chromeos-gpt.bin", "sectors": 8192, "sector_size": 512,
          "scheme": "gpt", "disk_guid": "9D2B1A6C-0000-4C4B-8A3E-0000000000D1",
