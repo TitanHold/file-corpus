@@ -24,3 +24,9 @@ medical-imaging/**/manifest.json -text
 medical-imaging/imaging-edge/third-party/SOURCES.md text diff
 medical-imaging/imaging-edge/third-party/sources.json -text diff
 medical-imaging/imaging-edge/third-party/fetch_third_party.py text diff
+ml-data/**/formats/** -text -diff
+ml-data/**/manifest.json -text
+ml-data/**/source/** -text -diff
+# model-edge's generator and its spec are reviewable code/data, not corpus bytes.
+ml-data/model-edge/source/make_sources.py text diff
+ml-data/model-edge/source/spec.json -text diff

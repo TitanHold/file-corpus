@@ -1,0 +1,4727 @@
+{
+ "corpus": "model-edge (model weights, datasets and indexes; spec-built)",
+ "item_count": 53,
+ "file_count": 63,
+ "by_format": {
+  "gguf": 10,
+  "hf-model-folder": 1,
+  "jsonl": 7,
+  "npy": 13,
+  "npz": 2,
+  "parquet": 5,
+  "pytorch-zip": 3,
+  "safetensors": 6,
+  "sqlite": 6
+ },
+ "values_sha256": "SHA-256 of the decoded values in storage order as little-endian float64 (float and quantised types), int64 (signed), uint64 (unsigned) or uint8 (bool)",
+ "items": [
+  {
+   "id": "g01-all-value-types",
+   "format": "gguf",
+   "covers": [
+    "GGUF v3 little-endian",
+    "a metadata value of each of the 13 value types",
+    "arrays of integers, floats, bools and strings; an empty array; an array of arrays",
+    "UTF-8 keys and values, an empty string, a 64-bit integer above 2^53",
+    "F32, F16 and I32 tensors at the default 32-byte alignment"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "gguf/g01-all-value-types.gguf",
+     "bytes": 1312,
+     "sha256": "14bc3b61978227556d0f8ceddb1f3a4e60611862b0e2b8a4bbdeea2da31c3756"
+    }
+   ],
+   "version": 3,
+   "endian": "little",
+   "alignment": 32,
+   "data_offset": 1120,
+   "metadata": [
+    {
+     "key": "general.architecture",
+     "type": "string",
+     "value": "llama"
+    },
+    {
+     "key": "general.name",
+     "type": "string",
+     "value": "all value types"
+    },
+    {
+     "key": "test.uint8",
+     "type": "uint8",
+     "value": 255
+    },
+    {
+     "key": "test.int8",
+     "type": "int8",
+     "value": -128
+    },
+    {
+     "key": "test.uint16",
+     "type": "uint16",
+     "value": 65535
+    },
+    {
+     "key": "test.int16",
+     "type": "int16",
+     "value": -32768
+    },
+    {
+     "key": "test.uint32",
+     "type": "uint32",
+     "value": 4294967295
+    },
+    {
+     "key": "test.int32",
+     "type": "int32",
+     "value": -2147483648
+    },
+    {
+     "key": "test.float32",
+     "type": "float32",
+     "value": 0.15625
+    },
+    {
+     "key": "test.bool_true",
+     "type": "bool",
+     "value": true
+    },
+    {
+     "key": "test.bool_false",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "key": "test.string_empty",
+     "type": "string",
+     "value": ""
+    },
+    {
+     "key": "test.string_utf8",
+     "type": "string",
+     "value": "café 日本語 😀 שלום"
+    },
+    {
+     "key": "test.uint64",
+     "type": "uint64",
+     "value": 18446744073709551615
+    },
+    {
+     "key": "test.int64",
+     "type": "int64",
+     "value": -9007199254740993
+    },
+    {
+     "key": "test.float64",
+     "type": "float64",
+     "value": -2.5e-300
+    },
+    {
+     "key": "test.array_int32",
+     "type": "array:int32",
+     "value": [
+      1,
+      -2,
+      3,
+      -4
+     ]
+    },
+    {
+     "key": "test.array_float32",
+     "type": "array:float32",
+     "value": [
+      0.5,
+      -0.25,
+      1024.0
+     ]
+    },
+    {
+     "key": "test.array_bool",
+     "type": "array:bool",
+     "value": [
+      true,
+      false,
+      true
+     ]
+    },
+    {
+     "key": "test.array_string",
+     "type": "array:string",
+     "value": [
+      "a",
+      "",
+      "üñî"
+     ]
+    },
+    {
+     "key": "test.array_empty",
+     "type": "array:uint8",
+     "value": []
+    },
+    {
+     "key": "test.array_of_arrays",
+     "type": "array:array",
+     "value": [
+      [
+       "array:uint16",
+       [
+        1,
+        2
+       ]
+      ],
+      [
+       "array:string",
+       [
+        "x"
+       ]
+      ]
+     ]
+    },
+    {
+     "key": "test.ünicode_key",
+     "type": "string",
+     "value": "keys are UTF-8 too"
+    }
+   ],
+   "tensors": [
+    {
+     "name": "token_embd.weight",
+     "ggml_type": "F32",
+     "ggml_type_id": 0,
+     "ne": [
+      8,
+      4
+     ],
+     "offset": 0,
+     "nbytes": 128,
+     "values_sha256": "c00f477ee3e2e25d1f9e4649e8e1b7069cb58af8300cb7b39518ca506fa53b0c",
+     "values_head": [
+      -0.25,
+      0.625,
+      1.5,
+      -1.5,
+      -0.625,
+      0.25
+     ]
+    },
+    {
+     "name": "output_norm.weight",
+     "ggml_type": "F16",
+     "ggml_type_id": 1,
+     "ne": [
+      8
+     ],
+     "offset": 128,
+     "nbytes": 16,
+     "values_sha256": "7559c2412fae9344557cef7f0732f805131b962ef7e20499a1bf0edb52697006",
+     "values_head": [
+      1.375,
+      -1.625,
+      -0.75,
+      0.125,
+      1.0,
+      1.875
+     ]
+    },
+    {
+     "name": "positions",
+     "ggml_type": "I32",
+     "ggml_type_id": 26,
+     "ne": [
+      5
+     ],
+     "offset": 160,
+     "nbytes": 20,
+     "values_sha256": "390704c3925063ad0da460d556eebc80cfce414bdf60a66701af720543033999",
+     "values_head": [
+      -1000,
+      -930,
+      -893,
+      -856,
+      1000
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g02-tokenizer-chat-template",
+   "format": "gguf",
+   "covers": [
+    "llama architecture keys as llama.cpp writes them",
+    "BPE tokenizer: tokens (with byte-level Ġ, CJK, emoji), token types, merges",
+    "Jinja chat template (ChatML)",
+    "BF16 tensor (ggml type 30)",
+    "one transformer block's tensor names"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "gguf/g02-tokenizer-chat-template.gguf",
+     "bytes": 17152,
+     "sha256": "bcbb9ffd078964158fa71c96bc8e9cdf555bddd98cbb38e760b6187329c75342"
+    }
+   ],
+   "version": 3,
+   "endian": "little",
+   "alignment": 32,
+   "data_offset": 1792,
+   "metadata": [
+    {
+     "key": "general.architecture",
+     "type": "string",
+     "value": "llama"
+    },
+    {
+     "key": "general.name",
+     "type": "string",
+     "value": "model-edge tiny llama"
+    },
+    {
+     "key": "general.file_type",
+     "type": "uint32",
+     "value": 1
+    },
+    {
+     "key": "general.quantization_version",
+     "type": "uint32",
+     "value": 2
+    },
+    {
+     "key": "llama.context_length",
+     "type": "uint32",
+     "value": 32768
+    },
+    {
+     "key": "llama.embedding_length",
+     "type": "uint32",
+     "value": 64
+    },
+    {
+     "key": "llama.block_count",
+     "type": "uint32",
+     "value": 1
+    },
+    {
+     "key": "llama.feed_forward_length",
+     "type": "uint32",
+     "value": 128
+    },
+    {
+     "key": "llama.attention.head_count",
+     "type": "uint32",
+     "value": 4
+    },
+    {
+     "key": "llama.attention.head_count_kv",
+     "type": "uint32",
+     "value": 2
+    },
+    {
+     "key": "llama.rope.freq_base",
+     "type": "float32",
+     "value": 10000.0
+    },
+    {
+     "key": "llama.attention.layer_norm_rms_epsilon",
+     "type": "float32",
+     "value": 1e-05
+    },
+    {
+     "key": "tokenizer.ggml.model",
+     "type": "string",
+     "value": "gpt2"
+    },
+    {
+     "key": "tokenizer.ggml.pre",
+     "type": "string",
+     "value": "default"
+    },
+    {
+     "key": "tokenizer.ggml.tokens",
+     "type": "array:string",
+     "value": [
+      "<unk>",
+      "<s>",
+      "</s>",
+      "<|im_start|>",
+      "<|im_end|>",
+      "Ġthe",
+      "Ġcorpus",
+      "h",
+      "e",
+      "l",
+      "o",
+      "he",
+      "ll",
+      "hell",
+      "hello",
+      "é",
+      "日本",
+      "😀",
+      " ",
+      "\n"
+     ]
+    },
+    {
+     "key": "tokenizer.ggml.token_type",
+     "type": "array:int32",
+     "value": [
+      2,
+      3,
+      3,
+      3,
+      3,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "key": "tokenizer.ggml.merges",
+     "type": "array:string",
+     "value": [
+      "h e",
+      "l l",
+      "he ll",
+      "hell o"
+     ]
+    },
+    {
+     "key": "tokenizer.ggml.bos_token_id",
+     "type": "uint32",
+     "value": 1
+    },
+    {
+     "key": "tokenizer.ggml.eos_token_id",
+     "type": "uint32",
+     "value": 4
+    },
+    {
+     "key": "tokenizer.ggml.add_bos_token",
+     "type": "bool",
+     "value": true
+    },
+    {
+     "key": "tokenizer.chat_template",
+     "type": "string",
+     "value": "{% for message in messages %}{{'<|im_start|>' + message['role'] + '\\n' + message['content'] + '<|im_end|>' + '\\n'}}{% endfor %}{% if add_generation_prompt %}{{ '<|im_start|>assistant\\n' }}{% endif %}"
+    }
+   ],
+   "tensors": [
+    {
+     "name": "token_embd.weight",
+     "ggml_type": "BF16",
+     "ggml_type_id": 30,
+     "ne": [
+      64,
+      20
+     ],
+     "offset": 0,
+     "nbytes": 2560,
+     "values_sha256": "49303124dd38a8a58f73390fb8f49a038a5af303795faac9fd3d3a34c74fc3cb",
+     "values_head": [
+      0.75,
+      1.625,
+      -1.375,
+      -0.5,
+      0.375,
+      1.25
+     ]
+    },
+    {
+     "name": "blk.0.attn_norm.weight",
+     "ggml_type": "F32",
+     "ggml_type_id": 0,
+     "ne": [
+      64
+     ],
+     "offset": 2560,
+     "nbytes": 256,
+     "values_sha256": "2571036beadbc4023fb12a760f0a63f5ae85dad37b3de94acdd1e6360d63a5ee",
+     "values_head": [
+      -1.5,
+      -0.625,
+      0.25,
+      1.125,
+      -1.875,
+      -1.0
+     ]
+    },
+    {
+     "name": "blk.0.attn_q.weight",
+     "ggml_type": "F16",
+     "ggml_type_id": 1,
+     "ne": [
+      64,
+      64
+     ],
+     "offset": 2816,
+     "nbytes": 8192,
+     "values_sha256": "94716af3ed470e6f9a4c58a26115867c5e0229efeced4c65d3cb0d9ddf75cf75",
+     "values_head": [
+      0.125,
+      1.0,
+      1.875,
+      -1.125,
+      -0.25,
+      0.625
+     ]
+    },
+    {
+     "name": "blk.0.attn_k.weight",
+     "ggml_type": "F16",
+     "ggml_type_id": 1,
+     "ne": [
+      64,
+      32
+     ],
+     "offset": 11008,
+     "nbytes": 4096,
+     "values_sha256": "ac38aafe06cac95b99016b7f02bb4e4c4dfa40313fbeab774a3c5f867e11b338",
+     "values_head": [
+      1.75,
+      -1.25,
+      -0.375,
+      0.5,
+      1.375,
+      -1.625
+     ]
+    },
+    {
+     "name": "output_norm.weight",
+     "ggml_type": "F32",
+     "ggml_type_id": 0,
+     "ne": [
+      64
+     ],
+     "offset": 15104,
+     "nbytes": 256,
+     "values_sha256": "8c6f3d87964487a55782324b379855a1daafffc96ff656f5daf5fce72450979e",
+     "values_head": [
+      -0.5,
+      0.375,
+      1.25,
+      -1.75,
+      -0.875,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g03-quantized-blocks",
+   "format": "gguf",
+   "covers": [
+    "block-quantised tensors: Q8_0 (34-byte blocks of 32), Q4_0 (18-byte blocks of 32), Q4_K (144-byte super-blocks of 256 with 6-bit packed scales and mins)",
+    "general.file_type 15 (MOSTLY_Q4_K_M)",
+    "tensor data not in the order of the tensor infos"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "gguf/g03-quantized-blocks.gguf",
+     "bytes": 1664,
+     "sha256": "3221988ff97c63f758bdb0fdebcd153ff5d167fefa54d5a4a9542966e6a821d4"
+    }
+   ],
+   "version": 3,
+   "endian": "little",
+   "alignment": 32,
+   "data_offset": 768,
+   "metadata": [
+    {
+     "key": "general.architecture",
+     "type": "string",
+     "value": "llama"
+    },
+    {
+     "key": "general.name",
+     "type": "string",
+     "value": "model-edge tiny llama"
+    },
+    {
+     "key": "general.file_type",
+     "type": "uint32",
+     "value": 15
+    },
+    {
+     "key": "general.quantization_version",
+     "type": "uint32",
+     "value": 2
+    },
+    {
+     "key": "llama.context_length",
+     "type": "uint32",
+     "value": 32768
+    },
+    {
+     "key": "llama.embedding_length",
+     "type": "uint32",
+     "value": 64
+    },
+    {
+     "key": "llama.block_count",
+     "type": "uint32",
+     "value": 1
+    },
+    {
+     "key": "llama.feed_forward_length",
+     "type": "uint32",
+     "value": 128
+    },
+    {
+     "key": "llama.attention.head_count",
+     "type": "uint32",
+     "value": 4
+    },
+    {
+     "key": "llama.attention.head_count_kv",
+     "type": "uint32",
+     "value": 2
+    },
+    {
+     "key": "llama.rope.freq_base",
+     "type": "float32",
+     "value": 10000.0
+    },
+    {
+     "key": "llama.attention.layer_norm_rms_epsilon",
+     "type": "float32",
+     "value": 1e-05
+    }
+   ],
+   "tensors": [
+    {
+     "name": "blk.0.ffn_down.weight",
+     "ggml_type": "Q4_K",
+     "ggml_type_id": 12,
+     "ne": [
+      256,
+      2
+     ],
+     "offset": 256,
+     "nbytes": 288,
+     "values_sha256": "993839f43e2ba7e9a3d774a1b27bed987166fd418ec990106ce911945aaf8c4f",
+     "values_head": [
+      -0.03125,
+      0.65625,
+      0.34375,
+      0.03125,
+      0.71875,
+      0.40625
+     ]
+    },
+    {
+     "name": "blk.0.ffn_up.weight",
+     "ggml_type": "Q8_0",
+     "ggml_type_id": 8,
+     "ne": [
+      64,
+      3
+     ],
+     "offset": 672,
+     "nbytes": 204,
+     "values_sha256": "718b9b5b6bef1f07586923969cb3566395475a1b2a8f2833e94bf8a9f5215a36",
+     "values_head": [
+      -3.53125,
+      -2.625,
+      -1.71875,
+      -0.8125,
+      0.09375,
+      1.0
+     ]
+    },
+    {
+     "name": "blk.0.ffn_gate.weight",
+     "ggml_type": "Q4_0",
+     "ggml_type_id": 2,
+     "ne": [
+      64,
+      3
+     ],
+     "offset": 544,
+     "nbytes": 108,
+     "values_sha256": "f107699b29ec6aa0a223ac099a83598f462c70f0c5b59515ba38b093e1c72284",
+     "values_head": [
+      0.015625,
+      0.09375,
+      -0.078125,
+      0.0,
+      0.078125,
+      -0.09375
+     ]
+    },
+    {
+     "name": "blk.0.ffn_norm.weight",
+     "ggml_type": "F32",
+     "ggml_type_id": 0,
+     "ne": [
+      64
+     ],
+     "offset": 0,
+     "nbytes": 256,
+     "values_sha256": "af6b5449b1b29bbf8f0ec911a9020a4c968fb67850a3f8e6bca3845f1e0f7bab",
+     "values_head": [
+      1.125,
+      -1.875,
+      -1.0,
+      -0.125,
+      0.75,
+      1.625
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g04-custom-alignment",
+   "format": "gguf",
+   "covers": [
+    "general.alignment = 64: header padding and every tensor start on 64-byte boundaries",
+    "tensors whose sizes are not multiples of the alignment (padding between them)",
+    "I8, I16, I64 and F64 tensors; a 4-D tensor"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "gguf/g04-custom-alignment.gguf",
+     "bytes": 704,
+     "sha256": "86082bd9166cbf84b8e42e7bd8d27aebbb7a4af901718a586ef893cf0c8eed02"
+    }
+   ],
+   "version": 3,
+   "endian": "little",
+   "alignment": 64,
+   "data_offset": 320,
+   "metadata": [
+    {
+     "key": "general.architecture",
+     "type": "string",
+     "value": "llama"
+    },
+    {
+     "key": "general.alignment",
+     "type": "uint32",
+     "value": 64
+    }
+   ],
+   "tensors": [
+    {
+     "name": "a.i8",
+     "ggml_type": "I8",
+     "ggml_type_id": 24,
+     "ne": [
+      3
+     ],
+     "offset": 0,
+     "nbytes": 3,
+     "values_sha256": "fa1f11f9c1781077a3ab54e77bcd984e675215d3e8cd5fc75efc8ef120d447fe",
+     "values_head": [
+      -128,
+      -80,
+      127
+     ]
+    },
+    {
+     "name": "b.i16",
+     "ggml_type": "I16",
+     "ggml_type_id": 25,
+     "ne": [
+      5
+     ],
+     "offset": 64,
+     "nbytes": 10,
+     "values_sha256": "9d54f0867f2bfffbb88d6fa5d47af7c95b82935aab3ebf1d5a306e8ca79fac2a",
+     "values_head": [
+      -32768,
+      -32709,
+      -32672,
+      -32635,
+      32767
+     ]
+    },
+    {
+     "name": "c.i64",
+     "ggml_type": "I64",
+     "ggml_type_id": 27,
+     "ne": [
+      2
+     ],
+     "offset": 128,
+     "nbytes": 16,
+     "values_sha256": "e3dad08a435f3864332108e0a36c9aa2bc8f8b5a7d364226d607d67d768daf4d",
+     "values_head": [
+      -4611686018427387904,
+      4611686018427387904
+     ]
+    },
+    {
+     "name": "d.f64",
+     "ggml_type": "F64",
+     "ggml_type_id": 28,
+     "ne": [
+      3
+     ],
+     "offset": 192,
+     "nbytes": 24,
+     "values_sha256": "aa989f60b972a45b59e0bb66fe43ddb9a47bf82a21d50346f8157fc50db771e8",
+     "values_head": [
+      -1.125,
+      -0.25,
+      0.625
+     ]
+    },
+    {
+     "name": "e.f32.4d",
+     "ggml_type": "F32",
+     "ggml_type_id": 0,
+     "ne": [
+      2,
+      3,
+      2,
+      2
+     ],
+     "offset": 256,
+     "nbytes": 96,
+     "values_sha256": "692d3a4814e481589975411a57da7ad3f2dc27a7b519b83452b357c29267cbbf",
+     "values_head": [
+      0.5,
+      1.375,
+      -1.625,
+      -0.75,
+      0.125,
+      1.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g05-vocab-only",
+   "format": "gguf",
+   "covers": [
+    "no tensors at all (tokenizer-only GGUF, as llama.cpp's --vocab-only writes)",
+    "the file ends right after the metadata, with no padding or data section"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "gguf/g05-vocab-only.gguf",
+     "bytes": 1075,
+     "sha256": "2ddd382347a1ba298841c39f29f19a9850b1b159751c3a4552358114e464ece4"
+    }
+   ],
+   "version": 3,
+   "endian": "little",
+   "alignment": 32,
+   "data_offset": null,
+   "metadata": [
+    {
+     "key": "general.architecture",
+     "type": "string",
+     "value": "llama"
+    },
+    {
+     "key": "general.name",
+     "type": "string",
+     "value": "vocab only"
+    },
+    {
+     "key": "tokenizer.ggml.model",
+     "type": "string",
+     "value": "gpt2"
+    },
+    {
+     "key": "tokenizer.ggml.pre",
+     "type": "string",
+     "value": "default"
+    },
+    {
+     "key": "tokenizer.ggml.tokens",
+     "type": "array:string",
+     "value": [
+      "<unk>",
+      "<s>",
+      "</s>",
+      "<|im_start|>",
+      "<|im_end|>",
+      "Ġthe",
+      "Ġcorpus",
+      "h",
+      "e",
+      "l",
+      "o",
+      "he",
+      "ll",
+      "hell",
+      "hello",
+      "é",
+      "日本",
+      "😀",
+      " ",
+      "\n"
+     ]
+    },
+    {
+     "key": "tokenizer.ggml.token_type",
+     "type": "array:int32",
+     "value": [
+      2,
+      3,
+      3,
+      3,
+      3,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "key": "tokenizer.ggml.merges",
+     "type": "array:string",
+     "value": [
+      "h e",
+      "l l",
+      "he ll",
+      "hell o"
+     ]
+    },
+    {
+     "key": "tokenizer.ggml.bos_token_id",
+     "type": "uint32",
+     "value": 1
+    },
+    {
+     "key": "tokenizer.ggml.eos_token_id",
+     "type": "uint32",
+     "value": 4
+    },
+    {
+     "key": "tokenizer.ggml.add_bos_token",
+     "type": "bool",
+     "value": true
+    },
+    {
+     "key": "tokenizer.chat_template",
+     "type": "string",
+     "value": "{% for message in messages %}{{'<|im_start|>' + message['role'] + '\\n' + message['content'] + '<|im_end|>' + '\\n'}}{% endfor %}{% if add_generation_prompt %}{{ '<|im_start|>assistant\\n' }}{% endif %}"
+    }
+   ],
+   "tensors": []
+  },
+  {
+   "id": "g06-lora-adapter",
+   "format": "gguf",
+   "covers": [
+    "LoRA adapter GGUF as llama.cpp's convert_lora_to_gguf.py writes it: general.type adapter, adapter.type lora, adapter.lora.alpha",
+    "lora_a / lora_b tensor pairs for one projection"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "gguf/g06-lora-adapter.gguf",
+     "bytes": 4480,
+     "sha256": "59e024311fda771542a1b263e61df9cb11fa38c94af2c7a17aaa3f721b38de27"
+    }
+   ],
+   "version": 3,
+   "endian": "little",
+   "alignment": 32,
+   "data_offset": 384,
+   "metadata": [
+    {
+     "key": "general.architecture",
+     "type": "string",
+     "value": "llama"
+    },
+    {
+     "key": "general.type",
+     "type": "string",
+     "value": "adapter"
+    },
+    {
+     "key": "general.name",
+     "type": "string",
+     "value": "guap-admin-lora-safety (synthetic)"
+    },
+    {
+     "key": "adapter.type",
+     "type": "string",
+     "value": "lora"
+    },
+    {
+     "key": "adapter.lora.alpha",
+     "type": "float32",
+     "value": 16.0
+    }
+   ],
+   "tensors": [
+    {
+     "name": "blk.0.attn_q.weight.lora_a",
+     "ggml_type": "F32",
+     "ggml_type_id": 0,
+     "ne": [
+      64,
+      8
+     ],
+     "offset": 0,
+     "nbytes": 2048,
+     "values_sha256": "824b9200c34df7565ba0c01d4c57bb358d876020c5b066433f29509b03db9cad",
+     "values_head": [
+      -1.75,
+      -0.875,
+      0.0,
+      0.875,
+      1.75,
+      -1.25
+     ]
+    },
+    {
+     "name": "blk.0.attn_q.weight.lora_b",
+     "ggml_type": "F32",
+     "ggml_type_id": 0,
+     "ne": [
+      8,
+      64
+     ],
+     "offset": 2048,
+     "nbytes": 2048,
+     "values_sha256": "06a787ddc6e11ee1bfe45946eaecb3ab25d3f64b8de22878e370b2a462ac5422",
+     "values_head": [
+      -0.125,
+      0.75,
+      1.625,
+      -1.375,
+      -0.5,
+      0.375
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g07-big-endian",
+   "format": "gguf",
+   "covers": [
+    "big-endian GGUF (gguf-py --bigendian): every number in the header, metadata and tensor data is big-endian; the magic stays the bytes 'GGUF'; a reader detects it because the version reads as 0x03000000 little-endian"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "gguf/g07-big-endian.gguf",
+     "bytes": 352,
+     "sha256": "2f3ee99d07b265e4943168b02e379e8224bc30e6205fecaa875441c13ee689de"
+    }
+   ],
+   "version": 3,
+   "endian": "big",
+   "alignment": 32,
+   "data_offset": 288,
+   "metadata": [
+    {
+     "key": "general.architecture",
+     "type": "string",
+     "value": "llama"
+    },
+    {
+     "key": "general.name",
+     "type": "string",
+     "value": "big endian"
+    },
+    {
+     "key": "test.int32",
+     "type": "int32",
+     "value": -2
+    },
+    {
+     "key": "test.array_uint16",
+     "type": "array:uint16",
+     "value": [
+      1,
+      256
+     ]
+    }
+   ],
+   "tensors": [
+    {
+     "name": "token_embd.weight",
+     "ggml_type": "F32",
+     "ggml_type_id": 0,
+     "ne": [
+      4,
+      2
+     ],
+     "offset": 0,
+     "nbytes": 32,
+     "values_sha256": "221f1eacd8bcb5c91f6132ec71e50c7ee73ddda7de539f512758f036e668587f",
+     "values_head": [
+      1.5,
+      -1.5,
+      -0.625,
+      0.25,
+      1.125,
+      -1.875
+     ]
+    },
+    {
+     "name": "norm",
+     "ggml_type": "F16",
+     "ggml_type_id": 1,
+     "ne": [
+      4
+     ],
+     "offset": 32,
+     "nbytes": 8,
+     "values_sha256": "d26c0db8f9a29ded456a885d10d5e23ea98eee226fbc8a37fe9c380b67311ed3",
+     "values_head": [
+      -0.75,
+      0.125,
+      1.0,
+      1.875
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g08-split",
+   "format": "gguf",
+   "covers": [
+    "a model split across two files as llama-gguf-split writes it: split.no, split.count, split.tensors.count; metadata only in the first shard"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "gguf/g08-split-00001-of-00002.gguf",
+     "bytes": 640,
+     "sha256": "fa6eec7330d0d2ecfc7d986ace95876cdd00c89bbe5d18f5125fbd0ffd14fda2"
+    },
+    {
+     "path": "gguf/g08-split-00002-of-00002.gguf",
+     "bytes": 288,
+     "sha256": "f54b6a9fa5b9f4611712c3c90e063eea6f7a99775dc905725adbd5b1f0c50ca4"
+    }
+   ],
+   "shards": [
+    {
+     "version": 3,
+     "endian": "little",
+     "alignment": 32,
+     "data_offset": 320,
+     "metadata": [
+      {
+       "key": "general.architecture",
+       "type": "string",
+       "value": "llama"
+      },
+      {
+       "key": "general.name",
+       "type": "string",
+       "value": "split model"
+      },
+      {
+       "key": "split.no",
+       "type": "uint16",
+       "value": 0
+      },
+      {
+       "key": "split.count",
+       "type": "uint16",
+       "value": 2
+      },
+      {
+       "key": "split.tensors.count",
+       "type": "int32",
+       "value": 3
+      }
+     ],
+     "tensors": [
+      {
+       "name": "token_embd.weight",
+       "ggml_type": "F32",
+       "ggml_type_id": 0,
+       "ne": [
+        16,
+        4
+       ],
+       "offset": 0,
+       "nbytes": 256,
+       "values_sha256": "1962db3811ee1e80955789e696f0181eed5057491533c4ac150e372aea3079c2",
+       "values_head": [
+        0.875,
+        1.75,
+        -1.25,
+        -0.375,
+        0.5,
+        1.375
+       ]
+      },
+      {
+       "name": "blk.0.attn_norm.weight",
+       "ggml_type": "F32",
+       "ggml_type_id": 0,
+       "ne": [
+        16
+       ],
+       "offset": 256,
+       "nbytes": 64,
+       "values_sha256": "4a1c5b4896049724fe38099f551ad9cba61e47c9410d1dff1070618b0b52fc70",
+       "values_head": [
+        -1.375,
+        -0.5,
+        0.375,
+        1.25,
+        -1.75,
+        -0.875
+       ]
+      }
+     ]
+    },
+    {
+     "version": 3,
+     "endian": "little",
+     "alignment": 32,
+     "data_offset": 160,
+     "metadata": [
+      {
+       "key": "split.no",
+       "type": "uint16",
+       "value": 1
+      },
+      {
+       "key": "split.count",
+       "type": "uint16",
+       "value": 2
+      },
+      {
+       "key": "split.tensors.count",
+       "type": "int32",
+       "value": 3
+      }
+     ],
+     "tensors": [
+      {
+       "name": "output.weight",
+       "ggml_type": "F16",
+       "ggml_type_id": 1,
+       "ne": [
+        16,
+        4
+       ],
+       "offset": 0,
+       "nbytes": 128,
+       "values_sha256": "31ba6fbc608ecf43ba6e71ba142087bc221e5b790d28670fc201149ee707e61a",
+       "values_head": [
+        0.25,
+        1.125,
+        -1.875,
+        -1.0,
+        -0.125,
+        0.75
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g90-truncated",
+   "format": "gguf",
+   "covers": [
+    "negative fixture: a download cut short; a reader must report it, not read past the end"
+   ],
+   "valid": false,
+   "invalid_because": "the file stops 100 bytes into the data section; the last tensor's data is missing",
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "gguf/g90-truncated.gguf",
+     "bytes": 260,
+     "sha256": "e1733a64f4691bb4373ce9ecef9b650265b20f9cf8a9c3f61710242971197cef"
+    }
+   ],
+   "version": 3,
+   "endian": "little",
+   "alignment": 32,
+   "data_offset": 160,
+   "metadata": [
+    {
+     "key": "general.architecture",
+     "type": "string",
+     "value": "llama"
+    }
+   ],
+   "tensors": [
+    {
+     "name": "a",
+     "ggml_type": "F32",
+     "ggml_type_id": 0,
+     "ne": [
+      32
+     ],
+     "offset": 0,
+     "nbytes": 128,
+     "values_sha256": "58bbae95e3da16a7611e31086274b8096a2714154a7a2cb15dae1aaed2525232",
+     "values_head": [
+      1.875,
+      -1.125,
+      -0.25,
+      0.625,
+      1.5,
+      -1.5
+     ]
+    },
+    {
+     "name": "b",
+     "ggml_type": "F32",
+     "ggml_type_id": 0,
+     "ne": [
+      32
+     ],
+     "offset": 128,
+     "nbytes": 128,
+     "values_sha256": "f0941b789746470eaa196f31d0827161644aa4455691d762cb11c55c80d52b1f",
+     "values_head": [
+      -0.375,
+      0.5,
+      1.375,
+      -1.625,
+      -0.75,
+      0.125
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g91-misaligned-offset",
+   "format": "gguf",
+   "covers": [
+    "negative fixture: tensor offset that breaks the alignment rule"
+   ],
+   "valid": false,
+   "invalid_because": "the second tensor's offset (130) is not a multiple of the 32-byte alignment",
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "gguf/g91-misaligned-offset.gguf",
+     "bytes": 320,
+     "sha256": "cb426431203446c4657b98130a2e2c59715670ca2af3489e96e6d7e0f564c565"
+    }
+   ],
+   "version": 3,
+   "endian": "little",
+   "alignment": 32,
+   "data_offset": 160,
+   "metadata": [
+    {
+     "key": "general.architecture",
+     "type": "string",
+     "value": "llama"
+    }
+   ],
+   "tensors": [
+    {
+     "name": "a",
+     "ggml_type": "F32",
+     "ggml_type_id": 0,
+     "ne": [
+      32
+     ],
+     "offset": 0,
+     "nbytes": 128,
+     "values_sha256": "e7239a810fabde306ced70b5c75956021e67ae34c64cf6e459722570230530bd",
+     "values_head": [
+      1.25,
+      -1.75,
+      -0.875,
+      0.0,
+      0.875,
+      1.75
+     ]
+    },
+    {
+     "name": "b",
+     "ggml_type": "F32",
+     "ggml_type_id": 0,
+     "ne": [
+      4
+     ],
+     "offset": 130,
+     "nbytes": 16,
+     "values_sha256": "bb8ba0b62956cfab29280491e41e59056f7a5fc0e8003891a1e260c97cdfb100",
+     "values_head": [
+      -1.0,
+      -0.125,
+      0.75,
+      1.625
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s01-basic-dtypes",
+   "format": "safetensors",
+   "covers": [
+    "F32, F16, BF16, I64, BOOL and U8 tensors",
+    "__metadata__ {\"format\": \"pt\"}",
+    "header padded with spaces to a multiple of 8, as the reference writer does",
+    "header keys sorted by dtype size then name (reference writer order)"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "safetensors/s01-basic-dtypes.safetensors",
+     "bytes": 758,
+     "sha256": "ce6d8eb20c71d420efa77cda090e584b0c1cbdd1fb24f7911ff6d222e4589b4b"
+    }
+   ],
+   "header_bytes": 472,
+   "metadata": {
+    "format": "pt"
+   },
+   "tensors": [
+    {
+     "name": "model.embed_tokens.weight",
+     "dtype": "F32",
+     "shape": [
+      4,
+      8
+     ],
+     "data_offsets": [
+      48,
+      176
+     ],
+     "values_sha256": "c00f477ee3e2e25d1f9e4649e8e1b7069cb58af8300cb7b39518ca506fa53b0c",
+     "values_head": [
+      -0.25,
+      0.625,
+      1.5,
+      -1.5,
+      -0.625,
+      0.25
+     ]
+    },
+    {
+     "name": "model.norm.weight",
+     "dtype": "F16",
+     "shape": [
+      8
+     ],
+     "data_offsets": [
+      240,
+      256
+     ],
+     "values_sha256": "7559c2412fae9344557cef7f0732f805131b962ef7e20499a1bf0edb52697006",
+     "values_head": [
+      1.375,
+      -1.625,
+      -0.75,
+      0.125,
+      1.0,
+      1.875
+     ]
+    },
+    {
+     "name": "lm_head.weight",
+     "dtype": "BF16",
+     "shape": [
+      4,
+      8
+     ],
+     "data_offsets": [
+      176,
+      240
+     ],
+     "values_sha256": "81aa4ee51f0d93c7c49d328dfe27b2b6c335e97d8febef41654e53ef2d8df90a",
+     "values_head": [
+      -0.875,
+      0.0,
+      0.875,
+      1.75,
+      -1.25,
+      -0.375
+     ]
+    },
+    {
+     "name": "position_ids",
+     "dtype": "I64",
+     "shape": [
+      1,
+      6
+     ],
+     "data_offsets": [
+      0,
+      48
+     ],
+     "values_sha256": "7aa0583e19fa81f92d4e5417568e2b8cdea99d1ff35d961a85180ae2d5eff0d6",
+     "values_head": [
+      0,
+      3,
+      4,
+      5,
+      0,
+      5
+     ]
+    },
+    {
+     "name": "attention_mask",
+     "dtype": "BOOL",
+     "shape": [
+      2,
+      3
+     ],
+     "data_offsets": [
+      256,
+      262
+     ],
+     "values_sha256": "ec1f8bc67c4c3b44b19bc2151d95449ab60481f3b59abd8709de9134f4d92b70",
+     "values_head": [
+      false,
+      true,
+      false,
+      false,
+      true,
+      false
+     ]
+    },
+    {
+     "name": "byte_table",
+     "dtype": "U8",
+     "shape": [
+      16
+     ],
+     "data_offsets": [
+      262,
+      278
+     ],
+     "values_sha256": "5526eafe5f5aca99ed8c0a737b901649a0de5bcb0b547a47af435910f2cca4d2",
+     "values_head": [
+      0,
+      92,
+      129,
+      166,
+      203,
+      240
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s02-edge-shapes-and-dtypes",
+   "format": "safetensors",
+   "covers": [
+    "a 0-d (scalar) tensor with shape []",
+    "zero-element tensors (shape [0] and [3, 0]): begin == end",
+    "F64, I8, I16, U16, I32, U32, U64, FP8 E4M3 and FP8 E5M2",
+    "UTF-8 and dotted/slashed tensor names",
+    "header keys in a different order from the data",
+    "no __metadata__",
+    "header padded with spaces past the minimum"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "safetensors/s02-edge-shapes-and-dtypes.safetensors",
+     "bytes": 907,
+     "sha256": "49ec974dd242c743a3ab1345e0ad514400c31481662d210d31ffe87a64c34950"
+    }
+   ],
+   "header_bytes": 800,
+   "metadata": null,
+   "tensors": [
+    {
+     "name": "scalar",
+     "dtype": "F64",
+     "shape": [],
+     "data_offsets": [
+      0,
+      8
+     ],
+     "values_sha256": "8fe11e9a498703e435bb31b6d083948bcdf15ba7542b707016bd8d210ad500ed",
+     "values_head": [
+      -1.5
+     ]
+    },
+    {
+     "name": "empty",
+     "dtype": "F32",
+     "shape": [
+      0
+     ],
+     "data_offsets": [
+      32,
+      32
+     ],
+     "values_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "values_head": []
+    },
+    {
+     "name": "empty.2d",
+     "dtype": "F16",
+     "shape": [
+      3,
+      0
+     ],
+     "data_offsets": [
+      60,
+      60
+     ],
+     "values_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "values_head": []
+    },
+    {
+     "name": "i8",
+     "dtype": "I8",
+     "shape": [
+      7
+     ],
+     "data_offsets": [
+      92,
+      99
+     ],
+     "values_sha256": "c1551b701a7055cd46eae3a6d56ee43c799955f78c7e1ddfadfece65d26eabbe",
+     "values_head": [
+      -128,
+      -80,
+      -43,
+      -6,
+      31,
+      68
+     ]
+    },
+    {
+     "name": "i16",
+     "dtype": "I16",
+     "shape": [
+      3
+     ],
+     "data_offsets": [
+      60,
+      66
+     ],
+     "values_sha256": "7dbd55eaa70defe4ea65127288606fb78f59bf885d1d130d289d07966ee05ea4",
+     "values_head": [
+      -32768,
+      -32709,
+      32767
+     ]
+    },
+    {
+     "name": "u16",
+     "dtype": "U16",
+     "shape": [
+      3
+     ],
+     "data_offsets": [
+      66,
+      72
+     ],
+     "values_sha256": "ccda2725b4c2bb470f340fad40a5d0ddaeed7e0439bb53ed33eba6b6910d6d21",
+     "values_head": [
+      0,
+      70,
+      65535
+     ]
+    },
+    {
+     "name": "i32",
+     "dtype": "I32",
+     "shape": [
+      2,
+      2
+     ],
+     "data_offsets": [
+      32,
+      48
+     ],
+     "values_sha256": "935f9b8367cb502c6821f69c21aedca34e6d7aa9871ee255ee58e126ef4bcb5c",
+     "values_head": [
+      -2147483648,
+      -2147483567,
+      -2147483530,
+      2147483647
+     ]
+    },
+    {
+     "name": "u32",
+     "dtype": "U32",
+     "shape": [
+      3
+     ],
+     "data_offsets": [
+      48,
+      60
+     ],
+     "values_sha256": "4195329131912e2ab33a6b50fde081c08b3414fca226f106d4ca90659ddd3ba4",
+     "values_head": [
+      0,
+      92,
+      4294967295
+     ]
+    },
+    {
+     "name": "u64",
+     "dtype": "U64",
+     "shape": [
+      2
+     ],
+     "data_offsets": [
+      8,
+      24
+     ],
+     "values_sha256": "787979ee6a78d79a5c6cf1f3ede7cb1d40a6ae9e410062d0b57f848ca083edd6",
+     "values_head": [
+      0,
+      18446744073709551615
+     ]
+    },
+    {
+     "name": "fp8.e4m3",
+     "dtype": "F8_E4M3",
+     "shape": [
+      2,
+      5
+     ],
+     "data_offsets": [
+      72,
+      82
+     ],
+     "values_sha256": "4248cd2337225df266daa62cb9dc9b2892c2fc780bc21ac45aaa63bc568311bc",
+     "values_head": [
+      -0.5,
+      0.375,
+      1.25,
+      -1.75,
+      -0.875,
+      0.0
+     ]
+    },
+    {
+     "name": "fp8.e5m2",
+     "dtype": "F8_E5M2",
+     "shape": [
+      2,
+      5
+     ],
+     "data_offsets": [
+      82,
+      92
+     ],
+     "values_sha256": "697196923252255ce3e41d654a1ac2127245e4ca64ba1f5d73e9c3982e5b3dca",
+     "values_head": [
+      -1.5,
+      -0.75,
+      0.0,
+      0.75,
+      1.5,
+      -1.5
+     ]
+    },
+    {
+     "name": "café/日本.weight",
+     "dtype": "F32",
+     "shape": [
+      2
+     ],
+     "data_offsets": [
+      24,
+      32
+     ],
+     "values_sha256": "0a29923c86691028741c2e3d1c938351ac2536ccf4917e539b8cb50b809adaac",
+     "values_head": [
+      1.125,
+      -1.875
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s03-sharded",
+   "format": "safetensors",
+   "covers": [
+    "a checkpoint split in two shards with model.safetensors.index.json (metadata.total_size, weight_map) as transformers' save_pretrained writes it"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "safetensors/s03-sharded/model-00001-of-00002.safetensors",
+     "bytes": 608,
+     "sha256": "4f6b5f310a09daa98778d83fd5faf9dec7b77eeaafcf0aef498844c9881cea54"
+    },
+    {
+     "path": "safetensors/s03-sharded/model-00002-of-00002.safetensors",
+     "bytes": 480,
+     "sha256": "c90ff271ab7b3684b513f34a5473b5637203c5e8595c07e8fda5c0ff627f7b33"
+    },
+    {
+     "path": "safetensors/s03-sharded/model.safetensors.index.json",
+     "bytes": 359,
+     "sha256": "1461404ed3ec17e485a2b9478f8ba01c4c1577e7a411bdb7143466910a3b0788"
+    }
+   ],
+   "shards": [
+    {
+     "header_bytes": 216,
+     "metadata": {
+      "format": "pt"
+     },
+     "tensors": [
+      {
+       "name": "model.embed_tokens.weight",
+       "dtype": "BF16",
+       "shape": [
+        16,
+        8
+       ],
+       "data_offsets": [
+        0,
+        256
+       ],
+       "values_sha256": "26d85d12613f00670ba9270ae67e0009f64a98cd97242956dcedc0e2f372731b",
+       "values_head": [
+        -1.125,
+        -0.25,
+        0.625,
+        1.5,
+        -1.5,
+        -0.625
+       ]
+      },
+      {
+       "name": "model.layers.0.self_attn.q_proj.weight",
+       "dtype": "BF16",
+       "shape": [
+        8,
+        8
+       ],
+       "data_offsets": [
+        256,
+        384
+       ],
+       "values_sha256": "9a037f05124ff9576efd6b451ca6554ed2e7e1c47d1debb58cf3a1c8c6bb312f",
+       "values_head": [
+        0.5,
+        1.375,
+        -1.625,
+        -0.75,
+        0.125,
+        1.0
+       ]
+      }
+     ]
+    },
+    {
+     "header_bytes": 200,
+     "metadata": {
+      "format": "pt"
+     },
+     "tensors": [
+      {
+       "name": "model.layers.0.mlp.down_proj.weight",
+       "dtype": "BF16",
+       "shape": [
+        8,
+        16
+       ],
+       "data_offsets": [
+        0,
+        256
+       ],
+       "values_sha256": "40461bd3244eeedaaaef9df8871d64fc944a5b2a60b3514662c7334f8e8d88de",
+       "values_head": [
+        -1.75,
+        -0.875,
+        0.0,
+        0.875,
+        1.75,
+        -1.25
+       ]
+      },
+      {
+       "name": "model.norm.weight",
+       "dtype": "BF16",
+       "shape": [
+        8
+       ],
+       "data_offsets": [
+        256,
+        272
+       ],
+       "values_sha256": "e3ef40868668c16a620cecfdb7c46e0ff20c0d80ac261861b4f730bf4f16287e",
+       "values_head": [
+        -0.125,
+        0.75,
+        1.625,
+        -1.375,
+        -0.5,
+        0.375
+       ]
+      }
+     ]
+    }
+   ],
+   "index": {
+    "metadata": {
+     "total_size": 656
+    },
+    "weight_map": {
+     "model.embed_tokens.weight": "model-00001-of-00002.safetensors",
+     "model.layers.0.mlp.down_proj.weight": "model-00002-of-00002.safetensors",
+     "model.layers.0.self_attn.q_proj.weight": "model-00001-of-00002.safetensors",
+     "model.norm.weight": "model-00002-of-00002.safetensors"
+    }
+   }
+  },
+  {
+   "id": "s04-peft-lora-adapter",
+   "format": "safetensors",
+   "covers": [
+    "a PEFT LoRA adapter as Unsloth/PEFT save it: base_model.model.* lora_A/lora_B names, adapter_config.json with r, lora_alpha, target_modules"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "safetensors/s04-peft-lora-adapter/adapter_model.safetensors",
+     "bytes": 8728,
+     "sha256": "e38792694316062022991b21b9b3fba05851735c16e6f01829092eb29a0fd0aa"
+    },
+    {
+     "path": "safetensors/s04-peft-lora-adapter/adapter_config.json",
+     "bytes": 476,
+     "sha256": "6d5be9759709f6174320060a9ba571c22ec8d94bffa194f28bf3d90b28ddcf1e"
+    }
+   ],
+   "header_bytes": 528,
+   "metadata": {
+    "format": "pt"
+   },
+   "tensors": [
+    {
+     "name": "base_model.model.model.layers.0.self_attn.q_proj.lora_A.weight",
+     "dtype": "F32",
+     "shape": [
+      8,
+      64
+     ],
+     "data_offsets": [
+      0,
+      2048
+     ],
+     "values_sha256": "4a3fa3dd75cf1937deb4c26be97153ba9e97573b84eb5871ae0d7cd2af031341",
+     "values_head": [
+      1.5,
+      -1.5,
+      -0.625,
+      0.25,
+      1.125,
+      -1.875
+     ]
+    },
+    {
+     "name": "base_model.model.model.layers.0.self_attn.q_proj.lora_B.weight",
+     "dtype": "F32",
+     "shape": [
+      64,
+      8
+     ],
+     "data_offsets": [
+      2048,
+      4096
+     ],
+     "values_sha256": "982afb25e448fef272b995de1bdebd00b908b7ab3a4b6ae919f868343e264a34",
+     "values_head": [
+      -0.75,
+      0.125,
+      1.0,
+      1.875,
+      -1.125,
+      -0.25
+     ]
+    },
+    {
+     "name": "base_model.model.model.layers.0.self_attn.v_proj.lora_A.weight",
+     "dtype": "F32",
+     "shape": [
+      8,
+      64
+     ],
+     "data_offsets": [
+      4096,
+      6144
+     ],
+     "values_sha256": "18296a6d9d2367f4a3e4c53159d57eac213d252f1435e18ec17a0fdb30e6dc38",
+     "values_head": [
+      0.875,
+      1.75,
+      -1.25,
+      -0.375,
+      0.5,
+      1.375
+     ]
+    },
+    {
+     "name": "base_model.model.model.layers.0.self_attn.v_proj.lora_B.weight",
+     "dtype": "F32",
+     "shape": [
+      64,
+      8
+     ],
+     "data_offsets": [
+      6144,
+      8192
+     ],
+     "values_sha256": "41e205cb491b205ae9ebc2332358a85dde8515a25be635f1024a802c0d08d3df",
+     "values_head": [
+      -1.375,
+      -0.5,
+      0.375,
+      1.25,
+      -1.75,
+      -0.875
+     ]
+    }
+   ],
+   "adapter_config": {
+    "alpha_pattern": {},
+    "auto_mapping": null,
+    "base_model_name_or_path": "unsloth/gemma-4-E4B-it",
+    "bias": "none",
+    "fan_in_fan_out": false,
+    "inference_mode": true,
+    "init_lora_weights": true,
+    "lora_alpha": 16,
+    "lora_dropout": 0.0,
+    "modules_to_save": null,
+    "peft_type": "LORA",
+    "r": 8,
+    "rank_pattern": {},
+    "revision": null,
+    "target_modules": [
+     "q_proj",
+     "v_proj"
+    ],
+    "task_type": "CAUSAL_LM",
+    "use_dora": false,
+    "use_rslora": false
+   }
+  },
+  {
+   "id": "s90-header-too-long",
+   "format": "safetensors",
+   "covers": [
+    "negative fixture: header length beyond the end of the file"
+   ],
+   "valid": false,
+   "invalid_because": "the 8-byte header length says 1,000,000 bytes; the file is far shorter",
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "safetensors/s90-header-too-long.safetensors",
+     "bytes": 80,
+     "sha256": "34efeeaf7ef308b64916863173ee6342dd8d91b31fc7ed6be4290fdfd01ccaa4"
+    }
+   ],
+   "header_bytes": 56,
+   "metadata": null,
+   "tensors": [
+    {
+     "name": "a",
+     "dtype": "F32",
+     "shape": [
+      4
+     ],
+     "data_offsets": [
+      0,
+      16
+     ],
+     "values_sha256": "dd847d9123f5ab71892dcbd74dd1bdff79567e7dcd5e70e5f43a26a2e76e4aa2",
+     "values_head": [
+      0.25,
+      1.125,
+      -1.875,
+      -1.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s91-overlapping-offsets",
+   "format": "safetensors",
+   "covers": [
+    "negative fixture: overlapping data_offsets"
+   ],
+   "valid": false,
+   "invalid_because": "tensor b's data_offsets [8, 24] overlap tensor a's [0, 16]; the reference loader rejects overlapping or non-contiguous offsets",
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "safetensors/s91-overlapping-offsets.safetensors",
+     "bytes": 152,
+     "sha256": "251958c7b82092c101087c4dd1b8dea7fdf083cc3c1a275c9d231b0e1dde1620"
+    }
+   ],
+   "header_bytes": 112,
+   "metadata": null,
+   "tensors": [
+    {
+     "name": "a",
+     "dtype": "F32",
+     "shape": [
+      4
+     ],
+     "data_offsets": [
+      0,
+      16
+     ],
+     "values_sha256": "03b273e92f4131f8af6bff031c572577ad4600bcbe4f5956316c2b8febe21828",
+     "values_head": [
+      1.875,
+      -1.125,
+      -0.25,
+      0.625
+     ]
+    },
+    {
+     "name": "b",
+     "dtype": "F32",
+     "shape": [
+      4
+     ],
+     "data_offsets": [
+      8,
+      24
+     ],
+     "values_sha256": "9983e67efbbab5d147debaec6a93a1271728db82768e82ecef7005c0f54d0c7d",
+     "values_head": [
+      -0.375,
+      0.5,
+      1.375,
+      -1.625
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n01-f4-2d",
+   "format": "npy",
+   "covers": [
+    "format 1.0, '<f4', C order, 2-D"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "numpy/n01-f4-2d.npy",
+     "bytes": 176,
+     "sha256": "47b1ccafb846161a5532785a5a2fd7875ef2fc6eb43e0e61d191f1865ad77abe"
+    }
+   ],
+   "version": [
+    1,
+    0
+   ],
+   "descr": "<f4",
+   "values_sha256": "6b91f4010a27aaa6f0f9cea700e778cede49c149d30e1d9ab815cb3a64501815",
+   "values_head": [
+    -0.25,
+    0.625,
+    1.5,
+    -1.5,
+    -0.625,
+    0.25
+   ],
+   "values_order": "C (row-major) order, whatever fortran_order says",
+   "shape": [
+    3,
+    4
+   ],
+   "fortran_order": false,
+   "header_len": 118,
+   "data_bytes": 48
+  },
+  {
+   "id": "n02-big-endian-i4",
+   "format": "npy",
+   "covers": [
+    "big-endian '>i4'"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "numpy/n02-big-endian-i4.npy",
+     "bytes": 148,
+     "sha256": "137ab08e6fa7039d823d2142561efd0f58c4855f1b7d907f4d50ca60940751cd"
+    }
+   ],
+   "version": [
+    1,
+    0
+   ],
+   "descr": ">i4",
+   "values_sha256": "2375abc636386153b5e1c035f05244a3500c2f3845b40773288e947cc6b1b860",
+   "values_head": [
+    -100000,
+    -99952,
+    -99915,
+    -99878,
+    100000
+   ],
+   "values_order": "C (row-major) order, whatever fortran_order says",
+   "shape": [
+    5
+   ],
+   "fortran_order": false,
+   "header_len": 118,
+   "data_bytes": 20
+  },
+  {
+   "id": "n03-fortran-order",
+   "format": "npy",
+   "covers": [
+    "fortran_order True: the bytes are column-major"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "numpy/n03-fortran-order.npy",
+     "bytes": 176,
+     "sha256": "364be61a91dd791771d6d48a38ce34c4b00dbfda3bd779d70990456807ad9e8f"
+    }
+   ],
+   "version": [
+    1,
+    0
+   ],
+   "descr": "<f8",
+   "values_sha256": "247716930bd4e7c34db09e219d2351dc309d327acfe8d971271dc0d8f17ee897",
+   "values_head": [
+    1.375,
+    -1.625,
+    -0.75,
+    0.125,
+    1.0,
+    1.875
+   ],
+   "values_order": "C (row-major) order, whatever fortran_order says",
+   "shape": [
+    2,
+    3
+   ],
+   "fortran_order": true,
+   "header_len": 118,
+   "data_bytes": 48
+  },
+  {
+   "id": "n04-scalar",
+   "format": "npy",
+   "covers": [
+    "0-d array: shape ()"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "numpy/n04-scalar.npy",
+     "bytes": 136,
+     "sha256": "91028b115e9cabe36affc6db2846497b35645799f60185d079929d94f19d5954"
+    }
+   ],
+   "version": [
+    1,
+    0
+   ],
+   "descr": "<i8",
+   "values_sha256": "ed049108bc18f2c64369e8d0ea42850bdd1a7d1dd340cfde716315579702a76c",
+   "values_head": [
+    42
+   ],
+   "values_order": "C (row-major) order, whatever fortran_order says",
+   "shape": [],
+   "fortran_order": false,
+   "header_len": 118,
+   "data_bytes": 8
+  },
+  {
+   "id": "n05-empty",
+   "format": "npy",
+   "covers": [
+    "zero-size array: shape (0, 3); no data after the header"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "numpy/n05-empty.npy",
+     "bytes": 128,
+     "sha256": "f12304587232b93be216cce0f81674635df2730385202e391e39cc9f8942d779"
+    }
+   ],
+   "version": [
+    1,
+    0
+   ],
+   "descr": "<f4",
+   "values_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "values_head": [],
+   "values_order": "C (row-major) order, whatever fortran_order says",
+   "shape": [
+    0,
+    3
+   ],
+   "fortran_order": false,
+   "header_len": 118,
+   "data_bytes": 0
+  },
+  {
+   "id": "n06-bool",
+   "format": "npy",
+   "covers": [
+    "'|b1' booleans, one byte each"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "numpy/n06-bool.npy",
+     "bytes": 138,
+     "sha256": "668089e24e2e3aa269d14bc6ce957a8352991c76d4df99d58f5dc0a564bee4a4"
+    }
+   ],
+   "version": [
+    1,
+    0
+   ],
+   "descr": "|b1",
+   "values_sha256": "e000e471fb61ece13bd1ceedb84cbad2412a45bbe213497ba510217423aacd43",
+   "values_head": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    true
+   ],
+   "values_order": "C (row-major) order, whatever fortran_order says",
+   "shape": [
+    2,
+    5
+   ],
+   "fortran_order": false,
+   "header_len": 118,
+   "data_bytes": 10
+  },
+  {
+   "id": "n07-unicode",
+   "format": "npy",
+   "covers": [
+    "'<U6' fixed-width UCS-4 strings, NUL-padded; non-BMP character"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "numpy/n07-unicode.npy",
+     "bytes": 224,
+     "sha256": "d7ede23296ba86627fede6ef6520460fcbb0f655f69350f0dd9f60bdee964d4d"
+    }
+   ],
+   "version": [
+    1,
+    0
+   ],
+   "descr": "<U6",
+   "strings": [
+    "a",
+    "café",
+    "日本語",
+    "😀x"
+   ],
+   "shape": [
+    4
+   ],
+   "fortran_order": false,
+   "header_len": 118,
+   "data_bytes": 96
+  },
+  {
+   "id": "n08-structured",
+   "format": "npy",
+   "covers": [
+    "structured dtype (record array): '<i4', '<f8' and 'S4' fields; the descr is a list"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "numpy/n08-structured.npy",
+     "bytes": 176,
+     "sha256": "a3825bf33eb6551320f1622d0c1a18fd808300f61568f59642caabe994879259"
+    }
+   ],
+   "version": [
+    1,
+    0
+   ],
+   "descr": [
+    [
+     "id",
+     "<i4"
+    ],
+    [
+     "score",
+     "<f8"
+    ],
+    [
+     "tag",
+     "|S4"
+    ]
+   ],
+   "records": [
+    [
+     1,
+     0.5,
+     "abc"
+    ],
+    [
+     2,
+     -1.25,
+     "wxyz"
+    ],
+    [
+     3,
+     0.0,
+     ""
+    ]
+   ],
+   "shape": [
+    3
+   ],
+   "fortran_order": false,
+   "header_len": 118,
+   "data_bytes": 48
+  },
+  {
+   "id": "n09-version-2",
+   "format": "npy",
+   "covers": [
+    "format 2.0: 4-byte header length (numpy writes it when the header exceeds 65,535 bytes; any reader must accept it for small headers too)"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "numpy/n09-version-2.npy",
+     "bytes": 144,
+     "sha256": "d4efc1835926389a33fe70fed96819feec30b17e179cd316cedc079847a643f9"
+    }
+   ],
+   "version": [
+    2,
+    0
+   ],
+   "descr": "<f4",
+   "values_sha256": "39ee358d7b7b479b2106c878cce61637ca07034413dd4588a1c60ee2ee6f8184",
+   "values_head": [
+    0.75,
+    1.625,
+    -1.375,
+    -0.5
+   ],
+   "values_order": "C (row-major) order, whatever fortran_order says",
+   "shape": [
+    2,
+    2
+   ],
+   "fortran_order": false,
+   "header_len": 116,
+   "data_bytes": 16
+  },
+  {
+   "id": "n10-version-3-utf8",
+   "format": "npy",
+   "covers": [
+    "format 3.0: header in UTF-8 (a non-ASCII field name)"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "numpy/n10-version-3-utf8.npy",
+     "bytes": 132,
+     "sha256": "73fa12fd8498420b7e58ee824b0ae460e042a143653436427ae21ca4a517b143"
+    }
+   ],
+   "version": [
+    3,
+    0
+   ],
+   "descr": [
+    [
+     "größe",
+     "<i2"
+    ]
+   ],
+   "records": [
+    [
+     7
+    ],
+    [
+     -7
+    ]
+   ],
+   "shape": [
+    2
+   ],
+   "fortran_order": false,
+   "header_len": 116,
+   "data_bytes": 4
+  },
+  {
+   "id": "n11-complex64",
+   "format": "npy",
+   "covers": [
+    "'<c8' complex64 (pairs of float32)"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "numpy/n11-complex64.npy",
+     "bytes": 152,
+     "sha256": "c1c66cd58a08ac1de80237c922d2ceac3de4c5c7d2fb3f8b0438420789aef519"
+    }
+   ],
+   "version": [
+    1,
+    0
+   ],
+   "descr": "<c8",
+   "values_sha256": "5969b25a544e26ec5f813801a28e317f9ec3b7021e34094bfbf684cfc55ff079",
+   "values_head": [
+    -1.5,
+    -0.625,
+    0.25,
+    1.125,
+    -1.875,
+    -1.0
+   ],
+   "values_note": "complex values as (real, imag) pairs",
+   "shape": [
+    3
+   ],
+   "fortran_order": false,
+   "header_len": 118,
+   "data_bytes": 24
+  },
+  {
+   "id": "n12-f2",
+   "format": "npy",
+   "covers": [
+    "'<f2' half precision"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "numpy/n12-f2.npy",
+     "bytes": 140,
+     "sha256": "e9edc1805e9f699c1b79fdd180e8181bc08239e787558d2e22b374ce3282febe"
+    }
+   ],
+   "version": [
+    1,
+    0
+   ],
+   "descr": "<f2",
+   "values_sha256": "d75bc02ad3457efab40923c4941c92319f8ae1232e920229c2c4216175c1f7f9",
+   "values_head": [
+    0.125,
+    1.0,
+    1.875,
+    -1.125,
+    -0.25,
+    0.625
+   ],
+   "values_order": "C (row-major) order, whatever fortran_order says",
+   "shape": [
+    6
+   ],
+   "fortran_order": false,
+   "header_len": 118,
+   "data_bytes": 12
+  },
+  {
+   "id": "n13-embedding-cache",
+   "format": "npy",
+   "covers": [
+    "an embedding cache like guap-ai's eval_retrieval_embeddings.py writes: (8, 384) float32"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "numpy/n13-embedding-cache.npy",
+     "bytes": 12416,
+     "sha256": "1569a2e550b0bb298f2cfe02980adc935c4098aa776c3738a6d5a370b1f0a71d"
+    }
+   ],
+   "version": [
+    1,
+    0
+   ],
+   "descr": "<f4",
+   "values_sha256": "1aa5ff28bb658cb77aece507b376c7fa3264277bf1b15cc31637a85a86738e42",
+   "values_head": [
+    1.75,
+    -1.25,
+    -0.375,
+    0.5,
+    1.375,
+    -1.625
+   ],
+   "values_order": "C (row-major) order, whatever fortran_order says",
+   "shape": [
+    8,
+    384
+   ],
+   "fortran_order": false,
+   "header_len": 118,
+   "data_bytes": 12288
+  },
+  {
+   "id": "z01-npz-stored",
+   "format": "npz",
+   "covers": [
+    "np.savez: a stored zip of .npy members (arr_0.npy, named keys), with Zip64 extra fields in the local headers as numpy writes them (force_zip64)"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "numpy/z01-npz-stored.npz",
+     "bytes": 848,
+     "sha256": "87c1516bd8f30a64a825eeeee34c056cf85e3873e3be7281bc0d588de9c4b85b"
+    }
+   ],
+   "method": "store",
+   "members": [
+    {
+     "name": "arr_0.npy",
+     "same_as": "n01-f4-2d",
+     "bytes": 176,
+     "sha256": "47b1ccafb846161a5532785a5a2fd7875ef2fc6eb43e0e61d191f1865ad77abe"
+    },
+    {
+     "name": "x.npy",
+     "same_as": "n04-scalar",
+     "bytes": 136,
+     "sha256": "91028b115e9cabe36affc6db2846497b35645799f60185d079929d94f19d5954"
+    },
+    {
+     "name": "records.npy",
+     "same_as": "n08-structured",
+     "bytes": 176,
+     "sha256": "a3825bf33eb6551320f1622d0c1a18fd808300f61568f59642caabe994879259"
+    }
+   ]
+  },
+  {
+   "id": "z02-npz-compressed",
+   "format": "npz",
+   "covers": [
+    "np.savez_compressed: deflated members"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "numpy/z02-npz-compressed.npz",
+     "bytes": 666,
+     "sha256": "bf71e2e46747f17f9dbfc8f6527f317b80b6da57fdc5cea4c4d04a5a7094f58e"
+    }
+   ],
+   "method": "deflate",
+   "members": [
+    {
+     "name": "embeddings.npy",
+     "same_as": "n13-embedding-cache",
+     "bytes": 12416,
+     "sha256": "1569a2e550b0bb298f2cfe02980adc935c4098aa776c3738a6d5a370b1f0a71d"
+    },
+    {
+     "name": "labels.npy",
+     "same_as": "n07-unicode",
+     "bytes": 224,
+     "sha256": "d7ede23296ba86627fede6ef6520460fcbb0f655f69350f0dd9f60bdee964d4d"
+    }
+   ]
+  },
+  {
+   "id": "p01-state-dict",
+   "format": "pytorch-zip",
+   "covers": [
+    "torch.save zip format: archive/data.pkl (pickle protocol 2), archive/data/<key> storages, byteorder, version, .data/serialization_id; members aligned to 64 bytes with 'FB' padding extra fields; stored, not compressed",
+    "state dict as an OrderedDict of _rebuild_tensor_v2 calls with persistent storage ids"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "pytorch/p01-state-dict.pt",
+     "bytes": 1705,
+     "sha256": "6bf51d765c3160fdcbe180311952dc8e1f0cb4e1c073c0e32d71768d4aed61b0"
+    }
+   ],
+   "archive_prefix": "p01-state-dict/",
+   "records": [
+    "p01-state-dict/data.pkl",
+    "p01-state-dict/byteorder",
+    "p01-state-dict/data/0",
+    "p01-state-dict/data/1",
+    "p01-state-dict/data/2",
+    "p01-state-dict/version",
+    "p01-state-dict/.data/serialization_id"
+   ],
+   "tensors": [
+    {
+     "name": "embed.weight",
+     "dtype": "F32",
+     "size": [
+      4,
+      8
+     ],
+     "stride": [
+      8,
+      1
+     ],
+     "storage_key": "0",
+     "storage_offset": 0,
+     "values_sha256": "c00f477ee3e2e25d1f9e4649e8e1b7069cb58af8300cb7b39518ca506fa53b0c",
+     "values_head": [
+      -0.25,
+      0.625,
+      1.5,
+      -1.5,
+      -0.625,
+      0.25
+     ]
+    },
+    {
+     "name": "norm.weight",
+     "dtype": "F16",
+     "size": [
+      8
+     ],
+     "stride": [
+      1
+     ],
+     "storage_key": "1",
+     "storage_offset": 0,
+     "values_sha256": "7559c2412fae9344557cef7f0732f805131b962ef7e20499a1bf0edb52697006",
+     "values_head": [
+      1.375,
+      -1.625,
+      -0.75,
+      0.125,
+      1.0,
+      1.875
+     ]
+    },
+    {
+     "name": "step",
+     "dtype": "I64",
+     "size": [],
+     "stride": [],
+     "storage_key": "2",
+     "storage_offset": 0,
+     "values_sha256": "31228bcbc72c659b883611135751d8bef0b33ea0d32c4650449c9c17b65d1880",
+     "values_head": [
+      111
+     ]
+    }
+   ],
+   "storages": {
+    "0": {
+     "nbytes": 128
+    },
+    "1": {
+     "nbytes": 16
+    },
+    "2": {
+     "nbytes": 8
+    }
+   }
+  },
+  {
+   "id": "p02-shared-storage-views",
+   "format": "pytorch-zip",
+   "covers": [
+    "pytorch_model.bin naming",
+    "two tensors that are views of one storage (offset, stride): a transposed view and a slice",
+    "BF16 storage"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "pytorch/p02-shared-storage-views.bin",
+     "bytes": 1557,
+     "sha256": "c887417c431d600283e8c505468c845db81af573fd24247fc897f3eccdb2cb90"
+    }
+   ],
+   "archive_prefix": "p02-shared-storage-views/",
+   "records": [
+    "p02-shared-storage-views/data.pkl",
+    "p02-shared-storage-views/byteorder",
+    "p02-shared-storage-views/data/0",
+    "p02-shared-storage-views/version",
+    "p02-shared-storage-views/.data/serialization_id"
+   ],
+   "tensors": [
+    {
+     "name": "w",
+     "dtype": "BF16",
+     "size": [
+      4,
+      6
+     ],
+     "stride": [
+      6,
+      1
+     ],
+     "storage_key": "0",
+     "storage_offset": 0,
+     "values_sha256": "a1db7cd0436a5dbe6f4c30075a16c8fe241776c062027ab112482c39b54c9949",
+     "values_head": [
+      -0.875,
+      0.0,
+      0.875,
+      1.75,
+      -1.25,
+      -0.375
+     ]
+    },
+    {
+     "name": "w_t",
+     "dtype": "BF16",
+     "size": [
+      6,
+      4
+     ],
+     "stride": [
+      1,
+      6
+     ],
+     "storage_key": "0",
+     "storage_offset": 0,
+     "values_sha256": "9e541cf8873e758b365088a17e8ab247c947cb71ae77ff721960a261b3e19d74",
+     "values_head": [
+      -0.875,
+      0.5,
+      1.875,
+      -0.625,
+      0.0,
+      1.375
+     ]
+    },
+    {
+     "name": "row2",
+     "dtype": "BF16",
+     "size": [
+      6
+     ],
+     "stride": [
+      1
+     ],
+     "storage_key": "0",
+     "storage_offset": 12,
+     "values_sha256": "52525568a105cf394eef983934bbda8c453476e35a5c97235f1072cfa87df5b7",
+     "values_head": [
+      1.875,
+      -1.125,
+      -0.25,
+      0.625,
+      1.5,
+      -1.5
+     ]
+    }
+   ],
+   "storages": {
+    "0": {
+     "nbytes": 48
+    }
+   }
+  },
+  {
+   "id": "p90-unsafe-global",
+   "format": "pytorch-zip",
+   "covers": [
+    "negative fixture: a checkpoint whose pickle reaches a global outside the tensor rebuild allow-list, for pickle scanners and weights_only loaders"
+   ],
+   "valid": false,
+   "invalid_because": "data.pkl calls builtins.print: torch.load(weights_only=True) and any allow-list unpickler must refuse it. The call itself is harmless (it prints a line)",
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "pytorch/p90-unsafe-global.pt",
+     "bytes": 1138,
+     "sha256": "670e31f34f4d4e9ab07787a3e4224e3a1b791d1ccb40f198d3d2642a66a0a26e"
+    }
+   ],
+   "archive_prefix": "p90-unsafe-global/",
+   "records": [
+    "p90-unsafe-global/data.pkl",
+    "p90-unsafe-global/byteorder",
+    "p90-unsafe-global/data/0",
+    "p90-unsafe-global/version",
+    "p90-unsafe-global/.data/serialization_id"
+   ],
+   "tensors": [
+    {
+     "name": "w",
+     "dtype": "F32",
+     "size": [
+      2
+     ],
+     "stride": [
+      1
+     ],
+     "storage_key": "0",
+     "storage_offset": 0,
+     "values_sha256": "26747a17ff2c76ed954ea8760e0d4bc7e17e7807af2e5acd0f1b6b4552c9b442",
+     "values_head": [
+      0.75,
+      1.625
+     ]
+    }
+   ],
+   "storages": {
+    "0": {
+     "nbytes": 8
+    }
+   }
+  },
+  {
+   "id": "q01-plain-uncompressed",
+   "format": "parquet",
+   "covers": [
+    "PLAIN encoding, data page v1, UNCOMPRESSED",
+    "INT64, BYTE_ARRAY (STRING), INT32, DOUBLE and BOOLEAN columns",
+    "an OPTIONAL column with nulls: RLE definition levels",
+    "an empty string value"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "parquet/q01-plain-uncompressed.parquet",
+     "bytes": 1037,
+     "sha256": "e04fb5f48ad3fd0273d2834b4d09c3976c53551210d89f5983187e01bb6b9343"
+    }
+   ],
+   "codec": "UNCOMPRESSED",
+   "page_version": "v1",
+   "dictionary_columns": [],
+   "row_groups": [
+    10
+   ],
+   "num_rows": 10,
+   "columns": [
+    {
+     "name": "id",
+     "physical_type": "INT64",
+     "optional": false,
+     "string": false
+    },
+    {
+     "name": "domain",
+     "physical_type": "BYTE_ARRAY",
+     "optional": false,
+     "string": true
+    },
+    {
+     "name": "title",
+     "physical_type": "BYTE_ARRAY",
+     "optional": false,
+     "string": true
+    },
+    {
+     "name": "approx_tokens",
+     "physical_type": "INT32",
+     "optional": false,
+     "string": false
+    },
+    {
+     "name": "score",
+     "physical_type": "DOUBLE",
+     "optional": true,
+     "string": false
+    },
+    {
+     "name": "in_force",
+     "physical_type": "BOOLEAN",
+     "optional": false,
+     "string": false
+    }
+   ],
+   "key_value_metadata": {},
+   "page_crc": false,
+   "rows": [
+    [
+     1,
+     "rfcs",
+     "RFC 9110 HTTP Semantics",
+     1480,
+     0.875,
+     true
+    ],
+    [
+     2,
+     "rfcs",
+     "RFC 9293 Transmission Control Protocol",
+     1502,
+     null,
+     true
+    ],
+    [
+     3,
+     "windows",
+     "Get-WinEvent",
+     642,
+     0.5,
+     true
+    ],
+    [
+     4,
+     "rust",
+     "The Rustonomicon: Ownership",
+     911,
+     -0.25,
+     true
+    ],
+    [
+     5,
+     "rfcs",
+     "RFC 793 Transmission Control Protocol",
+     1499,
+     null,
+     false
+    ],
+    [
+     6,
+     "python",
+     "PEP 8 – Style Guide",
+     1200,
+     1.0,
+     true
+    ],
+    [
+     7,
+     "web",
+     "<dialog>: The Dialog element",
+     377,
+     0.125,
+     true
+    ],
+    [
+     8,
+     "rust",
+     "Tokio tutorial: spawning",
+     820,
+     null,
+     true
+    ],
+    [
+     9,
+     "ubuntu",
+     "netplan YAML: café 日本",
+     15,
+     0.0,
+     true
+    ],
+    [
+     10,
+     "rfcs",
+     "",
+     0,
+     -1.5,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "q02-snappy-dictionary",
+   "format": "parquet",
+   "covers": [
+    "SNAPPY codec (literals and copies)",
+    "dictionary page + RLE_DICTIONARY data page (bit-packed indices) for the repeated 'domain' strings",
+    "column statistics (min_value/max_value/null_count)"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "parquet/q02-snappy-dictionary.parquet",
+     "bytes": 1208,
+     "sha256": "d5ec45cc1aeacb911f09ab354faf4e95634a0ca0d65a9c32685d46eff4ebb913"
+    }
+   ],
+   "codec": "SNAPPY",
+   "page_version": "v1",
+   "dictionary_columns": [
+    "domain"
+   ],
+   "row_groups": [
+    10
+   ],
+   "num_rows": 10,
+   "columns": [
+    {
+     "name": "id",
+     "physical_type": "INT64",
+     "optional": false,
+     "string": false
+    },
+    {
+     "name": "domain",
+     "physical_type": "BYTE_ARRAY",
+     "optional": false,
+     "string": true
+    },
+    {
+     "name": "title",
+     "physical_type": "BYTE_ARRAY",
+     "optional": false,
+     "string": true
+    },
+    {
+     "name": "approx_tokens",
+     "physical_type": "INT32",
+     "optional": false,
+     "string": false
+    },
+    {
+     "name": "score",
+     "physical_type": "DOUBLE",
+     "optional": true,
+     "string": false
+    },
+    {
+     "name": "in_force",
+     "physical_type": "BOOLEAN",
+     "optional": false,
+     "string": false
+    }
+   ],
+   "key_value_metadata": {},
+   "page_crc": false,
+   "rows": [
+    [
+     1,
+     "rfcs",
+     "RFC 9110 HTTP Semantics",
+     1480,
+     0.875,
+     true
+    ],
+    [
+     2,
+     "rfcs",
+     "RFC 9293 Transmission Control Protocol",
+     1502,
+     null,
+     true
+    ],
+    [
+     3,
+     "windows",
+     "Get-WinEvent",
+     642,
+     0.5,
+     true
+    ],
+    [
+     4,
+     "rust",
+     "The Rustonomicon: Ownership",
+     911,
+     -0.25,
+     true
+    ],
+    [
+     5,
+     "rfcs",
+     "RFC 793 Transmission Control Protocol",
+     1499,
+     null,
+     false
+    ],
+    [
+     6,
+     "python",
+     "PEP 8 – Style Guide",
+     1200,
+     1.0,
+     true
+    ],
+    [
+     7,
+     "web",
+     "<dialog>: The Dialog element",
+     377,
+     0.125,
+     true
+    ],
+    [
+     8,
+     "rust",
+     "Tokio tutorial: spawning",
+     820,
+     null,
+     true
+    ],
+    [
+     9,
+     "ubuntu",
+     "netplan YAML: café 日本",
+     15,
+     0.0,
+     true
+    ],
+    [
+     10,
+     "rfcs",
+     "",
+     0,
+     -1.5,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "q03-gzip-v2-pages",
+   "format": "parquet",
+   "covers": [
+    "GZIP codec (RFC 1952 members)",
+    "DATA_PAGE_V2: levels stored uncompressed before the compressed values, num_nulls, num_rows",
+    "page CRC32 in every page header"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "parquet/q03-gzip-v2-pages.parquet",
+     "bytes": 1032,
+     "sha256": "c4c21dd1840c57727d394816e9198dc0f85aee01e458937346e0b5b154b4b4a7"
+    }
+   ],
+   "codec": "GZIP",
+   "page_version": "v2",
+   "dictionary_columns": [],
+   "row_groups": [
+    10
+   ],
+   "num_rows": 10,
+   "columns": [
+    {
+     "name": "id",
+     "physical_type": "INT64",
+     "optional": false,
+     "string": false
+    },
+    {
+     "name": "domain",
+     "physical_type": "BYTE_ARRAY",
+     "optional": false,
+     "string": true
+    },
+    {
+     "name": "title",
+     "physical_type": "BYTE_ARRAY",
+     "optional": false,
+     "string": true
+    },
+    {
+     "name": "approx_tokens",
+     "physical_type": "INT32",
+     "optional": false,
+     "string": false
+    },
+    {
+     "name": "score",
+     "physical_type": "DOUBLE",
+     "optional": true,
+     "string": false
+    },
+    {
+     "name": "in_force",
+     "physical_type": "BOOLEAN",
+     "optional": false,
+     "string": false
+    }
+   ],
+   "key_value_metadata": {},
+   "page_crc": true,
+   "rows": [
+    [
+     1,
+     "rfcs",
+     "RFC 9110 HTTP Semantics",
+     1480,
+     0.875,
+     true
+    ],
+    [
+     2,
+     "rfcs",
+     "RFC 9293 Transmission Control Protocol",
+     1502,
+     null,
+     true
+    ],
+    [
+     3,
+     "windows",
+     "Get-WinEvent",
+     642,
+     0.5,
+     true
+    ],
+    [
+     4,
+     "rust",
+     "The Rustonomicon: Ownership",
+     911,
+     -0.25,
+     true
+    ],
+    [
+     5,
+     "rfcs",
+     "RFC 793 Transmission Control Protocol",
+     1499,
+     null,
+     false
+    ],
+    [
+     6,
+     "python",
+     "PEP 8 – Style Guide",
+     1200,
+     1.0,
+     true
+    ],
+    [
+     7,
+     "web",
+     "<dialog>: The Dialog element",
+     377,
+     0.125,
+     true
+    ],
+    [
+     8,
+     "rust",
+     "Tokio tutorial: spawning",
+     820,
+     null,
+     true
+    ],
+    [
+     9,
+     "ubuntu",
+     "netplan YAML: café 日本",
+     15,
+     0.0,
+     true
+    ],
+    [
+     10,
+     "rfcs",
+     "",
+     0,
+     -1.5,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "q04-zstd-row-groups",
+   "format": "parquet",
+   "covers": [
+    "ZSTD codec (frames with raw blocks and a content checksum)",
+    "three row groups of 4, 4 and 2 rows",
+    "key-value metadata like a Hugging Face export ('huggingface' JSON)"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "parquet/q04-zstd-row-groups.parquet",
+     "bytes": 2087,
+     "sha256": "1685d6b038e14645f5561bf318429d623551acd18eb09a6013c2943a04a70560"
+    }
+   ],
+   "codec": "ZSTD",
+   "page_version": "v1",
+   "dictionary_columns": [
+    "domain"
+   ],
+   "row_groups": [
+    4,
+    4,
+    2
+   ],
+   "num_rows": 10,
+   "columns": [
+    {
+     "name": "id",
+     "physical_type": "INT64",
+     "optional": false,
+     "string": false
+    },
+    {
+     "name": "domain",
+     "physical_type": "BYTE_ARRAY",
+     "optional": false,
+     "string": true
+    },
+    {
+     "name": "title",
+     "physical_type": "BYTE_ARRAY",
+     "optional": false,
+     "string": true
+    },
+    {
+     "name": "approx_tokens",
+     "physical_type": "INT32",
+     "optional": false,
+     "string": false
+    },
+    {
+     "name": "score",
+     "physical_type": "DOUBLE",
+     "optional": true,
+     "string": false
+    },
+    {
+     "name": "in_force",
+     "physical_type": "BOOLEAN",
+     "optional": false,
+     "string": false
+    }
+   ],
+   "key_value_metadata": {
+    "huggingface": "{\"info\": {\"features\": {\"id\": {\"dtype\": \"int64\", \"_type\": \"Value\"}}}}",
+    "writer.note": "model-edge q04"
+   },
+   "page_crc": false,
+   "rows": [
+    [
+     1,
+     "rfcs",
+     "RFC 9110 HTTP Semantics",
+     1480,
+     0.875,
+     true
+    ],
+    [
+     2,
+     "rfcs",
+     "RFC 9293 Transmission Control Protocol",
+     1502,
+     null,
+     true
+    ],
+    [
+     3,
+     "windows",
+     "Get-WinEvent",
+     642,
+     0.5,
+     true
+    ],
+    [
+     4,
+     "rust",
+     "The Rustonomicon: Ownership",
+     911,
+     -0.25,
+     true
+    ],
+    [
+     5,
+     "rfcs",
+     "RFC 793 Transmission Control Protocol",
+     1499,
+     null,
+     false
+    ],
+    [
+     6,
+     "python",
+     "PEP 8 – Style Guide",
+     1200,
+     1.0,
+     true
+    ],
+    [
+     7,
+     "web",
+     "<dialog>: The Dialog element",
+     377,
+     0.125,
+     true
+    ],
+    [
+     8,
+     "rust",
+     "Tokio tutorial: spawning",
+     820,
+     null,
+     true
+    ],
+    [
+     9,
+     "ubuntu",
+     "netplan YAML: café 日本",
+     15,
+     0.0,
+     true
+    ],
+    [
+     10,
+     "rfcs",
+     "",
+     0,
+     -1.5,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "q05-nested-list",
+   "format": "parquet",
+   "covers": [
+    "a LIST column (3-level list / element encoding): repetition levels and definition levels for a null list, an empty list, a list with a null element"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "parquet/q05-nested-list.parquet",
+     "bytes": 334,
+     "sha256": "e3fc54e420e6974182ba6c01a21261cea2ac010e4be895000258169371cf9fd1"
+    }
+   ],
+   "codec": "UNCOMPRESSED",
+   "page_version": "v1",
+   "num_rows": 5,
+   "columns": [
+    {
+     "name": "id",
+     "physical_type": "INT64",
+     "optional": false
+    },
+    {
+     "name": "numbers",
+     "logical_type": "LIST",
+     "element": "INT32 OPTIONAL",
+     "optional": true
+    }
+   ],
+   "rows": [
+    [
+     1,
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     2,
+     null
+    ],
+    [
+     3,
+     []
+    ],
+    [
+     4,
+     [
+      4,
+      null,
+      5
+     ]
+    ],
+    [
+     5,
+     [
+      6
+     ]
+    ]
+   ],
+   "repetition_levels": [
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0
+   ],
+   "definition_levels": [
+    3,
+    3,
+    3,
+    0,
+    1,
+    3,
+    2,
+    3,
+    3
+   ]
+  },
+  {
+   "id": "d01-schema-objects",
+   "format": "sqlite",
+   "covers": [
+    "INTEGER, REAL, TEXT, BLOB and NULL values",
+    "a rowid table, a WITHOUT ROWID table, a STRICT table, an index, a view, a trigger and a generated column",
+    "user_version and application_id set in the header"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "sqlite/d01-schema-objects.sqlite",
+     "bytes": 24576,
+     "sha256": "3046072b3519007007e8661aaa8c12e62e7d9c04a4cf39b2666119fa60a27ce6"
+    }
+   ],
+   "queries": [
+    [
+     "SELECT id, name, price, hex(raw), note, name_len FROM items ORDER BY id",
+     [
+      [
+       1,
+       "apple",
+       1.5,
+       "00FF10",
+       null,
+       5
+      ],
+      [
+       2,
+       "café 日本 😀",
+       0.0,
+       "",
+       "emoji and CJK",
+       9
+      ],
+      [
+       3,
+       "",
+       1e+300,
+       "",
+       "",
+       0
+      ],
+      [
+       9223372036854775807,
+       "max rowid",
+       2.5,
+       "00000000",
+       "largest rowid",
+       9
+      ]
+     ]
+    ],
+    [
+     "SELECT k, typeof(v), quote(v) FROM kv ORDER BY k",
+     [
+      [
+       "blob",
+       "blob",
+       "X'CAFE'"
+      ],
+      [
+       "int",
+       "integer",
+       "42"
+      ],
+      [
+       "null",
+       "null",
+       "NULL"
+      ],
+      [
+       "real",
+       "real",
+       "3.25"
+      ],
+      [
+       "text",
+       "text",
+       "'x'"
+      ]
+     ]
+    ],
+    [
+     "SELECT a, b, hex(c), d, e FROM strict_t",
+     [
+      [
+       -9223372036854775808,
+       "min int",
+       "01",
+       0.1,
+       "any"
+      ]
+     ]
+    ],
+    [
+     "SELECT * FROM cheap ORDER BY id",
+     [
+      [
+       1,
+       "apple"
+      ],
+      [
+       2,
+       "café 日本 😀"
+      ]
+     ]
+    ],
+    [
+     "SELECT item_id, action FROM audit ORDER BY item_id",
+     [
+      [
+       1,
+       "insert"
+      ],
+      [
+       2,
+       "insert"
+      ],
+      [
+       3,
+       "insert"
+      ],
+      [
+       9223372036854775807,
+       "insert"
+      ]
+     ]
+    ],
+    [
+     "SELECT type, name, tbl_name FROM sqlite_schema ORDER BY name",
+     [
+      [
+       "table",
+       "audit",
+       "audit"
+      ],
+      [
+       "view",
+       "cheap",
+       "cheap"
+      ],
+      [
+       "table",
+       "items",
+       "items"
+      ],
+      [
+       "trigger",
+       "items_ins",
+       "items"
+      ],
+      [
+       "index",
+       "items_name",
+       "items"
+      ],
+      [
+       "table",
+       "kv",
+       "kv"
+      ],
+      [
+       "table",
+       "strict_t",
+       "strict_t"
+      ]
+     ]
+    ]
+   ],
+   "tables_for_btree_check": [
+    "items"
+   ],
+   "header": {
+    "page_size": 4096,
+    "page_count": 6,
+    "freelist_trunk": 0,
+    "freelist_count": 0,
+    "schema_format": 4,
+    "autovacuum_largest_root": 0,
+    "text_encoding": "UTF-8",
+    "user_version": 20261210,
+    "incremental_vacuum": 0,
+    "application_id": 1296385860
+   }
+  },
+  {
+   "id": "d02-fts5-rag-index",
+   "format": "sqlite",
+   "covers": [
+    "guap-ai's offline RAG index schema: chunks table + external-content FTS5 table (porter unicode61) + lineages; the FTS5 shadow tables (_data, _idx, _docsize, _config)"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "sqlite/d02-fts5-rag-index.sqlite",
+     "bytes": 36864,
+     "sha256": "aab142b06c96f84c88cdafe38a5bfce0c34f205f53f504f0e7db74ea62caa1c3"
+    }
+   ],
+   "queries": [
+    [
+     "SELECT c.id FROM chunks_fts JOIN chunks c ON c.rowid = chunks_fts.rowid WHERE chunks_fts MATCH '\"transmission\" AND \"control\"' ORDER BY c.id",
+     [
+      [
+       "rfcs-0002"
+      ],
+      [
+       "rfcs-0005"
+      ]
+     ]
+    ],
+    [
+     "SELECT count(*) FROM chunks_fts WHERE chunks_fts MATCH 'stem*'",
+     [
+      [
+       10
+      ]
+     ]
+    ],
+    [
+     "SELECT id, in_force FROM chunks WHERE domain = 'rfcs' ORDER BY id",
+     [
+      [
+       "rfcs-0001",
+       1
+      ],
+      [
+       "rfcs-0002",
+       1
+      ],
+      [
+       "rfcs-0005",
+       0
+      ],
+      [
+       "rfcs-0010",
+       0
+      ]
+     ]
+    ],
+    [
+     "SELECT name FROM sqlite_schema WHERE name LIKE 'chunks_fts%' ORDER BY name",
+     [
+      [
+       "chunks_fts"
+      ],
+      [
+       "chunks_fts_config"
+      ],
+      [
+       "chunks_fts_data"
+      ],
+      [
+       "chunks_fts_docsize"
+      ],
+      [
+       "chunks_fts_idx"
+      ]
+     ]
+    ]
+   ],
+   "header": {
+    "page_size": 4096,
+    "page_count": 9,
+    "freelist_trunk": 0,
+    "freelist_count": 0,
+    "schema_format": 4,
+    "autovacuum_largest_root": 0,
+    "text_encoding": "UTF-8",
+    "user_version": 0,
+    "incremental_vacuum": 0,
+    "application_id": 0
+   }
+  },
+  {
+   "id": "d03-utf16le",
+   "format": "sqlite",
+   "covers": [
+    "database text encoding UTF-16le (header byte 56 = 2): every TEXT value and the schema stored as UTF-16"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "sqlite/d03-utf16le.sqlite",
+     "bytes": 8192,
+     "sha256": "720e602236f358ad84fa0c1941a8307f9442bcbdc5ba694604da605665fa9c4f"
+    }
+   ],
+   "queries": [
+    [
+     "SELECT id, word, length(word) FROM words ORDER BY id",
+     [
+      [
+       1,
+       "plain",
+       5
+      ],
+      [
+       2,
+       "café",
+       4
+      ],
+      [
+       3,
+       "日本語",
+       3
+      ],
+      [
+       4,
+       "😀 astral",
+       8
+      ],
+      [
+       5,
+       "שלום",
+       4
+      ]
+     ]
+    ],
+    [
+     "PRAGMA encoding",
+     [
+      [
+       "UTF-16le"
+      ]
+     ]
+    ]
+   ],
+   "tables_for_btree_check": [
+    "words"
+   ],
+   "header": {
+    "page_size": 4096,
+    "page_count": 2,
+    "freelist_trunk": 0,
+    "freelist_count": 0,
+    "schema_format": 4,
+    "autovacuum_largest_root": 0,
+    "text_encoding": "UTF-16le",
+    "user_version": 0,
+    "incremental_vacuum": 0,
+    "application_id": 0
+   }
+  },
+  {
+   "id": "d04-overflow-small-pages",
+   "format": "sqlite",
+   "covers": [
+    "page size 512",
+    "a 20,000-byte BLOB and a 5,000-character TEXT spilled onto overflow page chains",
+    "a multi-level table B-tree (interior pages)"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "sqlite/d04-overflow-small-pages.sqlite",
+     "bytes": 33792,
+     "sha256": "c74d78dac3225ac7c98c33dd843b21e11b2f91c3d0c8b80cd4441e1f27324a8e"
+    }
+   ],
+   "queries": [
+    [
+     "SELECT id, length(label), length(payload), hex(substr(payload, 19990, 11)) FROM big WHERE id = 1",
+     [
+      [
+       1,
+       5000,
+       20000,
+       "92B1D0EF0E2D4C6B8AA9C8"
+      ]
+     ]
+    ],
+    [
+     "SELECT count(*), sum(length(payload)) FROM big",
+     [
+      [
+       201,
+       23900
+      ]
+     ]
+    ],
+    [
+     "PRAGMA page_size",
+     [
+      [
+       512
+      ]
+     ]
+    ]
+   ],
+   "tables_for_btree_check": [
+    "big"
+   ],
+   "payload_sha256": "f8aed270a592b255d90b04785c0b130a968ae204948fc2755db1861c810c6c83",
+   "header": {
+    "page_size": 512,
+    "page_count": 66,
+    "freelist_trunk": 0,
+    "freelist_count": 0,
+    "schema_format": 4,
+    "autovacuum_largest_root": 0,
+    "text_encoding": "UTF-8",
+    "user_version": 0,
+    "incremental_vacuum": 0,
+    "application_id": 0
+   }
+  },
+  {
+   "id": "d05-freelist-autovacuum",
+   "format": "sqlite",
+   "covers": [
+    "auto_vacuum = INCREMENTAL: pointer-map pages",
+    "deleted rows left on the freelist (trunk and leaf pages)"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "sqlite/d05-freelist-autovacuum.sqlite",
+     "bytes": 69632,
+     "sha256": "9d8a6c3ac9896d2977b2685a0851ca4cb5926c49fbfb343f63e7dc3983366061"
+    }
+   ],
+   "queries": [
+    [
+     "SELECT count(*), max(id) FROM t",
+     [
+      [
+       100,
+       100
+      ]
+     ]
+    ],
+    [
+     "PRAGMA auto_vacuum",
+     [
+      [
+       2
+      ]
+     ]
+    ],
+    [
+     "PRAGMA freelist_count",
+     [
+      [
+       9
+      ]
+     ]
+    ],
+    [
+     "PRAGMA page_count",
+     [
+      [
+       17
+      ]
+     ]
+    ]
+   ],
+   "header": {
+    "page_size": 4096,
+    "page_count": 17,
+    "freelist_trunk": 10,
+    "freelist_count": 9,
+    "schema_format": 4,
+    "autovacuum_largest_root": 3,
+    "text_encoding": "UTF-8",
+    "user_version": 0,
+    "incremental_vacuum": 1,
+    "application_id": 0
+   }
+  },
+  {
+   "id": "d06-json-jsonb",
+   "format": "sqlite",
+   "covers": [
+    "JSON stored as TEXT and as SQLite's binary JSONB (BLOB) side by side"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "sqlite/d06-json-jsonb.sqlite",
+     "bytes": 8192,
+     "sha256": "5e37c3e50b05538df8cf5c5cfe9d126d305bf9401b588e19411001555ca44171"
+    }
+   ],
+   "queries": [
+    [
+     "SELECT id, as_text, hex(as_jsonb), json(as_jsonb) FROM docs ORDER BY id",
+     [
+      [
+       1,
+       "{\"a\":1,\"b\":[true,null,\"x\"]}",
+       "BC1761133117624B01001778",
+       "{\"a\":1,\"b\":[true,null,\"x\"]}"
+      ],
+      [
+       2,
+       "{\"nested\":{\"deep\":{\"k\":\"café\"}}}",
+       "CC17676E6573746564CC0E47646565708C176B57636166C3A9",
+       "{\"nested\":{\"deep\":{\"k\":\"café\"}}}"
+      ],
+      [
+       3,
+       "[1,2.5,-3e10,\"\\u00e9\"]",
+       "CB13133135322E35552D33653130685C7530306539",
+       "[1,2.5,-3e10,\"\\u00e9\"]"
+      ],
+      [
+       4,
+       "{}",
+       "0C",
+       "{}"
+      ]
+     ]
+    ],
+    [
+     "SELECT json_extract(as_jsonb, '$.nested.deep.k') FROM docs WHERE id = 2",
+     [
+      [
+       "café"
+      ]
+     ]
+    ]
+   ],
+   "header": {
+    "page_size": 4096,
+    "page_count": 2,
+    "freelist_trunk": 0,
+    "freelist_count": 0,
+    "schema_format": 4,
+    "autovacuum_largest_root": 0,
+    "text_encoding": "UTF-8",
+    "user_version": 0,
+    "incremental_vacuum": 0,
+    "application_id": 0
+   }
+  },
+  {
+   "id": "j01-chatml-sft",
+   "format": "jsonl",
+   "covers": [
+    "ChatML SFT records as guap-ai's build_dataset.py writes them: messages (system, user, assistant) plus metadata",
+    "LF line endings, final newline"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "jsonl/j01-chatml-sft.jsonl",
+     "bytes": 2233,
+     "sha256": "ab65585c8d8183c15706fd37390aba5862930ed67266f428b0f6823dfb4b0871"
+    }
+   ],
+   "records": 6,
+   "record_sha256": [
+    "6ad168e1ee678e8753f7b58c5576cb9c6cfbf573ef082e9e3563fa1013cc47e1",
+    "05bd83b2ee6ed36bd3a83a0692f6bff6bd8688de24f0b7f52dbe4b680ec42f85",
+    "e63221f6815a8a2d87e94eee065198ac442467c3fc7b6a1a82815165bef81ef3",
+    "c558c57b4d60506e354afbef15309ed76f8d42b6700e1584a8e03cfdc1f670ab",
+    "ccf636cd1efec633f34dbbed7607ab694a7da714809862c2fa956db703c05b3a",
+    "fb001b39774cfb22f7601cb222c8ea829110add812421bd478706d6c9943b00e"
+   ],
+   "records_json": [
+    {
+     "messages": [
+      {
+       "role": "system",
+       "content": "You are guap-admin, an offline Windows and Linux administration assistant."
+      },
+      {
+       "role": "user",
+       "content": "Summarise RFC 9110 HTTP Semantics."
+      },
+      {
+       "role": "assistant",
+       "content": "RFC 9110 HTTP Semantics is a rfcs reference. It is in force."
+      }
+     ],
+     "meta": {
+      "domain": "rfcs",
+      "doc_id": "rfcs-0001",
+      "approx_tokens": 1480
+     }
+    },
+    {
+     "messages": [
+      {
+       "role": "system",
+       "content": "You are guap-admin, an offline Windows and Linux administration assistant."
+      },
+      {
+       "role": "user",
+       "content": "Summarise RFC 9293 Transmission Control Protocol."
+      },
+      {
+       "role": "assistant",
+       "content": "RFC 9293 Transmission Control Protocol is a rfcs reference. It is in force."
+      }
+     ],
+     "meta": {
+      "domain": "rfcs",
+      "doc_id": "rfcs-0002",
+      "approx_tokens": 1502
+     }
+    },
+    {
+     "messages": [
+      {
+       "role": "system",
+       "content": "You are guap-admin, an offline Windows and Linux administration assistant."
+      },
+      {
+       "role": "user",
+       "content": "Summarise Get-WinEvent."
+      },
+      {
+       "role": "assistant",
+       "content": "Get-WinEvent is a windows reference. It is in force."
+      }
+     ],
+     "meta": {
+      "domain": "windows",
+      "doc_id": "windows-0003",
+      "approx_tokens": 642
+     }
+    },
+    {
+     "messages": [
+      {
+       "role": "system",
+       "content": "You are guap-admin, an offline Windows and Linux administration assistant."
+      },
+      {
+       "role": "user",
+       "content": "Summarise The Rustonomicon: Ownership."
+      },
+      {
+       "role": "assistant",
+       "content": "The Rustonomicon: Ownership is a rust reference. It is in force."
+      }
+     ],
+     "meta": {
+      "domain": "rust",
+      "doc_id": "rust-0004",
+      "approx_tokens": 911
+     }
+    },
+    {
+     "messages": [
+      {
+       "role": "system",
+       "content": "You are guap-admin, an offline Windows and Linux administration assistant."
+      },
+      {
+       "role": "user",
+       "content": "Summarise RFC 793 Transmission Control Protocol."
+      },
+      {
+       "role": "assistant",
+       "content": "RFC 793 Transmission Control Protocol is a rfcs reference. It is superseded."
+      }
+     ],
+     "meta": {
+      "domain": "rfcs",
+      "doc_id": "rfcs-0005",
+      "approx_tokens": 1499
+     }
+    },
+    {
+     "messages": [
+      {
+       "role": "system",
+       "content": "You are guap-admin, an offline Windows and Linux administration assistant."
+      },
+      {
+       "role": "user",
+       "content": "Summarise PEP 8 – Style Guide."
+      },
+      {
+       "role": "assistant",
+       "content": "PEP 8 – Style Guide is a python reference. It is in force."
+      }
+     ],
+     "meta": {
+      "domain": "python",
+      "doc_id": "python-0006",
+      "approx_tokens": 1200
+     }
+    }
+   ]
+  },
+  {
+   "id": "j02-bom-crlf-blank",
+   "format": "jsonl",
+   "covers": [
+    "UTF-8 BOM before the first record",
+    "CRLF line endings",
+    "blank and whitespace-only lines between records",
+    "no newline after the last record"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "jsonl/j02-bom-crlf-blank.jsonl",
+     "bytes": 140,
+     "sha256": "1da83f5137f5edcdd6c3e3afa02dcc2978dc67d905f49f9e3f97c0e8598305e9"
+    }
+   ],
+   "records": 3,
+   "record_sha256": [
+    "f1b196c37ad14ecd2e2e214ba581ab1715506fb8933cc8c6d48b670104efc449",
+    "8083873898a64af5711be9c1e7dea83a223aa80ee9e88f4b202aa888cd0fa8f9",
+    "ab3cedf932f915d2fde215d29af01ffa11fcdcbd4c158c86dab973f5fdc3f69f"
+   ],
+   "records_json": [
+    {
+     "id": 1,
+     "text": "first"
+    },
+    {
+     "id": 2,
+     "text": "second\r\nwith an escaped CRLF"
+    },
+    {
+     "id": 3,
+     "text": "last, no newline after me"
+    }
+   ]
+  },
+  {
+   "id": "j03-unicode-escapes",
+   "format": "jsonl",
+   "covers": [
+    "the same text raw and as \\u escapes, surrogate pairs for astral characters",
+    "raw U+2028/U+2029 inside strings (valid JSON, but they end a line in JavaScript and in Python's str.splitlines())",
+    "NFC and NFD spellings",
+    "a NUL escape",
+    "right-to-left text"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "jsonl/j03-unicode-escapes.jsonl",
+     "bytes": 674,
+     "sha256": "0081eea2fa792a3a4ea244bd5310882d4064114fee78a23b9be231bad971bd08"
+    }
+   ],
+   "records": 10,
+   "record_sha256": [
+    "01c4772ee1ef656b3e49e5d81e09b190cb437290741dc3aaae22dda97b131e6b",
+    "89de805391b978853fc5bd571f0433868dd3b171c629e88f8157257e5cd20633",
+    "e979c4daaaff393eacb638f6b62db5267e796cc94aaeda02688ab6e6272ff64e",
+    "41a6e5d42d9761ef3e2542811cfb81b76d7c40d46c44d00628787faf9f3f656c",
+    "11b9c20dd0096108d9b323a395ec537e10ea25810e1a3d542e87651142701995",
+    "85f2529e8bf07cf517819b9c167472dfd417770c47ed023db1f268b742b655f3",
+    "8b27bc9aff0cd8c52ce89a097477c366639a717f731b51534ac808c742908f9a",
+    "76bf55b98178018fd8307e3b0cdd69d1d5ff49671b8c4fba77c7757709ebec90",
+    "80daa736884a1146efd73f31e7efa720fd28963f5906d6377240eb23997cce09",
+    "18430df1dd0d1af665209008b8a8582ce004f3a79cd80e89ef1ca80892102f0d"
+   ],
+   "records_json": [
+    {
+     "id": 1,
+     "form": "raw",
+     "text": "café 日本語 😀"
+    },
+    {
+     "id": 2,
+     "form": "escaped",
+     "text": "café 日本語 😀"
+    },
+    {
+     "id": 3,
+     "form": "raw",
+     "text": "line separator and paragraph"
+    },
+    {
+     "id": 4,
+     "form": "escaped",
+     "text": "line separator and paragraph"
+    },
+    {
+     "id": 5,
+     "form": "raw",
+     "text": "é (NFD) vs é (NFC)"
+    },
+    {
+     "id": 6,
+     "form": "escaped",
+     "text": "é (NFD) vs é (NFC)"
+    },
+    {
+     "id": 7,
+     "form": "raw",
+     "text": "nul:\u0000:end"
+    },
+    {
+     "id": 8,
+     "form": "escaped",
+     "text": "nul:\u0000:end"
+    },
+    {
+     "id": 9,
+     "form": "raw",
+     "text": "שלום مرحبا"
+    },
+    {
+     "id": 10,
+     "form": "escaped",
+     "text": "שלום مرحبا"
+    }
+   ]
+  },
+  {
+   "id": "j04-numbers-and-keys",
+   "format": "jsonl",
+   "covers": [
+    "integers above 2^53 and above 2^64",
+    "-0, 1E400 (overflows a double), 5e-324",
+    "1.0 vs 1",
+    "duplicate keys (last one wins in most parsers)",
+    "deep nesting (64 levels)"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "jsonl/j04-numbers-and-keys.jsonl",
+     "bytes": 344,
+     "sha256": "fef45c84d49bb667f87915da8ff453260da760ec009d11340cdcbab7f43163aa"
+    }
+   ],
+   "notes": {
+    "1": "big = 2^53 + 1 (not exact as a double); bigger = 2^64",
+    "2": "-0 is an integer; 1E400 overflows a double (Python: inf); 5e-324 is the smallest subnormal",
+    "4": "duplicate key: Python keeps the last value"
+   },
+   "records": 5,
+   "record_sha256": [
+    "1cd7d72d6a83c2d5abee0efcd1400be22d8b372edbf4d40e268c25577dd47677",
+    "841985a6e485e7403a134f5e755c49e2b9836ab25c182aaf452f55ac635004b3",
+    "31f53733ce8d2434bda282b897981bfc2e52549e37218a8ca93866698540ae0e",
+    "9ee604896fd1f4cb1ed602eca3a175817d2426fdaed6e1894a89817a4967bc07",
+    "7c0d86b08bbee7e02922ebafe82231b450fab17856c7443501c7a60a2b74fdf8"
+   ]
+  },
+  {
+   "id": "j05-long-record",
+   "format": "jsonl",
+   "covers": [
+    "a 300,000-byte record between two short ones (line-buffer limits)"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "jsonl/j05-long-record.jsonl",
+     "bytes": 299082,
+     "sha256": "f28c0b091827221563b2c6ab1e70c9be9c92548a880e6719f719b5f8255d3791"
+    }
+   ],
+   "records": 3,
+   "record_sha256": [
+    "13921605b8095d6f70b57eb2dc9a9fc4ebdf80d8720b1b89cb687a15dc3b9de7",
+    "c992de5f37b75046d7c1986f257845aae080da7d770ae0f01709757193a116b9",
+    "1bda5c4caafb5cdbdfad287f1aeac2782a116d7eca12ef00eb50706099f6624e"
+   ]
+  },
+  {
+   "id": "j06-compressed",
+   "format": "jsonl",
+   "covers": [
+    "j01 gzip- and Zstandard-compressed, as dataset hubs ship them"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "jsonl/j06-chatml-sft.jsonl.gz",
+     "bytes": 515,
+     "sha256": "7d073ecf98d05fef9531891921a99d6032ac4e880aba4ea56a438dc0e392f5ce"
+    },
+    {
+     "path": "jsonl/j06-chatml-sft.jsonl.zst",
+     "bytes": 2247,
+     "sha256": "e75eb9b4204d9cc00fef4186cb9ca6d11c444d8106ba96c8e16f9fd2e5f243d6"
+    }
+   ],
+   "decompresses_to": "j01-chatml-sft",
+   "decompressed_sha256": "ab65585c8d8183c15706fd37390aba5862930ed67266f428b0f6823dfb4b0871"
+  },
+  {
+   "id": "j90-invalid-lines",
+   "format": "jsonl",
+   "covers": [
+    "negative fixture: trailing comma, single quotes, NaN, a lone surrogate escape, a raw invalid UTF-8 byte, a truncated record"
+   ],
+   "valid": false,
+   "invalid_because": "lines 2-7 are not valid JSON (or not valid Unicode); lines 1 and 8 are",
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "jsonl/j90-invalid-lines.jsonl",
+     "bytes": 146,
+     "sha256": "9d56615c3e8716b073ce7d586f9feaf7b309604ea4eb5356afc5cf4c03785127"
+    }
+   ],
+   "lines": [
+    {
+     "line": 1,
+     "valid": true
+    },
+    {
+     "line": 2,
+     "valid": false,
+     "why": "trailing comma"
+    },
+    {
+     "line": 3,
+     "valid": false,
+     "why": "single quotes"
+    },
+    {
+     "line": 4,
+     "valid": false,
+     "why": "NaN is not JSON (Python accepts it by default)"
+    },
+    {
+     "line": 5,
+     "valid": false,
+     "why": "lone high surrogate escape: valid JSON grammar, but not a Unicode string (Python accepts it)"
+    },
+    {
+     "line": 6,
+     "valid": false,
+     "why": "byte 0xFF is not UTF-8"
+    },
+    {
+     "line": 7,
+     "valid": false,
+     "why": "record cut off"
+    },
+    {
+     "line": 8,
+     "valid": true
+    }
+   ],
+   "bytes": 146,
+   "sha256": "9d56615c3e8716b073ce7d586f9feaf7b309604ea4eb5356afc5cf4c03785127"
+  },
+  {
+   "id": "h01-hf-model-folder",
+   "format": "hf-model-folder",
+   "covers": [
+    "a complete Hugging Face model folder: config.json, generation_config.json, tokenizer.json (byte-level BPE with merges and added tokens), tokenizer_config.json with a chat template, special_tokens_map.json, model.safetensors"
+   ],
+   "valid": true,
+   "byte_exact": true,
+   "files": [
+    {
+     "path": "hf-model/h01-tiny-llama/config.json",
+     "bytes": 452,
+     "sha256": "9dd5f633078984cd3fba744ed64abde4cc73529f307de162505a4af169a49dac"
+    },
+    {
+     "path": "hf-model/h01-tiny-llama/generation_config.json",
+     "bytes": 188,
+     "sha256": "b33e687209504d9a88e4e6d3455268964ae0a0ffa8bc8f10791b85b59c7f0a01"
+    },
+    {
+     "path": "hf-model/h01-tiny-llama/model.safetensors",
+     "bytes": 1592,
+     "sha256": "a0a40bb17393d7f2eb3e094fd4170ace7928d91d0d9db4aca9287482deded0ce"
+    },
+    {
+     "path": "hf-model/h01-tiny-llama/special_tokens_map.json",
+     "bytes": 153,
+     "sha256": "49c42ec8627cdd1133c1c0708f287ebd15b423b881a1d7ee9be6aad0d77814ba"
+    },
+    {
+     "path": "hf-model/h01-tiny-llama/tokenizer.json",
+     "bytes": 2081,
+     "sha256": "3e1aa38f1335979a8f9bfc31d918867304f327f4e0f1c8053127eb74aee1dc96"
+    },
+    {
+     "path": "hf-model/h01-tiny-llama/tokenizer_config.json",
+     "bytes": 1369,
+     "sha256": "2878061cb2f93f9ecb31f597b55c7daa41e64a1c0a2f073abe4d1e1e4a639d35"
+    }
+   ],
+   "folder": "hf-model/h01-tiny-llama",
+   "contents": {
+    "config.json": {
+     "bytes": 452,
+     "sha256": "9dd5f633078984cd3fba744ed64abde4cc73529f307de162505a4af169a49dac",
+     "json_sha256": "2e693510b44cca7349e9cde42d3961483359999a94f9a624686aaa8e896a8bca"
+    },
+    "generation_config.json": {
+     "bytes": 188,
+     "sha256": "b33e687209504d9a88e4e6d3455268964ae0a0ffa8bc8f10791b85b59c7f0a01",
+     "json_sha256": "ef8e8580ae358361ed27d5d48c55678dc7cfa9854be33fc52e4de7c0830bc951"
+    },
+    "special_tokens_map.json": {
+     "bytes": 153,
+     "sha256": "49c42ec8627cdd1133c1c0708f287ebd15b423b881a1d7ee9be6aad0d77814ba",
+     "json_sha256": "e51cb2d5496b4689c712e4ae8ca30acf7c074a30cbd9280759a99e4903710c5c"
+    },
+    "tokenizer_config.json": {
+     "bytes": 1369,
+     "sha256": "2878061cb2f93f9ecb31f597b55c7daa41e64a1c0a2f073abe4d1e1e4a639d35",
+     "json_sha256": "266816246dd1711cf4b3e45cc40ecad269279dfa901ba6d64b30f18b6d400828"
+    },
+    "tokenizer.json": {
+     "bytes": 2081,
+     "sha256": "3e1aa38f1335979a8f9bfc31d918867304f327f4e0f1c8053127eb74aee1dc96",
+     "json_sha256": "e4c5dd0c4b99e79f6aa44ea95fe9975672e6fa74501b8e7e96f928ef4d7a00ba"
+    },
+    "model.safetensors": {
+     "bytes": 1592,
+     "sha256": "a0a40bb17393d7f2eb3e094fd4170ace7928d91d0d9db4aca9287482deded0ce",
+     "safetensors": {
+      "header_bytes": 272,
+      "metadata": {
+       "format": "pt"
+      },
+      "tensors": [
+       {
+        "name": "model.embed_tokens.weight",
+        "dtype": "BF16",
+        "shape": [
+         20,
+         16
+        ],
+        "data_offsets": [
+         640,
+         1280
+        ],
+        "values_sha256": "ec6cd829931146015548c9cfb150abc4712af048cb1ae95f08bda9360b51f9a9",
+        "values_head": [
+         0.375,
+         1.25,
+         -1.75,
+         -0.875,
+         0.0,
+         0.875
+        ]
+       },
+       {
+        "name": "model.norm.weight",
+        "dtype": "BF16",
+        "shape": [
+         16
+        ],
+        "data_offsets": [
+         1280,
+         1312
+        ],
+        "values_sha256": "86f5fc993697af58987ecccc826687ab3e38ca5ea6f995a6ae26a3272a448a6c",
+        "values_head": [
+         -1.875,
+         -1.0,
+         -0.125,
+         0.75,
+         1.625,
+         -1.375
+        ]
+       },
+       {
+        "name": "lm_head.weight",
+        "dtype": "BF16",
+        "shape": [
+         20,
+         16
+        ],
+        "data_offsets": [
+         0,
+         640
+        ],
+        "values_sha256": "da8240f5bf82f8d346561b31629f285d8d6b7243fb31c4f3a18a2980c50370d5",
+        "values_head": [
+         -0.25,
+         0.625,
+         1.5,
+         -1.5,
+         -0.625,
+         0.25
+        ]
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

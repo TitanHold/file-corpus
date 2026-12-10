@@ -1,0 +1,8 @@
+{"id":1,"ok":true}
+{"id":2,"trailing":true,}
+{'id':3}
+{"id":4,"x":NaN}
+{"id":5,"s":"\ud800"}
+{"id":6,"s":"ÿ"}
+{"id":7,"s":"cut
+{"id":8,"ok":true}
