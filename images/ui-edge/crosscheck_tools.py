@@ -99,18 +99,35 @@ def pillow_checks() -> None:
                "the composite, U+1F170 through cmap format 12", "; ".join(bad))
 
 
+def _find_imagemagick() -> List[str] | None:
+    """Locate ImageMagick without mistaking Windows C:\\Windows\\System32\\convert.exe for it."""
+    for cmd in ("magick", "convert"):
+        exe = shutil.which(cmd)
+        if not exe:
+            continue
+        try:
+            ver = subprocess.run([exe, "-version"], capture_output=True, timeout=5)
+        except OSError:
+            continue
+        if b"ImageMagick" in ver.stdout or b"ImageMagick" in ver.stderr:
+            return [exe]
+    return None
+
+
 def magick_checks() -> None:
-    if not have("convert"):
+    im_cmd = _find_imagemagick()
+    if not im_cmd:
+        report("SKIP", "ImageMagick: not installed")
         return
     for iid, it in BY.items():
         if it["kind"] not in ("png", "webp") or "gray16_be_sha256" in it:
             continue
-        r = subprocess.run(["convert", path(iid) + ("[0]" if "apng" in it else ""), "-depth", "8", "rgba:-"],
+        r = subprocess.run([*im_cmd, path(iid) + ("[0]" if "apng" in it else ""), "-depth", "8", "rgba:-"],
                            capture_output=True)
         ok = r.returncode == 0 and sha(r.stdout) == it["rgba8_sha256"]
-        report("OK" if ok else "DIFF", f"ImageMagick {iid}", r.stderr.decode()[:120])
+        report("OK" if ok else "DIFF", f"ImageMagick {iid}", r.stderr.decode(errors="replace")[:120])
     for k, e in enumerate(BY["i01-multi-size-ico"]["entries"]):
-        r = subprocess.run(["convert", f"{path('i01-multi-size-ico')}[{k}]", "-depth", "8", "rgba:-"], capture_output=True)
+        r = subprocess.run([*im_cmd, f"{path('i01-multi-size-ico')}[{k}]", "-depth", "8", "rgba:-"], capture_output=True)
         got = r.stdout
         exp = e["rgba8_sha256"]
         report("OK" if sha(got) == exp else "DIFF", f"ImageMagick i01 entry {k} ({e['encoding']})")

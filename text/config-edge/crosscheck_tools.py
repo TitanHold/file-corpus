@@ -172,11 +172,36 @@ def dotenv_check() -> None:
 
 # ---------------------------------------------------------------- command-line tools
 
+def _trees_diff(left: str, right: str) -> str:
+    """Compare two directory trees in pure Python so Windows hosts without GNU diff still work."""
+    def collect(base: str) -> dict[str, bytes]:
+        out: dict[str, bytes] = {}
+        for dirpath, _, filenames in os.walk(base):
+            for fn in filenames:
+                full = os.path.join(dirpath, fn)
+                rel = os.path.relpath(full, base).replace("\\", "/")
+                out[rel] = open(full, "rb").read()
+        return out
+
+    a, b = collect(left), collect(right)
+    if a.keys() != b.keys():
+        return f"files differ: got {sorted(a)}, want {sorted(b)}"
+    bad = [k for k in sorted(a) if a[k] != b[k]]
+    return f"content mismatch in {bad}" if bad else ""
+
+
+def _have_host_bash() -> bool:
+    if not shutil.which("bash"):
+        return False
+    r = subprocess.run(["bash", "-c", 'test -f "$1"', "_", __file__], capture_output=True)
+    return r.returncode == 0
+
+
 def tool_checks() -> None:
     # the patch, with git apply and GNU patch
     exp = BY["d01-format-patch"]["expect"]
     patch = path("d01-format-patch")
-    for name, cmd in (("git apply", ["git", "apply", patch]), ("GNU patch", ["patch", "-p1", "-s", "-i", patch])):
+    for name, cmd in (("git apply", ["git", "-c", "core.autocrlf=false", "apply", patch]), ("GNU patch", ["patch", "-p1", "-s", "-i", patch])):
         if not shutil.which(cmd[0]):
             report("SKIP", f"d01-format-patch {name}", f"{cmd[0]} not installed")
             continue
@@ -187,11 +212,11 @@ def tool_checks() -> None:
                 run(["git", "init", "-q"], cwd=work)
             r = run(cmd, cwd=work)
             shutil.rmtree(os.path.join(work, ".git"), ignore_errors=True)
-            d = run(["diff", "-r", work, os.path.join(OUT, exp["result"])])
-            mode_ok = os.stat(os.path.join(work, "scripts/run.sh")).st_mode & 0o111 if r.returncode == 0 else 0
-            ok = r.returncode == 0 and d.returncode == 0 and mode_ok
+            tree_err = _trees_diff(work, os.path.join(OUT, exp["result"])) if r.returncode == 0 else "patch failed"
+            mode_ok = True if os.name == "nt" else bool(os.stat(os.path.join(work, "scripts/run.sh")).st_mode & 0o111) if r.returncode == 0 else False
+            ok = r.returncode == 0 and not tree_err and mode_ok
             report("OK" if ok else "DIFF", f"d01-format-patch {name}",
-                   "" if ok else (r.stderr + d.stdout).decode(errors="replace")[:200] + ("" if mode_ok else " (run.sh not executable)"))
+                   "" if ok else (r.stderr.decode(errors="replace") + " " + tree_err).strip()[:200] + ("" if mode_ok else " (run.sh not executable)"))
     if shutil.which("git"):
         with tempfile.TemporaryDirectory() as t:
             r = run(["git", "mailinfo", os.path.join(t, "m"), os.path.join(t, "p")], stdin=open(patch, "rb"))
@@ -219,7 +244,7 @@ def tool_checks() -> None:
         r = run(["xmllint", "--noout", path("dbk01-docbook-refentry")])
         report("OK" if r.returncode == 0 else "DIFF", "dbk01-docbook-refentry xmllint", r.stderr.decode().strip()[:200])
     # shell scripts
-    if shutil.which("bash"):
+    if _have_host_bash():
         r = run(["bash", "-n", path("sh01-bash-lf")])
         report("OK" if r.returncode == 0 else "DIFF", "sh01-bash-lf bash -n", r.stderr.decode().strip()[:200])
         with tempfile.TemporaryDirectory() as t:
@@ -228,6 +253,8 @@ def tool_checks() -> None:
                    r.stderr.decode(errors="replace").strip().splitlines()[0][:160] if r.stderr else "no error")
         r = run(["bash", "-n", path("eb01-ebuild")])
         report("OK" if r.returncode == 0 else "DIFF", "eb01-ebuild bash -n", r.stderr.decode().strip()[:200])
+    else:
+        report("SKIP", "bash checks", "host-path bash not installed")
     # the distfile
     if shutil.which("tar"):
         r = run(["tar", "-tvf", path("eb02-distfile")])
