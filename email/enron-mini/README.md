@@ -119,4 +119,4 @@ are welcome.
 
 - mail2mail skipped Maildir++ folders named `._sent_mail` as if they were macOS
   AppleDouble files (82 messages, 30 in `allen-p-maildir.tar.gz`). Fixed in
-  adpaolucci/mail2mail#36.
+  [TitanHold/mail2mail](https://github.com/TitanHold/mail2mail) (PR #36).
