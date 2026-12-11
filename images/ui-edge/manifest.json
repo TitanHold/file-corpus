@@ -974,7 +974,7 @@
     "WOFF 1.0 of f01: tables zlib-compressed where that is smaller and stored otherwise, the original table checksums, a zlib-compressed extended metadata block and a private data block, each 4-byte aligned"
    ],
    "bytes": 1328,
-   "sha256": "5bc398c49c11412482b79ae90f5f9a0cac238ae15ab70a1aa02f0be2b17257d6",
+   "sha256": "27c363a9369f27cb5feec13b0848e3e044999bd597cc416f652d3742e6a26b0e",
    "flavor": "TrueType",
    "total_sfnt_size": 1316,
    "tables": [
@@ -1039,7 +1039,7 @@
      "orig_length": 32
     }
    ],
-   "metadata_sha256": "7215259b9bb8397489350bf1670649632b544d743558019c713a216e98fd2768",
+   "metadata_sha256": "223c8c7cbd6f0d5476bc2e753812e0e36420900d7731df75533230bfe85ca138",
    "private_sha256": "8597af615f45ea25740baaa12bf88da11c2ff717fa89ca209c6800b2c8b61d16",
    "version": [
     1,
