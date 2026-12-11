@@ -1,4 +1,7 @@
 # file-corpus
+
+> [!WARNING]
+> **Status: Alpha — Active Development, Not Ready for Public Use.** `file-corpus` is in an early Alpha stage and under active development; APIs, interfaces, and formats may change without notice and it is not yet ready for production or public use. Beta builds are planned for Q1 2027.
 Example files and formats of every variety, if there are any types or examples missing please submit them.
 
 ## Contents
