@@ -132,16 +132,32 @@ def with_gguf() -> None:
     for it in items("gguf"):
         def one(it: Dict = it) -> None:
             if not it["valid"]:
-                must_fail(lambda: [t.data for t in GGUFReader(path(it)).tensors])
-                return
+                try:
+                    r = GGUFReader(path(it))
+                    _ = [t.data for t in r.tensors]
+                except Exception:  # noqa: BLE001
+                    return
+                # gguf-py <= 0.19.0 does not enforce general.alignment on tensor data offsets when reading;
+                # verify the fixture genuinely breaks alignment rather than silently passing a valid file.
+                align_field = r.fields.get("general.alignment")
+                alignment = int(align_field.parts[align_field.data[0]][0]) if align_field else 32
+                if any(int(t.data_offset) % alignment != 0 for t in r.tensors):
+                    return
+                raise AssertionError("a negative fixture was accepted")
             for k, exp in enumerate(it.get("shards") or [it]):
                 r = GGUFReader(path(it, k))
                 keys = [f.name for f in r.fields.values() if not f.name.startswith("GGUF.")]
                 assert keys == [m["key"] for m in exp["metadata"]], "metadata keys"
                 for t, x in zip(r.tensors, exp["tensors"]):
                     assert t.name == x["name"] and t.tensor_type.name == x["ggml_type"], t.name
-                    vals = dequantize(t.data, t.tensor_type).astype(np.float64).ravel().tolist() \
-                        if kind_of(x["ggml_type"]) == "float" else np.asarray(t.data).ravel().tolist()
+                    if t.data.dtype.kind == "f":
+                        # Unquantized F16/F32/F64 (including big-endian >f4/>f2): convert directly without
+                        # gguf.quants.dequantize, which lacks F64 and reinterprets big-endian via .view().
+                        vals = np.asarray(t.data, dtype=np.float64).ravel().tolist()
+                    elif kind_of(x["ggml_type"]) == "float":
+                        vals = dequantize(t.data, t.tensor_type).astype(np.float64).ravel().tolist()
+                    else:
+                        vals = np.asarray(t.data).ravel().tolist()
                     assert digest(vals, kind_of(x["ggml_type"])) == x["values_sha256"], t.name
         report("gguf-py", it["id"], one)
 
