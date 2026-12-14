@@ -461,6 +461,12 @@ class SzReader:
         return [bool(raw[k // 8] & (0x80 >> (k % 8))) for k in range(n)]
 
 
+def _expect_byte(r: SzReader, expected: int, label: str) -> None:
+    got = r.byte()
+    if got != expected:
+        raise ValueError(f"7z expected {label} ({expected:#04x}), got {got:#04x}")
+
+
 def sz_streams_info(r: SzReader) -> Dict:
     info: Dict = {"pack_sizes": [], "folders": [], "unpack_sizes": [], "folder_crcs": {},
                   "num_unpack": None, "sub_sizes": None, "sub_crcs": None}
@@ -477,9 +483,9 @@ def sz_streams_info(r: SzReader) -> Dict:
                 else:
                     raise ValueError(f"PackInfo property {sub:#x}")
         elif pid == 0x07:
-            assert r.byte() == 0x0B
+            _expect_byte(r, 0x0B, "kFolder")
             nf = r.num()
-            assert r.byte() == 0  # not external
+            _expect_byte(r, 0, "external=0")
             for _ in range(nf):
                 coders = []
                 for _c in range(r.num()):
@@ -492,7 +498,7 @@ def sz_streams_info(r: SzReader) -> Dict:
                 if len(coders) != 1:
                     raise ValueError("only single-coder folders are read")
                 info["folders"].append(coders[0])
-            assert r.byte() == 0x0C
+            _expect_byte(r, 0x0C, "kCodersUnPackSize")
             info["unpack_sizes"] = [r.num() for _ in range(nf)]
             while (sub := r.byte()) != 0:
                 if sub == 0x0A:
@@ -572,7 +578,7 @@ def read_7z(data: bytes, m: Dict) -> Tuple[List[Dict], List[str]]:
     if bool(m.get("encode_header")) != encoded:
         probs.append(f"header encoded={encoded}, expected {bool(m.get('encode_header'))}")
     r = SzReader(header)
-    assert r.byte() == 0x01
+    _expect_byte(r, 0x01, "kHeader")
     streams: List[bytes] = []
     pid = r.byte()
     if pid == 0x04:
@@ -606,11 +612,11 @@ def read_7z(data: bytes, m: Dict) -> Tuple[List[Dict], List[str]]:
             elif prop == 0x0F:
                 empty_file = body.bits(sum(empty_stream))
             elif prop == 0x11:
-                assert body.byte() == 0
+                _expect_byte(body, 0, "kName external=0")
                 names = body.b[1:].decode("utf-16-le").split("\0")[:n]
             elif prop in (0x14, 0x15):
                 defined = [True] * n if body.byte() else body.bits(n)
-                assert body.byte() == 0
+                _expect_byte(body, 0, "time/attr external=0")
                 for k in range(n):
                     if defined[k]:
                         if prop == 0x14:
@@ -618,7 +624,7 @@ def read_7z(data: bytes, m: Dict) -> Tuple[List[Dict], List[str]]:
                         else:
                             attrs[k] = struct.unpack("<I", body.take(4))[0]
             # anything else (kDummy, times we don't check) is skipped by its size
-        assert r.byte() == 0
+        _expect_byte(r, 0, "kEnd")
         si, ei = iter(streams), 0
         for k in range(n):
             g: Dict = {"path": names[k].encode("utf-8")}
