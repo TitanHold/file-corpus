@@ -1167,7 +1167,10 @@ def verify_iso9660(it: Dict, all_items: Dict[str, Dict]) -> None:
     for ent in bc["entries"]:
         check(ent["load_rba"] == want[ent["file"]]["extent"], "boot entry file")
     efi = bc["entries"][1]
-    data = d[efi["load_rba"] * 2048:efi["load_rba"] * 2048 + efi["sector_count"] * 512]
+    efi_start = efi["load_rba"] * 2048
+    efi_end = efi_start + efi["sector_count"] * 512
+    check(0 <= efi_start <= efi_end <= len(d), "EFI boot image bounds")
+    data = d[efi_start:efi_end]
     check(data == read(all_items["f01-fat12-esp"]["file"]), "EFI image is f01")
     check(efi_extent * 4 == it["mbr"]["partitions"][1]["start"], "MBR partition 2 is the EFI image")
     check(rr["boot/boot.cat"]["rec"][2:6] == struct.pack("<I", cat_lba), "boot.cat is the catalog")
@@ -1242,6 +1245,7 @@ def verify_gpt(it: Dict, all_items: Dict[str, Dict]) -> None:
         check(sha(content) == p["content_sha256"], f"partition {p['number']}: content")
         if p.get("content_id"):
             inner = all_items[p["content_id"]]
+            check(len(content) >= inner["bytes"], f"partition {p['number']}: shorter than {p['content_id']}")
             check(content[:inner["bytes"]] == read(inner["file"]), f"partition {p['number']}: {p['content_id']} differs")
         if p["type"] == "chromeos-kernel":
             a = q["attributes"]
