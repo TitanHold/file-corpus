@@ -72,6 +72,7 @@ class Node:
         out, p = [], 0
         while p < len(self.body):
             k = Node(self.body, p)
+            check(k.end > p, "DER element made no progress")
             out.append(k)
             p = k.end
         return out
@@ -151,7 +152,9 @@ def rsa_verify(n: int, e: int, sig: bytes, message: bytes) -> bool:
     em = pow(int.from_bytes(sig, "big"), e, n).to_bytes(k, "big")
     want_tail = bytes.fromhex("3031300d060960864801650304020105000420") + hashlib.sha256(message).digest()
     pad = k - 3 - len(want_tail)
-    return em == b"\x00\x01" + b"\xff" * pad + b"\x00" + want_tail
+    if pad < 8:
+        return False
+    return hmac.compare_digest(em, b"\x00\x01" + b"\xff" * pad + b"\x00" + want_tail)
 
 
 class Cert:
@@ -326,7 +329,8 @@ def verify_p12(it: Dict, certs: Dict[str, Cert]) -> None:
             t, v = val.kids()
             check(oname(t) == "x509Certificate", "certBag type")
             c = Cert(v.kids()[0].body)
-            who = next(k for k, x in certs.items() if x.raw == c.raw)
+            who = next((k for k, x in certs.items() if x.raw == c.raw), None)
+            check(who is not None, "PKCS#12 certBag matches no known corpus certificate")
             found.append(f"certBag:{who}")
         else:
             f = val.kids()
