@@ -2,7 +2,8 @@
 
 > [!WARNING]
 > **Status: Alpha — Active Development, Not Ready for Public Use.** `file-corpus` is in an early Alpha stage and under active development; APIs, interfaces, and formats may change without notice and it is not yet ready for production or public use. Beta builds are planned for Q1 2027.
-Example files and formats of every variety, if there are any types or examples missing please submit them.
+
+Clean-room synthetic binary files, edge-case container fixtures, and reproducible test datasets across 10 file domains. Every category ships with deterministic build/verification scripts and an intent-based manifest. See the [**Project Wiki**](https://github.com/TitanHold/file-corpus/wiki) for full documentation.
 
 ## Contents
 
@@ -18,3 +19,32 @@ Example files and formats of every variety, if there are any types or examples m
 | [`executables/binary-edge/`](executables/binary-edge/) | 16 hand-specified executables, certificates and signatures written from their specifications, with TEST keys derived from public seeds: ELF (a static x86-64 executable that runs, a shared object that `dlopen()` loads, AArch64, a kernel module with an appended module signature), PE/COFF (PE32+ with imports, a PE32 DLL with exports, an ordinal-only export and a forwarder, an Authenticode-signed EFI application), X.509 DER and PEM, a PEM bundle, a `.p7b` chain, a detached CMS signature, PKCS#12, minisign and signify, with an intent-based manifest and build/verify scripts |
 | [`images/ui-edge/`](images/ui-edge/) | 15 hand-specified UI images, icons, resource packs and fonts written from their specifications, with pixels from integer formulas: PNG (all row filters, 4-bit palette with tRNS, 16-bit grey, Adam7, split IDAT, text chunks), APNG, a multi-size ICO (32-bit and 8-bit BMP, PNG), SVG and SVGZ, WebP lossless (simple and extended containers), Chromium DataPack `.pak` v5 and v4, a TrueType font (cmap 4 and 12, composite glyph) and its WOFF, with an intent-based manifest and build/verify scripts |
 | [`text/config-edge/`](text/config-edge/) | 59 hand-specified text files with their meaning recorded: documentation markup (Markdown, MDX, reStructuredText, AsciiDoc, man, DocBook, HTML in UTF-8 and windows-1252, RFC text, ABNF) with outlines; YAML (1.1 vs 1.2), TOML, JSON, JSONC, INI, `.env`, os-release, lsb-release, sysctl.d, Upstart, minijail seccomp, ALSA UCM2, xorg.conf, nftables and Cloudflare `_headers` with parsed values; a `git format-patch` with its before/after trees; a Gentoo ebuild, Manifest and distfile; checksum lists; PowerShell (BOM, no BOM, UTF-16) and Bash (LF, CRLF) scripts; serial-console and syslog logs; with negative fixtures and build/verify scripts |
+
+## Cloning (SHA-256 Git)
+
+This repository uses Git's **SHA-256 object format**. Cloning requires **Git `>= 2.41`** (and GitHub Actions workflows must use `actions/checkout@v7` or newer).
+
+## Verification
+
+Each domain ships a deterministic `verify_corpus.py` checker validating SHA-256 digests and structural invariants (and optional reference cross-checks where available):
+
+```bash
+python3 email/mime-edge/verify_corpus.py
+python3 documents/office-edge/verify_corpus.py
+python3 archives/archive-edge/verify_corpus.py
+python3 medical-imaging/imaging-edge/verify_corpus.py
+python3 ml-data/model-edge/verify_corpus.py
+python3 disk-images/disk-edge/verify_corpus.py
+python3 executables/binary-edge/verify_corpus.py
+python3 images/ui-edge/verify_corpus.py
+python3 text/config-edge/verify_corpus.py
+```
+
+## Contributing & Security
+
+- New fixtures should be synthesized cleanly from specifications via `build_corpus.py` with zero personal data, live credentials, or unattributed third-party files; cryptographic test fixtures must use public-seed TEST keys only. See the [Contributing Fixtures Wiki](https://github.com/TitanHold/file-corpus/wiki/Contributing-Fixtures).
+- Report security issues privately per [SECURITY.md](SECURITY.md).
+
+## License
+
+MIT License — see [LICENSE](LICENSE) (third-party public samples under `medical-imaging/imaging-edge/third-party/` carry explicit provenance and license metadata in [`SOURCES.md`](medical-imaging/imaging-edge/third-party/SOURCES.md)).
