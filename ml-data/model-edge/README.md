@@ -93,7 +93,7 @@ INT32, nullable `score` DOUBLE, `in_force` BOOLEAN) except `q05`.
 | File | Covers |
 | --- | --- |
 | `d01-schema-objects.sqlite` | INTEGER/REAL/TEXT/BLOB/NULL; rowid, WITHOUT ROWID and STRICT tables; an index, a view, a trigger, a generated column; the largest rowid; `user_version` and `application_id` |
-| `d02-fts5-rag-index.sqlite` | guap-ai's RAG index schema: `chunks`, an external-content FTS5 table (`porter unicode61`) with its shadow tables, `lineages` |
+| `d02-fts5-rag-index.sqlite` | example RAG index schema: `chunks`, an external-content FTS5 table (`porter unicode61`) with its shadow tables, `lineages` |
 | `d03-utf16le.sqlite` | text encoding UTF-16le |
 | `d04-overflow-small-pages.sqlite` | 512-byte pages; a 20,000-byte BLOB and 5,000-character TEXT on overflow chains; interior B-tree pages |
 | `d05-freelist-autovacuum.sqlite` | `auto_vacuum = INCREMENTAL` (pointer-map pages); deleted rows on the freelist |
@@ -103,7 +103,7 @@ INT32, nullable `score` DOUBLE, `in_force` BOOLEAN) except `q05`.
 
 | File | Covers |
 | --- | --- |
-| `j01-chatml-sft.jsonl` | ChatML SFT records (`messages` with system/user/assistant, `meta`) as guap-ai's `build_dataset.py` writes them |
+| `j01-chatml-sft.jsonl` | ChatML SFT records (`messages` with system/user/assistant, `meta`) formatted for local fine-tuning pipelines |
 | `j02-bom-crlf-blank.jsonl` | a UTF-8 BOM; CRLF; blank and whitespace-only lines; no final newline |
 | `j03-unicode-escapes.jsonl` | each text raw and `\u`-escaped (surrogate pairs); raw U+2028/U+2029 inside strings, which `str.splitlines()` and JavaScript treat as line ends; NFC vs NFD; `\u0000`; right-to-left text |
 | `j04-numbers-and-keys.jsonl` | 2^53 + 1 and 2^64; `-0`, `1E400` (overflows a double), `5e-324`; `1.0` vs `1`; a duplicate key; 64 levels of nesting |
