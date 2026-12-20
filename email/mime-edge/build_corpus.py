@@ -91,12 +91,24 @@ def deterministic_tar_gz(src_dir: str, dest: str, arcname: str) -> None:
                 t.add(path, arcname=name, recursive=False, filter=_fixed)
 
 
+def _extract_filter(member: tarfile.TarInfo, dest_path: str) -> tarfile.TarInfo | None:
+    member = tarfile.data_filter(member, dest_path)
+    if member is not None and os.name == "nt" and ":" in member.name:
+        # Windows NTFS interprets ':' as an Alternate Data Stream, leaving 0-byte base files.
+        member = member.replace(name=member.name.replace(":", "!"))
+    return member
+
+
+def extract_tar(archive_path: str, workdir: str) -> None:
+    with tarfile.open(archive_path) as t:
+        t.extractall(workdir, filter=_extract_filter)
+
+
 def materialize(name: str, workdir: str) -> str:
     loose = os.path.join(OUT, name)
     if os.path.isdir(loose):
         return loose
-    with tarfile.open(os.path.join(OUT, name + ".tar.gz")) as t:
-        t.extractall(workdir, filter="data")
+    extract_tar(os.path.join(OUT, name + ".tar.gz"), workdir)
     return os.path.join(workdir, name)
 
 

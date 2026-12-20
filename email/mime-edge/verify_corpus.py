@@ -1,17 +1,23 @@
 #!/usr/bin/env python3
 """verify_corpus.py — read every format back with the standard library and check each message's
 bytes and MIME structure against manifest.json (the intended content, not a parser's view)."""
-import collections, email, hashlib, json, mailbox, os, re, sys, tempfile
+import collections, contextlib, email, hashlib, json, mailbox, os, re, sys, tempfile
 from email import policy
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_corpus
 from build_corpus import body_sha256
 
+# Corpus mailbox files are committed LF-delimited (-text); match that on Windows where os.linesep is CRLF.
+mailbox.linesep = b"\n"
+if os.name == "nt":
+    # Maildir archives are extracted with '!' replacing ':' to avoid NTFS Alternate Data Streams.
+    mailbox.Maildir.colon = "!"
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 F = os.path.join(ROOT, "formats")
-man = json.load(open(os.path.join(ROOT, "manifest.json"), encoding="utf-8"))
+with open(os.path.join(ROOT, "manifest.json"), encoding="utf-8") as mf:
+    man = json.load(mf)
 by_mid = {m["message_id"]: m for m in man["messages"]}
-WORK = tempfile.mkdtemp(prefix="mime-edge-verify-")
 FROM_ESC = re.compile(rb"^>From ", re.M)
 quirks = collections.Counter()
 
@@ -94,54 +100,73 @@ def walk_files(base, ext=None):
                 yield os.path.join(r, n)
 
 
-def read_format(name):
-    base = build_corpus.materialize(name, WORK) if name in build_corpus.ARCHIVED_FORMATS else os.path.join(F, name)
+def read_bytes(path):
+    with open(path, "rb") as f:
+        return f.read()
+
+
+def read_format(name, workdir):
+    base = build_corpus.materialize(name, workdir) if name in build_corpus.ARCHIVED_FORMATS else os.path.join(F, name)
     if name == "eml":
-        return [open(p, "rb").read() for p in walk_files(base)]
+        return [read_bytes(p) for p in walk_files(base)]
     if name == "maildir":
-        md = mailbox.Maildir(os.path.join(base, "avery"), factory=None, create=False)
-        return [b.get_bytes(k) for b in [md] + [md.get_folder(x) for x in md.list_folders()] for k in b.keys()]
+        out = []
+        with contextlib.closing(mailbox.Maildir(os.path.join(base, "avery"), factory=None, create=False)) as md:
+            out += [md.get_bytes(k) for k in md.keys()]
+            for sub in md.list_folders():
+                with contextlib.closing(md.get_folder(sub)) as box:
+                    out += [box.get_bytes(k) for k in box.keys()]
+        return out
     if name == "mh":
-        root = mailbox.MH(os.path.join(base, "avery"), create=False)
-        return [root.get_folder(f).get_bytes(k) for f in sorted(root.list_folders()) for k in root.get_folder(f).keys()]
+        out = []
+        with contextlib.closing(mailbox.MH(os.path.join(base, "avery"), create=False)) as root:
+            for f in sorted(root.list_folders()):
+                with contextlib.closing(root.get_folder(f)) as box:
+                    out += [box.get_bytes(k) for k in box.keys()]
+        return out
     if name == "emlx-spec-built":
         out = []
         for p in walk_files(base, ".emlx"):
-            n, rest = open(p, "rb").read().split(b"\n", 1)
+            n, rest = read_bytes(p).split(b"\n", 1)
             out.append(rest[:int(n)])
         return out
     cls, ext = {"mbox": (mailbox.mbox, ".mbox"), "mmdf": (mailbox.MMDF, ".mmdf"), "babyl": (mailbox.Babyl, ".babyl")}[name]
-    return [b.get_bytes(k) for p in walk_files(base, ext) for b in [cls(p, create=False)] for k in b.keys()]
+    out = []
+    for p in walk_files(base, ext):
+        with contextlib.closing(cls(p, create=False)) as b:
+            out += [b.get_bytes(k) for k in b.keys()]
+    return out
 
 
 ok = True
-for name in ("eml", "maildir", "mh", "mbox", "mmdf", "babyl", "emlx-spec-built"):
-    raws = read_format(name)
-    seen, bad = [], []
-    for raw in raws:
-        mid = email.message_from_bytes(raw, policy=policy.compat32).get("Message-ID", "")
-        want = by_mid.get(mid)
-        if want is None:
-            bad.append(f"unknown Message-ID {mid!r}")
-            continue
-        seen.append(mid)
-        if name == "mbox":
-            data = raw.replace(b"\r\n", b"\n")
-            sep = data.find(b"\n\n")
-            raw = data[:sep + 2] + FROM_ESC.sub(b"From ", data[sep + 2:])
-        if body_sha256(raw) != want["body_sha256"]:
-            bad.append(f"{want['id']}: body bytes differ")
-        bad += [f"{want['id']}: {p}" for p in mime_problems(raw, want)]
-    if sorted(seen) != sorted(by_mid):
-        bad.append(f"messages read {len(seen)}, expected {len(by_mid)} (missing or duplicated)")
-    ok &= not bad
-    print(f"{'OK ' if not bad else 'BAD'} {name:20} {len(raws):3} messages, bytes and MIME parts checked")
-    for b in bad:
-        print("    " + b)
+with tempfile.TemporaryDirectory(prefix="mime-edge-verify-") as WORK:
+    for name in ("eml", "maildir", "mh", "mbox", "mmdf", "babyl", "emlx-spec-built"):
+        raws = read_format(name, WORK)
+        seen, bad = [], []
+        for raw in raws:
+            mid = email.message_from_bytes(raw, policy=policy.compat32).get("Message-ID", "")
+            want = by_mid.get(mid)
+            if want is None:
+                bad.append(f"unknown Message-ID {mid!r}")
+                continue
+            seen.append(mid)
+            if name == "mbox":
+                data = raw.replace(b"\r\n", b"\n")
+                sep = data.find(b"\n\n")
+                raw = data[:sep + 2] + FROM_ESC.sub(b"From ", data[sep + 2:])
+            if body_sha256(raw) != want["body_sha256"]:
+                bad.append(f"{want['id']}: body bytes differ")
+            bad += [f"{want['id']}: {p}" for p in mime_problems(raw, want)]
+        if sorted(seen) != sorted(by_mid):
+            bad.append(f"messages read {len(seen)}, expected {len(by_mid)} (missing or duplicated)")
+        ok &= not bad
+        print(f"{'OK ' if not bad else 'BAD'} {name:20} {len(raws):3} messages, bytes and MIME parts checked")
+        for b in bad:
+            print("    " + b)
 
-empty = sum(open(p, "rb").read().count(b"*** EOOH ***\n\n") for p in walk_files(os.path.join(F, "babyl"), ".babyl"))
-print(f"{'OK ' if empty == 0 else 'BAD'} {'babyl: no empty header sections':20}")
-ok &= empty == 0
+    empty = sum(read_bytes(p).count(b"*** EOOH ***\n\n") for p in walk_files(os.path.join(F, "babyl"), ".babyl"))
+    print(f"{'OK ' if empty == 0 else 'BAD'} {'babyl: no empty header sections':20}")
+    ok &= empty == 0
 
 for q, n in sorted(quirks.items()):
     print(f"note: Python quirk handled ({n}x across formats): {q}")
