@@ -134,13 +134,25 @@ def deterministic_tar_gz(src_dir: str, dest: str, arcname: str) -> None:
                 t.add(path, arcname=name, recursive=False, filter=_fixed)
 
 
+def _extract_filter(member: tarfile.TarInfo, dest_path: str) -> tarfile.TarInfo | None:
+    member = tarfile.data_filter(member, dest_path)
+    if member is not None and os.name == "nt" and ":" in member.name:
+        # Windows NTFS interprets ':' as an Alternate Data Stream, leaving 0-byte base files.
+        member = member.replace(name=member.name.replace(":", "!"))
+    return member
+
+
+def extract_tar(archive_path: str, workdir: str) -> None:
+    with tarfile.open(archive_path) as t:
+        t.extractall(workdir, filter=_extract_filter)
+
+
 def materialize(name: str, workdir: str) -> str:
     """Path to a loose copy of formats/<name>, unpacking formats/<name>.tar.gz into workdir if needed."""
     loose = os.path.join(OUT, name)
     if os.path.isdir(loose):
         return loose
-    with tarfile.open(os.path.join(OUT, name + ".tar.gz")) as t:
-        t.extractall(workdir, filter="data")
+    extract_tar(os.path.join(OUT, name + ".tar.gz"), workdir)
     return os.path.join(workdir, name)
 
 
@@ -326,28 +338,27 @@ MSGS: List[Message] = []
 
 def main() -> None:
     global MSGS, SOURCE
-    workdir = tempfile.mkdtemp(prefix="enron-src-")
-    with tarfile.open(SOURCE_ARCHIVE) as t:
-        t.extractall(workdir, filter="data")
-    SOURCE = os.path.join(workdir, "cmu-maildir")
-    MSGS = load_messages()
-    if os.path.isdir(OUT):
-        shutil.rmtree(OUT)
-    os.makedirs(OUT)
-    write_cmu_original(MSGS)
-    write_eml_tree(MSGS)
-    write_maildir(MSGS)
-    write_mbox(MSGS)
-    write_mmdf(MSGS)
-    write_babyl(MSGS)
-    write_mh(MSGS)
-    write_gmail_takeout_style(MSGS)
-    write_emlx(MSGS)
-    write_compressed_and_archives()
-    for name in ARCHIVED_FORMATS:
-        deterministic_tar_gz(os.path.join(OUT, name), os.path.join(OUT, name + ".tar.gz"), name)
-        shutil.rmtree(os.path.join(OUT, name))
-    shutil.rmtree(workdir)
+    with tempfile.TemporaryDirectory(prefix="enron-src-") as workdir:
+        with tarfile.open(SOURCE_ARCHIVE) as t:
+            t.extractall(workdir, filter="data")
+        SOURCE = os.path.join(workdir, "cmu-maildir")
+        MSGS = load_messages()
+        if os.path.isdir(OUT):
+            shutil.rmtree(OUT)
+        os.makedirs(OUT)
+        write_cmu_original(MSGS)
+        write_eml_tree(MSGS)
+        write_maildir(MSGS)
+        write_mbox(MSGS)
+        write_mmdf(MSGS)
+        write_babyl(MSGS)
+        write_mh(MSGS)
+        write_gmail_takeout_style(MSGS)
+        write_emlx(MSGS)
+        write_compressed_and_archives()
+        for name in ARCHIVED_FORMATS:
+            deterministic_tar_gz(os.path.join(OUT, name), os.path.join(OUT, name + ".tar.gz"), name)
+            shutil.rmtree(os.path.join(OUT, name))
 
     folders: Dict[str, int] = {}
     for m in MSGS:

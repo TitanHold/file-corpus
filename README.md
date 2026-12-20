@@ -29,6 +29,7 @@ This repository uses Git's **SHA-256 object format**. Cloning requires **Git `>=
 Each domain ships a deterministic `verify_corpus.py` checker validating SHA-256 digests and structural invariants (and optional reference cross-checks where available):
 
 ```bash
+python3 email/enron-mini/verify_corpus.py
 python3 email/mime-edge/verify_corpus.py
 python3 documents/office-edge/verify_corpus.py
 python3 archives/archive-edge/verify_corpus.py
