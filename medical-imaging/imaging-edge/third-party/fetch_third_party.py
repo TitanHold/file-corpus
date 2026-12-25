@@ -75,9 +75,13 @@ def _safe_target_path(rel_file: str) -> str:
         raise ValueError(f"Unsafe target file path: {rel_file!r}")
     set_real = os.path.realpath(SET)
     target = os.path.abspath(os.path.join(set_real, *parts))
-    if os.path.commonpath([set_real, target]) != set_real or target == set_real:
+    if os.path.islink(target):
+        raise ValueError(f"Refusing to write through symlink: {rel_file!r}")
+    target_real = os.path.realpath(target)
+    if (os.path.commonpath([set_real, target]) != set_real or target == set_real
+            or os.path.commonpath([set_real, target_real]) != set_real or target_real == set_real):
         raise ValueError(f"Target path escapes corpus set directory: {rel_file!r}")
-    return target
+    return target_real
 
 
 def _atomic_write_bytes(target: str, data: bytes) -> None:

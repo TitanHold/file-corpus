@@ -19,6 +19,7 @@ import json
 import math
 import os
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -26,7 +27,8 @@ from typing import Any, Dict, List
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "formats")
-M = json.load(open(os.path.join(ROOT, "manifest.json"), encoding="utf-8"))
+with open(os.path.join(ROOT, "manifest.json"), encoding="utf-8") as _mf:
+    M = json.load(_mf)
 BY = {it["id"]: it for it in M["items"]}
 results: List[str] = []
 
@@ -142,7 +144,8 @@ def yaml_checks() -> None:
     for it in M["items"]:
         if it["kind"] != "yaml":
             continue
-        text = open(os.path.join(OUT, it["file"]), encoding="utf-8").read()
+        with open(os.path.join(OUT, it["file"]), encoding="utf-8") as f:
+            text = f.read()
         try:
             got = tag(list(yaml.safe_load_all(text)))
         except yaml.YAMLError as ex:
@@ -161,7 +164,8 @@ def dotenv_check() -> None:
         import dotenv  # type: ignore
     except ImportError:
         return report("SKIP", "dotenv", "python-dotenv not installed")
-    text = open(path("e01-dotenv"), encoding="utf-8").read()
+    with open(path("e01-dotenv"), encoding="utf-8") as f:
+        text = f.read()
     exp = BY["e01-dotenv"]["expect"]
     got = dict(dotenv.dotenv_values(stream=io.StringIO(text), interpolate=False))
     report("OK" if got == exp["values"] else "DIFF", "e01-dotenv python-dotenv", "" if got == exp["values"] else repr(got))
@@ -172,15 +176,29 @@ def dotenv_check() -> None:
 
 # ---------------------------------------------------------------- command-line tools
 
+def _rmtree_force(p: str) -> None:
+    """Remove a directory tree including Windows read-only .git objects."""
+    if not os.path.exists(p):
+        return
+
+    def _on_exc(func, target, _exc):
+        os.chmod(target, stat.S_IWRITE | stat.S_IREAD)
+        func(target)
+
+    shutil.rmtree(p, onexc=_on_exc)
+
+
 def _trees_diff(left: str, right: str) -> str:
     """Compare two directory trees in pure Python so Windows hosts without GNU diff still work."""
     def collect(base: str) -> dict[str, bytes]:
         out: dict[str, bytes] = {}
-        for dirpath, _, filenames in os.walk(base):
+        for dirpath, dirnames, filenames in os.walk(base):
+            dirnames[:] = [d for d in dirnames if d != ".git"]
             for fn in filenames:
                 full = os.path.join(dirpath, fn)
                 rel = os.path.relpath(full, base).replace("\\", "/")
-                out[rel] = open(full, "rb").read()
+                with open(full, "rb") as f:
+                    out[rel] = f.read()
         return out
 
     a, b = collect(left), collect(right)
@@ -211,7 +229,7 @@ def tool_checks() -> None:
             if cmd[0] == "git":
                 run(["git", "init", "-q"], cwd=work)
             r = run(cmd, cwd=work)
-            shutil.rmtree(os.path.join(work, ".git"), ignore_errors=True)
+            _rmtree_force(os.path.join(work, ".git"))
             tree_err = _trees_diff(work, os.path.join(OUT, exp["result"])) if r.returncode == 0 else "patch failed"
             mode_ok = True if os.name == "nt" else bool(os.stat(os.path.join(work, "scripts/run.sh")).st_mode & 0o111) if r.returncode == 0 else False
             ok = r.returncode == 0 and not tree_err and mode_ok
@@ -219,7 +237,8 @@ def tool_checks() -> None:
                    "" if ok else (r.stderr.decode(errors="replace") + " " + tree_err).strip()[:200] + ("" if mode_ok else " (run.sh not executable)"))
     if shutil.which("git"):
         with tempfile.TemporaryDirectory() as t:
-            r = run(["git", "mailinfo", os.path.join(t, "m"), os.path.join(t, "p")], stdin=open(patch, "rb"))
+            with open(patch, "rb") as pf:
+                r = run(["git", "mailinfo", os.path.join(t, "m"), os.path.join(t, "p")], stdin=pf)
             info = dict(line.split(": ", 1) for line in r.stdout.decode().splitlines() if ": " in line)
             got = (f"{info.get('Author')} <{info.get('Email')}>", info.get("Subject"))
             ok = got == (exp["author"], exp["subject"])
@@ -273,7 +292,7 @@ def main() -> int:
     tool_checks()
     count = {k: sum(1 for r in results if r.startswith(k)) for k in ("OK", "KNOWN", "DIFF", "SKIP")}
     print(f"{len(results)} checks: " + ", ".join(f"{v} {k}" for k, v in count.items()))
-    return 0
+    return 1 if count["DIFF"] else 0
 
 
 if __name__ == "__main__":
