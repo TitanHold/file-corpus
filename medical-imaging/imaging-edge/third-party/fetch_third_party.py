@@ -66,6 +66,12 @@ def _resolve_global_ip(host: str, port: int) -> str:
     return pinned
 
 
+def _make_ssl_context() -> ssl.SSLContext:
+    ctx = ssl.create_default_context()
+    ctx.minimum_version = ssl.TLSVersion.TLSv1_2
+    return ctx
+
+
 class _PinnedHTTPSConnection(http.client.HTTPSConnection):
     """HTTPSConnection that validates DNS results against SSRF and dials the pinned global IP."""
 
@@ -75,7 +81,7 @@ class _PinnedHTTPSConnection(http.client.HTTPSConnection):
         if self._tunnel_host:
             self.sock = raw_sock
             self._tunnel()
-        ctx = self._context if self._context is not None else ssl.create_default_context()
+        ctx = self._context if self._context is not None else _make_ssl_context()
         self.sock = ctx.wrap_socket(raw_sock, server_hostname=self.host)
 
 
@@ -153,7 +159,7 @@ def main(write: bool) -> int:
         sources = json.load(sf)
     opener = urllib.request.build_opener(
         urllib.request.ProxyHandler({}),
-        _PinnedHTTPSHandler(context=ssl.create_default_context()),
+        _PinnedHTTPSHandler(context=_make_ssl_context()),
         _SafeRedirectHandler(),
     )
     bad = 0
