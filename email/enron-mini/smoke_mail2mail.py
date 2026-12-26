@@ -53,6 +53,11 @@ with tempfile.TemporaryDirectory(prefix="corpus-smoke-") as WORK:
             missing = sum((want - got).values()); extra = sum((got - want).values())
             rows.append((name, sum(want.values()), sum(got.values()), missing, extra, rc))
 print(f"{'format':38} {'expected':>8} {'written':>8} {'missing':>8} {'changed/extra':>13} exit")
+failed = False
 for r in rows:
-    flag = "" if r[3] == r[4] == 0 and r[5] == 0 else "  <--"
+    row_bad = not (r[3] == r[4] == 0 and r[5] == 0)
+    if row_bad:
+        failed = True
+    flag = "  <--" if row_bad else ""
     print(f"{r[0]:38} {r[1]:8} {r[2]:8} {r[3]:8} {r[4]:13} {r[5]:4}{flag}")
+sys.exit(1 if failed else 0)
