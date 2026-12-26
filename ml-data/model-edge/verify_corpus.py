@@ -18,11 +18,13 @@ from __future__ import annotations
 
 import ast
 import binascii
+import contextlib
 import gzip
 import hashlib
 import io
 import json
 import os
+import pathlib
 import pickle
 import sqlite3
 import struct
@@ -1017,13 +1019,14 @@ def verify_sqlite(it: Dict) -> None:
         check(v == h[k], f"header {k}: {v} != {h[k]}")
     check({1: "UTF-8", 2: "UTF-16le", 3: "UTF-16be"}[sf.enc] == h["text_encoding"], "text encoding")
     schema = sf.rows(1)
+    path = os.path.join(OUT, it["files"][0]["path"])
+    sqlite_uri = pathlib.Path(path).as_uri() + "?mode=ro&immutable=1"
     for table in it.get("tables_for_btree_check", []):
         root = next(r[1][3] for r in schema if r[1][0] == "table" and r[1][1] == table)
         rows = sf.rows(root)
-        con = sqlite3.connect(f"file:{os.path.join(OUT, it['files'][0]['path'])}?mode=ro&immutable=1", uri=True)
-        cols = [c[1] for c in con.execute(f"PRAGMA table_xinfo({table})") if c[6] in (0, 1)]
-        ref = con.execute(f"SELECT rowid, {', '.join(cols)} FROM {table} ORDER BY rowid").fetchall()
-        con.close()
+        with contextlib.closing(sqlite3.connect(sqlite_uri, uri=True)) as con:
+            cols = [c[1] for c in con.execute(f"PRAGMA table_xinfo({table})") if c[6] in (0, 1)]
+            ref = con.execute(f"SELECT rowid, {', '.join(cols)} FROM {table} ORDER BY rowid").fetchall()
         mine = []
         for rowid, vals in sorted(rows):
             vals = [rowid if (v is None and k == 0) else v for k, v in enumerate(vals)]  # INTEGER PRIMARY KEY
@@ -1031,15 +1034,11 @@ def verify_sqlite(it: Dict) -> None:
         check(mine == ref, f"B-tree walk of {table} disagrees with sqlite3")
         if "payload_sha256" in it:
             check(sha(next(v for r, v in rows if r == 1)[2]) == it["payload_sha256"], "overflow payload")
-    path = os.path.join(OUT, it["files"][0]["path"])
-    con = sqlite3.connect(f"file:{path}?mode=ro&immutable=1", uri=True)
-    try:
+    with contextlib.closing(sqlite3.connect(sqlite_uri, uri=True)) as con:
         check(con.execute("PRAGMA integrity_check").fetchall() == [("ok",)], "integrity_check")
         for q, expected in it["queries"]:
             got = [list(r) for r in con.execute(q).fetchall()]
             check(got == expected, f"query {q!r}: {got} != {expected}")
-    finally:
-        con.close()
 
 
 # ================================================================ JSONL
@@ -1124,7 +1123,8 @@ def verify_hf(it: Dict) -> None:
 # ================================================================ driver
 
 def main() -> int:
-    manifest = json.load(open(os.path.join(ROOT, "manifest.json"), encoding="utf-8"))
+    with open(os.path.join(ROOT, "manifest.json"), encoding="utf-8") as mf:
+        manifest = json.load(mf)
     by_id = {it["id"]: it for it in manifest["items"]}
     on_disk = sorted(os.path.relpath(os.path.join(dp, f), OUT).replace(os.sep, "/")
                      for dp, _, fs in os.walk(OUT) for f in fs)

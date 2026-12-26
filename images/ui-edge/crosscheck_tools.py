@@ -25,7 +25,8 @@ from typing import List
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "formats")
-M = json.load(open(os.path.join(ROOT, "manifest.json"), encoding="utf-8"))
+with open(os.path.join(ROOT, "manifest.json"), encoding="utf-8") as _mf:
+    M = json.load(_mf)
 BY = {it["id"]: it for it in M["items"]}
 results: List[str] = []
 
@@ -142,7 +143,7 @@ def ffmpeg_checks() -> None:
         r = subprocess.run(["ffmpeg", "-v", "error", "-i", path(iid), "-frames:v", "1", "-f", "rawvideo", "-pix_fmt",
                             "rgba", "-"], capture_output=True)
         ok = sha(r.stdout) == it["rgba8_sha256"]
-        report("OK" if ok else "DIFF", f"ffmpeg {iid}", r.stderr.decode()[:120])
+        report("OK" if ok else "DIFF", f"ffmpeg {iid}", r.stderr.decode(errors="replace")[:120])
     it = BY["g05-apng"]
     r = subprocess.run(["ffmpeg", "-v", "error", "-f", "apng", "-i", path("g05-apng"), "-fps_mode", "passthrough", "-frames:v", "2", "-f", "rawvideo",
                         "-pix_fmt", "rgba", "-"], capture_output=True)
@@ -156,20 +157,29 @@ def tool_checks() -> None:
     if have("fc-query"):
         for iid in ("f01-ttf", "f02-woff"):
             r = subprocess.run(["fc-query", "-f", "%{family}|%{style}|%{fontformat}|%{charset}\n", path(iid)],
-                               capture_output=True, text=True)
-            fam, style, fmt, cs = r.stdout.strip().split("|")
-            ok = fam == "Corpus Test" and style == "Regular" and fmt == "TrueType" and "1f170" in cs and "c4" in cs
-            report("OK" if ok else "DIFF", f"fc-query {iid}", r.stdout.strip())
+                               capture_output=True, text=True, encoding="utf-8", errors="replace")
+            parts = r.stdout.strip().split("|")
+            if r.returncode == 0 and len(parts) == 4:
+                fam, style, fmt, cs = parts
+                ok = fam == "Corpus Test" and style == "Regular" and fmt == "TrueType" and "1f170" in cs and "c4" in cs
+            else:
+                ok = False
+            report("OK" if ok else "DIFF", f"fc-query {iid}", (r.stdout or r.stderr).strip()[:120])
     if have("xmllint"):
-        r = subprocess.run(["xmllint", "--noout", path("v01-svg-icon")], capture_output=True, text=True)
+        r = subprocess.run(["xmllint", "--noout", path("v01-svg-icon")],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
         report("OK" if r.returncode == 0 else "DIFF", "xmllint v01 well-formed", r.stderr.strip()[:120])
     if have("gzip"):
-        r = subprocess.run(["gzip", "-t", path("v02-svgz")], capture_output=True, text=True)
+        r = subprocess.run(["gzip", "-t", path("v02-svgz")],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
         r2 = subprocess.run(["gzip", "-dc", path("v02-svgz")], capture_output=True)
-        ok = r.returncode == 0 and r2.stdout == open(path("v01-svg-icon"), "rb").read()
+        with open(path("v01-svg-icon"), "rb") as f:
+            svg_raw = f.read()
+        ok = r.returncode == 0 and r2.stdout == svg_raw
         report("OK" if ok else "DIFF", "gzip -t and -d v02")
         pak = BY["k01-pak-v5"]
-        d = open(path("k01-pak-v5"), "rb").read()
+        with open(path("k01-pak-v5"), "rb") as f:
+            d = f.read()
         res = next(x for x in pak["resources"] if x["kind"] == "gzip")
         off = d.index(b"\x1f\x8b")
         r3 = subprocess.run(["gzip", "-dc"], input=d[off:off + res["bytes"]], capture_output=True)
@@ -180,7 +190,8 @@ def tool_checks() -> None:
                 "v01-svg-icon": "SVG Scalable Vector Graphics image", "f01-ttf": "TrueType Font data",
                 "f02-woff": "Web Open Font Format"}
         for iid, s in want.items():
-            r = subprocess.run(["file", "-b", path(iid)], capture_output=True, text=True)
+            r = subprocess.run(["file", "-b", path(iid)],
+                               capture_output=True, text=True, encoding="utf-8", errors="replace")
             report("OK" if s in r.stdout else "DIFF", f"file {iid}", r.stdout.strip()[:100])
 
 
@@ -191,7 +202,7 @@ def main() -> int:
     tool_checks()
     count = {k: sum(1 for r in results if r.startswith(k)) for k in ("OK", "KNOWN", "DIFF", "SKIP")}
     print(f"{len(results)} checks: " + ", ".join(f"{v} {k}" for k, v in count.items()))
-    return 0
+    return 1 if count["DIFF"] else 0
 
 
 if __name__ == "__main__":

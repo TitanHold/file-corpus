@@ -20,6 +20,7 @@ the SQLite ones is byte-identical on every platform.
 from __future__ import annotations
 
 import binascii
+import contextlib
 import hashlib
 import json
 import os
@@ -31,7 +32,8 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "formats")
-SPEC = json.load(open(os.path.join(ROOT, "source", "spec.json"), encoding="utf-8"))
+with open(os.path.join(ROOT, "source", "spec.json"), encoding="utf-8") as _sf:
+    SPEC = json.load(_sf)
 
 # ================================================================ values
 
@@ -1086,113 +1088,112 @@ def chunk_rows() -> List[Tuple]:
 
 
 def build_sqlite(d: Dict, path: str) -> Dict:
-    tmpdir = tempfile.mkdtemp()
-    tmp = os.path.join(tmpdir, "db.sqlite")
-    con = sqlite3.connect(tmp, isolation_level=None)
-    x = con.execute
-    x("PRAGMA secure_delete = ON")  # zero freed space, so the bytes don't depend on SQLite's scratch data
     info: Dict[str, Any] = {"queries": []}
-    i = d["id"]
-    if i == "d01-schema-objects":
-        x("PRAGMA user_version = 20261210")
-        x("PRAGMA application_id = 1296385860")  # 'MODE'
-        x("BEGIN")
-        x("CREATE TABLE items (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price REAL, raw BLOB, note TEXT,"
-          " name_len INTEGER GENERATED ALWAYS AS (length(name)) VIRTUAL)")
-        x("CREATE TABLE kv (k TEXT PRIMARY KEY, v ANY) WITHOUT ROWID")
-        x("CREATE TABLE strict_t (a INTEGER, b TEXT, c BLOB, d REAL, e ANY) STRICT")
-        x("CREATE INDEX items_name ON items(name)")
-        x("CREATE VIEW cheap AS SELECT id, name FROM items WHERE price < 2")
-        x("CREATE TABLE audit (item_id INTEGER, action TEXT)")
-        x("CREATE TRIGGER items_ins AFTER INSERT ON items BEGIN INSERT INTO audit VALUES (new.id, 'insert'); END")
-        x("INSERT INTO items (id, name, price, raw, note) VALUES (1, 'apple', 1.5, x'00ff10', NULL),"
-          " (2, 'café 日本 \U0001F600', -0.0, x'', 'emoji and CJK'), (3, '', 1e300, NULL, ''),"
-          " (9223372036854775807, 'max rowid', 2.5, zeroblob(4), 'largest rowid')")
-        x("INSERT INTO kv VALUES ('int', 42), ('real', 3.25), ('text', 'x'), ('blob', x'cafe'), ('null', NULL)")
-        x("INSERT INTO strict_t VALUES (-9223372036854775808, 'min int', x'01', 0.1, 'any')")
-        x("COMMIT")
-        info["queries"] = [
-            ["SELECT id, name, price, hex(raw), note, name_len FROM items ORDER BY id", None],
-            ["SELECT k, typeof(v), quote(v) FROM kv ORDER BY k", None],
-            ["SELECT a, b, hex(c), d, e FROM strict_t", None],
-            ["SELECT * FROM cheap ORDER BY id", None],
-            ["SELECT item_id, action FROM audit ORDER BY item_id", None],
-            ["SELECT type, name, tbl_name FROM sqlite_schema ORDER BY name", None],
-        ]
-        info["tables_for_btree_check"] = ["items"]
-    elif i == "d02-fts5-rag-index":
-        x("BEGIN")
-        x("""CREATE TABLE chunks (rowid INTEGER PRIMARY KEY AUTOINCREMENT, id TEXT NOT NULL, domain TEXT NOT NULL,
+    with tempfile.TemporaryDirectory() as tmpdir:
+        tmp = os.path.join(tmpdir, "db.sqlite")
+        with contextlib.closing(sqlite3.connect(tmp, isolation_level=None)) as con:
+            x = con.execute
+            x("PRAGMA secure_delete = ON")  # zero freed space, so the bytes don't depend on SQLite's scratch data
+            i = d["id"]
+            if i == "d01-schema-objects":
+                x("PRAGMA user_version = 20261210")
+                x("PRAGMA application_id = 1296385860")  # 'MODE'
+                x("BEGIN")
+                x("CREATE TABLE items (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price REAL, raw BLOB, note TEXT,"
+                  " name_len INTEGER GENERATED ALWAYS AS (length(name)) VIRTUAL)")
+                x("CREATE TABLE kv (k TEXT PRIMARY KEY, v ANY) WITHOUT ROWID")
+                x("CREATE TABLE strict_t (a INTEGER, b TEXT, c BLOB, d REAL, e ANY) STRICT")
+                x("CREATE INDEX items_name ON items(name)")
+                x("CREATE VIEW cheap AS SELECT id, name FROM items WHERE price < 2")
+                x("CREATE TABLE audit (item_id INTEGER, action TEXT)")
+                x("CREATE TRIGGER items_ins AFTER INSERT ON items BEGIN INSERT INTO audit VALUES (new.id, 'insert'); END")
+                x("INSERT INTO items (id, name, price, raw, note) VALUES (1, 'apple', 1.5, x'00ff10', NULL),"
+                  " (2, 'café 日本 \U0001F600', -0.0, x'', 'emoji and CJK'), (3, '', 1e300, NULL, ''),"
+                  " (9223372036854775807, 'max rowid', 2.5, zeroblob(4), 'largest rowid')")
+                x("INSERT INTO kv VALUES ('int', 42), ('real', 3.25), ('text', 'x'), ('blob', x'cafe'), ('null', NULL)")
+                x("INSERT INTO strict_t VALUES (-9223372036854775808, 'min int', x'01', 0.1, 'any')")
+                x("COMMIT")
+                info["queries"] = [
+                    ["SELECT id, name, price, hex(raw), note, name_len FROM items ORDER BY id", None],
+                    ["SELECT k, typeof(v), quote(v) FROM kv ORDER BY k", None],
+                    ["SELECT a, b, hex(c), d, e FROM strict_t", None],
+                    ["SELECT * FROM cheap ORDER BY id", None],
+                    ["SELECT item_id, action FROM audit ORDER BY item_id", None],
+                    ["SELECT type, name, tbl_name FROM sqlite_schema ORDER BY name", None],
+                ]
+                info["tables_for_btree_check"] = ["items"]
+            elif i == "d02-fts5-rag-index":
+                x("BEGIN")
+                x("""CREATE TABLE chunks (rowid INTEGER PRIMARY KEY AUTOINCREMENT, id TEXT NOT NULL, domain TEXT NOT NULL,
              source_id TEXT NOT NULL, version TEXT NOT NULL, in_force INTEGER NOT NULL, title TEXT NOT NULL,
              section TEXT NOT NULL, path TEXT NOT NULL, url TEXT NOT NULL, license TEXT NOT NULL,
              approx_tokens INTEGER NOT NULL, text TEXT NOT NULL)""")
-        x("""CREATE VIRTUAL TABLE chunks_fts USING fts5(title, section, text, content='chunks',
+                x("""CREATE VIRTUAL TABLE chunks_fts USING fts5(title, section, text, content='chunks',
              content_rowid='rowid', tokenize='porter unicode61')""")
-        x("CREATE TABLE lineages (id TEXT PRIMARY KEY, domain TEXT NOT NULL, topic TEXT NOT NULL,"
-          " summary TEXT NOT NULL, chain_json TEXT NOT NULL)")
-        con.executemany("INSERT INTO chunks (id, domain, source_id, version, in_force, title, section, path,"
-                        " url, license, approx_tokens, text) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", chunk_rows())
-        x("INSERT INTO chunks_fts (rowid, title, section, text) SELECT rowid, title, section, text FROM chunks")
-        x("INSERT INTO lineages VALUES ('tcp', 'rfcs', 'TCP', 'RFC 793 superseded by RFC 9293',"
-          " '[{\"id\":\"rfc793\"},{\"id\":\"rfc9293\"}]')")
-        x("COMMIT")
-        info["queries"] = [
-            ["SELECT c.id FROM chunks_fts JOIN chunks c ON c.rowid = chunks_fts.rowid"
-             " WHERE chunks_fts MATCH '\"transmission\" AND \"control\"' ORDER BY c.id", None],
-            ["SELECT count(*) FROM chunks_fts WHERE chunks_fts MATCH 'stem*'", None],
-            ["SELECT id, in_force FROM chunks WHERE domain = 'rfcs' ORDER BY id", None],
-            ["SELECT name FROM sqlite_schema WHERE name LIKE 'chunks_fts%' ORDER BY name", None],
-        ]
-    elif i == "d03-utf16le":
-        x("PRAGMA encoding = 'UTF-16le'")
-        x("BEGIN")
-        x("CREATE TABLE words (id INTEGER PRIMARY KEY, word TEXT)")
-        x("INSERT INTO words VALUES (1, 'plain'), (2, 'café'), (3, '日本語'),"
-          " (4, '\U0001F600 astral'), (5, 'שלום')")
-        x("COMMIT")
-        info["queries"] = [["SELECT id, word, length(word) FROM words ORDER BY id", None],
-                           ["PRAGMA encoding", None]]
-        info["tables_for_btree_check"] = ["words"]
-    elif i == "d04-overflow-small-pages":
-        x("PRAGMA page_size = 512")
-        x("BEGIN")
-        x("CREATE TABLE big (id INTEGER PRIMARY KEY, label TEXT, payload BLOB)")
-        blob = bytes((k * 31 + 7) % 256 for k in range(20000))
-        x("INSERT INTO big VALUES (1, ?, ?)", ("x" * 5000, blob))
-        for k in range(2, 202):
-            x("INSERT INTO big VALUES (?, ?, ?)", (k, f"row {k}", bytes([k % 256]) * (k % 40)))
-        x("COMMIT")
-        info["queries"] = [["SELECT id, length(label), length(payload), hex(substr(payload, 19990, 11))"
-                            " FROM big WHERE id = 1", None],
-                           ["SELECT count(*), sum(length(payload)) FROM big", None],
-                           ["PRAGMA page_size", None]]
-        info["tables_for_btree_check"] = ["big"]
-        info["payload_sha256"] = sha256(blob)
-    elif i == "d05-freelist-autovacuum":
-        x("PRAGMA auto_vacuum = INCREMENTAL")
-        x("PRAGMA page_size = 1024")
-        x("BEGIN")
-        x("CREATE TABLE t (id INTEGER PRIMARY KEY, body TEXT)")
-        for k in range(1, 301):
-            x("INSERT INTO t VALUES (?, ?)", (k, f"row {k} " + "abcdefgh" * 20))
-        x("COMMIT")
-        x("DELETE FROM t WHERE id > 100")
-        info["queries"] = [["SELECT count(*), max(id) FROM t", None], ["PRAGMA auto_vacuum", None],
-                           ["PRAGMA freelist_count", None], ["PRAGMA page_count", None]]
-    elif i == "d06-json-jsonb":
-        x("BEGIN")
-        x("CREATE TABLE docs (id INTEGER PRIMARY KEY, as_text TEXT, as_jsonb BLOB)")
-        for k, doc in enumerate(['{"a":1,"b":[true,null,"x"]}', '{"nested":{"deep":{"k":"café"}}}',
-                                 '[1,2.5,-3e10,"\\u00e9"]', '{}']):
-            x("INSERT INTO docs VALUES (?, ?, jsonb(?))", (k + 1, doc, doc))
-        x("COMMIT")
-        info["queries"] = [["SELECT id, as_text, hex(as_jsonb), json(as_jsonb) FROM docs ORDER BY id", None],
-                           ["SELECT json_extract(as_jsonb, '$.nested.deep.k') FROM docs WHERE id = 2", None]]
-    for q in info["queries"]:
-        q[1] = [list(r) for r in con.execute(q[0]).fetchall()]
-    con.close()
-    raw = bytearray(open(tmp, "rb").read())
-    shutil.rmtree(tmpdir)
+                x("CREATE TABLE lineages (id TEXT PRIMARY KEY, domain TEXT NOT NULL, topic TEXT NOT NULL,"
+                  " summary TEXT NOT NULL, chain_json TEXT NOT NULL)")
+                con.executemany("INSERT INTO chunks (id, domain, source_id, version, in_force, title, section, path,"
+                                " url, license, approx_tokens, text) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", chunk_rows())
+                x("INSERT INTO chunks_fts (rowid, title, section, text) SELECT rowid, title, section, text FROM chunks")
+                x("INSERT INTO lineages VALUES ('tcp', 'rfcs', 'TCP', 'RFC 793 superseded by RFC 9293',"
+                  " '[{\"id\":\"rfc793\"},{\"id\":\"rfc9293\"}]')")
+                x("COMMIT")
+                info["queries"] = [
+                    ["SELECT c.id FROM chunks_fts JOIN chunks c ON c.rowid = chunks_fts.rowid"
+                     " WHERE chunks_fts MATCH '\"transmission\" AND \"control\"' ORDER BY c.id", None],
+                    ["SELECT count(*) FROM chunks_fts WHERE chunks_fts MATCH 'stem*'", None],
+                    ["SELECT id, in_force FROM chunks WHERE domain = 'rfcs' ORDER BY id", None],
+                    ["SELECT name FROM sqlite_schema WHERE name LIKE 'chunks_fts%' ORDER BY name", None],
+                ]
+            elif i == "d03-utf16le":
+                x("PRAGMA encoding = 'UTF-16le'")
+                x("BEGIN")
+                x("CREATE TABLE words (id INTEGER PRIMARY KEY, word TEXT)")
+                x("INSERT INTO words VALUES (1, 'plain'), (2, 'café'), (3, '日本語'),"
+                  " (4, '\U0001F600 astral'), (5, 'שלום')")
+                x("COMMIT")
+                info["queries"] = [["SELECT id, word, length(word) FROM words ORDER BY id", None],
+                                   ["PRAGMA encoding", None]]
+                info["tables_for_btree_check"] = ["words"]
+            elif i == "d04-overflow-small-pages":
+                x("PRAGMA page_size = 512")
+                x("BEGIN")
+                x("CREATE TABLE big (id INTEGER PRIMARY KEY, label TEXT, payload BLOB)")
+                blob = bytes((k * 31 + 7) % 256 for k in range(20000))
+                x("INSERT INTO big VALUES (1, ?, ?)", ("x" * 5000, blob))
+                for k in range(2, 202):
+                    x("INSERT INTO big VALUES (?, ?, ?)", (k, f"row {k}", bytes([k % 256]) * (k % 40)))
+                x("COMMIT")
+                info["queries"] = [["SELECT id, length(label), length(payload), hex(substr(payload, 19990, 11))"
+                                    " FROM big WHERE id = 1", None],
+                                   ["SELECT count(*), sum(length(payload)) FROM big", None],
+                                   ["PRAGMA page_size", None]]
+                info["tables_for_btree_check"] = ["big"]
+                info["payload_sha256"] = sha256(blob)
+            elif i == "d05-freelist-autovacuum":
+                x("PRAGMA auto_vacuum = INCREMENTAL")
+                x("PRAGMA page_size = 1024")
+                x("BEGIN")
+                x("CREATE TABLE t (id INTEGER PRIMARY KEY, body TEXT)")
+                for k in range(1, 301):
+                    x("INSERT INTO t VALUES (?, ?)", (k, f"row {k} " + "abcdefgh" * 20))
+                x("COMMIT")
+                x("DELETE FROM t WHERE id > 100")
+                info["queries"] = [["SELECT count(*), max(id) FROM t", None], ["PRAGMA auto_vacuum", None],
+                                   ["PRAGMA freelist_count", None], ["PRAGMA page_count", None]]
+            elif i == "d06-json-jsonb":
+                x("BEGIN")
+                x("CREATE TABLE docs (id INTEGER PRIMARY KEY, as_text TEXT, as_jsonb BLOB)")
+                for k, doc in enumerate(['{"a":1,"b":[true,null,"x"]}', '{"nested":{"deep":{"k":"café"}}}',
+                                         '[1,2.5,-3e10,"\\u00e9"]', '{}']):
+                    x("INSERT INTO docs VALUES (?, ?, jsonb(?))", (k + 1, doc, doc))
+                x("COMMIT")
+                info["queries"] = [["SELECT id, as_text, hex(as_jsonb), json(as_jsonb) FROM docs ORDER BY id", None],
+                                   ["SELECT json_extract(as_jsonb, '$.nested.deep.k') FROM docs WHERE id = 2", None]]
+            for q in info["queries"]:
+                q[1] = [list(r) for r in con.execute(q[0]).fetchall()]
+        with open(tmp, "rb") as f:
+            raw = bytearray(f.read())
     raw[96:100] = struct.pack(">I", SQLITE_VERSION_FIELD)
     write(path, bytes(raw))
     hdr = bytes(raw[:100])

@@ -23,8 +23,14 @@ from typing import Any, Callable, Dict, List
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "formats")
-MANIFEST = json.load(open(os.path.join(ROOT, "manifest.json"), encoding="utf-8"))
+with open(os.path.join(ROOT, "manifest.json"), encoding="utf-8") as _mf:
+    MANIFEST = json.load(_mf)
 results: List[str] = []
+
+
+def check(cond: bool, msg: Any = "") -> None:
+    if not cond:
+        raise AssertionError(msg)
 
 
 def digest(vals: List[Any], kind: str) -> str:
@@ -73,7 +79,7 @@ def with_numpy() -> None:
     for it in items("npy"):
         def one(it: Dict = it) -> None:
             a = np.load(path(it), allow_pickle=False)
-            assert list(a.shape) == it["shape"], a.shape
+            check(list(a.shape) == it["shape"], a.shape)
             if "values_sha256" in it:
                 if a.dtype.kind == "c":
                     vals = [float(x) for z in a.ravel() for x in (z.real, z.imag)]
@@ -81,17 +87,17 @@ def with_numpy() -> None:
                 else:
                     vals = a.ravel(order="C").tolist()
                     k = {"f": "float", "i": "int", "b": "bool"}[a.dtype.kind]
-                assert digest(vals, k) == it["values_sha256"], "values"
+                check(digest(vals, k) == it["values_sha256"], "values")
             elif "strings" in it:
-                assert a.tolist() == it["strings"]
+                check(a.tolist() == it["strings"], "strings")
             else:
-                assert [list(r) if not isinstance(r, tuple) else [x.decode() if isinstance(x, bytes) else x for x in r]
-                        for r in a.tolist()] == it["records"]
+                check([list(r) if not isinstance(r, tuple) else [x.decode() if isinstance(x, bytes) else x for x in r]
+                       for r in a.tolist()] == it["records"], "records")
         report("numpy", it["id"], one)
     for it in items("npz"):
         def one(it: Dict = it) -> None:
             with np.load(path(it), allow_pickle=False) as z:
-                assert [n + ".npy" for n in z.files] == [m["name"] for m in it["members"]]
+                check([n + ".npy" for n in z.files] == [m["name"] for m in it["members"]], "members")
                 for m in it["members"]:
                     z[m["name"][:-4]]
         report("numpy", it["id"], one)
@@ -114,13 +120,13 @@ def with_safetensors() -> None:
                 return
             for f, e in zip(files, exp):
                 with safe_open(os.path.join(OUT, f), framework=framework) as st:
-                    assert (st.metadata() or None) == e["metadata"], "metadata"
+                    check((st.metadata() or None) == e["metadata"], "metadata")
                     for t in e["tensors"]:
                         x = st.get_tensor(t["name"])
                         vals = x.float().flatten().tolist() if framework == "pt" and kind_of(t["dtype"]) == "float" \
                             else x.flatten().tolist() if framework == "pt" else x.ravel().tolist()
-                        assert list(x.shape) == t["shape"], t["name"]
-                        assert digest(vals, kind_of(t["dtype"])) == t["values_sha256"], t["name"]
+                        check(list(x.shape) == t["shape"], t["name"])
+                        check(digest(vals, kind_of(t["dtype"])) == t["values_sha256"], t["name"])
         report("safetensors", it["id"], one)
 
 
@@ -147,9 +153,9 @@ def with_gguf() -> None:
             for k, exp in enumerate(it.get("shards") or [it]):
                 r = GGUFReader(path(it, k))
                 keys = [f.name for f in r.fields.values() if not f.name.startswith("GGUF.")]
-                assert keys == [m["key"] for m in exp["metadata"]], "metadata keys"
+                check(keys == [m["key"] for m in exp["metadata"]], "metadata keys")
                 for t, x in zip(r.tensors, exp["tensors"]):
-                    assert t.name == x["name"] and t.tensor_type.name == x["ggml_type"], t.name
+                    check(t.name == x["name"] and t.tensor_type.name == x["ggml_type"], t.name)
                     if t.data.dtype.kind == "f":
                         # Unquantized F16/F32/F64 (including big-endian >f4/>f2): convert directly without
                         # gguf.quants.dequantize, which lacks F64 and reinterprets big-endian via .view().
@@ -158,7 +164,7 @@ def with_gguf() -> None:
                         vals = dequantize(t.data, t.tensor_type).astype(np.float64).ravel().tolist()
                     else:
                         vals = np.asarray(t.data).ravel().tolist()
-                    assert digest(vals, kind_of(x["ggml_type"])) == x["values_sha256"], t.name
+                    check(digest(vals, kind_of(x["ggml_type"])) == x["values_sha256"], t.name)
         report("gguf-py", it["id"], one)
 
 
@@ -171,12 +177,12 @@ def with_torch() -> None:
                 must_fail(lambda: torch.load(path(it), weights_only=True))
                 return
             sd = torch.load(path(it), weights_only=True)
-            assert list(sd) == [t["name"] for t in it["tensors"]]
+            check(list(sd) == [t["name"] for t in it["tensors"]], "tensor names")
             for t in it["tensors"]:
                 x = sd[t["name"]]
-                assert list(x.shape) == t["size"] and list(x.stride()) == t["stride"], t["name"]
+                check(list(x.shape) == t["size"] and list(x.stride()) == t["stride"], t["name"])
                 vals = (x.double() if kind_of(t["dtype"]) == "float" else x).flatten().tolist()
-                assert digest(vals, kind_of(t["dtype"])) == t["values_sha256"], t["name"]
+                check(digest(vals, kind_of(t["dtype"])) == t["values_sha256"], t["name"])
         report("torch", it["id"], one)
 
 
@@ -187,10 +193,10 @@ def with_pyarrow() -> None:
         def one(it: Dict = it) -> None:
             tbl = pq.read_table(path(it))
             rows = [list(r.values()) for r in tbl.to_pylist()]
-            assert rows == it["rows"], "rows"
+            check(rows == it["rows"], "rows")
             md = pq.ParquetFile(path(it)).metadata
             if "row_groups" in it:
-                assert [md.row_group(k).num_rows for k in range(md.num_row_groups)] == it["row_groups"]
+                check([md.row_group(k).num_rows for k in range(md.num_row_groups)] == it["row_groups"], "row_groups")
         report("pyarrow", it["id"], one)
 
 
