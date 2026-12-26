@@ -32,9 +32,15 @@ from typing import List
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "formats")
-M = json.load(open(os.path.join(ROOT, "manifest.json"), encoding="utf-8"))
+with open(os.path.join(ROOT, "manifest.json"), encoding="utf-8") as _mf:
+    M = json.load(_mf)
 BY = {it["id"]: it for it in M["items"]}
 results: List[str] = []
+
+
+def read_bytes(rel: str) -> bytes:
+    with open(path(rel), "rb") as f:
+        return f.read()
 
 
 def report(status: str, what: str, detail: str = "") -> None:
@@ -48,7 +54,7 @@ def path(rel: str) -> str:
 
 
 def run(cmd: List[str], **kw) -> subprocess.CompletedProcess:
-    return subprocess.run(cmd, capture_output=True, text=True, **kw)
+    return subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", **kw)
 
 
 def have(tool: str) -> bool:
@@ -124,28 +130,31 @@ def openssl_checks(tmp: str) -> None:
     report("OK" if ok else "DIFF", "openssl x509 c02: serial, extendedKeyUsage")
     r = subprocess.run(["openssl", "crl2pkcs7", "-nocrl", "-certfile", path(BY["c03-ca-bundle-pem"]["file"]),
                         "-outform", "DER"], capture_output=True)
-    same = r.stdout == open(path(BY["c04-chain-p7b"]["file"]), "rb").read()
+    same = r.stdout == read_bytes(BY["c04-chain-p7b"]["file"])
     report("OK" if same else "DIFF", "c04 is byte for byte what openssl crl2pkcs7 writes from c03")
     c05 = BY["c05-release-txt-p7s"]
     r = run(["openssl", "cms", "-verify", "-binary", "-inform", "DER", "-in", path(c05["file"]), "-content",
              path(c05["content_file"]), "-CAfile", root_pem, "-purpose", "any", "-out", os.devnull])
     report("OK" if r.returncode == 0 else "DIFF", "openssl cms -verify c05", r.stderr.strip()[:200])
     ko = BY["x04-corpus-test-ko"]
-    d = open(path(ko["file"]), "rb").read()
+    d = read_bytes(ko["file"])
     n = ko["unsigned_bytes"]
     sig_len = ko["signature"]["bytes"]
     mod, sig = os.path.join(tmp, "mod"), os.path.join(tmp, "mod.p7")
-    open(mod, "wb").write(d[:n])
-    open(sig, "wb").write(d[n:n + sig_len])
+    with open(mod, "wb") as f:
+        f.write(d[:n])
+    with open(sig, "wb") as f:
+        f.write(d[n:n + sig_len])
     r = run(["openssl", "cms", "-verify", "-binary", "-inform", "DER", "-in", sig, "-content", mod, "-certfile", leaf,
              "-CAfile", root_pem, "-purpose", "any", "-out", os.devnull])
     report("OK" if r.returncode == 0 else "DIFF", "openssl cms -verify x04 module signature", r.stderr.strip()[:200])
     efi = BY["p03-bootx64-efi-signed"]
-    pe = open(path(efi["file"]), "rb").read()
+    pe = read_bytes(efi["file"])
     a = efi["authenticode"]
     blob = pe[a["cert_table_offset"] + 8:a["cert_table_offset"] + a["cert_table_size"]]
     auth = os.path.join(tmp, "auth.p7")
-    open(auth, "wb").write(blob[:int.from_bytes(blob[2:4], "big") + 4])
+    with open(auth, "wb") as f:
+        f.write(blob[:int.from_bytes(blob[2:4], "big") + 4])
     r = run(["openssl", "smime", "-verify", "-inform", "DER", "-in", auth, "-noverify", "-out", os.devnull])
     report("KNOWN" if "digest failure" in r.stderr else "DIFF", "openssl smime -verify p03",
            "digest failure, as expected: Authenticode's messageDigest covers SpcIndirectDataContent without its "
@@ -165,8 +174,8 @@ def cryptography_checks() -> None:
     except ImportError:
         report("SKIP", "cryptography", "not installed")
         return
-    root = x509.load_der_x509_certificate(open(path(BY["c01-test-root-ca-der"]["file"]), "rb").read())
-    leaf = x509.load_pem_x509_certificate(open(path(BY["c02-test-code-signing-pem"]["file"]), "rb").read())
+    root = x509.load_der_x509_certificate(read_bytes(BY["c01-test-root-ca-der"]["file"]))
+    leaf = x509.load_pem_x509_certificate(read_bytes(BY["c02-test-code-signing-pem"]["file"]))
     try:
         leaf.verify_directly_issued_by(root)
         root.verify_directly_issued_by(root)
@@ -175,18 +184,24 @@ def cryptography_checks() -> None:
         report("DIFF", "cryptography: chain", str(e))
     with warnings.catch_warnings(record=True) as w:
         warnings.simplefilter("always")
-        certs = pkcs7.load_der_pkcs7_certificates(open(path(BY["c04-chain-p7b"]["file"]), "rb").read())
+        certs = pkcs7.load_der_pkcs7_certificates(read_bytes(BY["c04-chain-p7b"]["file"]))
     ber = any("BER" in str(x.message) for x in w)
-    report("KNOWN" if ber and len(certs) == 2 else "DIFF", "cryptography: c04",
-           "parsed with a warning: openssl writes the certificates SET in file order (leaf, root), not DER "
-           "sorted order, and cryptography falls back to BER" if ber else f"{len(certs)} certificates, no warning")
-    key, cert, extra = pkcs12.load_key_and_certificates(open(path(BY["c06-code-signing-p12"]["file"]), "rb").read(),
+    certs_match = sorted(c.serial_number for c in certs) == sorted([root.serial_number, leaf.serial_number])
+    if certs_match and ber:
+        report("KNOWN", "cryptography: c04",
+               "parsed with a warning: openssl writes the certificates SET in file order (leaf, root), not DER "
+               "sorted order, and cryptography falls back to BER")
+    elif certs_match:
+        report("OK", "cryptography: c04", "2 matching certificates (OpenSSL backend parses unsorted SET without BER warning)")
+    else:
+        report("DIFF", "cryptography: c04", f"unexpected certificates: {[c.serial_number for c in certs]!r}")
+    key, cert, extra = pkcs12.load_key_and_certificates(read_bytes(BY["c06-code-signing-p12"]["file"]),
                                                         BY["c06-code-signing-p12"]["password"].encode())
     ok = cert == leaf and extra == [root] and key.public_key().public_numbers() == leaf.public_key().public_numbers()
     report("OK" if ok else "DIFF", "cryptography: c06 key, certificate and chain")
     # Authenticode: verify the RSA signature over the signed attributes with the embedded leaf
     efi = BY["p03-bootx64-efi-signed"]
-    pe = open(path(efi["file"]), "rb").read()
+    pe = read_bytes(efi["file"])
     a = efi["authenticode"]
     blob = pe[a["cert_table_offset"] + 8:a["cert_table_offset"] + a["cert_table_size"]]
     n = int.from_bytes(blob[2:4], "big") + 4
@@ -205,11 +220,11 @@ def cryptography_checks() -> None:
         report("OK", "cryptography: p03 Authenticode signature over its signed attributes")
     except Exception as e:  # noqa: BLE001
         report("DIFF", "cryptography: p03 Authenticode signature", str(e))
-    payload = open(path("sig/s01-release.txt"), "rb").read()
+    payload = read_bytes("sig/s01-release.txt")
     for iid in ("s01-minisign", "s02-minisign-legacy"):
         it = BY[iid]
-        pub = base64.b64decode(open(path(it["pubkey_file"]), "rb").read().split(b"\n")[1])
-        lines = open(path(it["file"]), "rb").read().split(b"\n")
+        pub = base64.b64decode(read_bytes(it["pubkey_file"]).split(b"\n")[1])
+        lines = read_bytes(it["file"]).split(b"\n")
         sig = base64.b64decode(lines[1])
         msg = hashlib.blake2b(payload, digest_size=64).digest() if sig[:2] == b"ED" else payload
         pk = ed25519.Ed25519PublicKey.from_public_bytes(pub[10:])
@@ -220,8 +235,8 @@ def cryptography_checks() -> None:
         except Exception as e:  # noqa: BLE001
             report("DIFF", f"cryptography Ed25519: {iid}", str(e))
     it = BY["s03-signify"]
-    pub = base64.b64decode(open(path(it["pubkey_file"]), "rb").read().split(b"\n")[1])
-    sig = base64.b64decode(open(path(it["file"]), "rb").read().split(b"\n")[1])
+    pub = base64.b64decode(read_bytes(it["pubkey_file"]).split(b"\n")[1])
+    sig = base64.b64decode(read_bytes(it["file"]).split(b"\n")[1])
     try:
         ed25519.Ed25519PublicKey.from_public_bytes(pub[10:]).verify(sig[10:], payload)
         report("OK", "cryptography Ed25519: s03 signify")
@@ -252,7 +267,7 @@ def main() -> int:
     file_checks()
     count = {k: sum(1 for r in results if r.startswith(k)) for k in ("OK", "KNOWN", "DIFF", "SKIP")}
     print(f"{len(results)} checks: " + ", ".join(f"{v} {k}" for k, v in count.items()))
-    return 0
+    return 1 if count["DIFF"] else 0
 
 
 if __name__ == "__main__":

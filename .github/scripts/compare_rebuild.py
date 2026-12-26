@@ -55,6 +55,7 @@ def same_stream(path: str, old: bytes, new: bytes) -> bool:
     return lzma.decompress(old, format=fmt) == lzma.decompress(new, format=fmt)
 
 
+GZIP_EXTENSIONS = (".gz", ".tgz", ".svgz", ".mgz")
 STREAM_EXTENSIONS = (".bz2", ".xz", ".lzma")
 ZIP_EXTENSIONS = (".zip", ".docx", ".xlsx", ".odt", ".ods")
 ZIP_FIELDS = ("filename", "date_time", "compress_type", "comment", "extra", "create_system",
@@ -87,7 +88,7 @@ def main(paths: list[str]) -> int:
         with open(path, "rb") as f:
             new = f.read()
         try:
-            if path.endswith((".gz", ".tgz")) and same_gzip(old, new):
+            if path.endswith(GZIP_EXTENSIONS) and same_gzip(old, new):
                 equivalent.append(path)
                 continue
             if path.endswith(ZIP_EXTENSIONS) and same_zip(old, new):
