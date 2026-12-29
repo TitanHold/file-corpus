@@ -2,12 +2,18 @@
 """Regression tests for repository scripts in TitanHold/file-corpus."""
 from __future__ import annotations
 
+import email.header
+import email.message
 import gzip
 import importlib.util
+import os
 import pathlib
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[2]
 
@@ -52,6 +58,67 @@ class TestCorpusScripts(unittest.TestCase):
 
         parsed = cr.parse_porcelain_z(b" M a.txt\x00R  new.txt\x00old.txt\x00")
         self.assertEqual(parsed, [(" M", "a.txt"), ("R ", "new.txt")])
+
+    def test_email_build_corpus_fails_fast_on_windows_without_deleting_formats(self) -> None:
+        for mod_name, rel_path in (
+            ("enron_mini_build_corpus", "email/enron-mini/build_corpus.py"),
+            ("mime_edge_build_corpus", "email/mime-edge/build_corpus.py"),
+        ):
+            with self.subTest(script=rel_path), tempfile.TemporaryDirectory() as tmp:
+                tmp_path = pathlib.Path(tmp)
+                formats_dir = tmp_path / "formats"
+                formats_dir.mkdir()
+                sentinel = formats_dir / "sentinel.txt"
+                sentinel.write_text("keep-me", encoding="utf-8")
+
+                # 1. In-process check (runs identically on Linux CI and Windows):
+                mod = _load_module(mod_name, rel_path)
+                with mock.patch.object(mod, "OUT", str(formats_dir)), mock.patch.object(
+                    mod.os, "name", "nt"
+                ):
+                    with self.assertRaises(SystemExit) as ctx:
+                        mod.main()
+                    self.assertNotEqual(ctx.exception.code, 0)
+                    self.assertTrue(sentinel.exists(), f"{rel_path} deleted {formats_dir} on Windows")
+
+                # 2. Isolated subprocess check simulating `os.name == 'nt'` CLI execution:
+                copied_script = tmp_path / "build_corpus.py"
+                shutil.copy2(REPO_ROOT / rel_path, copied_script)
+                runner = (
+                    "import os, runpy, sys; "
+                    "os.name = 'nt'; "
+                    "sys.argv = [sys.argv[1]]; "
+                    "runpy.run_path(sys.argv[1], run_name='__main__')"
+                )
+                proc = subprocess.run(
+                    [sys.executable, "-c", runner, str(copied_script)],
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+                self.assertNotEqual(proc.returncode, 0)
+                self.assertTrue(sentinel.exists(), f"{rel_path} subprocess deleted {formats_dir}")
+
+                # 3. Direct native Windows CLI invocation check:
+                if os.name == "nt":
+                    native_proc = subprocess.run(
+                        [sys.executable, "-I", str(REPO_ROOT / rel_path)],
+                        capture_output=True,
+                        text=True,
+                        check=False,
+                    )
+                    self.assertNotEqual(native_proc.returncode, 0)
+                    self.assertTrue((REPO_ROOT / rel_path).parent.joinpath("formats", "maildir.tar.gz").exists())
+
+    def test_mime_edge_envelope_from_handles_header_object(self) -> None:
+        mod = _load_module("mime_edge_build_corpus_hdr", "email/mime-edge/build_corpus.py")
+        msg = email.message.Message()
+        msg["From"] = email.header.Header("Avery Québec <avery@example.com>", "utf-8")
+        msg["Date"] = "Thu, 01 Jan 2026 00:00:00 +0000"
+        with mock.patch.object(mod.email, "message_from_bytes", return_value=msg):
+            sender, ts = mod.envelope_from(b"From: dummy\r\nDate: Thu, 01 Jan 2026 00:00:00 +0000\r\n\r\nhi\r\n")
+        self.assertEqual(sender, "avery@example.com")
+        self.assertEqual(ts, 1767225600.0)
 
 
 if __name__ == "__main__":

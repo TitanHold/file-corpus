@@ -59,7 +59,7 @@ def body_sha256(raw: bytes) -> str:
 
 def envelope_from(raw: bytes) -> Tuple[str, float]:
     parsed = email.message_from_bytes(raw, policy=policy.compat32)
-    sender = email.utils.parseaddr(parsed.get("From", ""))[1] or "MAILER-DAEMON"
+    sender = email.utils.parseaddr(str(parsed.get("From", "")))[1] or "MAILER-DAEMON"
     return sender, email.utils.parsedate_to_datetime(parsed.get("Date")).timestamp()
 
 
@@ -186,6 +186,12 @@ def write_emlx(msgs: List[Message]) -> None:
 
 
 def main() -> None:
+    if os.name == "nt":
+        raise SystemExit(
+            f"Refusing to rebuild {OUT} on Windows (os.name == 'nt'): "
+            "Maildir ':' filenames are incompatible with Windows and rebuilding here "
+            "would wipe committed formats/. Run on POSIX."
+        )
     msgs = load_messages()
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
