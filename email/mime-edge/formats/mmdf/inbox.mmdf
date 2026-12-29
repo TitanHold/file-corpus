@@ -528,7 +528,7 @@ Header edge cases only; the body is plain ASCII.
 
 
 
-From MAILER-DAEMON Mon Mar 23 09:30:00 2026
+From soren@example.dk Mon Mar 23 09:30:00 2026
 Message-ID: <17@mime-edge.example.com>
 Date: Mon, 23 Mar 2026 09:30:00 +0000
 From: Søren Kierkegård <soren@example.dk>
