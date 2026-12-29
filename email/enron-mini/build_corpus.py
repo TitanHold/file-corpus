@@ -99,7 +99,7 @@ def by_folder(msgs: List[Message]) -> Dict[Tuple[str, Tuple[str, ...]], List[Mes
 
 def envelope_from(raw: bytes) -> Tuple[str, float]:
     parsed = email.message_from_bytes(raw, policy=policy.compat32)
-    sender = email.utils.parseaddr(parsed.get("From", ""))[1] or "MAILER-DAEMON"
+    sender = email.utils.parseaddr(str(parsed.get("From", "")))[1] or "MAILER-DAEMON"
     try:
         ts = email.utils.parsedate_to_datetime(parsed.get("Date")).timestamp()
     except Exception:
@@ -338,6 +338,12 @@ MSGS: List[Message] = []
 
 def main() -> None:
     global MSGS, SOURCE
+    if os.name == "nt":
+        raise SystemExit(
+            f"Refusing to rebuild {OUT} on Windows (os.name == 'nt'): "
+            "Maildir ':' and CMU trailing '.' filenames are incompatible with Windows "
+            "and rebuilding here would wipe committed formats/. Run on POSIX."
+        )
     with tempfile.TemporaryDirectory(prefix="enron-src-") as workdir:
         with tarfile.open(SOURCE_ARCHIVE) as t:
             t.extractall(workdir, filter="data")
