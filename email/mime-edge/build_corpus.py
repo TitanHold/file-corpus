@@ -215,7 +215,7 @@ def main() -> None:
         "attachments": sum(e["attachments"] for e, _ in msgs),
         "messages": entries,
     }
-    with open(os.path.join(ROOT, "manifest.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "manifest.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(manifest, f, indent=1, ensure_ascii=False)
         f.write("\n")
     print(f"Built {len(msgs)} messages into {OUT}")

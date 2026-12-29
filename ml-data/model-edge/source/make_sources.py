@@ -394,7 +394,7 @@ NUMPY: List[Dict] = [
     {"id": "n12-f2", "file": "numpy/n12-f2.npy", "version": [1, 0],
      "covers": ["'<f2' half precision"], "dtype": "<f2", "shape": [6], "values": ramp(6)},
     {"id": "n13-embedding-cache", "file": "numpy/n13-embedding-cache.npy", "version": [1, 0],
-     "covers": ["an embedding cache like guap-ai's eval_retrieval_embeddings.py writes: (8, 384) float32"],
+     "covers": ["an embedding cache like a local retrieval evaluator writes: (8, 384) float32"],
      "dtype": "<f4", "shape": [8, 384], "values": ramp(7)},
     {"id": "z01-npz-stored", "file": "numpy/z01-npz-stored.npz", "kind": "npz",
      "covers": ["np.savez: a stored zip of .npy members (arr_0.npy, named keys), with Zip64 extra fields"
@@ -489,7 +489,7 @@ SQLITE: List[Dict] = [
                 " STRICT table, an index, a view, a trigger and a generated column",
                 "user_version and application_id set in the header"]},
     {"id": "d02-fts5-rag-index", "file": "sqlite/d02-fts5-rag-index.sqlite",
-     "covers": ["guap-ai's offline RAG index schema: chunks table + external-content FTS5 table"
+     "covers": ["an offline RAG index schema: chunks table + external-content FTS5 table"
                 " (porter unicode61) + lineages; the FTS5 shadow tables (_data, _idx, _docsize, _config)"]},
     {"id": "d03-utf16le", "file": "sqlite/d03-utf16le.sqlite",
      "covers": ["database text encoding UTF-16le (header byte 56 = 2): every TEXT value and the schema"
@@ -509,7 +509,7 @@ SQLITE: List[Dict] = [
 
 JSONL: List[Dict] = [
     {"id": "j01-chatml-sft", "file": "jsonl/j01-chatml-sft.jsonl",
-     "covers": ["ChatML SFT records as guap-ai's build_dataset.py writes them: messages (system,"
+     "covers": ["ChatML SFT records for local fine-tuning pipelines: messages (system,"
                 " user, assistant) plus metadata", "LF line endings, final newline"]},
     {"id": "j02-bom-crlf-blank", "file": "jsonl/j02-bom-crlf-blank.jsonl",
      "covers": ["UTF-8 BOM before the first record", "CRLF line endings", "blank and whitespace-only"

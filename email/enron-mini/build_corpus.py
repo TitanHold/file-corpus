@@ -378,7 +378,7 @@ def main() -> None:
         },
         "messages": [manifest_entry(m) for m in MSGS],
     }
-    with open(os.path.join(ROOT, "manifest.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "manifest.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(manifest, f, indent=1, sort_keys=False)
         f.write("\n")
     print(f"Built {len(MSGS)} messages into {OUT}")
