@@ -76,6 +76,7 @@ def zip_bytes() -> bytes:
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
         info = zipfile.ZipInfo("notes/readme.txt", date_time=(2026, 1, 1, 0, 0, 0))
+        info.create_system = 3
         info.compress_type = zipfile.ZIP_DEFLATED
         z.writestr(info, "Zipped attachment used by the mime-edge corpus.\n")
     return buf.getvalue()
@@ -610,7 +611,7 @@ def main() -> None:
         with open(path, "wb") as f:
             f.write(m.render())
         expected.append(e)
-    with open(os.path.join(HERE, "expected.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(HERE, "expected.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(expected, f, indent=1, ensure_ascii=False)
         f.write("\n")
     print(f"Wrote {len(M)} messages to {OUT}")

@@ -1731,7 +1731,7 @@
     0
    ],
    "covers": [
-    "an embedding cache like guap-ai's eval_retrieval_embeddings.py writes: (8, 384) float32"
+    "an embedding cache like a local retrieval evaluator writes: (8, 384) float32"
    ],
    "dtype": "<f4",
    "shape": [
@@ -2105,7 +2105,7 @@
    "id": "d02-fts5-rag-index",
    "file": "sqlite/d02-fts5-rag-index.sqlite",
    "covers": [
-    "guap-ai's offline RAG index schema: chunks table + external-content FTS5 table (porter unicode61) + lineages; the FTS5 shadow tables (_data, _idx, _docsize, _config)"
+    "an offline RAG index schema: chunks table + external-content FTS5 table (porter unicode61) + lineages; the FTS5 shadow tables (_data, _idx, _docsize, _config)"
    ]
   },
   {
@@ -2145,7 +2145,7 @@
    "id": "j01-chatml-sft",
    "file": "jsonl/j01-chatml-sft.jsonl",
    "covers": [
-    "ChatML SFT records as guap-ai's build_dataset.py writes them: messages (system, user, assistant) plus metadata",
+    "ChatML SFT records for local fine-tuning pipelines: messages (system, user, assistant) plus metadata",
     "LF line endings, final newline"
    ]
   },
