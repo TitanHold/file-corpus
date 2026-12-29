@@ -193,8 +193,10 @@ def _trees_diff(left: str, right: str) -> str:
     def collect(base: str) -> dict[str, bytes]:
         out: dict[str, bytes] = {}
         for dirpath, dirnames, filenames in os.walk(base):
-            dirnames[:] = [d for d in dirnames if d != ".git"]
+            dirnames[:] = [d for d in dirnames if d not in (".git", "__pycache__")]
             for fn in filenames:
+                if fn.endswith((".pyc", ".pyo")):
+                    continue
                 full = os.path.join(dirpath, fn)
                 rel = os.path.relpath(full, base).replace("\\", "/")
                 with open(full, "rb") as f:
@@ -225,7 +227,11 @@ def tool_checks() -> None:
             continue
         with tempfile.TemporaryDirectory() as t:
             work = os.path.join(t, "w")
-            shutil.copytree(os.path.join(OUT, exp["applies_to"]), work)
+            shutil.copytree(
+                os.path.join(OUT, exp["applies_to"]),
+                work,
+                ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "*.pyo"),
+            )
             if cmd[0] == "git":
                 run(["git", "init", "-q"], cwd=work)
             r = run(cmd, cwd=work)

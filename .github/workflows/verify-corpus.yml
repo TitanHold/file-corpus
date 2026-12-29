@@ -38,6 +38,9 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
 
+      - name: Run script regression tests
+        run: python -I -m unittest discover -s .github/scripts -p "test_*.py" -v
+
       # Every corpus folder with a build_corpus.py is checked the same way, so a new
       # corpus is covered as soon as it ships the pair of scripts.
       - name: Verify the committed corpus
