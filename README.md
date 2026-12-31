@@ -46,6 +46,14 @@ python3 text/config-edge/verify_corpus.py
 - New fixtures should be synthesized cleanly from specifications via `build_corpus.py` with zero personal data, live credentials, or unattributed third-party files; cryptographic test fixtures must use public-seed TEST keys only. See the [Contributing Fixtures Wiki](https://github.com/TitanHold/file-corpus/wiki/Contributing-Fixtures).
 - Report security issues privately per [SECURITY.md](SECURITY.md).
 
+## Language, Reproducibility & CI Quality Standards
+
+- **Isolated Python Rebuilds (`python -I`):** Run all verification, source generation, corpus builds, and `.github/scripts/compare_rebuild.py` parity checks under `python -I` (isolated mode) across Python 3.12, 3.13, and 3.14 so committed fixtures match clean-room rebuilds byte-for-byte.
+- **Python Static Analysis & Property Testing:** Adopt `ruff` (`ruff check` + `ruff format --check`), `mypy` type checking on generator/verifier scripts, and `hypothesis` property-based tests for parser/serializer invariants.
+- **Shell & PowerShell Script Hygiene:** Lint tooling shell scripts with `ShellCheck` and PowerShell scripts with `PSScriptAnalyzer` (keeping intentional encoding/negative fixtures under `text/config-edge/` unaltered).
+- **SHA-256 Provenance:** Record deterministic SHA-256 digests in every domain manifest and verify external public samples against pinned URLs and SHA-256 hashes in `third-party/sources.json` and `third-party/SOURCES.md`.
+- **GitHub Actions Security (`zizmor`):** Audit `.github/workflows/*.yml` with `zizmor`, enforce `permissions: contents: read` and `persist-credentials: false`, pin actions to full 40-char SHAs (`actions/checkout@v7`+ for SHA-256 Git), and retain CodeQL.
+
 ## License
 
 MIT License — see [LICENSE](LICENSE) (third-party public samples under `medical-imaging/imaging-edge/third-party/` carry explicit provenance and license metadata in [`SOURCES.md`](medical-imaging/imaging-edge/third-party/SOURCES.md)).
